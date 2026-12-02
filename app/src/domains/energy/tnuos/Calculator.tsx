@@ -1,6 +1,7 @@
 import {useState} from "react";
 import * as Plot from "@observablehq/plot";
 import {Card, Legend, Select, Slider, Stat} from "../../../gridline";
+import {useTrackFirstChange} from "../../../lib/analytics";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
 import {annualCost, LLF, PART, PEAK_WINDOW, record, STATUS_LABEL, TYPICAL, YEARS, yearStatus, ZONE_BY_ID, yearLabel} from "./data";
 import {cssVar} from "../shared";
@@ -19,6 +20,7 @@ export function Calculator({zone, defaultYear}: {zone: string; defaultYear: numb
   const [fy, setFy] = useState(defaultYear);
   const [kwh, setKwh] = useState(TYPICAL.kwh);
   const [peak, setPeak] = useState(TYPICAL.peak * 100);
+  useTrackFirstChange([fy, kwh, peak], "calculator_used", {page: "tnuos", region: zone});
   const rec = record(zone, fy)!;
   const c = annualCost(rec, kwh, peak / 100);
   const peakKwh = kwh * peak / 100;

@@ -2,6 +2,7 @@ import {useState} from "react";
 import {Link} from "react-router";
 import * as Plot from "@observablehq/plot";
 import {Breadcrumbs, Card, Legend, Slider, Stat} from "../../../gridline";
+import {useTrackFirstChange} from "../../../lib/analytics";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
 import {useTitle} from "../../../shell/useTitle";
 import {annualCost, LLF, PART, STATUS_LABEL, TYPICAL_KWH, YEARS, type AahedcYear} from "./data";
@@ -13,6 +14,7 @@ const p4 = (v: number) => v.toFixed(4);
 export function AahedcPage() {
   useTitle("AAHEDC: High-cost distribution levy");
   const [kwh, setKwh] = useState(TYPICAL_KWH);
+  useTrackFirstChange([kwh], "calculator_used", {page: "aahedc"});
   const latest = YEARS.at(-1)!;
   const prev = YEARS.at(-2);
   const lo = Math.min(...YEARS.map((y) => y.total)), hi = Math.max(...YEARS.map((y) => y.total));

@@ -1,6 +1,7 @@
 import {useState} from "react";
 import * as Plot from "@observablehq/plot";
 import {Card, Legend, SegmentedControl, Select, Slider} from "../../../gridline";
+import {track} from "../../../lib/analytics";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
 import {annualCost, BAND_LABEL, BAND_TOKEN, BANDS, DNOS, record, STANDARD_SPLIT, STANDING_TOKEN, YEARS, type Costs, type Dno} from "./data";
 import {cssVar, RegionMapView} from "../shared";
@@ -21,7 +22,7 @@ export function CompareRegions({year: defaultYear, selected, onSelect}: {year: s
   const missing = DNOS.filter((d) => !rows.some((r) => r.dno.id === d.id));
 
   return <Card title="Compare regions" subtitle={`${year} · ${kwh.toLocaleString("en-GB")} kWh a year · 15/45/40 red/amber/green split`}
-    actions={<SegmentedControl label="View" value={view} onChange={(v) => setView(v as typeof view)}
+    actions={<SegmentedControl label="View" value={view} onChange={(v) => { setView(v as typeof view); track("view_switched", {page: "duos", view: v}); }}
       options={[{value: "map", label: "Map"}, {value: "ranking", label: "Ranking"}]} />}
     footer={`Every region gets the same consumption split, so the comparison is like for like. Average across the ${rows.length} regions with data: ${gbp(avg, 2)}.${missing.length ? ` No ${year} data for ${missing.map((d) => d.area).join(", ")}.` : ""}`}>
     <div className="en-controls">

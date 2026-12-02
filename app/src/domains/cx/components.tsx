@@ -3,6 +3,7 @@ import {Badge, Card, Icon} from "../../gridline";
 import {catShort, countdown, dayLabel, KIND_LABEL, raceTime, seriesVar, shortDate, thumb} from "./format";
 import type {EventView} from "./data";
 import type {Season, SeriesKey, Video} from "./types";
+import {track} from "../../lib/analytics";
 
 export const seriesStyle = (s: SeriesKey) => ({"--series": seriesVar(s)}) as CSSProperties;
 
@@ -22,10 +23,10 @@ export function Subscribe() {
     </p>
     {/* Links styled as Gridline buttons: a <button> inside an <a> isn't valid HTML */}
     <div className="cx-subscribe-actions">
-      <a className="gl-btn gl-btn-primary" href={WEBCAL}><Icon name="calendar" size={16} />Apple / Outlook</a>
-      <a className="gl-btn" href={`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(WEBCAL)}`} target="_blank" rel="noopener">
-        <Icon name="calendar" size={16} />Google Calendar</a>
-      <a className="gl-btn gl-btn-ghost" href="/cx/races.ics" download><Icon name="download" size={16} />Download .ics</a>
+      <a className="gl-btn gl-btn-primary" href={WEBCAL} onClick={() => track("calendar_subscribed", {method: "webcal"})}><Icon name="calendar" size={16} />Apple / Outlook</a>
+      <a className="gl-btn" href={`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(WEBCAL)}`} target="_blank" rel="noopener"
+        onClick={() => track("calendar_subscribed", {method: "google"})}><Icon name="calendar" size={16} />Google Calendar</a>
+      <a className="gl-btn gl-btn-ghost" href="/cx/races.ics" download onClick={() => track("calendar_subscribed", {method: "download"})}><Icon name="download" size={16} />Download .ics</a>
     </div>
   </Card>;
 }
@@ -54,7 +55,8 @@ export type VideoWithEvent = Video & {event: EventView};
 
 export function VideoGrid({videos, season}: {videos: VideoWithEvent[]; season: Season}) {
   return <div className="cx-videos">
-    {videos.map((v) => <a key={v.video_id} className="cx-video" href={v.url} target="_blank" rel="noopener" title={v.title}>
+    {videos.map((v) => <a key={v.video_id} className="cx-video" href={v.url} target="_blank" rel="noopener" title={v.title}
+      onClick={() => track("video_opened", {kind: v.kind, race: v.event.id, channel: v.channel, from: "calendar"})}>
       <img src={thumb(v.video_id)} alt="" loading="lazy" />
       <div className="cx-video-body">
         <span className="overline cx-video-kind" style={seriesStyle(v.event.series)}>
@@ -67,9 +69,10 @@ export function VideoGrid({videos, season}: {videos: VideoWithEvent[]; season: S
   </div>;
 }
 
-export function VideoChips({videos}: {videos: Video[]}) {
+export function VideoChips({videos, race}: {videos: Video[]; race?: string}) {
   return <div className="cx-chips">
-    {videos.map((v) => <a key={v.video_id} className="cx-chip" href={v.url} target="_blank" rel="noopener" title={v.title}>
+    {videos.map((v) => <a key={v.video_id} className="cx-chip" href={v.url} target="_blank" rel="noopener" title={v.title}
+      onClick={() => track("video_opened", {kind: v.kind, race, channel: v.channel, from: "results"})}>
       <img src={thumb(v.video_id)} alt="" loading="lazy" />
       <span className="body-s">
         <span className="label">{KIND_LABEL[v.kind]}{catShort(v.category) && ` · ${catShort(v.category)}`}</span><br />

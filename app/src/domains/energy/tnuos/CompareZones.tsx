@@ -1,6 +1,7 @@
 import {useState} from "react";
 import * as Plot from "@observablehq/plot";
 import {Callout, Card, Legend, SegmentedControl, Select, Slider} from "../../../gridline";
+import {track} from "../../../lib/analytics";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
 import {yearOptions} from "./Calculator";
 import {annualCost, PART, record, STATUS_LABEL, TCR_FY, TYPICAL, yearLabel, yearStatus, ZONES, type Costs, type Zone} from "./data";
@@ -26,7 +27,7 @@ export function CompareZones({year: defaultYear, selected, onSelect}: {year: num
 
 
   return <Card title="Compare regions" subtitle={`${yearLabel(fy)} · ${kwh.toLocaleString("en-GB")} kWh a year · ${peak}% in the evening peak`}
-    actions={<SegmentedControl label="View" value={view} onChange={(v) => setView(v as typeof view)}
+    actions={<SegmentedControl label="View" value={view} onChange={(v) => { setView(v as typeof view); track("view_switched", {page: "tnuos", view: v}); }}
       options={[{value: "map", label: "Map"}, {value: "ranking", label: "Ranking"}]} />}
     footer={`Average across the ${rows.length} zones: ${gbp(avg, 2)}. The dearest costs ${gbp(spread, 2)} a year more than the cheapest.${fy < TCR_FY ? " Before April 2023 there was no standing charge: it was all charged on peak use." : ""}`}>
     <div className="en-controls">

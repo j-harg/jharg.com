@@ -7,6 +7,7 @@ import {NotFound} from "./shell/NotFound";
 import {Home} from "./home/Home";
 import {EnergyHome} from "./domains/energy/EnergyHome";
 import {Skeleton} from "./gridline";
+import {startAnalytics} from "./lib/analytics";
 
 // Sections load on demand, so the home page doesn't download Plot.
 const CalendarPage = lazy(() => import("./domains/cx/CalendarPage").then((m) => ({default: m.CalendarPage})));
@@ -37,3 +38,5 @@ createRoot(document.getElementById("root")!).render(
     </BrowserRouter>
   </StrictMode>,
 );
+
+startAnalytics();

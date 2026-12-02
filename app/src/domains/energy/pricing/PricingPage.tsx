@@ -1,6 +1,7 @@
 import {useState, type CSSProperties, type ReactNode} from "react";
 import {Link} from "react-router";
 import {Breadcrumbs, Card, Slider} from "../../../gridline";
+import {useTrackFirstChange} from "../../../lib/analytics";
 import {useTitle} from "../../../shell/useTitle";
 import "../article.css";
 import "./pricing.css";
@@ -147,6 +148,7 @@ const D = 1000;
 function LossChain() {
   const [llf, setLlf] = useState(1.08);
   const [tlm, setTlm] = useState(1.01);
+  useTrackFirstChange([llf, tlm], "calculator_used", {page: "electricity-pricing"});
   const g = D * llf, f = g * tlm;
   const kwh = (v: number) => `${Math.round(v).toLocaleString("en-GB")} kWh`;
   const steps = [
