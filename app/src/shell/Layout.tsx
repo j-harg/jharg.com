@@ -2,11 +2,9 @@ import {useEffect, useState, type MouseEvent} from "react";
 import {Link, NavLink, Outlet, useLocation, useNavigate} from "react-router";
 import {SegmentedControl} from "../gridline";
 import {SECTIONS} from "../sections";
+import {isAppPath} from "./appPaths";
 import "./shell.css";
 
-// Paths the React app renders. Anything else on this origin (the energy articles, still on
-// Observable Framework, and static files) is a full page load.
-const APP_PATH = /^\/(?:$|cx(?:\/|$)|energy\/?$)/;
 
 type Theme = "auto" | "day" | "night";
 
@@ -45,7 +43,7 @@ export function Layout() {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = (e.target as HTMLElement).closest("a");
     if (!a || a.target || a.hasAttribute("download") || a.origin !== location.origin) return;
-    if (!APP_PATH.test(a.pathname)) return;
+    if (!isAppPath(a.pathname)) return;
     e.preventDefault();
     navigate(a.pathname + a.search + a.hash);
   };

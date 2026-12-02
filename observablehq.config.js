@@ -24,7 +24,6 @@ export default {
       open: true,
       pages: [
         {name: "Electricity pricing: overview", path: "/energy/electricity-pricing/"},
-        {name: "DUoS: Distribution charges", path: "/energy/duos/"},
         {name: "TNUoS: Transmission charges", path: "/energy/tnuos/"},
         {name: "AAHEDC: High-cost distribution", path: "/energy/aahedc/"},
       ]

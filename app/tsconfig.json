@@ -12,7 +12,9 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "allowJs": false,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "resolveJsonModule": true,
+    "paths": {"@energy-data/*": ["../src/data/*"]}
   },
   "include": ["src", "../vendor/gridline/dist/gridline.d.ts"]
 }
