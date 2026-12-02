@@ -8,7 +8,7 @@ import urllib.request
 from pathlib import Path
 from typing import Callable
 
-USER_AGENT = "jharg.com-cx-calendar/0.1 (+https://www.jharg.com/cx/)"
+USER_AGENT = "jharg.com-cx-calendar/0.1 (+https://jharg.com/cx/)"
 CACHE_DIR = Path(__file__).resolve().parents[2] / "cache"
 
 

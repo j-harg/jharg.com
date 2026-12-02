@@ -34,7 +34,7 @@ const events = data.events.map((e) => ({...e, done: isDone(e)}));
 ```
 
 ```js
-const webcal = "webcal://www.jharg.com/cx/races.ics";
+const webcal = "webcal://jharg.com/cx/races.ics";
 display(html`<div class="cx-subscribe">
   <strong>Add it to your calendar.</strong>
   Every elite race with its start time and where to watch, with a 30-minute reminder.
@@ -42,7 +42,7 @@ display(html`<div class="cx-subscribe">
   <div class="cx-subscribe-links">
     <a href="${webcal}">Subscribe (Apple / Outlook)</a>
     <a href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}" target="_blank" rel="noopener">Subscribe (Google)</a>
-    <a href="https://www.jharg.com/cx/races.ics" download>Download .ics</a>
+    <a href="https://jharg.com/cx/races.ics" download>Download .ics</a>
   </div>
 </div>`);
 ```
