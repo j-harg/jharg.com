@@ -87,3 +87,17 @@ Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens 
    - **Results (built Dec 2026):** full results for every category on per-race subpages (`/cx/results/<event_id>`), from UCI DataRide. No key needed.
 3. **Push notifications:** ntfy.sh or a Telegram bot for "full race now on YouTube" and "results are in", plus a morning-of-race digest.
 4. **Riders:** profiles, season form, head-to-heads, and LLM-written bios refreshed rarely.
+
+## Still to do (as of 2 Dec 2026)
+
+From the original brief, these are left:
+
+- **Push reminders** (phase 3). The ICS feed already gives a calendar alert 30 minutes before each race. Still missing: pushes to a phone, e.g. "results are in" or "full race now on YouTube", and a morning-of-race digest.
+- **Rider bios and performance tracking** (phase 4). DataRide results are now stored for every race and category, which gives the raw data for rider pages, season form and head-to-heads.
+
+Smaller follow-ups:
+
+- **Automate the yearly upkeep.** An LLM job would find next season's Sporza article and Wikipedia pages, then open a PR against `season.yaml`.
+- **Fill data gaps.** Start times for non-elite categories, the Worlds, Euros, nationals and the National Trophy; National Trophy results; the venues of the British and Dutch nationals.
+- **Per-round UK broadcasters.** At the moment they're set per series.
+- **Swap search scraping for the YouTube Data API.** The current scraping is fragile; the API is the robust option.
