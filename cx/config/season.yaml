@@ -82,6 +82,10 @@ video_search:
   retry_after_days: 2
   give_up_after_days: 21     # stop searching for a race this long after it finished
 
+# Full results from UCI DataRide (all UCI-classed races, all categories)
+results:
+  max_per_run: 12
+
 # Events no source lists yet. confirmed: false shows as "TBC" on the page.
 extra_events:
   - {date: "2027-01-10", series: champs, name: "British National Championships", place: "TBC", country: GBR,

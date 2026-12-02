@@ -24,7 +24,7 @@ from pathlib import Path
 
 import yaml
 
-from cxpipe import build, net, sporza, videos, wiki
+from cxpipe import build, net, results, sporza, videos, wiki
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
@@ -37,6 +37,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="use cached source data only")
     ap.add_argument("--search-cap", type=int, default=None, help="max YouTube gap-fill searches this run")
+    ap.add_argument("--results-cap", type=int, default=None, help="max races to fetch results for this run")
     ap.add_argument("--backfill", action="store_true", help="also search races older than give_up_after_days")
     args = ap.parse_args()
 
@@ -58,6 +59,10 @@ def main() -> int:
                                                   src["wiki_national_trophy_section"]), 3)
 
     events = build.build_events(cfg, sporza_rows, wc_rows, nt_rows)
+
+    fetched_results = 0 if args.offline else results.update(
+        cfg, events, warnings=warnings, notes=notes, cap=args.results_cap)
+    results.attach(events)
 
     vstate = videos.load()
     new_videos = 0 if args.offline else videos.gather(
@@ -96,7 +101,7 @@ def main() -> int:
     timed = sum(1 for e in events for r in e["races"] if r["start_utc"])
     linked = sum(len(e["videos"]) for e in events)
     print(f"{len(events)} events, {timed} timed races, {new_videos} new videos, "
-          f"{classified} classified, {linked} linked, changed={changed}")
+          f"{classified} classified, {linked} linked, {fetched_results} results updated, changed={changed}")
     today = datetime.now(timezone.utc).date().isoformat()
     gaps = [e["name"] for e in events if e["confirmed"] and e["end_date"] < today
             and not any(v["kind"] in ("highlights", "full_race", "live_stream") for v in e["videos"])]

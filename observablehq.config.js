@@ -1,6 +1,18 @@
+import {readdirSync} from "node:fs";
+
+// One results subpage per race that has results (written by cx/pipeline/update.py)
+const cxResults = (() => {
+  try {
+    return readdirSync("src/cx/data/results").filter((f) => f.endsWith(".json")).map((f) => `/cx/results/${f.slice(0, -5)}`);
+  } catch {
+    return [];
+  }
+})();
+
 export default {
   root: "src",
   title: "jharg",
+  dynamicPaths: cxResults,
 
   // Blueprint Design System: IBM Plex Mono from Google Fonts
   head: `<link rel="preconnect" href="https://fonts.googleapis.com">

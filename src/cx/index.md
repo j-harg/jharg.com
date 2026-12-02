@@ -148,8 +148,9 @@ const watchCell = (e) => {
 };
 const resultCell = (e) => {
   const w = e.winners ?? {};
-  if (!w["Elite Women"] && !w["Elite Men"]) return e.done ? html`<span class="cx-muted">results soon</span>` : "";
-  return html`${w["Elite Women"] ? html`<div>W: ${w["Elite Women"]}</div>` : ""}${w["Elite Men"] ? html`<div>M: ${w["Elite Men"]}</div>` : ""}`;
+  const link = e.results ? html`<div class="cx-small"><a href="${e.results.page}">Full results (${Object.keys(e.results.podiums).length} categories) →</a></div>` : "";
+  if (!w["Elite Women"] && !w["Elite Men"]) return e.done ? (link || html`<span class="cx-muted">results soon</span>`) : "";
+  return html`${w["Elite Women"] ? html`<div>W: ${w["Elite Women"]}</div>` : ""}${w["Elite Men"] ? html`<div>M: ${w["Elite Men"]}</div>` : ""}${link}`;
 };
 const videoCell = (e) => {
   const vs = (e.videos ?? []).filter((v) => v.kind !== "interview");
