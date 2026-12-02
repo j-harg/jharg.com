@@ -28,7 +28,7 @@ from cxpipe import build, net, results, sporza, videos, wiki
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
-OUT_JSON = ROOT / "src" / "cx" / "data" / "events.json"
+OUT_JSON = ROOT / "public" / "cx" / "data" / "events.json"
 OUT_ICS = ROOT / "public" / "cx" / "races.ics"  # public/ is copied verbatim into dist/ by `npm run build`
 PAGE_URL = "https://jharg.com/cx/"
 

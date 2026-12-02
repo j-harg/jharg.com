@@ -7,7 +7,7 @@ A self-updating cyclocross page at **jharg.com/cx**. The goal is near-zero upkee
 | Question | Decision |
 |---|---|
 | Hosting | Static site (Observable Framework on GitHub Pages) plus a scheduled GitHub Action. No server and no database. |
-| "Database" | JSON in git. `src/cx/data/events.json` is the published data and `cx/cache/*.json` holds the last good parse of each source. Git history doubles as the audit log. |
+| "Database" | JSON in git. `public/cx/data/events.json` is the published data and `cx/cache/*.json` holds the last good parse of each source. Git history doubles as the audit log. |
 | Coverage | UCI World Cup, Superprestige, X²O Trofee, HG Cross (formerly Exact Cross), championships (Worlds, Europeans, BE/NL/GB nationals), British National Trophy. One-off races ("losse crossen") are excluded. |
 | Categories | All categories are tracked. Elite times exist now; U23 and junior times come in phase 2. |
 | Viewer | UK: times shown in Europe/London, UK broadcasters first, Belgian broadcasters marked geo-locked. |
@@ -32,15 +32,16 @@ GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC)
        │              → attach to events (highlights / full race / replay / interviews)
        │              → events.json, races.ics (highlight links in the event description)
        ├─ results.py  dataride.py: UCI DataRide (the JSON behind uci.org results) → every category,
-       │              every rider → src/cx/data/results/<event_id>.json (one subpage each,
-       │              src/cx/results/[race].md via dynamicPaths). Matched by country + dates.
+       │              every rider → public/cx/data/results/<event_id>.json (one page each
+       │              at /cx/results/<event_id>, rendered by the React app). Matched by country + dates.
        │              Re-checked daily for 7 days after a race (corrections), then frozen.
        │              Podiums + missing elite winners are copied into events.json.
        └─ writes only if the data changed (so no empty commits)
   └─ commit → calls deploy.yml (a push from GITHUB_TOKEN can't trigger it by itself)
 ```
 
-- `public/` is copied verbatim into `dist/` after `observable build`, so the ICS keeps a stable, unhashed URL.
+- `public/` is served as-is (Vite's public dir), so the ICS and the data files keep stable, unhashed URLs.
+- The pages are the React app's `app/src/domains/cx/` (see the root `CLAUDE.md`). They fetch the data files at runtime.
 - A source failure turns the run red (and GitHub sends an email), but cached data is still published.
 
 ## Event model (`events.json`)

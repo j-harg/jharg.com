@@ -1,0 +1,60 @@
+import type {Category, CxEvent, SeriesKey, VideoKind} from "./types";
+
+export const TZ = "Europe/London";
+
+export const SERIES_ORDER: SeriesKey[] = ["wc", "sp", "x2o", "hg", "champs", "nt"];
+/** CSS custom property holding each series' colour (defined in cx.css, per theme). */
+export const seriesVar = (s: SeriesKey) => `var(--cx-${s})`;
+
+const noon = (iso: string) => new Date(iso + "T12:00:00Z");
+const fmtDay = new Intl.DateTimeFormat("en-GB", {weekday: "short", day: "numeric", month: "short", timeZone: "UTC"});
+const fmtLongDay = new Intl.DateTimeFormat("en-GB", {weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
+const fmtTime = new Intl.DateTimeFormat("en-GB", {hour: "2-digit", minute: "2-digit", timeZone: TZ});
+const fmtMonth = new Intl.DateTimeFormat("en-GB", {month: "long", year: "numeric", timeZone: "UTC"});
+const fmtShortDate = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "short", timeZone: "UTC"});
+
+export const shortDate = (iso: string) => fmtShortDate.format(new Date(iso));
+export const monthLabel = (yyyyMm: string) => fmtMonth.format(noon(yyyyMm + "-15"));
+
+export function dayLabel(e: Pick<CxEvent, "date" | "end_date">, long = false) {
+  const f = long ? fmtLongDay : fmtDay;
+  const a = f.format(noon(e.date));
+  return e.end_date === e.date ? a : `${a} – ${f.format(noon(e.end_date))}`;
+}
+
+export function raceTime(e: CxEvent, cat: Category) {
+  const r = e.races.find((r) => r.category === cat);
+  return r?.start_utc ? fmtTime.format(new Date(r.start_utc)) : null;
+}
+
+export function countdown(e: CxEvent, today: string) {
+  if (e.date <= today && e.end_date >= today) return "today";
+  const days = Math.round((noon(e.date).getTime() - noon(today).getTime()) / 864e5);
+  return days === 1 ? "tomorrow" : `in ${days} days`;
+}
+
+export const KIND_LABEL: Record<VideoKind, string> = {
+  highlights: "Highlights", full_race: "Full race", live_stream: "Race replay", interview: "Interviews",
+};
+
+export function catShort(c: string) {
+  return ({"Elite Women": "Women", "Elite Men": "Men", "U23 Women": "U23 W", "U23 Men": "U23 M",
+    "Junior Women": "Junior W", "Junior Men": "Junior M", mixed: "", none: ""} as Record<string, string>)[c] ?? c;
+}
+
+export function channelShort(c: string) {
+  return ({"TNT Sports Cycling": "TNT", "Flanders Classics": "FC", "X²O Badkamers Trofee": "X²O",
+    "Golazo Group": "Golazo", "British Cycling": "BC"} as Record<string, string>)[c] ?? c;
+}
+
+export const thumb = (videoId: string) => `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
+
+export function groupBy<T, K>(xs: T[], key: (x: T) => K): [K, T[]][] {
+  const m = new Map<K, T[]>();
+  for (const x of xs) {
+    const k = key(x);
+    if (!m.has(k)) m.set(k, []);
+    m.get(k)!.push(x);
+  }
+  return [...m];
+}

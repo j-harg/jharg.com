@@ -1,0 +1,1 @@
+Fuel glyphs for use outside React (slides, emails, static pages): the same drawings as `Icon`, 24px, 1.6px stroke, drawn in `ink` (#14201c, Day). Because an `<img>` can't inherit colour, recolour by editing the stroke, or use `Gridline.Icon` with `color="fuel-*"` wherever React is available.

@@ -1,0 +1,66 @@
+import {Link} from "react-router";
+import {Badge, Card, Icon} from "../gridline";
+import {useTitle} from "../shell/useTitle";
+import {ENERGY_PIECES} from "../domains/energy/pieces";
+import {todayIso, useSeason} from "../domains/cx/data";
+import {countdown, dayLabel, raceTime} from "../domains/cx/format";
+import {SECTIONS} from "../sections";
+import "./home.css";
+
+function CxSnapshot() {
+  const {season, events} = useSeason();
+  if (!season) return <p className="body-s muted">Loading the season…</p>;
+  const today = todayIso();
+  const next = events.find((e) => !e.done && e.confirmed);
+  const last = [...events].reverse().find((e) => e.done && e.results);
+  return <div className="home-snap">
+    {next && <div>
+      <div className="overline muted">Next race · {countdown(next, today)}</div>
+      <div className="label">{next.name}</div>
+      <div className="caption muted">
+        {dayLabel(next)} · W {raceTime(next, "Elite Women") ?? "TBC"} · M {raceTime(next, "Elite Men") ?? "TBC"} (UK)
+      </div>
+    </div>}
+    {last && <div>
+      <div className="overline muted">Latest results</div>
+      <Link to={last.results!.page} className="label">{last.name}</Link>
+      <div className="caption muted">
+        {last.winners?.["Elite Women"] && `W: ${last.winners["Elite Women"]}`}
+        {last.winners?.["Elite Women"] && last.winners?.["Elite Men"] && " · "}
+        {last.winners?.["Elite Men"] && `M: ${last.winners["Elite Men"]}`}
+      </div>
+    </div>}
+  </div>;
+}
+
+export function Home() {
+  useTitle("jharg");
+  const [energy, cx] = SECTIONS;
+  return <>
+    <header className="home-hero">
+      <h1 className="display-l">jharg</h1>
+      <p className="body-l lede">
+        Personal projects, built in the open. Data-driven pieces on how UK electricity prices are made, and a
+        cyclocross season tracker that keeps itself up to date.
+      </p>
+    </header>
+
+    <div className="home-sections">
+      <Card eyebrow="Section" title={<Link to={energy.path}>{energy.name}</Link>} subtitle={energy.blurb}
+        footer={<Link to={energy.path} className="home-more">All energy pieces <Icon name="arrow-right" size={16} /></Link>}>
+        <ul className="home-list">
+          {ENERGY_PIECES.map((p) => <li key={p.path}>
+            <a href={p.path} className="label">{p.title}</a>
+            <div className="caption muted">{p.summary}</div>
+          </li>)}
+        </ul>
+      </Card>
+
+      <Card eyebrow="Section" title={<Link to={cx.path}>{cx.name}</Link>} subtitle={cx.blurb}
+        actions={<Badge tone="live">Live season</Badge>}
+        footer={<Link to={cx.path} className="home-more">Season calendar, results and videos <Icon name="arrow-right" size={16} /></Link>}>
+        <CxSnapshot />
+      </Card>
+    </div>
+  </>;
+}
