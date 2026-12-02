@@ -1,6 +1,7 @@
 import {useState, type CSSProperties} from "react";
 import * as Plot from "@observablehq/plot";
 import {Button, Card, Legend, Select, Slider, Stat} from "../../../gridline";
+import {useTrackFirstChange} from "../../../lib/analytics";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
 import {annualCost, BAND_LABEL, BAND_TOKEN, BANDS, DNO_BY_ID, rate, record, STANDARD_SPLIT, STANDING_TOKEN, yearsFor, type Band, type Split} from "./data";
 import {cssVar} from "../shared";
@@ -25,6 +26,7 @@ export function Calculator({dno, defaultYear}: {dno: string; defaultYear: string
   const year = years.includes(pickedYear) ? pickedYear : (years.includes(defaultYear) ? defaultYear : years.at(-1)!);
   const [kwh, setKwh] = useState(2700);
   const [split, setSplit] = useState<Split>(STANDARD_SPLIT);
+  useTrackFirstChange([pickedYear, kwh, split], "calculator_used", {page: "duos", region: dno});
   const rec = record(dno, year)!;
   const regionSplit: Split = {red: rec.red_fraction, amber: rec.amber_fraction, green: rec.green_fraction};
   const c = annualCost(rec, kwh, split);

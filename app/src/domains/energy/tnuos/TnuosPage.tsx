@@ -17,7 +17,7 @@ const tdrRise = (() => {
 
 export function TnuosPage() {
   useTitle("TNUoS: Transmission Network Use of System");
-  const [zone, setZone] = useRegion(ZONE_BY_ID, DEFAULT_ZONE);
+  const [zone, pickFrom] = useRegion(ZONE_BY_ID, DEFAULT_ZONE);
   const fy = currentYear();
   const z = ZONE_BY_ID.get(zone)!;
 
@@ -71,7 +71,7 @@ export function TnuosPage() {
       </ol>
     </div>
 
-    <RegionPicker value={zone} onChange={setZone} options={ZONES.map((r) => ({value: r.id, label: `${r.area} (zone ${r.zoneNo})`}))} />
+    <RegionPicker value={zone} onChange={pickFrom("picker")} options={ZONES.map((r) => ({value: r.id, label: `${r.area} (zone ${r.zoneNo})`}))} />
 
     <section className="section stack">
       <h2 className="heading-2">Your region's charges</h2>
@@ -89,8 +89,8 @@ export function TnuosPage() {
 
     <section className="section stack">
       <h2 className="heading-2">Every region, side by side</h2>
-      <CompareZones year={fy} selected={zone} onSelect={setZone} />
-      <Trends selected={zone} onSelect={setZone} />
+      <CompareZones year={fy} selected={zone} onSelect={pickFrom("compare")} />
+      <Trends selected={zone} onSelect={pickFrom("chart")} />
     </section>
 
     <section className="section en-prose">

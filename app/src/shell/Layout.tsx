@@ -2,6 +2,7 @@ import {useEffect, useState, type MouseEvent} from "react";
 import {Link, NavLink, Outlet, useLocation, useNavigate} from "react-router";
 import {SegmentedControl} from "../gridline";
 import {SECTIONS} from "../sections";
+import {track} from "../lib/analytics";
 import {isAppPath} from "./appPaths";
 import "./shell.css";
 
@@ -18,6 +19,7 @@ function ThemeSwitch() {
   const choose = (t: string) => {
     const next = t as Theme;
     setTheme(next);
+    track("theme_changed", {theme: next});
     if (next === "auto") delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = next;
     try {
@@ -77,7 +79,7 @@ export function Layout() {
       <Outlet />
     </main>
     <footer className="shell-foot caption">
-      <span>jharg.com</span>
+      <span>jharg.com · This site uses anonymous, cookieless analytics.</span>
       <a className="gl-link" href="https://github.com/j-harg/jharg.com">Source on GitHub</a>
     </footer>
   </div>;

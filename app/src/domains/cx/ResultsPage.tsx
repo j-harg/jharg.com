@@ -7,6 +7,7 @@ import {useResults, useSeason} from "./data";
 import {dayLabel} from "./format";
 import type {Category, Rider} from "./types";
 import "./cx.css";
+import {track} from "../../lib/analytics";
 
 const CAT_LABEL: Record<Category, string> = {
   "Elite Women": "Elite W", "Elite Men": "Elite M", "U23 Women": "U23 W", "U23 Men": "U23 M",
@@ -54,11 +55,11 @@ export function ResultsPage() {
       </div>
     </div>
 
-    {videos.length > 0 && <VideoChips videos={videos} />}
+    {videos.length > 0 && <VideoChips videos={videos} race={r.event_id} />}
 
     <div className="cx-controls">
       <div className="cx-cat-scroll">
-        <SegmentedControl label="Category" value={cat.category} onChange={(v) => setPicked(v as Category)}
+        <SegmentedControl label="Category" value={cat.category} onChange={(v) => { setPicked(v as Category); track("results_category_switched", {race: r.event_id, category: v}); }}
           options={r.categories.map((c) => ({value: c.category, label: CAT_LABEL[c.category]}))} />
       </div>
       <TextField label="Find a rider" placeholder="Name, nation or team" value={query} onChange={(e) => setQuery(e.target.value)} />

@@ -12,7 +12,7 @@ import "./duos.css";
 
 export function DuosPage() {
   useTitle("DUoS: Distribution Use of System");
-  const [region, setRegion] = useRegion(DNO_BY_ID, DEFAULT_DNO);
+  const [region, pickFrom] = useRegion(DNO_BY_ID, DEFAULT_DNO);
   const year = currentYear();
 
   return <article className="duos">
@@ -46,7 +46,7 @@ export function DuosPage() {
       </p>
     </div>
 
-    <RegionPicker value={region} onChange={setRegion} options={DNOS.map((d) => ({value: d.id, label: `${d.area}: ${d.name}`}))} />
+    <RegionPicker value={region} onChange={pickFrom("picker")} options={DNOS.map((d) => ({value: d.id, label: `${d.area}: ${d.name}`}))} />
 
     <section className="section stack">
       <h2 className="heading-2">Your region's rates</h2>
@@ -64,9 +64,9 @@ export function DuosPage() {
 
     <section className="section stack">
       <h2 className="heading-2">Every region, side by side</h2>
-      <BandGrid year={year} selected={region} onSelect={setRegion} />
-      <CompareRegions year={year} selected={region} onSelect={setRegion} />
-      <Trends selected={region} onSelect={setRegion} />
+      <BandGrid year={year} selected={region} onSelect={pickFrom("chart")} />
+      <CompareRegions year={year} selected={region} onSelect={pickFrom("compare")} />
+      <Trends selected={region} onSelect={pickFrom("chart")} />
     </section>
 
     <section className="section en-prose">
