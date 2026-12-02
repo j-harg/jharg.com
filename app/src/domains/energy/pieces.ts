@@ -1,7 +1,7 @@
 import type {Piece} from "../../sections";
 
-// The energy articles. `legacy` ones are still Observable Framework pages (src/energy/…);
-// drop the flag as each moves into the app.
+// The energy articles, in the order the landing page lists them. Each has a route in main.tsx
+// and a static page in scripts/postbuild.mjs.
 export const ENERGY_PIECES: Piece[] = [
   {title: "Electricity pricing: overview", path: "/energy/electricity-pricing/",
     summary: "How the unit rate on your bill is built up: wholesale, network, policy levies, losses, and the formula that ties them together."},

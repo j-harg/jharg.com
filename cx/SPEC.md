@@ -6,7 +6,7 @@ A self-updating cyclocross page at **jharg.com/cx**. The goal is near-zero upkee
 
 | Question | Decision |
 |---|---|
-| Hosting | Static site (Observable Framework on GitHub Pages) plus a scheduled GitHub Action. No server and no database. |
+| Hosting | Static site (Vite + React app on GitHub Pages) plus a scheduled GitHub Action. No server and no database. |
 | "Database" | JSON in git. `public/cx/data/events.json` is the published data and `cx/cache/*.json` holds the last good parse of each source. Git history doubles as the audit log. |
 | Coverage | UCI World Cup, Superprestige, X²O Trofee, HG Cross (formerly Exact Cross), championships (Worlds, Europeans, BE/NL/GB nationals), British National Trophy. One-off races ("losse crossen") are excluded. |
 | Categories | All categories are tracked. Elite times exist now; U23 and junior times come in phase 2. |

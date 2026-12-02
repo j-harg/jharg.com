@@ -1,4 +1,4 @@
-// After `observable build` (energy articles) and `vite build` (the app), write one HTML file per
+// After `vite build`, write one HTML file per
 // app route, so GitHub Pages serves a real page at every URL (deep links, refreshes, link
 // previews), plus redirects from the pre-/energy/ article URLs.
 import {mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync} from "node:fs";
@@ -53,6 +53,5 @@ for (const f of readdirSync(resultsDir).filter((f) => f.endsWith(".json"))) {
 
 // Article URLs from before the energy section existed
 for (const p of ["duos", "tnuos", "aahedc", "electricity-pricing"]) redirect(`${p}/index.html`, `/energy/${p}/`);
-redirect("viz-explore.html", "/energy/viz-explore");
 
-console.log(`postbuild: ${n} results pages, 7 app pages, 5 redirects`);
+console.log(`postbuild: ${n} results pages, 7 app pages, 4 redirects`);

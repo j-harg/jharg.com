@@ -3,17 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "dev:app": "vite",
-    "dev:energy": "observable preview --port 3001 --no-open",
-    "build": "observable build && vite build && node scripts/postbuild.mjs",
+    "dev": "vite",
+    "build": "vite build && node scripts/postbuild.mjs",
     "typecheck": "tsc -p app --noEmit",
     "preview": "vite preview",
     "sync-gridline": "scripts/sync-gridline.sh",
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@observablehq/framework": "^1.13.0",
     "@observablehq/plot": "0.6.19",
     "react": "18.3.1",
     "react-dom": "18.3.1",
