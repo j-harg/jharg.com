@@ -65,6 +65,23 @@ broadcast_uk:
   champs: {where: "Check listings", confidence: unknown}
   nt:     {where: "Check British Cycling channels", confidence: unknown}
 
+# Official YouTube channels to watch (RSS, no API key). Only these are ever linked,
+# so re-upload/pirate channels never appear. Find an id: open the channel page, view source,
+# search for rel="canonical" .../channel/UC...
+youtube_channels:
+  - {id: UCfDfvvMARk4TKcC62ALi6eA, name: "TNT Sports Cycling"}   # UK highlights, all series
+  - {id: UCloqTh1nPpW13LCntQglS-Q, name: "UCI"}                  # WC highlights + free U23/junior streams
+  - {id: UCxtO-asmVr2O_g-fv11DHiQ, name: "Flanders Classics"}    # World Cup + Superprestige
+  - {id: UC__vTt2h-Ep4iuKoxt10RxA, name: "X²O Badkamers Trofee"}
+  - {id: UCZEjYsUV_YtYkTZ4NMICsYw, name: "Golazo Group"}         # X²O organiser
+  - {id: UC7QMT1odZ6QeJPg5GwClUlw, name: "British Cycling"}      # National Trophy / nationals
+
+# Gap-filling: for finished races with no video yet, search YouTube (whitelisted channels only)
+video_search:
+  max_searches_per_run: 6
+  retry_after_days: 2
+  give_up_after_days: 21     # stop searching for a race this long after it finished
+
 # Events no source lists yet. confirmed: false shows as "TBC" on the page.
 extra_events:
   - {date: "2027-01-10", series: champs, name: "British National Championships", place: "TBC", country: GBR,

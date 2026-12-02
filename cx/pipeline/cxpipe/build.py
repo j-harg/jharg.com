@@ -195,6 +195,10 @@ def render_ics(events: list[dict], cfg: dict, page_url: str, stamp: str) -> str:
                 for r in timed))
         if ev.get("note"):
             parts.append(ev["note"])
+        for v in [v for v in ev.get("videos", []) if v["kind"] in ("highlights", "full_race")][:4]:
+            label = {"highlights": "Highlights", "full_race": "Full race"}[v["kind"]]
+            cat = "" if v["category"] in ("none", "mixed") else f" ({v['category']})"
+            parts.append(f"{label}{cat}: {v['url']}")
         parts.append(page_url)
         return "\n".join(parts)
 

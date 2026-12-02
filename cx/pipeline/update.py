@@ -1,11 +1,14 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["pyyaml>=6"]
+# dependencies = ["pyyaml>=6", "anthropic>=1"]
 # ///
-"""Rebuild the cyclocross calendar: fetch sources -> merge -> write events.json + races.ics.
+"""Rebuild the cyclocross calendar: fetch sources -> merge -> videos -> write events.json + races.ics.
 
 Run:  uv run cx/pipeline/update.py            (from the repo root)
-      uv run cx/pipeline/update.py --offline  (reuse cx/cache/ only; no network)
+      uv run cx/pipeline/update.py --offline  (reuse cx/cache/ + video store only; no network)
+      uv run cx/pipeline/update.py --search-cap 40   (bigger YouTube gap-fill, e.g. a backfill)
+
+Video classification needs ANTHROPIC_API_KEY. Without it, videos are collected and wait.
 
 Writes only when the event data changed, so scheduled runs don't create empty commits.
 Exits non-zero if any source failed (the last good cached copy is still used), so the
@@ -21,7 +24,7 @@ from pathlib import Path
 
 import yaml
 
-from cxpipe import build, net, sporza, wiki
+from cxpipe import build, net, sporza, videos, wiki
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
@@ -33,12 +36,15 @@ PAGE_URL = "https://jharg.com/cx/"
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="use cached source data only")
+    ap.add_argument("--search-cap", type=int, default=None, help="max YouTube gap-fill searches this run")
+    ap.add_argument("--backfill", action="store_true", help="also search races older than give_up_after_days")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(CONFIG.read_text())
     src = cfg["sources"]
     start_year = int(cfg["season"][:4])
-    warnings: list[str] = []
+    warnings: list[str] = []   # fail the run (email) - a core source broke
+    notes: list[str] = []      # print only - best-effort extras
 
     def source(name, produce, min_rows):
         if args.offline:
@@ -52,6 +58,17 @@ def main() -> int:
                                                   src["wiki_national_trophy_section"]), 3)
 
     events = build.build_events(cfg, sporza_rows, wc_rows, nt_rows)
+
+    vstate = videos.load()
+    new_videos = 0 if args.offline else videos.gather(
+        vstate, cfg, events, warnings=warnings, notes=notes, search_cap=args.search_cap, backfill=args.backfill)
+    try:
+        classified = videos.classify_new(vstate, events, notes=notes)
+    except Exception as e:  # noqa: BLE001 - keep the calendar publishing even if the model call fails
+        warnings.append(f"video classifier: {e}")
+        classified = 0
+    videos.save(vstate)
+    videos.attach(vstate, events)
 
     previous = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() else {}
     content = {"season": cfg["season"], "display_tz": cfg["display_tz"],
@@ -77,7 +94,16 @@ def main() -> int:
         OUT_ICS.write_bytes(ics.encode())
 
     timed = sum(1 for e in events for r in e["races"] if r["start_utc"])
-    print(f"{len(events)} events, {timed} timed races, changed={changed}")
+    linked = sum(len(e["videos"]) for e in events)
+    print(f"{len(events)} events, {timed} timed races, {new_videos} new videos, "
+          f"{classified} classified, {linked} linked, changed={changed}")
+    today = datetime.now(timezone.utc).date().isoformat()
+    gaps = [e["name"] for e in events if e["confirmed"] and e["end_date"] < today
+            and not any(v["kind"] in ("highlights", "full_race", "live_stream") for v in e["videos"])]
+    if gaps:
+        print(f"no video yet ({len(gaps)}): " + ", ".join(gaps[-8:]))
+    for n in notes:
+        print(f"NOTE: {n}")
     for w in warnings:
         print(f"WARNING: {w}", file=sys.stderr)
     return 1 if warnings else 0

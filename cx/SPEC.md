@@ -12,7 +12,8 @@ A self-updating cyclocross page at **jharg.com/cx**. The goal is near-zero upkee
 | Categories | All categories are tracked. Elite times exist now; U23 and junior times come in phase 2. |
 | Viewer | UK: times shown in Europe/London, UK broadcasters first, Belgian broadcasters marked geo-locked. |
 | Reminders | An ICS feed (`/cx/races.ics`) with a 30-minute alarm per timed race. Push notifications come in phase 3. |
-| LLM | Not used in phase 1. From phase 2 it handles only fuzzy jobs (video↔race matching, messy programme pages), and its output is checked before writing. |
+| LLM | Claude (`claude-opus-5-5`, low effort, structured JSON output) matches YouTube videos to races. That's the only LLM job. It picks only from races dated near each upload, and every answer is re-validated. Cost is pennies a day. |
+| Video | Official channels only (whitelist in `season.yaml`), so no re-uploads. RSS every run, plus YouTube search to fill gaps for finished races with no video. |
 
 ## Architecture
 
@@ -25,7 +26,11 @@ GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC)
        │    └─ wiki.py    Wikipedia WC page → round numbers, categories (Elite vs All)
        │                  Wikipedia season page → National Trophy rounds + men's winners
        ├─ build.py    merge + cx/config/season.yaml (series, UK broadcasters, extra events, overrides)
-       │              → events.json, races.ics
+       ├─ videos.py   youtube.py: channel RSS (latest 15/channel) + gap-fill search (whitelisted channels)
+       │              → store in cx/state/videos.json (each video seen and classified once)
+       │              classify.py: new videos → Claude → {event_id, category, kind}
+       │              → attach to events (highlights / full race / replay / interviews)
+       │              → events.json, races.ics (highlight links in the event description)
        └─ writes only if the data changed (so no empty commits)
   └─ commit → calls deploy.yml (a push from GITHUB_TOKEN can't trigger it by itself)
 ```
@@ -59,6 +64,9 @@ Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens 
 
 ## Known gaps
 
+- YouTube RSS only holds a channel's latest 15 uploads (about 3 days for TNT and UCI), so the daily run must keep going. A missed week is recovered by gap-fill search.
+- Gap-fill search scrapes the YouTube results page, which is unofficial and may break. It's best-effort and logs a note rather than failing the run. A YouTube Data API key would be the robust upgrade.
+
 - Start times for non-elite categories, Worlds/Euros/nationals, and the National Trophy are missing.
 - Women's winners for the National Trophy and Euros results are missing.
 - The British and Dutch national championships are placeholders (`confirmed: false`) until a source lists them.
@@ -69,10 +77,7 @@ Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens 
 ## Phases
 
 1. **Done:** calendar, elite times, UK where-to-watch, winners from Sporza, ICS feed, daily auto-update.
-2. **Results and video:**
-   - Full results (top 10, all categories).
-   - YouTube channel RSS (UCI, series and broadcaster channels) → LLM classifies each video (which race, highlights or full race) → links on the page.
-   - Gap alerts ("race finished 2 days ago and no video found").
-   - Needs an `ANTHROPIC_API_KEY` repo secret.
+2. **Video (built Dec 2026):** RSS + gap-fill search → Claude classification → links on the page and in the ICS. The run log lists races with no video. Needs the `ANTHROPIC_API_KEY` repo secret.
+   - Still to do: full results (top 10, all categories). The official World Cup site serves old editions at this season's URLs, and PCS/cyclocross24 block bots, so a better source is needed.
 3. **Push notifications:** ntfy.sh or a Telegram bot for "full race now on YouTube" and "results are in", plus a morning-of-race digest.
 4. **Riders:** profiles, season form, head-to-heads, and LLM-written bios refreshed rarely.
