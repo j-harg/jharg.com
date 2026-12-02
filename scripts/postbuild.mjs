@@ -35,6 +35,8 @@ page("energy/duos/index.html", "DUoS: Distribution Use of System | jharg",
   "How the network charge on a GB electricity bill varies by region and time of day, with a cost calculator for all 14 regions.");
 page("energy/tnuos/index.html", "TNUoS: Transmission Network Use of System | jharg",
   "How the transmission charge on a GB electricity bill has changed through the TCR and RIIO-ET3, by region, with NESO's forecasts and a cost calculator.");
+page("energy/aahedc/index.html", "AAHEDC: High-cost distribution levy | jharg",
+  "The flat national levy on GB electricity bills that spreads the cost of the north of Scotland's distribution network, year by year.");
 page("404.html", "Not found | jharg");
 
 const resultsDir = "public/cx/data/results";
@@ -51,4 +53,4 @@ for (const f of readdirSync(resultsDir).filter((f) => f.endsWith(".json"))) {
 for (const p of ["duos", "tnuos", "aahedc", "electricity-pricing"]) redirect(`${p}/index.html`, `/energy/${p}/`);
 redirect("viz-explore.html", "/energy/viz-explore");
 
-console.log(`postbuild: ${n} results pages, 5 app pages, 5 redirects`);
+console.log(`postbuild: ${n} results pages, 6 app pages, 5 redirects`);
