@@ -1,11 +1,10 @@
 import * as Plot from "@observablehq/plot";
 import {Card, Legend, Stat} from "../../../gridline";
 import {GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
-import {BAND_LABEL, BAND_TOKEN, BANDS, cssVar, DNO_BY_ID, rate, record, WINDOWS, YEARS, yearsFor, type Band} from "./data";
+import {BAND_LABEL, BAND_TOKEN, BANDS, DNO_BY_ID, rate, record, WINDOWS, YEARS, yearsFor, type Band} from "./data";
+import {cssVar, pctChange} from "../shared";
 
 interface Seg { year: string; band: Band; x1: number; x2: number; y: number }
-
-const pct = (a: number, b: number) => (b ? (a / b - 1) * 100 : 0);
 
 /** The selected region's rates: headline numbers for `year`, and how the weekday profile has moved year to year. */
 export function RegionHistory({dno, year}: {dno: string; year: string}) {
@@ -24,13 +23,13 @@ export function RegionHistory({dno, year}: {dno: string; year: string}) {
 
   return <Card eyebrow={d.area} title={d.name} subtitle={`DUoS rates, ${shownYear}${prevYear ? ` · change on ${prevYear}` : ""}`}
     footer={`Source: DNO charging statements, Domestic Aggregated tariff.${years.length < YEARS.length ? ` No data for ${YEARS.filter((y) => !years.includes(y)).join(", ")} in this region.` : ""}`}>
-    <div className="duos-stats">
+    <div className="en-stats">
       {stats.map((s) => <Stat key={s.label} label={s.label} value={s.value.toFixed(s.value < 1 ? 3 : 2)} unit={s.unit}
-        delta={s.prev ? pct(s.value, s.prev) : undefined} deltaUnit="%" deltaDigits={0} goodWhen="down"
+        delta={pctChange(s.value, s.prev)} deltaUnit="%" deltaDigits={0} goodWhen="down"
         trend={s.trend.length > 1 ? s.trend : undefined} trendColor={s.color} />)}
     </div>
 
-    <h4 className="heading-4 duos-subhead">Weekday rates through the day, every year</h4>
+    <h4 className="heading-4 en-subhead">Weekday rates through the day, every year</h4>
     <p className="caption muted">One line per year: older years are fainter, {years.at(-1)} is the thickest. Hover for the rate.</p>
     <Legend items={BANDS.map((b) => ({label: BAND_LABEL[b], color: BAND_TOKEN[b], shape: "line" as const}))} />
     <GlPlot label={`Weekday DUoS rate by time of day for ${d.name}, ${years[0]} to ${years.at(-1)}`} deps={[dno]} render={(width) => {

@@ -1,45 +1,13 @@
-.duos-prose { max-width: 72ch; }
-.duos-prose h2 { margin: var(--space-8) 0 var(--space-3); }
+/* DUoS only; the shared article layout is in ../article.css */
 .duos-bands { list-style: none; padding: 0; margin: 0 0 var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
 .duos-bands li { display: grid; grid-template-columns: 5.5em 1fr; gap: var(--space-3); align-items: baseline; }
 .duos-bands .gl-badge { justify-self: start; }
 
-/* Page-wide region picker, kept in view while scrolling */
-.duos-regionbar { position: sticky; top: 56px; z-index: var(--z-sticky); display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2) var(--space-5);
-  margin-top: var(--space-2); padding: var(--space-2) var(--space-4) var(--space-3); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
-.duos-regionbar .gl-field { min-width: min(340px, 100%); }
-.duos-regionnote { margin: var(--space-8) 0 0; }
-
-.duos-subhead { margin: var(--space-6) 0 var(--space-1); }
-.duos-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); }
-
-.duos-controls { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); align-items: flex-end; margin-bottom: var(--space-5); }
-.duos-controls .gl-slider { flex: 1; min-width: 240px; max-width: 420px; }
-
-/* Calculator */
-.duos-calc { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: var(--space-8); }
-.duos-calc-inputs { display: flex; flex-direction: column; gap: var(--space-5); }
-.duos-calc-inputs p { margin: calc(-1 * var(--space-3)) 0 0; }
-.duos-calc-out { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+/* Calculator: the three linked band sliders */
 .duos-split { border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4) var(--space-4); margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
 .duos-split legend { padding: 0 var(--space-1); }
 .duos-split-row input[type="range"] { accent-color: var(--band); }
 .duos-presets { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.duos-total td { font-weight: 600; border-top: 1px solid var(--line-strong); }
-@media (max-width: 980px) { .duos-calc { grid-template-columns: 1fr; gap: var(--space-6); } }
-
-/* Compare: map + ranked list */
-.duos-mapview { display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-10); align-items: flex-start; }
-.duos-map { display: flex; flex-direction: column; gap: var(--space-4); }
-.duos-rank { list-style: none; counter-reset: rank; margin: 0; padding: 0; min-width: 260px; flex: 1; max-width: 420px; }
-.duos-rank li { counter-increment: rank; }
-.duos-rank button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 2em 1fr auto; gap: var(--space-2); width: 100%;
-  padding: 5px var(--space-2); border-radius: var(--radius-sm); font-size: 13px; line-height: 18px; }
-.duos-rank button::before { content: counter(rank) "."; color: var(--ink-muted); font-family: var(--font-mono); font-size: 12px; }
-.duos-rank button:hover { background: var(--surface-sunken); }
-.duos-rank button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
-.duos-rank .is-selected button { background: var(--current-soft); font-weight: 600; }
-.duos-rank-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Plot charts that select a region on click */
 .duos .glplot svg { cursor: default; }

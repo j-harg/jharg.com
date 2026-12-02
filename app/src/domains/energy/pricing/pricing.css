@@ -12,8 +12,6 @@
   }
 }
 
-.pricing-prose { max-width: 72ch; }
-.pricing-prose h2 { margin: var(--space-8) 0 var(--space-3); }
 
 /* The stack: one bar, a segment per layer */
 .pricing-stack { display: flex; height: 56px; border-radius: var(--radius-md); overflow: hidden; gap: 2px; background: var(--surface-raised); }
@@ -37,8 +35,6 @@
 .pricing-levies dd { margin: 0; }
 
 /* Losses: d → g → f */
-.pricing-loss-controls { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); margin-bottom: var(--space-5); }
-.pricing-loss-controls .gl-slider { flex: 1; min-width: 220px; max-width: 360px; }
 .pricing-chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
 .pricing-chain li { position: relative; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); background: var(--surface-sunken); border-radius: var(--radius-md); }
 .pricing-chain li + li::before { content: "→"; position: absolute; left: calc(-1 * var(--space-6)); width: var(--space-6); top: 50%; transform: translateY(-50%);

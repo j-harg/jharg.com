@@ -1,9 +1,5 @@
-.aahedc-prose { max-width: 72ch; }
-.aahedc-prose h2 { margin: var(--space-8) 0 var(--space-3); }
+/* AAHEDC only; the shared article layout is in ../article.css */
 .aahedc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
 @media (min-width: 1100px) { .aahedc-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .aahedc-stats { grid-template-columns: 1fr; } }
-.aahedc-controls { margin-bottom: var(--space-5); }
-.aahedc-controls .gl-slider { max-width: 420px; }
 .aahedc .gl-table-wrap { margin-top: var(--space-4); }
-.aahedc-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }

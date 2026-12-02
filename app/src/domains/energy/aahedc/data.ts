@@ -30,4 +30,3 @@ export const PART = {
   main: {label: "Main levy", token: "ink-muted"},
   shetland: {label: "Shetland Assistance", token: "line-strong"},
 } as const;
-export const cssVar = (token: string) => `var(--${token})`;

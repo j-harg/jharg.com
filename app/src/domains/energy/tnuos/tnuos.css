@@ -1,5 +1,4 @@
-.tnuos-prose { max-width: 72ch; }
-.tnuos-prose h2 { margin: var(--space-8) 0 var(--space-3); }
+/* TNUoS only; the shared article layout is in ../article.css */
 .tnuos-parts { list-style: none; padding: 0; margin: 0 0 var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
 .tnuos-parts li { display: grid; grid-template-columns: 6.5em 1fr; gap: var(--space-3); align-items: baseline; }
 .tnuos-parts .gl-badge { justify-self: start; }
@@ -12,39 +11,5 @@
 .tnuos-timeline .overline { color: var(--ink-muted); }
 .tnuos-timeline p { margin: var(--space-1) 0 0; }
 
-/* Page-wide region picker, kept in view while scrolling (as on the DUoS page) */
-.tnuos-regionbar { position: sticky; top: 56px; z-index: var(--z-sticky); display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2) var(--space-5);
-  margin-top: var(--space-2); padding: var(--space-2) var(--space-4) var(--space-3); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
-.tnuos-regionbar .gl-field { min-width: min(340px, 100%); }
-.tnuos-regionnote { margin: var(--space-8) 0 0; }
-
-.tnuos-subhead { margin: var(--space-6) 0 var(--space-1); }
-.tnuos-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); }
-
-.tnuos-controls { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); align-items: flex-end; margin-bottom: var(--space-5); }
-.tnuos-controls .gl-slider { flex: 1; min-width: 220px; max-width: 360px; }
-
-/* Calculator */
-.tnuos-calc { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: var(--space-8); }
-.tnuos-calc-inputs { display: flex; flex-direction: column; gap: var(--space-5); }
-.tnuos-calc-inputs p { margin: calc(-1 * var(--space-3)) 0 0; }
-.tnuos-calc-out { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
-.tnuos-calc-out p { margin: 0; }
-.tnuos-total td { font-weight: 600; border-top: 1px solid var(--line-strong); }
-@media (max-width: 980px) { .tnuos-calc { grid-template-columns: 1fr; gap: var(--space-6); } }
-
-/* Compare: map + ranked list */
+/* The forecast warning in the compare card */
 .tnuos .gl-callout { margin-bottom: var(--space-5); }
-.tnuos-mapview { display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-10); align-items: flex-start; }
-.tnuos-map { display: flex; flex-direction: column; gap: var(--space-4); }
-.tnuos-rank { list-style: none; counter-reset: rank; margin: 0; padding: 0; min-width: 260px; flex: 1; max-width: 420px; }
-.tnuos-rank li { counter-increment: rank; }
-.tnuos-rank button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 2em 1fr auto; gap: var(--space-2); width: 100%;
-  padding: 5px var(--space-2); border-radius: var(--radius-sm); font-size: 13px; line-height: 18px; }
-.tnuos-rank button::before { content: counter(rank) "."; color: var(--ink-muted); font-family: var(--font-mono); font-size: 12px; }
-.tnuos-rank button:hover { background: var(--surface-sunken); }
-.tnuos-rank button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
-.tnuos-rank .is-selected button { background: var(--current-soft); font-weight: 600; }
-.tnuos-rank-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-.tnuos-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }

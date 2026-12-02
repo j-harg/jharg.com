@@ -78,6 +78,5 @@ export const rate = (r: DuosRecord, b: Band) => r[`${b}_p_kwh`];
 export const BAND_TOKEN: Record<Band, string> = {red: "critical", amber: "caution", green: "positive"};
 export const BAND_LABEL: Record<Band, string> = {red: "Red (peak)", amber: "Amber (shoulder)", green: "Green (off-peak)"};
 export const STANDING_TOKEN = "line-strong";
-export const cssVar = (token: string) => `var(--${token})`;
 
 export const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;

@@ -1,5 +1,6 @@
-import {Badge, Breadcrumbs, Callout, Select} from "../../../gridline";
+import {Badge, Breadcrumbs, Callout} from "../../../gridline";
 import {useTitle} from "../../../shell/useTitle";
+import {RegionPicker} from "../shared";
 import {useRegion} from "../useRegion";
 import {BandGrid} from "./BandGrid";
 import {Calculator} from "./Calculator";
@@ -25,7 +26,7 @@ export function DuosPage() {
       </p>
     </div>
 
-    <div className="duos-prose">
+    <div className="en-prose">
       <p>
         DUoS is set by the fourteen Distribution Network Operators (DNOs) that divide Great Britain between them. Each
         sets its own rates, which is why someone in South West England pays a noticeably different network charge from
@@ -45,11 +46,7 @@ export function DuosPage() {
       </p>
     </div>
 
-    <p className="body-s muted duos-regionnote">Pick your region: everything below follows it. You can also pick one on the map or the charts.</p>
-    <div className="duos-regionbar">
-      <Select label="Your region" value={region} onChange={(e) => setRegion(e.target.value)}
-        options={DNOS.map((d) => ({value: d.id, label: `${d.area}: ${d.name}`}))} />
-    </div>
+    <RegionPicker value={region} onChange={setRegion} options={DNOS.map((d) => ({value: d.id, label: `${d.area}: ${d.name}`}))} />
 
     <section className="section stack">
       <h2 className="heading-2">Your region's rates</h2>
@@ -72,7 +69,7 @@ export function DuosPage() {
       <Trends selected={region} onSelect={setRegion} />
     </section>
 
-    <section className="section duos-prose">
+    <section className="section en-prose">
       <h2 className="heading-2">About this data</h2>
       <p>
         Rates come from each DNO's annual charging statement, published each spring for the charging year that starts
