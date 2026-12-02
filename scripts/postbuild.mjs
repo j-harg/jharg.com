@@ -1,0 +1,50 @@
+// After `observable build` (energy articles) and `vite build` (the app), write one HTML file per
+// app route, so GitHub Pages serves a real page at every URL (deep links, refreshes, link
+// previews), plus redirects from the pre-/energy/ article URLs.
+import {mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync} from "node:fs";
+import {dirname, join} from "node:path";
+
+const DIST = "dist";
+const shell = readFileSync(join(DIST, "index.html"), "utf8");
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+function page(file, title, description) {
+  let html = shell.replace(/<title>.*?<\/title>/, `<title>${esc(title)}</title>`);
+  if (description) html = html.replace(/(<meta name="description" content=")[^"]*/, `$1${esc(description)}`);
+  const out = join(DIST, file);
+  mkdirSync(dirname(out), {recursive: true});
+  writeFileSync(out, html);
+}
+
+function redirect(file, to) {
+  const out = join(DIST, file);
+  if (existsSync(out)) throw new Error(`redirect would overwrite ${out}`);
+  mkdirSync(dirname(out), {recursive: true});
+  writeFileSync(out, `<!doctype html><meta charset="utf-8"><title>Moved</title>
+<link rel="canonical" href="${to}"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${to}">
+<script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script>
+<p>This page has moved to <a href="${to}">${to}</a>.</p>\n`);
+}
+
+// App routes
+page("cx/index.html", "Cyclocross 2026–27 | jharg",
+  "Every World Cup, Superprestige, X²O Trofee, HG Cross, championship and National Trophy race, with UK start times, where to watch, results and videos.");
+page("energy/index.html", "Energy | jharg", "Data-driven pieces on how UK electricity prices are built.");
+page("404.html", "Not found | jharg");
+
+const resultsDir = "public/cx/data/results";
+let n = 0;
+for (const f of readdirSync(resultsDir).filter((f) => f.endsWith(".json"))) {
+  const r = JSON.parse(readFileSync(join(resultsDir, f), "utf8"));
+  // /cx/results/<id> is served from <id>.html (no trailing-slash redirect)
+  page(`cx/results/${r.event_id}.html`, `${r.name} results | jharg`,
+    `Full results for every category at ${r.name}, ${r.place}.`);
+  n++;
+}
+
+// Article URLs from before the energy section existed
+for (const p of ["duos", "tnuos", "aahedc", "electricity-pricing"]) redirect(`${p}/index.html`, `/energy/${p}/`);
+redirect("viz-explore.html", "/energy/viz-explore");
+
+console.log(`postbuild: ${n} results pages, 3 app pages, 5 redirects`);

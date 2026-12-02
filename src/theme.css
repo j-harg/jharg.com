@@ -280,3 +280,7 @@ input[type="range"]::-moz-range-track {
 .observablehq svg text {
   font-family: var(--font-mono) !important;
 }
+
+/* Header links back into the jharg.com app (see observablehq.config.js) */
+.jh-appnav { display: flex; gap: 16px; font-size: var(--fs-small, 13px); }
+.jh-appnav a:first-child { font-weight: 700; }

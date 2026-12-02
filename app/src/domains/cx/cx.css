@@ -1,0 +1,84 @@
+/* Cyclocross section. Series colours are this domain's own categorical palette: Gridline's fuel,
+   carbon and price scales carry energy meanings and `current`/`flare` are reserved, so none are reused. */
+:root, [data-theme="day"] {
+  --cx-wc: #2a6a9e; --cx-sp: #b0592a; --cx-x2o: #23806a; --cx-hg: #9a7414; --cx-champs: #a8385a; --cx-nt: #5b6670;
+  --cx-gold: #c9a227; --cx-silver: #9aa3ad; --cx-bronze: #b07a4f;
+}
+[data-theme="night"] {
+  --cx-wc: #74b4e6; --cx-sp: #ec9a66; --cx-x2o: #5fc9a8; --cx-hg: #e2bf52; --cx-champs: #ec7f9f; --cx-nt: #a3afba;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --cx-wc: #74b4e6; --cx-sp: #ec9a66; --cx-x2o: #5fc9a8; --cx-hg: #e2bf52; --cx-champs: #ec7f9f; --cx-nt: #a3afba;
+  }
+}
+
+.cx-series { color: var(--series); font-weight: 600; }
+.cx-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--series); flex: none; }
+.cx-nowrap { white-space: nowrap; }
+
+/* Subscribe */
+.cx-subscribe .gl-card-body { display: flex; flex-direction: column; gap: var(--space-3); }
+.cx-subscribe-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cx-subscribe-actions a { text-decoration: none; }
+
+/* Next up */
+.cx-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: var(--space-4); }
+.cx-card { border-top: 4px solid var(--series); }
+.cx-card .gl-card-head { padding-top: var(--space-4); }
+.cx-card-times { display: flex; gap: var(--space-5); margin: var(--space-2) 0 var(--space-3); }
+.cx-card-times .data-l { display: block; }
+.cx-card-watch { display: flex; align-items: center; gap: var(--space-2); }
+.cx-note { font-style: italic; color: var(--ink-muted); margin-top: var(--space-2); }
+
+/* Videos */
+.cx-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-4); }
+.cx-video { display: flex; flex-direction: column; color: inherit; text-decoration: none; background: var(--surface-raised);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; transition: box-shadow 120ms, border-color 120ms; }
+.cx-video:hover { border-color: var(--line-strong); box-shadow: var(--shadow-1); }
+.cx-video:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.cx-video img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface-sunken); }
+.cx-video-body { padding: var(--space-3); display: flex; flex-direction: column; gap: 2px; }
+.cx-video-kind { color: var(--series); }
+
+/* Compact video chips (results page) */
+.cx-chips { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.cx-chip { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  color: inherit; text-decoration: none; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.cx-chip:hover { border-color: var(--line-strong); }
+.cx-chip img { width: 96px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-sm); }
+
+/* Filters + timeline */
+.cx-filters { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); align-items: center; margin-bottom: var(--space-4); }
+.cx-filters .gl-check { white-space: nowrap; }
+.cx-timeline { --plot-background: var(--surface-raised); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4); }
+.cx-timeline svg { display: block; overflow: visible; font-family: var(--font-sans); }
+.cx-timeline-key { margin-top: var(--space-2); }
+
+/* Season table */
+.cx-table td { vertical-align: top; }
+.cx-table tr.cx-month td { background: var(--surface-sunken); padding-top: var(--space-3); }
+.cx-table tr.cx-done td:not(.cx-results-cell) { color: var(--ink-muted); }
+.cx-table tr.cx-live td { background: var(--current-soft); }
+.cx-race-name { display: flex; align-items: baseline; gap: var(--space-2); }
+.cx-race-name .cx-dot { transform: translateY(1px); }
+.cx-table .cx-sub { color: var(--ink-muted); font-size: 12px; line-height: 16px; }
+.cx-table a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+/* Results page */
+.cx-results-head .cx-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; margin-top: var(--space-2); color: var(--ink-muted); }
+.cx-controls { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; margin: var(--space-6) 0 var(--space-4); }
+.cx-controls .gl-field { min-width: 260px; }
+.cx-cat-scroll { max-width: 100%; overflow-x: auto; }
+.cx-podium { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
+.cx-step { border-top: 4px solid var(--medal); }
+.cx-step-1 { --medal: var(--cx-gold); }
+.cx-step-2 { --medal: var(--cx-silver); }
+.cx-step-3 { --medal: var(--cx-bronze); }
+.cx-step .gl-card-body { padding: var(--space-3) var(--space-4); }
+.cx-rtable tr.cx-gb td { background: var(--info-soft); }
+.cx-rtable tr.cx-out td { color: var(--ink-muted); }
+.cx-rtable td:first-child { width: 3.5em; }
+.cx-table { min-width: 960px; }
+.cx-table td.cx-results-cell { min-width: 190px; }
+.cx-table td:first-child { width: 7.5em; }

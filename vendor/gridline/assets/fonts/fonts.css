@@ -1,0 +1,18 @@
+/* Gridline fonts, self-hosted. Both are variable fonts under the SIL Open Font License 1.1 (see the OFL-*.txt files here).
+   Source: github.com/google/fonts (ofl/instrumentsans, ofl/martianmono), subset to Latin and Latin Extended with the weight and width axes kept. */
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url("InstrumentSans-VF.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Martian Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+  src: url("MartianMono-VF.woff2") format("woff2");
+}

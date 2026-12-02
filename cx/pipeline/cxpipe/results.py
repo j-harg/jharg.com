@@ -1,6 +1,6 @@
 """Fetch full results for finished races and publish one JSON per race for the results subpages.
 
-Files: src/cx/data/results/<event_id>.json — also the cache. A race is re-fetched daily for a
+Files: public/cx/data/results/<event_id>.json — also the cache. A race is re-fetched daily for a
 week after it finishes (late corrections, relegations), then left alone.
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 from . import dataride
 
-OUT = Path(__file__).resolve().parents[3] / "src" / "cx" / "data" / "results"
+OUT = Path(__file__).resolve().parents[3] / "public" / "cx" / "data" / "results"
 REFRESH_DAYS = 7
 
 
@@ -88,7 +88,7 @@ def attach(events: list[dict]) -> None:
             ev["results"] = None
             continue
         ev["results"] = {
-            "page": f"./results/{ev['id']}",
+            "page": f"/cx/results/{ev['id']}",
             "podiums": {c["category"]: [r["name"] for r in c["riders"] if r["rank"] in (1, 2, 3)][:3]
                         for c in doc["categories"]},
             "finishers": {c["category"]: sum(1 for r in c["riders"] if r["rank"]) for c in doc["categories"]},

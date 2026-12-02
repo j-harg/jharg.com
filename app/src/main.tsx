@@ -1,0 +1,31 @@
+import "./gridline"; // design system first: tokens, component CSS, window.Gridline
+import {lazy, StrictMode, Suspense, type ReactNode} from "react";
+import {createRoot} from "react-dom/client";
+import {BrowserRouter, Route, Routes} from "react-router";
+import {Layout} from "./shell/Layout";
+import {NotFound} from "./shell/NotFound";
+import {Home} from "./home/Home";
+import {EnergyHome} from "./domains/energy/EnergyHome";
+import {Skeleton} from "./gridline";
+
+// Sections load on demand, so the home page doesn't download Plot.
+const CalendarPage = lazy(() => import("./domains/cx/CalendarPage").then((m) => ({default: m.CalendarPage})));
+const ResultsPage = lazy(() => import("./domains/cx/ResultsPage").then((m) => ({default: m.ResultsPage})));
+const page = (el: ReactNode) => <Suspense fallback={<Skeleton variant="chart" height={320} />}>{el}</Suspense>;
+
+// Every route here also needs a static HTML file at build time: see scripts/postbuild.mjs.
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="energy" element={<EnergyHome />} />
+          <Route path="cx" element={page(<CalendarPage />)} />
+          <Route path="cx/results/:race" element={page(<ResultsPage />)} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  </StrictMode>,
+);
