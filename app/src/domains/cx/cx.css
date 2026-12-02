@@ -56,6 +56,14 @@
 .cx-timeline-key { margin-top: var(--space-2); }
 
 /* Season table */
+.cx-table-head { display: flex; justify-content: flex-end; margin: var(--space-5) 0 var(--space-3); }
+/* Freeze the header under the top bar as the page scrolls. Only where the table fits: a wrapper that
+   scrolls sideways traps a sticky header inside it, so narrower screens keep the sideways scroll instead.
+   `clip` keeps the rounded corners without making the wrapper a scroll container. */
+@media (min-width: 1024px) {
+  .cx-season-wrap { overflow: clip; }
+  .cx-season-wrap .gl-table th { top: var(--shell-top-height); z-index: 1; }
+}
 .cx-table td { vertical-align: top; }
 .cx-table tr.cx-month td { background: var(--surface-sunken); padding-top: var(--space-3); }
 .cx-table tr.cx-done td:not(.cx-results-cell) { color: var(--ink-muted); }

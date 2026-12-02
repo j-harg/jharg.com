@@ -44,17 +44,27 @@ function Videos({e}: {e: EventView}) {
   </div>)}</>;
 }
 
-export function SeasonTable({events, season}: {events: EventView[]; season: Season}) {
-  const byMonth = groupBy(events, (e) => e.date.slice(0, 7));
-  return <div className="gl-table-wrap">
+export type SeasonSort = "newest" | "oldest" | "az";
+
+/** Date sorts keep the month rows; A–Z drops them (each date still shows its month). */
+function arrange(events: EventView[], sort: SeasonSort): [string | null, EventView[]][] {
+  if (sort === "az") return [[null, [...events].sort((a, b) => a.name.localeCompare(b.name, "en-GB") || a.date.localeCompare(b.date))]];
+  // sort is stable, so races on the same day keep their usual order
+  const dated = [...events].sort((a, b) => (sort === "newest" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)));
+  return groupBy(dated, (e) => e.date.slice(0, 7));
+}
+
+export function SeasonTable({events, season, sort}: {events: EventView[]; season: Season; sort: SeasonSort}) {
+  const groups = arrange(events, sort);
+  return <div className="gl-table-wrap cx-season-wrap">
     <table className="gl-table cx-table">
       <thead><tr>
         <th scope="col">Date</th><th scope="col">Race</th><th scope="col">Start (UK)</th>
         <th scope="col">Watch (UK)</th><th scope="col">Results</th><th scope="col">Video</th>
       </tr></thead>
       <tbody>
-        {byMonth.map(([month, evs]) => <Fragment key={month}>
-          <tr className="cx-month"><td colSpan={6} className="overline">{monthLabel(month)}</td></tr>
+        {groups.map(([month, evs]) => <Fragment key={month ?? "all"}>
+          {month && <tr className="cx-month"><td colSpan={6} className="overline">{monthLabel(month)}</td></tr>}
           {evs.map((e) => <tr key={e.id} className={`${e.done ? "cx-done" : ""} ${e.live ? "cx-live" : ""}`}>
             <td className="cx-nowrap">{dayLabel(e)}</td>
             <td>

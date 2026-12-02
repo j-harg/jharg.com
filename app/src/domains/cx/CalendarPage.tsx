@@ -1,10 +1,11 @@
 import {useMemo, useState} from "react";
-import {Breadcrumbs, Callout, Checkbox, Skeleton, Switch} from "../../gridline";
+import {Breadcrumbs, Callout, Checkbox, SegmentedControl, Skeleton, Switch} from "../../gridline";
+import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
 import {EventCard, Subscribe, VideoGrid, type VideoWithEvent} from "./components";
 import {todayIso, useSeason} from "./data";
 import {SERIES_ORDER} from "./format";
-import {SeasonTable} from "./SeasonTable";
+import {SeasonTable, type SeasonSort} from "./SeasonTable";
 import {SeasonTimeline} from "./SeasonTimeline";
 import type {SeriesKey} from "./types";
 import "./cx.css";
@@ -13,6 +14,7 @@ export function CalendarPage() {
   const {state, season, events} = useSeason();
   const [picked, setPicked] = useState<SeriesKey[]>(SERIES_ORDER);
   const [showDone, setShowDone] = useState(true);
+  const [sort, setSort] = useState<SeasonSort>("newest");
   const today = todayIso();
   useTitle(season ? `Cyclocross ${season.season.replace("-", "–")}` : "Cyclocross");
 
@@ -69,7 +71,12 @@ export function CalendarPage() {
           <Switch label="Show completed races" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} />
         </div>
         {series.length > 0 && <SeasonTimeline events={shown} season={season} series={series} today={today} />}
-        <div style={{marginTop: "var(--space-5)"}}><SeasonTable events={shown} season={season} /></div>
+        <div className="cx-table-head">
+          <SegmentedControl label="Sort races" value={sort}
+            onChange={(v) => { setSort(v as SeasonSort); track("season_sorted", {sort: v}); }}
+            options={[{value: "newest", label: "Newest first"}, {value: "oldest", label: "Oldest first"}, {value: "az", label: "A–Z"}]} />
+        </div>
+        <SeasonTable events={shown} season={season} sort={sort} />
       </section>
 
       <section className="section caption muted stack">
