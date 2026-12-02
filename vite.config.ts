@@ -7,7 +7,7 @@ import {fileURLToPath} from "node:url";
 // first, so Vite must not empty it.
 const ENERGY_DEV = "http://127.0.0.1:3001"; // `npm run dev:energy` (observable preview)
 // Energy articles already ported into the app; the rest are still Observable pages.
-const PORTED = ["duos", "tnuos", "aahedc"];
+const PORTED = ["duos", "tnuos", "aahedc", "electricity-pricing"];
 
 export default defineConfig({
   root: "app",
