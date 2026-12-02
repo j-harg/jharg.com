@@ -56,13 +56,21 @@
 .cx-timeline-key { margin-top: var(--space-2); }
 
 /* Season table */
-.cx-table-head { display: flex; justify-content: flex-end; margin: var(--space-5) 0 var(--space-3); }
-/* Freeze the header under the top bar as the page scrolls. Only where the table fits: a wrapper that
-   scrolls sideways traps a sticky header inside it, so narrower screens keep the sideways scroll instead.
-   `clip` keeps the rounded corners without making the wrapper a scroll container. */
+.cx-toolbar { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3) 0; margin-top: var(--space-2); background: var(--surface); }
+.cx-toolbar .cx-filters { margin: 0; }
+.cx-toolbar-row { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); align-items: center; }
+.cx-control { display: flex; align-items: center; gap: var(--space-2); max-width: 100%; }
+/* stopgap for narrow screens: a control scrolls sideways rather than squashing its labels */
+.cx-control .gl-seg { overflow-x: auto; min-width: 0; }
+.cx-control .gl-seg-btn { white-space: nowrap; flex: none; }
+.cx-table-gap { margin-top: var(--space-5); }
+/* Freeze the controls under the top bar and the table header under them, as the page scrolls. Only where
+   the table fits: a wrapper that scrolls sideways traps a sticky header inside it, so narrower screens keep
+   the sideways scroll instead. `clip` keeps the rounded corners without making the wrapper a scroll container. */
 @media (min-width: 1024px) {
+  .cx-toolbar { position: sticky; top: var(--shell-top-height); z-index: 2; }
   .cx-season-wrap { overflow: clip; }
-  .cx-season-wrap .gl-table th { top: var(--shell-top-height); z-index: 1; }
+  .cx-season-wrap .gl-table th { top: calc(var(--shell-top-height) + var(--cx-toolbar-height, 0px)); z-index: 1; }
 }
 .cx-table td { vertical-align: top; }
 .cx-table tr.cx-month td { background: var(--surface-sunken); padding-top: var(--space-3); }

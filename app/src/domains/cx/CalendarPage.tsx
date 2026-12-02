@@ -1,20 +1,44 @@
-import {useMemo, useState} from "react";
-import {Breadcrumbs, Callout, Checkbox, SegmentedControl, Skeleton, Switch} from "../../gridline";
+import {useLayoutEffect, useMemo, useRef, useState} from "react";
+import {Breadcrumbs, Callout, Checkbox, SegmentedControl, Skeleton} from "../../gridline";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
 import {EventCard, Subscribe, VideoGrid, type VideoWithEvent} from "./components";
-import {todayIso, useSeason} from "./data";
+import {todayIso, useSeason, type EventView} from "./data";
 import {SERIES_ORDER} from "./format";
 import {SeasonTable, type SeasonSort} from "./SeasonTable";
 import {SeasonTimeline} from "./SeasonTimeline";
 import type {SeriesKey} from "./types";
 import "./cx.css";
 
+type Show = "all" | "soon" | "upcoming" | "done";
+const SHOW_OPTIONS: {value: Show; label: string}[] = [
+  {value: "all", label: "Whole season"},
+  {value: "soon", label: "Up to next week"}, // completed races plus the next seven days
+  {value: "upcoming", label: "Still to come"},
+  {value: "done", label: "Completed"},
+];
+
+const addDays = (iso: string, n: number) => new Date(Date.parse(iso + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+
+/** Publishes the sticky toolbar's height as --cx-toolbar-height, so the table header can stick just below it. */
+function useStickyToolbar(ready: boolean) {
+  const section = useRef<HTMLElement>(null), bar = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const s = section.current, b = bar.current;
+    if (!s || !b) return;
+    const ro = new ResizeObserver(() => s.style.setProperty("--cx-toolbar-height", `${b.offsetHeight}px`));
+    ro.observe(b);
+    return () => ro.disconnect();
+  }, [ready]);
+  return {section, bar};
+}
+
 export function CalendarPage() {
   const {state, season, events} = useSeason();
   const [picked, setPicked] = useState<SeriesKey[]>(SERIES_ORDER);
-  const [showDone, setShowDone] = useState(true);
+  const [show, setShow] = useState<Show>("all");
   const [sort, setSort] = useState<SeasonSort>("newest");
+  const toolbar = useStickyToolbar(Boolean(season));
   const today = todayIso();
   useTitle(season ? `Cyclocross ${season.season.replace("-", "–")}` : "Cyclocross");
 
@@ -31,7 +55,9 @@ export function CalendarPage() {
     .slice(0, 8), [events]);
 
   const series = SERIES_ORDER.filter((s) => picked.includes(s));
-  const shown = events.filter((e) => picked.includes(e.series) && (showDone || !e.done));
+  const weekAhead = addDays(today, 7);
+  const inRange = (e: EventView) => show === "all" || (show === "done" ? e.done : show === "upcoming" ? !e.done : e.done || e.date <= weekAhead);
+  const shown = events.filter((e) => picked.includes(e.series) && inRange(e));
   const toggle = (s: SeriesKey) => setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
 
   return <>
@@ -64,19 +90,31 @@ export function CalendarPage() {
           : <p className="muted">Videos appear here as the official channels post them.</p>}
       </section>
 
-      <section className="section">
+      <section className="section cx-season" ref={toolbar.section}>
         <h2 className="heading-2">The season</h2>
-        <div className="cx-filters" role="group" aria-label="Filter races">
-          {SERIES_ORDER.map((s) => <Checkbox key={s} label={season.series[s].short} checked={picked.includes(s)} onChange={() => toggle(s)} />)}
-          <Switch label="Show completed races" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} />
+        {/* Sticks under the top bar (wide screens), with the table header under it, so the
+            controls stay in reach while scrolling the table. */}
+        <div className="cx-toolbar" ref={toolbar.bar}>
+          <div className="cx-filters" role="group" aria-label="Series">
+            {SERIES_ORDER.map((s) => <Checkbox key={s} label={season.series[s].short} checked={picked.includes(s)} onChange={() => toggle(s)} />)}
+          </div>
+          <div className="cx-toolbar-row">
+            <div className="cx-control"><span className="caption muted">Show</span>
+              <SegmentedControl label="Show races" value={show}
+                onChange={(v) => { setShow(v as Show); track("season_filtered", {show: v}); }}
+                options={SHOW_OPTIONS} />
+            </div>
+            <div className="cx-control"><span className="caption muted">Sort</span>
+              <SegmentedControl label="Sort races" value={sort}
+                onChange={(v) => { setSort(v as SeasonSort); track("season_sorted", {sort: v}); }}
+                options={[{value: "newest", label: "Newest first"}, {value: "oldest", label: "Oldest first"}, {value: "az", label: "A–Z"}]} />
+            </div>
+          </div>
         </div>
         {series.length > 0 && <SeasonTimeline events={shown} season={season} series={series} today={today} />}
-        <div className="cx-table-head">
-          <SegmentedControl label="Sort races" value={sort}
-            onChange={(v) => { setSort(v as SeasonSort); track("season_sorted", {sort: v}); }}
-            options={[{value: "newest", label: "Newest first"}, {value: "oldest", label: "Oldest first"}, {value: "az", label: "A–Z"}]} />
-        </div>
-        <SeasonTable events={shown} season={season} sort={sort} />
+        {shown.length
+          ? <div className="cx-table-gap"><SeasonTable events={shown} season={season} sort={sort} /></div>
+          : <p className="muted cx-table-gap">No races match these filters.</p>}
       </section>
 
       <section className="section caption muted stack">
