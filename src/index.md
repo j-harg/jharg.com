@@ -19,4 +19,10 @@ The model covers the full cost stack for domestic electricity — network charge
 
 ---
 
+## Cyclocross
+
+- [**Season calendar 2026–27**](./cx/) — Every World Cup, Superprestige, X²O Trofee, HG Cross, championship and National Trophy race, with UK start times, where to watch, winners, and a calendar feed you can subscribe to. It updates itself daily.
+
+---
+
 *More to follow.*

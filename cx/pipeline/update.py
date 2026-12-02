@@ -1,0 +1,83 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pyyaml>=6"]
+# ///
+"""Rebuild the cyclocross calendar: fetch sources -> merge -> write events.json + races.ics.
+
+Run:  uv run cx/pipeline/update.py            (from the repo root)
+      uv run cx/pipeline/update.py --offline  (reuse cx/cache/ only; no network)
+
+Writes only when the event data changed, so scheduled runs don't create empty commits.
+Exits non-zero if any source failed (the last good cached copy is still used), so the
+scheduled GitHub Action shows red and sends a failure email.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from cxpipe import build, net, sporza, wiki
+
+ROOT = Path(__file__).resolve().parents[2]
+CONFIG = ROOT / "cx" / "config" / "season.yaml"
+OUT_JSON = ROOT / "src" / "cx" / "data" / "events.json"
+OUT_ICS = ROOT / "public" / "cx" / "races.ics"  # public/ is copied verbatim into dist/ by `npm run build`
+PAGE_URL = "https://www.jharg.com/cx/"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--offline", action="store_true", help="use cached source data only")
+    args = ap.parse_args()
+
+    cfg = yaml.safe_load(CONFIG.read_text())
+    src = cfg["sources"]
+    start_year = int(cfg["season"][:4])
+    warnings: list[str] = []
+
+    def source(name, produce, min_rows):
+        if args.offline:
+            return json.loads((net.CACHE_DIR / f"{name}.json").read_text())
+        return net.with_cache(name, produce, min_rows=min_rows, warnings=warnings)
+
+    sporza_rows = source("sporza", lambda: sporza.parse(net.fetch(src["sporza_calendar"]), start_year), 20)
+    wc_rows = source("wiki_world_cup", lambda: wiki.world_cup(net.wiki_wikitext(src["wiki_world_cup"])), 6)
+    nt_rows = source("wiki_national_trophy",
+                     lambda: wiki.national_trophy(net.wiki_wikitext(src["wiki_season"]),
+                                                  src["wiki_national_trophy_section"]), 3)
+
+    events = build.build_events(cfg, sporza_rows, wc_rows, nt_rows)
+
+    previous = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() else {}
+    content = {"season": cfg["season"], "display_tz": cfg["display_tz"],
+               "series": {k: {"name": v["name"], "short": v["short"]} for k, v in cfg["series"].items()},
+               "events": events}
+    changed = {k: previous.get(k) for k in content} != content
+    generated_at = (datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if changed
+                    else previous.get("generated_at"))
+    doc = {"generated_at": generated_at, **content,
+           "sources": {"sporza": src["sporza_calendar"],
+                       "wikipedia": [f"https://en.wikipedia.org/wiki/{src['wiki_world_cup'].replace(' ', '_')}",
+                                     f"https://en.wikipedia.org/wiki/{src['wiki_season'].replace(' ', '_')}"]}}
+
+    stamp = generated_at.replace("-", "").replace(":", "")
+    ics = build.render_ics(events, cfg, PAGE_URL, stamp)
+    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+    if changed or not OUT_ICS.exists():
+        OUT_JSON.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+        OUT_ICS.write_text(ics, newline="")
+
+    timed = sum(1 for e in events for r in e["races"] if r["start_utc"])
+    print(f"{len(events)} events, {timed} timed races, changed={changed}")
+    for w in warnings:
+        print(f"WARNING: {w}", file=sys.stderr)
+    return 1 if warnings else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

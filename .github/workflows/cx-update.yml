@@ -1,0 +1,61 @@
+name: Cyclocross data update
+
+on:
+  schedule:
+    # Daily at 05:17 UTC, plus 18:47 UTC on race days (Fri–Sun) for same-day winners.
+    # Odd minutes dodge GitHub's top-of-the-hour queue.
+    - cron: "17 5 * * *"
+    - cron: "47 18 * * 5,6,0"
+  workflow_dispatch:
+
+concurrency:
+  group: cx-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Run pipeline
+        id: run
+        # A failing source falls back to its cached copy; we still commit what we have,
+        # then fail the job at the end so GitHub emails about it.
+        run: uv run cx/pipeline/update.py || echo "source_warning=true" >> "$GITHUB_OUTPUT"
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          git add src/cx/data public/cx cx/cache
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "cx-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "cx: data update $(date -u +%Y-%m-%d)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fail on source warnings
+        if: steps.run.outputs.source_warning == 'true'
+        run: |
+          echo "::error::One or more cyclocross sources failed; cached data was used. See 'Run pipeline' log."
+          exit 1
+
+  deploy:
+    needs: update
+    # Deploy even if the warning step failed, as long as new data was committed
+    if: always() && needs.update.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
