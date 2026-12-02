@@ -4,8 +4,6 @@ export interface Piece {
   title: string;
   path: string;
   summary: string;
-  /** Still an Observable Framework page (full page load) rather than an app route. */
-  legacy?: boolean;
 }
 
 export interface Section {
