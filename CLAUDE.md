@@ -37,7 +37,8 @@ Personal website for jharg.com, published via GitHub Pages. It's one site with s
 
 **Analytics: PostHog, cookieless** (EU cloud), in `app/src/lib/analytics.ts`. Nothing is stored in the visitor's browser, so there's no consent banner; keep it that way (no `identify()`, no session replay).
 - Call `track("snake_case_event", {props})` or `useTrackFirstChange([...values], event, props)`; never import posthog-js elsewhere. Page views on route changes are automatic.
-- Runs only on jharg.com. To test locally, open any page with `?analytics=debug` in a production preview (`npm run build && npm run preview`); `?analytics=off` stops it. Local events are flagged as test users.
+- Runs only on jharg.com. To test locally, open any page with `?analytics=debug` in a production preview (`npm run build && npm run preview`). Local events are flagged as test users.
+- `?analytics=off` stops a browser being counted from then on (the owner's own visits; it also sets GoatCounter's `skipgc`). It's the only thing stored, and only in a browser that asked. `?analytics=on` undoes it.
 - GoatCounter (`app/index.html`) still runs alongside while the two are compared.
 
 **Deploy:** GitHub Actions → GitHub Pages. Trigger: push to `main`. `npm run build` = `vite build` → `scripts/postbuild.mjs`.

@@ -11,16 +11,34 @@ import type {PostHog} from "posthog-js";
 /** Project API key. It's public by design: it can only send events, not read them. */
 const KEY = "phc_ogb6cADqU8Mx2z6p9vjmTeDnXdwUHv65t2rUw5cuVWjB";
 
-/** Analytics runs on the live site only, unless switched on for testing with `?analytics=debug`. */
+/**
+ * Analytics runs on the live site only, with two switches in the URL:
+ * - `?analytics=off` stops this browser being counted, from now on (for the site owner's own visits).
+ *   It's the one thing ever stored, and only in a browser that asked for it. It turns GoatCounter
+ *   off too (its `skipgc` flag). `?analytics=on` undoes it.
+ * - `?analytics=debug` sends events from any host for this tab's session, logging them to the console.
+ */
 function mode(): "live" | "debug" | "off" {
-  if (/^(www\.)?jharg\.com$/.test(location.hostname)) return "live";
+  const live = /^(www\.)?jharg\.com$/.test(location.hostname);
   try {
     const q = new URLSearchParams(location.search).get("analytics");
+    if (q === "off") {
+      localStorage.setItem("jharg-analytics", "off");
+      localStorage.setItem("skipgc", "t");
+      sessionStorage.removeItem("jharg-analytics");
+      console.info("jharg: analytics off for this browser. ?analytics=on to undo.");
+    }
+    if (q === "on" || q === "debug") {
+      localStorage.removeItem("jharg-analytics");
+      localStorage.removeItem("skipgc");
+      sessionStorage.removeItem("jharg-analytics");
+      if (q === "on") console.info("jharg: analytics on for this browser.");
+    }
     if (q === "debug") sessionStorage.setItem("jharg-analytics", "debug");
-    if (q === "off") sessionStorage.removeItem("jharg-analytics");
+    if (localStorage.getItem("jharg-analytics") === "off") return "off";
     if (sessionStorage.getItem("jharg-analytics") === "debug") return "debug";
-  } catch { /* storage blocked: stay off */ }
-  return "off";
+  } catch { /* storage blocked: the switches don't stick, but the default below still holds */ }
+  return live ? "live" : "off";
 }
 
 let ph: PostHog | null = null;
