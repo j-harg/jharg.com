@@ -21,6 +21,12 @@ export default {
         {name: "TNUoS: Transmission charges",  path: "/tnuos/"},
         {name: "AAHEDC: High-cost distribution", path: "/aahedc/"},
       ]
+    },
+    {
+      name: "Cyclocross",
+      pages: [
+        {name: "Season calendar 2026–27", path: "/cx/"},
+      ]
     }
   ],
 

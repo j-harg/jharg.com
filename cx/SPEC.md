@@ -1,0 +1,78 @@
+# Cyclocross tracker: spec
+
+A self-updating cyclocross page at **jharg.com/cx**. The goal is near-zero upkeep: about one config edit a season, everything else scheduled.
+
+## Decisions (Dec 2026)
+
+| Question | Decision |
+|---|---|
+| Hosting | Static site (Observable Framework on GitHub Pages) plus a scheduled GitHub Action. No server and no database. |
+| "Database" | JSON in git. `src/cx/data/events.json` is the published data and `cx/cache/*.json` holds the last good parse of each source. Git history doubles as the audit log. |
+| Coverage | UCI World Cup, Superprestige, X²O Trofee, HG Cross (formerly Exact Cross), championships (Worlds, Europeans, BE/NL/GB nationals), British National Trophy. One-off races ("losse crossen") are excluded. |
+| Categories | All categories are tracked. Elite times exist now; U23 and junior times come in phase 2. |
+| Viewer | UK: times shown in Europe/London, UK broadcasters first, Belgian broadcasters marked geo-locked. |
+| Reminders | An ICS feed (`/cx/races.ics`) with a 30-minute alarm per timed race. Push notifications come in phase 3. |
+| LLM | Not used in phase 1. From phase 2 it handles only fuzzy jobs (video↔race matching, messy programme pages), and its output is checked before writing. |
+
+## Architecture
+
+```
+GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC)
+  └─ uv run cx/pipeline/update.py
+       ├─ sources (each wrapped in net.with_cache: on failure, reuse last good parse)
+       │    ├─ sporza.py  Sporza season-calendar article → dates, places, series, BE broadcasters,
+       │    │             elite start times (Belgian clock), winners
+       │    └─ wiki.py    Wikipedia WC page → round numbers, categories (Elite vs All)
+       │                  Wikipedia season page → National Trophy rounds + men's winners
+       ├─ build.py    merge + cx/config/season.yaml (series, UK broadcasters, extra events, overrides)
+       │              → events.json, races.ics
+       └─ writes only if the data changed (so no empty commits)
+  └─ commit → calls deploy.yml (a push from GITHUB_TOKEN can't trigger it by itself)
+```
+
+- `public/` is copied verbatim into `dist/` after `observable build`, so the ICS keeps a stable, unhashed URL.
+- A source failure turns the run red (and GitHub sends an email), but cached data is still published.
+
+## Event model (`events.json`)
+
+```jsonc
+{
+  "id": "2026-12-13-wc-glasgow",          // date-series-place: stable, used as ICS UID
+  "date": "2026-12-13", "end_date": "2026-12-13",
+  "series": "wc", "round": 3,
+  "name": "World Cup Glasgow", "place": "Glasgow", "country": "GBR", "tz": "Europe/London",
+  "categories_confirmed": true,
+  "races": [{"category": "Elite Women", "start_utc": "2026-12-13T12:40:00Z", "time_source": "…"}],
+  "winners": {"Elite Women": "…", "Elite Men": "…"},
+  "broadcast_uk": {"where": "TNT Sports / HBO Max", "confidence": "likely", "source": "…"},
+  "broadcast_be": ["Play Sports", "Pickx+ Sports"],
+  "confirmed": true, "note": null
+}
+```
+
+## Yearly upkeep (each August/September)
+
+1. Update `cx/config/season.yaml`: the `season` field, the new Sporza calendar article URL, Wikipedia page titles, `broadcast_uk`, and `extra_events`.
+2. Run `uv run cx/pipeline/update.py` and check the page.
+
+Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens a PR.
+
+## Known gaps
+
+- Start times for non-elite categories, Worlds/Euros/nationals, and the National Trophy are missing.
+- Women's winners for the National Trophy and Euros results are missing.
+- The British and Dutch national championships are placeholders (`confirmed: false`) until a source lists them.
+- UK broadcasters are set per series, not per round.
+- Sources sometimes disagree on times. Glasgow is overridden in config; see the `overrides` section.
+- On public repos, GitHub disables scheduled workflows after 60 days with no repo activity. The bot's data commits should keep it alive during the season, but check in the off-season (the season starts in October).
+
+## Phases
+
+1. **Done:** calendar, elite times, UK where-to-watch, winners from Sporza, ICS feed, daily auto-update.
+2. **Results and video:**
+   - Full results (top 10, all categories).
+   - YouTube channel RSS (UCI, series and broadcaster channels) → LLM classifies each video (which race, highlights or full race) → links on the page.
+   - Gap alerts ("race finished 2 days ago and no video found").
+   - Needs an `ANTHROPIC_API_KEY` repo secret.
+3. **Push notifications:** ntfy.sh or a Telegram bot for "full race now on YouTube" and "results are in", plus a morning-of-race digest.
+4. **Riders:** profiles, season form, head-to-heads, and LLM-written bios refreshed rarely.

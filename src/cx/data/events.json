@@ -1,0 +1,1944 @@
+{
+ "generated_at": "2026-12-02T15:24:25Z",
+ "season": "2026-27",
+ "display_tz": "Europe/London",
+ "series": {
+  "wc": {
+   "name": "UCI Cyclo-cross World Cup",
+   "short": "World Cup"
+  },
+  "sp": {
+   "name": "Superprestige",
+   "short": "Superprestige"
+  },
+  "x2o": {
+   "name": "X²O Badkamers Trofee",
+   "short": "X²O Trofee"
+  },
+  "hg": {
+   "name": "HG Cross (formerly Exact Cross)",
+   "short": "HG Cross"
+  },
+  "champs": {
+   "name": "Championships",
+   "short": "Championships"
+  },
+  "nt": {
+   "name": "British National Trophy",
+   "short": "National Trophy"
+  }
+ },
+ "events": [
+  {
+   "id": "2026-10-11-hg-dendermonde",
+   "date": "2026-10-11",
+   "end_date": "2026-10-11",
+   "series": "hg",
+   "name": "HG Cross Dendermonde",
+   "place": "Dendermonde",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 1,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Michael Vanthourenhout",
+    "Elite Women": "Lucinda Brand"
+   },
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://www.domestiquecycling.com/en/news/how-to-watch-the-2026-2027-cyclocross-season-on-television/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-10-17-hg-meulebeke",
+   "date": "2026-10-17",
+   "end_date": "2026-10-17",
+   "series": "hg",
+   "name": "HG Cross Meulebeke",
+   "place": "Meulebeke",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 2,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Michael Vanthourenhout",
+    "Elite Women": "Marie Schreiber"
+   },
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://www.domestiquecycling.com/en/news/how-to-watch-the-2026-2027-cyclocross-season-on-television/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-10-17-nt-derby",
+   "date": "2026-10-17",
+   "end_date": "2026-10-18",
+   "series": "nt",
+   "name": "National Trophy Derby",
+   "place": "Derby",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 1,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Thomas Mein"
+   },
+   "broadcast_uk": {
+    "where": "Check British Cycling channels",
+    "confidence": "unknown"
+   },
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-10-24-hg-heerde",
+   "date": "2026-10-24",
+   "end_date": "2026-10-24",
+   "series": "hg",
+   "name": "HG Cross Heerde",
+   "place": "Heerde",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": 3,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Joran Wyseure",
+    "Elite Women": "Ceylin Alvarado"
+   },
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://www.domestiquecycling.com/en/news/how-to-watch-the-2026-2027-cyclocross-season-on-television/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-10-25-sp-overijse",
+   "date": "2026-10-25",
+   "end_date": "2026-10-25",
+   "series": "sp",
+   "name": "Superprestige Overijse",
+   "place": "Overijse",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 1,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Michael Vanthourenhout",
+    "Elite Women": "Lucinda Brand"
+   },
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Play Sports",
+    "Pickx+ Sports"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-11-01-x2o-oudenaarde",
+   "date": "2026-11-01",
+   "end_date": "2026-11-01",
+   "series": "x2o",
+   "name": "Koppenbergcross",
+   "place": "Oudenaarde",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 1,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Thibau Nys",
+    "Elite Women": "Lucinda Brand"
+   },
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-11-05-sp-middelkerke",
+   "date": "2026-11-05",
+   "end_date": "2026-11-05",
+   "series": "sp",
+   "name": "Superprestige Middelkerke",
+   "place": "Middelkerke",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 2,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Joran Wyseure",
+    "Elite Women": "Aniek van Alphen"
+   },
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Play Sports",
+    "Pickx+ Sports"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-11-07-champs-zeddam",
+   "date": "2026-11-07",
+   "end_date": "2026-11-08",
+   "series": "champs",
+   "name": "UEC European Championships",
+   "place": "Zeddam",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "Check listings",
+    "confidence": "unknown"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-11-07-nt-pontypool",
+   "date": "2026-11-07",
+   "end_date": "2026-11-08",
+   "series": "nt",
+   "name": "National Trophy Pontypool",
+   "place": "Pontypool",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 2,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "James Swadling"
+   },
+   "broadcast_uk": {
+    "where": "Check British Cycling channels",
+    "confidence": "unknown"
+   },
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-11-11-sp-niel",
+   "date": "2026-11-11",
+   "end_date": "2026-11-11",
+   "series": "sp",
+   "name": "Superprestige Niel",
+   "place": "Niel",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 3,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Cameron Mason",
+    "Elite Women": "Manon Bakker"
+   },
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Play Sports",
+    "Pickx+ Sports"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-11-14-sp-merksplas",
+   "date": "2026-11-14",
+   "end_date": "2026-11-14",
+   "series": "sp",
+   "name": "Superprestige Merksplas",
+   "place": "Merksplas",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Niels Vandeputte",
+    "Elite Women": "Lucinda Brand"
+   },
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Play Sports",
+    "Pickx+ Sports"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-11-15-x2o-hamme-zogge",
+   "date": "2026-11-15",
+   "end_date": "2026-11-15",
+   "series": "x2o",
+   "name": "Bollekescross",
+   "place": "Hamme-Zogge",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 2,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Thibau Nys",
+    "Elite Women": "Lucinda Brand"
+   },
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-11-21-hg-lokeren",
+   "date": "2026-11-21",
+   "end_date": "2026-11-21",
+   "series": "hg",
+   "name": "HG Cross Lokeren",
+   "place": "Lokeren",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Gerben Kuypers",
+    "Elite Women": "Sara Casasola"
+   },
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://www.domestiquecycling.com/en/news/how-to-watch-the-2026-2027-cyclocross-season-on-television/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-11-22-x2o-beringen",
+   "date": "2026-11-22",
+   "end_date": "2026-11-22",
+   "series": "x2o",
+   "name": "BE-Mine Cross",
+   "place": "Beringen",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 3,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Thibau Nys",
+    "Elite Women": "Sara Casasola"
+   },
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-11-27-wc-ostrava",
+   "date": "2026-11-27",
+   "end_date": "2026-11-27",
+   "series": "wc",
+   "name": "World Cup Ostrava",
+   "place": "Ostrava",
+   "country": "CZE",
+   "tz": "Europe/Prague",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Thibau Nys",
+    "Elite Women": "Marie Schreiber"
+   },
+   "broadcast_uk": {
+    "where": "TNT Sports / HBO Max",
+    "confidence": "likely",
+    "source": "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"
+   },
+   "broadcast_be": [
+    "Play Sports",
+    "Pickx+ Sports"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-11-28-nt-gravesend",
+   "date": "2026-11-28",
+   "end_date": "2026-11-29",
+   "series": "nt",
+   "name": "National Trophy Gravesend",
+   "place": "Gravesend",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 3,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "Check British Cycling channels",
+    "confidence": "unknown"
+   },
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-11-29-wc-tabor",
+   "date": "2026-11-29",
+   "end_date": "2026-11-29",
+   "series": "wc",
+   "name": "World Cup Tábor",
+   "place": "Tábor",
+   "country": "CZE",
+   "tz": "Europe/Prague",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Men": "Thibau Nys",
+    "Elite Women": "Sara Casasola"
+   },
+   "broadcast_uk": {
+    "where": "TNT Sports / HBO Max",
+    "confidence": "likely",
+    "source": "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-12-06-sp-ruddervoorde",
+   "date": "2026-12-06",
+   "end_date": "2026-12-06",
+   "series": "sp",
+   "name": "Superprestige Ruddervoorde",
+   "place": "Ruddervoorde",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2026-12-06T12:40:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2026-12-06T14:10:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-12-13-wc-glasgow",
+   "date": "2026-12-13",
+   "end_date": "2026-12-13",
+   "series": "wc",
+   "name": "World Cup Glasgow",
+   "place": "Glasgow",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2026-12-13T12:40:00Z",
+     "time_source": "https://www.ucicyclocrossworldcup.com/en/calendar/2026-2027/glasgow"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2026-12-13T14:10:00Z",
+     "time_source": "https://www.ucicyclocrossworldcup.com/en/calendar/2026-2027/glasgow"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "TNT Sports / HBO Max",
+    "confidence": "likely",
+    "source": "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"
+   },
+   "broadcast_be": [
+    "Play Sports",
+    "Pickx+ Sports"
+   ],
+   "confirmed": true,
+   "note": "Official programme (local time). Sporza lists 13:00 / 14:30 Belgian time."
+  },
+  {
+   "id": "2026-12-17-hg-mol",
+   "date": "2026-12-17",
+   "end_date": "2026-12-17",
+   "series": "hg",
+   "name": "HG Cross Mol",
+   "place": "Mol",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2026-12-17T12:45:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2026-12-17T14:00:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://www.domestiquecycling.com/en/news/how-to-watch-the-2026-2027-cyclocross-season-on-television/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-12-19-nt-shrewsbury",
+   "date": "2026-12-19",
+   "end_date": "2026-12-20",
+   "series": "nt",
+   "name": "National Trophy Shrewsbury",
+   "place": "Shrewsbury",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 4,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "Check British Cycling channels",
+    "confidence": "unknown"
+   },
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-12-19-wc-antwerp",
+   "date": "2026-12-19",
+   "end_date": "2026-12-19",
+   "series": "wc",
+   "name": "World Cup Antwerp",
+   "place": "Antwerp",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2026-12-19T12:40:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2026-12-19T14:10:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "TNT Sports / HBO Max",
+    "confidence": "likely",
+    "source": "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"
+   },
+   "broadcast_be": [
+    "Play Sports",
+    "Pickx+ Sports"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-12-20-wc-koksijde",
+   "date": "2026-12-20",
+   "end_date": "2026-12-20",
+   "series": "wc",
+   "name": "World Cup Koksijde",
+   "place": "Koksijde",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2026-12-20T12:40:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2026-12-20T14:10:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "TNT Sports / HBO Max",
+    "confidence": "likely",
+    "source": "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-12-22-x2o-hofstade",
+   "date": "2026-12-22",
+   "end_date": "2026-12-22",
+   "series": "x2o",
+   "name": "Plage Cross",
+   "place": "Hofstade",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2026-12-22T12:45:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2026-12-22T14:00:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-12-23-x2o-loenhout",
+   "date": "2026-12-23",
+   "end_date": "2026-12-23",
+   "series": "x2o",
+   "name": "Azencross",
+   "place": "Loenhout",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2026-12-23T12:45:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2026-12-23T14:00:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-12-25-sp-heusden-zolder",
+   "date": "2026-12-25",
+   "end_date": "2026-12-25",
+   "series": "sp",
+   "name": "Superprestige Heusden-Zolder",
+   "place": "Heusden-Zolder",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2026-12-25T12:40:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2026-12-25T14:10:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Play Sports",
+    "Pickx+ Sports"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-12-26-wc-gavere",
+   "date": "2026-12-26",
+   "end_date": "2026-12-26",
+   "series": "wc",
+   "name": "World Cup Gavere",
+   "place": "Gavere",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2026-12-26T12:40:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2026-12-26T14:10:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "TNT Sports / HBO Max",
+    "confidence": "likely",
+    "source": "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-12-27-wc-namur",
+   "date": "2026-12-27",
+   "end_date": "2026-12-27",
+   "series": "wc",
+   "name": "World Cup Namur",
+   "place": "Namur",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2026-12-27T12:40:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2026-12-27T14:10:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "TNT Sports / HBO Max",
+    "confidence": "likely",
+    "source": "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"
+   },
+   "broadcast_be": [
+    "Play Sports",
+    "Pickx+ Sports"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-12-29-wc-besancon",
+   "date": "2026-12-29",
+   "end_date": "2026-12-29",
+   "series": "wc",
+   "name": "World Cup Besançon",
+   "place": "Besançon",
+   "country": "FRA",
+   "tz": "Europe/Paris",
+   "round": 8,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2026-12-29T12:40:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2026-12-29T14:10:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "TNT Sports / HBO Max",
+    "confidence": "likely",
+    "source": "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2026-12-30-sp-diegem",
+   "date": "2026-12-30",
+   "end_date": "2026-12-30",
+   "series": "sp",
+   "name": "Superprestige Diegem",
+   "place": "Diegem",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2026-12-30T17:30:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2026-12-30T19:00:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-01-01-x2o-baal",
+   "date": "2027-01-01",
+   "end_date": "2027-01-01",
+   "series": "x2o",
+   "name": "GP Sven Nys",
+   "place": "Baal",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2027-01-01T12:45:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2027-01-01T14:00:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-01-02-sp-gullegem",
+   "date": "2027-01-02",
+   "end_date": "2027-01-02",
+   "series": "sp",
+   "name": "Superprestige Gullegem",
+   "place": "Gullegem",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 8,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2027-01-02T12:40:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2027-01-02T14:10:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Play Sports",
+    "Pickx+ Sports"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-01-03-wc-zonhoven",
+   "date": "2027-01-03",
+   "end_date": "2027-01-03",
+   "series": "wc",
+   "name": "World Cup Zonhoven",
+   "place": "Zonhoven",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 9,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2027-01-03T12:40:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2027-01-03T14:10:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "TNT Sports / HBO Max",
+    "confidence": "likely",
+    "source": "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-01-09-champs-bilzen",
+   "date": "2027-01-09",
+   "end_date": "2027-01-10",
+   "series": "champs",
+   "name": "Belgian National Championships",
+   "place": "Bilzen",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "Check listings",
+    "confidence": "unknown"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-01-10-champs-british-national-championships",
+   "date": "2027-01-10",
+   "end_date": "2027-01-10",
+   "series": "champs",
+   "name": "British National Championships",
+   "place": "TBC",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": null,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "Check listings",
+    "confidence": "unknown"
+   },
+   "broadcast_be": [],
+   "confirmed": false,
+   "note": "National championships share the UCI weekend (Belgian nationals are 9–10 Jan). Venue and exact date not yet found."
+  },
+  {
+   "id": "2027-01-10-champs-dutch-national-championships",
+   "date": "2027-01-10",
+   "end_date": "2027-01-10",
+   "series": "champs",
+   "name": "Dutch National Championships",
+   "place": "TBC",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": null,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "Check listings",
+    "confidence": "unknown"
+   },
+   "broadcast_be": [],
+   "confirmed": false,
+   "note": "National championships share the UCI weekend. Venue and exact date not yet found."
+  },
+  {
+   "id": "2027-01-17-wc-benidorm",
+   "date": "2027-01-17",
+   "end_date": "2027-01-17",
+   "series": "wc",
+   "name": "World Cup Benidorm",
+   "place": "Benidorm",
+   "country": "ESP",
+   "tz": "Europe/Madrid",
+   "round": 10,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2027-01-17T12:40:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2027-01-17T14:10:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "TNT Sports / HBO Max",
+    "confidence": "likely",
+    "source": "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"
+   },
+   "broadcast_be": [
+    "Play Sports",
+    "Pickx+ Sports"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-01-23-nt-north-ayrshire",
+   "date": "2027-01-23",
+   "end_date": "2027-01-23",
+   "series": "nt",
+   "name": "National Trophy North Ayrshire",
+   "place": "North Ayrshire",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 5,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "Check British Cycling channels",
+    "confidence": "unknown"
+   },
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-01-23-wc-hamme",
+   "date": "2027-01-23",
+   "end_date": "2027-01-23",
+   "series": "wc",
+   "name": "World Cup Hamme",
+   "place": "Hamme",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 11,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2027-01-23T12:40:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2027-01-23T14:10:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "TNT Sports / HBO Max",
+    "confidence": "likely",
+    "source": "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-01-24-nt-north-ayrshire",
+   "date": "2027-01-24",
+   "end_date": "2027-01-24",
+   "series": "nt",
+   "name": "National Trophy North Ayrshire",
+   "place": "North Ayrshire",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 6,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "Check British Cycling channels",
+    "confidence": "unknown"
+   },
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-01-24-wc-hoogerheide",
+   "date": "2027-01-24",
+   "end_date": "2027-01-24",
+   "series": "wc",
+   "name": "World Cup Hoogerheide",
+   "place": "Hoogerheide",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": 12,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2027-01-24T12:40:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2027-01-24T14:10:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "TNT Sports / HBO Max",
+    "confidence": "likely",
+    "source": "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"
+   },
+   "broadcast_be": [
+    "Play Sports",
+    "Pickx+ Sports"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-01-29-champs-ostend",
+   "date": "2027-01-29",
+   "end_date": "2027-01-31",
+   "series": "champs",
+   "name": "UCI Cyclo-cross World Championships",
+   "place": "Ostend",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "TNT Sports / HBO Max",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-02-03-hg-maldegem",
+   "date": "2027-02-03",
+   "end_date": "2027-02-03",
+   "series": "hg",
+   "name": "HG Cross Maldegem",
+   "place": "Maldegem",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2027-02-03T12:45:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2027-02-03T14:00:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://www.domestiquecycling.com/en/news/how-to-watch-the-2026-2027-cyclocross-season-on-television/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-02-07-x2o-lille",
+   "date": "2027-02-07",
+   "end_date": "2027-02-07",
+   "series": "x2o",
+   "name": "Krawatencross",
+   "place": "Lille",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2027-02-07T12:45:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2027-02-07T14:00:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-02-13-hg-sint-niklaas",
+   "date": "2027-02-13",
+   "end_date": "2027-02-13",
+   "series": "hg",
+   "name": "HG Cross Sint-Niklaas",
+   "place": "Sint-Niklaas",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2027-02-13T12:45:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2027-02-13T14:00:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://www.domestiquecycling.com/en/news/how-to-watch-the-2026-2027-cyclocross-season-on-television/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "id": "2027-02-14-x2o-brussels",
+   "date": "2027-02-14",
+   "end_date": "2027-02-14",
+   "series": "x2o",
+   "name": "Brussels Universities CX",
+   "place": "Brussels",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 8,
+   "categories_confirmed": false,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": "2027-02-14T12:45:00Z",
+     "time_source": "Sporza (Belgian time)"
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": "2027-02-14T14:00:00Z",
+     "time_source": "Sporza (Belgian time)"
+    }
+   ],
+   "winners": {},
+   "broadcast_uk": {
+    "where": "HBO Max (TNT Sports)",
+    "confidence": "likely",
+    "source": "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"
+   },
+   "broadcast_be": [
+    "Sporza"
+   ],
+   "confirmed": true,
+   "note": null
+  }
+ ],
+ "sources": {
+  "sporza": "https://sporza.be/nl/2026/09/29/wanneer-is-welke-cross-en-welke-wedstrijden-zijn-live-bij-sporza-dit-is-de-complete-veldritkalender-2026-2027~1790685673220/",
+  "wikipedia": [
+   "https://en.wikipedia.org/wiki/2026–27_UCI_Cyclo-cross_World_Cup",
+   "https://en.wikipedia.org/wiki/2026–27_UCI_Cyclo-cross_season"
+  ]
+ }
+}
