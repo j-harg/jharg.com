@@ -36,6 +36,11 @@ def _add(state: dict, v: dict, now: str) -> bool:
     if cur is None:
         state["videos"][v["video_id"]] = {**v, "first_seen": now}
         return True
+    if v["source"] == "rss" and cur.get("is_short") is None:
+        # Back-fill the Shorts flag on videos stored before it existed
+        cur["is_short"], cur["url"] = v["is_short"], v["url"]
+        if v["is_short"] and cur.get("match", {}).get("kind") in classify.LONG_FORM:
+            cur["match"]["kind"] = "clip"
     if cur.get("source") == "search" and v["source"] == "rss":
         # RSS has the exact publish time; search only had "2 weeks ago"
         cur.update(published=v["published"], description=v["description"], source="rss")

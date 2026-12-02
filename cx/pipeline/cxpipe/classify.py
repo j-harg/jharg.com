@@ -17,7 +17,8 @@ from datetime import date, datetime, timedelta
 
 MODEL = "claude-opus-5-5"
 BATCH = 40
-KINDS = ["highlights", "full_race", "live_stream", "interview", "preview", "other"]
+KINDS = ["highlights", "full_race", "live_stream", "interview", "preview", "clip", "other"]
+LONG_FORM = ("highlights", "full_race", "live_stream")
 CATEGORIES = ["Elite Women", "Elite Men", "U23 Women", "U23 Men", "Junior Women", "Junior Men",
               "mixed", "none"]
 
@@ -32,7 +33,10 @@ For each video decide:
   - live_stream: a broadcast of the race, live or archived
   - interview: post-race reactions or podium
   - preview: a course recon or pre-race piece
-  - other: anything else
+  - clip: a short moment from a race (a crash, a finish, a reaction) rather than a summary
+- other: anything else
+
+Videos with "is_short": true are YouTube Shorts (vertical clips under 3 minutes). They are never highlights, full_race or live_stream; use clip, interview, preview or other.
 
 Race names vary by language and sponsor:
 - Koppenbergcross = Oudenaarde
@@ -111,6 +115,7 @@ def classify(videos: list[dict], events: list[dict]) -> dict[str, dict]:
                        for eid in ev_ids],
             "videos": [{"video_id": v["video_id"], "channel": v["channel"], "published": v["published"][:10],
                         "title": v["title"], "description": v["description"][:300],
+                        "is_short": bool(v.get("is_short")),
                         "candidates": [e["id"] for e in cands]} for v, cands in chunk],
         }
         resp = client.beta.messages.create(
@@ -133,10 +138,13 @@ def classify(videos: list[dict], events: list[dict]) -> dict[str, dict]:
             if not a:
                 continue  # left unclassified; retried next run
             ok = a["event_id"] in cand_ids and a["kind"] in KINDS
+            kind = a["kind"] if a["kind"] in KINDS else "other"
+            if v.get("is_short") and kind in LONG_FORM:
+                kind = "clip"  # belt and braces: a Short is never a race summary
             results[v["video_id"]] = {
                 "event_id": a["event_id"] if ok else None,
                 "category": a["category"] if a["category"] in CATEGORIES else "none",
-                "kind": a["kind"] if a["kind"] in KINDS else "other",
+                "kind": kind,
                 "model": resp.model,
             }
     return results
