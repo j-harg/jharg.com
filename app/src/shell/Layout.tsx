@@ -66,7 +66,11 @@ export function Layout() {
   return <div className="shell" onClick={onClick}>
     <header className="gl-topbar shell-top">
       <Link to="/" className="gl-wordmark">
-        <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M11 0l11 6v12l-11 6L0 18V6z" fill="var(--current)" /></svg>
+        {/* Gridline's mark (vendor/gridline/assets/logo/mark-solid.svg), drawn as its Wordmark does */}
+        <svg width="24" height="24" viewBox="0 0 120 120" aria-hidden="true">
+          <polygon points="60,4 108.5,32 108.5,88 60,116 11.5,88 11.5,32" fill="var(--current)" />
+          <path d="M48 31V75L36 81.93 26 76.15M64 25V95M84 36.5V83.5M64 60H84" fill="none" stroke="var(--on-current)" strokeWidth={8.5} strokeLinejoin="miter" />
+        </svg>
         jharg
       </Link>
       <nav className="gl-topbar-nav" aria-label="Primary">

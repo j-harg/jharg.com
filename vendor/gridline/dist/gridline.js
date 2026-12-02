@@ -202,7 +202,7 @@
 
   /* ---------- Navigation ---------- */
   function Wordmark(p) {
-    return h('a', { className: 'gl-wordmark', href: p.href || '#' }, h('svg', { width: 22, height: 24, viewBox: '0 0 22 24', 'aria-hidden': true }, h('path', { d: 'M11 0l11 6v12l-11 6L0 18V6z', fill: 'var(--current)' })), p.children || 'Gridline');
+    return h('a', { className: 'gl-wordmark', href: p.href || '#' }, h('svg', { width: 24, height: 24, viewBox: '0 0 120 120', 'aria-hidden': true }, h('polygon', { points: '60,4 108.5,32 108.5,88 60,116 11.5,88 11.5,32', fill: 'var(--current)' }), h('path', { d: 'M48 31V75L36 81.93 26 76.15M64 25V95M84 36.5V83.5M64 60H84', fill: 'none', stroke: 'var(--on-current)', strokeWidth: 8.5, strokeLinejoin: 'miter' })), p.children || 'Gridline');
   }
   function TopBar(p) {
     return h('header', { className: 'gl-topbar' }, h(Wordmark, null, p.product),

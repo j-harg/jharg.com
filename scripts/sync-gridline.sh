@@ -4,7 +4,7 @@
 #   scripts/sync-gridline.sh               # from ../gridline if it exists, else a fresh clone
 #   scripts/sync-gridline.sh path/to/gridline
 #
-# Only built output is copied (dist, tokens/build, fonts, icons). Gridline's source,
+# Only built output is copied (dist, tokens/build, fonts, icons, logo). Gridline's source,
 # docs and site stay in its own private repo.
 set -euo pipefail
 
@@ -24,9 +24,12 @@ mkdir -p "$out/dist" "$out/tokens/build" "$out/assets"
 cp "$src"/dist/gridline.{js,css,d.ts} "$out/dist/"
 cp "$src"/tokens/build/tokens.css "$out/tokens/build/"
 cp -R "$src"/assets/fonts "$src"/assets/icons "$out/assets/"
+[ -d "$src/assets/logo" ] && cp -R "$src/assets/logo" "$out/assets/"
 
 version="$(node -p "require('$src/package.json').version")"
 commit="$(git -C "$src" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+# a local checkout with uncommitted changes isn't what a fresh clone would give
+if [ -n "$(git -C "$src" status --porcelain 2>/dev/null)" ]; then commit="$commit + uncommitted changes"; fi
 printf "gridline %s (%s), synced %s\n" "$version" "$commit" "$(date -u +%Y-%m-%d)" > "$out/VERSION"
 cat "$out/VERSION"
 
