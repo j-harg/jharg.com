@@ -31,6 +31,11 @@ GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC)
        │              classify.py: new videos → Claude → {event_id, category, kind}
        │              → attach to events (highlights / full race / replay / interviews)
        │              → events.json, races.ics (highlight links in the event description)
+       ├─ results.py  dataride.py: UCI DataRide (the JSON behind uci.org results) → every category,
+       │              every rider → src/cx/data/results/<event_id>.json (one subpage each,
+       │              src/cx/results/[race].md via dynamicPaths). Matched by country + dates.
+       │              Re-checked daily for 7 days after a race (corrections), then frozen.
+       │              Podiums + missing elite winners are copied into events.json.
        └─ writes only if the data changed (so no empty commits)
   └─ commit → calls deploy.yml (a push from GITHUB_TOKEN can't trigger it by itself)
 ```
@@ -68,7 +73,8 @@ Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens 
 - Gap-fill search scrapes the YouTube results page, which is unofficial and may break. It's best-effort and logs a note rather than failing the run. A YouTube Data API key would be the robust upgrade.
 
 - Start times for non-elite categories, Worlds/Euros/nationals, and the National Trophy are missing.
-- Women's winners for the National Trophy and Euros results are missing.
+- The National Trophy has no results page or women's winners. It isn't UCI-classed this season, so it's not in DataRide, and British Cycling's site blocks bots.
+- DataRide lists a race only after results are posted (usually the same evening). Until then, the page says "results soon".
 - The British and Dutch national championships are placeholders (`confirmed: false`) until a source lists them.
 - UK broadcasters are set per series, not per round.
 - Sources sometimes disagree on times. Glasgow is overridden in config; see the `overrides` section.
@@ -78,6 +84,6 @@ Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens 
 
 1. **Done:** calendar, elite times, UK where-to-watch, winners from Sporza, ICS feed, daily auto-update.
 2. **Video (built Dec 2026):** RSS + gap-fill search → Claude classification → links on the page and in the ICS. The run log lists races with no video. Needs the `ANTHROPIC_API_KEY` repo secret.
-   - Still to do: full results (top 10, all categories). The official World Cup site serves old editions at this season's URLs, and PCS/cyclocross24 block bots, so a better source is needed.
+   - **Results (built Dec 2026):** full results for every category on per-race subpages (`/cx/results/<event_id>`), from UCI DataRide. No key needed.
 3. **Push notifications:** ntfy.sh or a Telegram bot for "full race now on YouTube" and "results are in", plus a morning-of-race digest.
 4. **Riders:** profiles, season form, head-to-heads, and LLM-written bios refreshed rarely.

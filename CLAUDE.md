@@ -34,6 +34,7 @@ Self-updating, and separate from the energy pipeline. See `cx/SPEC.md`.
 cx/config/season.yaml + public sources  →  uv run cx/pipeline/update.py  →  src/cx/data/events.json, public/cx/races.ics
 ```
 - Runs daily via `.github/workflows/cx-update.yml`, which commits changed data and then calls `deploy.yml`.
+- Full results come from UCI DataRide, written to `src/cx/data/results/<event_id>.json`. Each file becomes a `/cx/results/<event_id>` page via `dynamicPaths` in `observablehq.config.js` (template: `src/cx/results/[race].md`).
 - Don't hand-edit `src/cx/data/`, `public/cx/`, `cx/cache/` or `cx/state/` (the persistent YouTube video store and classifications). Change `season.yaml` (overrides, extra events, broadcasters) and re-run.
 - Video classification calls the Claude API (`ANTHROPIC_API_KEY`, a repo secret in CI). Without it, videos are collected but not linked.
 - `public/` is copied verbatim into `dist/` by `npm run build`, for files that need stable URLs.

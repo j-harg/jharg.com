@@ -1,0 +1,1451 @@
+{
+ "event_id": "2026-10-17-hg-meulebeke",
+ "name": "HG Cross Meulebeke",
+ "series": "hg",
+ "round": 2,
+ "date": "2026-10-17",
+ "end_date": "2026-10-17",
+ "place": "Meulebeke",
+ "country": "BEL",
+ "source": {
+  "name": "UCI DataRide",
+  "competition": "Berencross",
+  "competition_id": 78545,
+  "url": "https://dataride.uci.ch/iframe/CompetitionResults/78545?disciplineId=3"
+ },
+ "categories": [
+  {
+   "category": "Elite Women",
+   "date": "2026-10-17",
+   "event_id": 378740,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Marie Schreiber",
+     "nation": "LUX",
+     "team": null,
+     "time": "0:46:32",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 2,
+     "name": "Aniek Van Alphen",
+     "nation": "NED",
+     "team": "777tv CX TEAM",
+     "time": "0:46:47",
+     "gap": "+0:15",
+     "status": null
+    },
+    {
+     "rank": 3,
+     "name": "Lucinda Brand",
+     "nation": "NED",
+     "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
+     "time": "0:47:02",
+     "gap": "+0:30",
+     "status": null
+    },
+    {
+     "rank": 4,
+     "name": "Fem Van Empel",
+     "nation": "NED",
+     "team": "Specialized Tmrw",
+     "time": "0:47:07",
+     "gap": "+0:35",
+     "status": null
+    },
+    {
+     "rank": 5,
+     "name": "Ceylin del Carmen Alvarado",
+     "nation": "NED",
+     "team": "Fenix-Premier Tech",
+     "time": "0:47:08",
+     "gap": "+0:36",
+     "status": null
+    },
+    {
+     "rank": 6,
+     "name": "Inge Van Der Heijden",
+     "nation": "NED",
+     "team": "Crelan-Corendon",
+     "time": "0:47:44",
+     "gap": "+1:12",
+     "status": null
+    },
+    {
+     "rank": 7,
+     "name": "Leonie Bentveld",
+     "nation": "NED",
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
+     "time": "0:47:50",
+     "gap": "+1:18",
+     "status": null
+    },
+    {
+     "rank": 8,
+     "name": "Annemarie Worst",
+     "nation": "NED",
+     "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
+     "time": "0:47:53",
+     "gap": "+1:21",
+     "status": null
+    },
+    {
+     "rank": 9,
+     "name": "Denise Betsema",
+     "nation": "NED",
+     "team": "De Ceuster Bouwkranen",
+     "time": "0:47:56",
+     "gap": "+1:24",
+     "status": null
+    },
+    {
+     "rank": 10,
+     "name": "Julie Brouwers",
+     "nation": "BEL",
+     "team": "Charles Liégeois CX Team",
+     "time": "0:48:03",
+     "gap": "+1:31",
+     "status": null
+    },
+    {
+     "rank": 11,
+     "name": "Amandine Fouquenet",
+     "nation": "FRA",
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
+     "time": "0:48:19",
+     "gap": "+1:47",
+     "status": null
+    },
+    {
+     "rank": 12,
+     "name": "Hélène Clauzel",
+     "nation": "FRA",
+     "team": "777tv CX TEAM",
+     "time": "0:48:28",
+     "gap": "+1:56",
+     "status": null
+    },
+    {
+     "rank": 13,
+     "name": "Alicia Franck",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:48:40",
+     "gap": "+2:08",
+     "status": null
+    },
+    {
+     "rank": 14,
+     "name": "Rebecca Gariboldi",
+     "nation": "ITA",
+     "team": "De Ceuster Bouwkranen",
+     "time": "0:48:56",
+     "gap": "+2:24",
+     "status": null
+    },
+    {
+     "rank": 15,
+     "name": "Sterre Vervloet",
+     "nation": "BEL",
+     "team": "Charles Liégeois CX Team",
+     "time": "0:49:04",
+     "gap": "+2:32",
+     "status": null
+    },
+    {
+     "rank": 16,
+     "name": "Anniek Mos",
+     "nation": "NED",
+     "team": null,
+     "time": "0:49:04",
+     "gap": "+2:32",
+     "status": null
+    },
+    {
+     "rank": 17,
+     "name": "Lucia Bramati",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:49:17",
+     "gap": "+2:45",
+     "status": null
+    },
+    {
+     "rank": 18,
+     "name": "Xenna De Bruyckere",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:50:22",
+     "gap": "+3:50",
+     "status": null
+    },
+    {
+     "rank": 19,
+     "name": "Mia Aseltine",
+     "nation": "USA",
+     "team": "Competitive Edge Racing",
+     "time": "0:50:31",
+     "gap": "+3:59",
+     "status": null
+    },
+    {
+     "rank": 20,
+     "name": "Sanne Laurijssen",
+     "nation": "BEL",
+     "team": "Crelan-Corendon",
+     "time": "0:50:45",
+     "gap": "+4:13",
+     "status": null
+    },
+    {
+     "rank": 21,
+     "name": "Jana Dobbelaere",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:50:49",
+     "gap": "+4:17",
+     "status": null
+    },
+    {
+     "rank": 22,
+     "name": "Kim Van De Steene",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:50:57",
+     "gap": "+4:25",
+     "status": null
+    },
+    {
+     "rank": 23,
+     "name": "Camille Devigne",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:51:13",
+     "gap": "+4:41",
+     "status": null
+    },
+    {
+     "rank": 24,
+     "name": "Kaya Musgrave",
+     "nation": "USA",
+     "team": "Competitive Edge Racing",
+     "time": "0:51:14",
+     "gap": "+4:42",
+     "status": null
+    },
+    {
+     "rank": 25,
+     "name": "Kiona Crabbé",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:51:51",
+     "gap": "+5:19",
+     "status": null
+    },
+    {
+     "rank": 26,
+     "name": "Femke Lenferink",
+     "nation": "NED",
+     "team": null,
+     "time": "0:51:54",
+     "gap": "+5:22",
+     "status": null
+    },
+    {
+     "rank": 27,
+     "name": "Zita Peeters",
+     "nation": "BEL",
+     "team": "De Ceuster Bouwkranen",
+     "time": "0:52:41",
+     "gap": "+6:09",
+     "status": null
+    },
+    {
+     "rank": 28,
+     "name": "Emily Shields",
+     "nation": "USA",
+     "team": null,
+     "time": "0:53:41",
+     "gap": "+7:09",
+     "status": null
+    },
+    {
+     "rank": 29,
+     "name": "Jinse Peeters",
+     "nation": "BEL",
+     "team": "De Ceuster Bouwkranen",
+     "time": "0:53:41",
+     "gap": "+7:09",
+     "status": null
+    },
+    {
+     "rank": 30,
+     "name": "Lisa Maes",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:53:51",
+     "gap": "+7:19",
+     "status": null
+    },
+    {
+     "rank": 31,
+     "name": "Meg De Bruyne",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:54:14",
+     "gap": "+7:42",
+     "status": null
+    },
+    {
+     "rank": 32,
+     "name": "Alana Polfliet",
+     "nation": "BEL",
+     "team": null,
+     "time": "-1 LAP",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 33,
+     "name": "Tessa Zwaenepoel",
+     "nation": "BEL",
+     "team": null,
+     "time": "-1 LAP",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 34,
+     "name": "Kirstine Rysbjerg",
+     "nation": "DEN",
+     "team": null,
+     "time": "-3 LAPS",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": null,
+     "name": "Lara Defour",
+     "nation": "BEL",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    }
+   ]
+  },
+  {
+   "category": "Elite Men",
+   "date": "2026-10-17",
+   "event_id": 378738,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Michael Vanthourenhout",
+     "nation": "BEL",
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
+     "time": "1:02:28",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 2,
+     "name": "Jente Michels",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:02:29",
+     "gap": "+0:01",
+     "status": null
+    },
+    {
+     "rank": 3,
+     "name": "Niels Vandeputte",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:02:29",
+     "gap": "+0:01",
+     "status": null
+    },
+    {
+     "rank": 4,
+     "name": "Witse Meeussen",
+     "nation": "BEL",
+     "team": "Crelan-Corendon",
+     "time": "1:02:29",
+     "gap": "+0:01",
+     "status": null
+    },
+    {
+     "rank": 5,
+     "name": "Gerben Kuypers",
+     "nation": "BEL",
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
+     "time": "1:02:35",
+     "gap": "+0:07",
+     "status": null
+    },
+    {
+     "rank": 6,
+     "name": "Cameron Mason",
+     "nation": "GBR",
+     "team": "777tv CX TEAM",
+     "time": "1:02:38",
+     "gap": "+0:10",
+     "status": null
+    },
+    {
+     "rank": 7,
+     "name": "Ryan Kamp",
+     "nation": "NED",
+     "team": "Team BOMBA JOIN",
+     "time": "1:02:43",
+     "gap": "+0:15",
+     "status": null
+    },
+    {
+     "rank": 8,
+     "name": "Giel Lejeune",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:02:49",
+     "gap": "+0:21",
+     "status": null
+    },
+    {
+     "rank": 9,
+     "name": "Felipe Orts Lloret",
+     "nation": "ESP",
+     "team": null,
+     "time": "1:03:06",
+     "gap": "+0:38",
+     "status": null
+    },
+    {
+     "rank": 10,
+     "name": "Victor Van De Putte",
+     "nation": "BEL",
+     "team": "Charles Liégeois CX Team",
+     "time": "1:03:34",
+     "gap": "+1:06",
+     "status": null
+    },
+    {
+     "rank": 11,
+     "name": "Viktor Vandenberghe",
+     "nation": "BEL",
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
+     "time": "1:03:38",
+     "gap": "+1:10",
+     "status": null
+    },
+    {
+     "rank": 12,
+     "name": "Kay De Bruyckere",
+     "nation": "BEL",
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
+     "time": "1:03:47",
+     "gap": "+1:19",
+     "status": null
+    },
+    {
+     "rank": 13,
+     "name": "Laurens Sweeck",
+     "nation": "BEL",
+     "team": "Crelan-Corendon",
+     "time": "1:03:47",
+     "gap": "+1:19",
+     "status": null
+    },
+    {
+     "rank": 14,
+     "name": "Joran Wyseure",
+     "nation": "BEL",
+     "team": "Crelan-Corendon",
+     "time": "1:03:49",
+     "gap": "+1:21",
+     "status": null
+    },
+    {
+     "rank": 15,
+     "name": "Wout Janssen",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:03:53",
+     "gap": "+1:25",
+     "status": null
+    },
+    {
+     "rank": 16,
+     "name": "Toon Vandebosch",
+     "nation": "BEL",
+     "team": "Crelan-Corendon",
+     "time": "1:04:00",
+     "gap": "+1:32",
+     "status": null
+    },
+    {
+     "rank": 17,
+     "name": "Mees Hendrikx",
+     "nation": "NED",
+     "team": "Team BOMBA JOIN",
+     "time": "1:04:07",
+     "gap": "+1:39",
+     "status": null
+    },
+    {
+     "rank": 18,
+     "name": "Ward Huybs",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:04:13",
+     "gap": "+1:45",
+     "status": null
+    },
+    {
+     "rank": 19,
+     "name": "Mats Vanden Eynde",
+     "nation": "BEL",
+     "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
+     "time": "1:04:17",
+     "gap": "+1:49",
+     "status": null
+    },
+    {
+     "rank": 20,
+     "name": "Ugo Ananie",
+     "nation": "FRA",
+     "team": "Team Cx Tpm",
+     "time": "1:04:59",
+     "gap": "+2:31",
+     "status": null
+    },
+    {
+     "rank": 21,
+     "name": "Sil De Brauwere",
+     "nation": "BEL",
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
+     "time": "1:05:13",
+     "gap": "+2:45",
+     "status": null
+    },
+    {
+     "rank": 22,
+     "name": "Arthur Soontjens",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:05:26",
+     "gap": "+2:58",
+     "status": null
+    },
+    {
+     "rank": 23,
+     "name": "Antoine Jamin",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:05:30",
+     "gap": "+3:02",
+     "status": null
+    },
+    {
+     "rank": 24,
+     "name": "Jari Van Lee",
+     "nation": "BEL",
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
+     "time": "1:05:34",
+     "gap": "+3:06",
+     "status": null
+    },
+    {
+     "rank": 25,
+     "name": "Ryan Laenen",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:05:43",
+     "gap": "+3:15",
+     "status": null
+    },
+    {
+     "rank": 26,
+     "name": "Cas Timmermans",
+     "nation": "NED",
+     "team": "Heizomat - Cube",
+     "time": "1:06:00",
+     "gap": "+3:32",
+     "status": null
+    },
+    {
+     "rank": 27,
+     "name": "Lars Daelmans",
+     "nation": "BEL",
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
+     "time": "1:06:07",
+     "gap": "+3:39",
+     "status": null
+    },
+    {
+     "rank": 28,
+     "name": "Arne Baers",
+     "nation": "BEL",
+     "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
+     "time": "1:06:15",
+     "gap": "+3:47",
+     "status": null
+    },
+    {
+     "rank": 29,
+     "name": "Arthur Van Den Boer",
+     "nation": "BEL",
+     "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
+     "time": "1:06:27",
+     "gap": "+3:59",
+     "status": null
+    },
+    {
+     "rank": 30,
+     "name": "Matisse Arys",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:06:34",
+     "gap": "+4:06",
+     "status": null
+    },
+    {
+     "rank": 31,
+     "name": "Lars Corsus",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:06:57",
+     "gap": "+4:29",
+     "status": null
+    },
+    {
+     "rank": 32,
+     "name": "Keano Geens",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:07:05",
+     "gap": "+4:37",
+     "status": null
+    },
+    {
+     "rank": 33,
+     "name": "Wies Nuyens",
+     "nation": "BEL",
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
+     "time": "1:07:26",
+     "gap": "+4:58",
+     "status": null
+    },
+    {
+     "rank": 34,
+     "name": "Yoren Vanhoudt",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:07:31",
+     "gap": "+5:03",
+     "status": null
+    },
+    {
+     "rank": 35,
+     "name": "Aubin Villar Thiery",
+     "nation": "FRA",
+     "team": null,
+     "time": "1:07:44",
+     "gap": "+5:16",
+     "status": null
+    },
+    {
+     "rank": 36,
+     "name": "Tibo Vancompernolle",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:08:10",
+     "gap": "+5:42",
+     "status": null
+    },
+    {
+     "rank": 37,
+     "name": "Federico Ceolin",
+     "nation": "ITA",
+     "team": "Fas Airport Services - Guerciotti",
+     "time": "1:08:23",
+     "gap": "+5:55",
+     "status": null
+    },
+    {
+     "rank": 38,
+     "name": "Arthur Janssens",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:08:32",
+     "gap": "+6:04",
+     "status": null
+    },
+    {
+     "rank": 39,
+     "name": "Toon Heirbaut",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:09:10",
+     "gap": "+6:42",
+     "status": null
+    },
+    {
+     "rank": 40,
+     "name": "Thomas Verheyen",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:09:47",
+     "gap": "+7:19",
+     "status": null
+    },
+    {
+     "rank": 41,
+     "name": "Bengt Daelmans",
+     "nation": "BEL",
+     "team": null,
+     "time": "-2 LAPS",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 42,
+     "name": "Miles Gevaert",
+     "nation": "BEL",
+     "team": null,
+     "time": "-2 LAPS",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 43,
+     "name": "Dean Harvey",
+     "nation": "IRL",
+     "team": null,
+     "time": "-3 LAPS",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 44,
+     "name": "Nicola Parenti",
+     "nation": "ITA",
+     "team": null,
+     "time": "-3 LAPS",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 45,
+     "name": "Filippo Cecchi",
+     "nation": "ITA",
+     "team": null,
+     "time": "-3 LAPS",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 46,
+     "name": "Brent Maes",
+     "nation": "BEL",
+     "team": null,
+     "time": "-4 LAPS",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 47,
+     "name": "Jorit Deprez",
+     "nation": "BEL",
+     "team": null,
+     "time": "-5 LAPS",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": null,
+     "name": "Anton Ferdinande",
+     "nation": "BEL",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Tommaso Cafueri",
+     "nation": "ITA",
+     "team": "Fas Airport Services - Guerciotti",
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Yorben Lauryssen",
+     "nation": "BEL",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Stan Van Grieken",
+     "nation": "BEL",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Dima Roels",
+     "nation": "BEL",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Thibo Van Loon",
+     "nation": "BEL",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    }
+   ]
+  },
+  {
+   "category": "Junior Women",
+   "date": "2026-10-17",
+   "event_id": 385301,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Lentel Huys",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:38:50",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 2,
+     "name": "Lotte Bouman",
+     "nation": "NED",
+     "team": null,
+     "time": "0:39:36",
+     "gap": "+0:46",
+     "status": null
+    },
+    {
+     "rank": 3,
+     "name": "Nynke Jochems",
+     "nation": "NED",
+     "team": null,
+     "time": "0:39:53",
+     "gap": "+1:03",
+     "status": null
+    },
+    {
+     "rank": 4,
+     "name": "Damy Van Den Bogaard",
+     "nation": "NED",
+     "team": null,
+     "time": "0:40:02",
+     "gap": "+1:12",
+     "status": null
+    },
+    {
+     "rank": 5,
+     "name": "Lonneke Heesemans",
+     "nation": "NED",
+     "team": null,
+     "time": "0:40:11",
+     "gap": "+1:21",
+     "status": null
+    },
+    {
+     "rank": 6,
+     "name": "Lotta Huybrechts",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:40:14",
+     "gap": "+1:24",
+     "status": null
+    },
+    {
+     "rank": 7,
+     "name": "Puck Bunning",
+     "nation": "NED",
+     "team": null,
+     "time": "0:40:40",
+     "gap": "+1:50",
+     "status": null
+    },
+    {
+     "rank": 8,
+     "name": "Phebe Blieck",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:41:18",
+     "gap": "+2:28",
+     "status": null
+    },
+    {
+     "rank": 9,
+     "name": "Britt Beumer",
+     "nation": "NED",
+     "team": null,
+     "time": "0:41:53",
+     "gap": "+3:03",
+     "status": null
+    },
+    {
+     "rank": 10,
+     "name": "Itta De Gendt",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:42:25",
+     "gap": "+3:35",
+     "status": null
+    },
+    {
+     "rank": 11,
+     "name": "Nikita Walrave",
+     "nation": "NED",
+     "team": null,
+     "time": "0:43:06",
+     "gap": "+4:16",
+     "status": null
+    },
+    {
+     "rank": 12,
+     "name": "Mart Leyssens",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:43:22",
+     "gap": "+4:32",
+     "status": null
+    },
+    {
+     "rank": 13,
+     "name": "Vienna Crul",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:44:14",
+     "gap": "+5:24",
+     "status": null
+    },
+    {
+     "rank": 14,
+     "name": "Hanja Blank",
+     "nation": "GER",
+     "team": null,
+     "time": "0:44:16",
+     "gap": "+5:26",
+     "status": null
+    },
+    {
+     "rank": 15,
+     "name": "Lobke Ninclaus",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:46:56",
+     "gap": "+8:06",
+     "status": null
+    }
+   ]
+  },
+  {
+   "category": "Junior Men",
+   "date": "2026-10-17",
+   "event_id": 378739,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Tijl Vanhaverbeke",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:40:18",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 2,
+     "name": "Lars Peers",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:40:23",
+     "gap": "+0:05",
+     "status": null
+    },
+    {
+     "rank": 3,
+     "name": "Kai Van Hoof",
+     "nation": "NED",
+     "team": null,
+     "time": "0:40:31",
+     "gap": "+0:13",
+     "status": null
+    },
+    {
+     "rank": 4,
+     "name": "Emiel Osaer",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:40:37",
+     "gap": "+0:19",
+     "status": null
+    },
+    {
+     "rank": 5,
+     "name": "Lars Willems",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:41:11",
+     "gap": "+0:53",
+     "status": null
+    },
+    {
+     "rank": 6,
+     "name": "Andreas Aerts",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:41:35",
+     "gap": "+1:17",
+     "status": null
+    },
+    {
+     "rank": 7,
+     "name": "Sam Van Hoeck",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:41:35",
+     "gap": "+1:17",
+     "status": null
+    },
+    {
+     "rank": 8,
+     "name": "Iraklis Magioglou",
+     "nation": "GRE",
+     "team": null,
+     "time": "0:41:49",
+     "gap": "+1:31",
+     "status": null
+    },
+    {
+     "rank": 9,
+     "name": "Thomas Pecriaux",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:42:02",
+     "gap": "+1:44",
+     "status": null
+    },
+    {
+     "rank": 10,
+     "name": "Noé Raekelboom",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:42:08",
+     "gap": "+1:50",
+     "status": null
+    },
+    {
+     "rank": 11,
+     "name": "Maxime Smits",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:42:16",
+     "gap": "+1:58",
+     "status": null
+    },
+    {
+     "rank": 12,
+     "name": "Gijs Van Den Biggelaar",
+     "nation": "NED",
+     "team": null,
+     "time": "0:42:16",
+     "gap": "+1:58",
+     "status": null
+    },
+    {
+     "rank": 13,
+     "name": "Stan Zeelenberg",
+     "nation": "NED",
+     "team": null,
+     "time": "0:42:28",
+     "gap": "+2:10",
+     "status": null
+    },
+    {
+     "rank": 14,
+     "name": "Daan Schilders",
+     "nation": "NED",
+     "team": null,
+     "time": "0:42:32",
+     "gap": "+2:14",
+     "status": null
+    },
+    {
+     "rank": 15,
+     "name": "Seppe Huybrighs",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:42:36",
+     "gap": "+2:18",
+     "status": null
+    },
+    {
+     "rank": 16,
+     "name": "Rens Kalsbeek",
+     "nation": "NED",
+     "team": null,
+     "time": "0:42:40",
+     "gap": "+2:22",
+     "status": null
+    },
+    {
+     "rank": 17,
+     "name": "Thijmen Hendrikx",
+     "nation": "NED",
+     "team": null,
+     "time": "0:42:40",
+     "gap": "+2:22",
+     "status": null
+    },
+    {
+     "rank": 18,
+     "name": "Flor Meersman",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:42:49",
+     "gap": "+2:31",
+     "status": null
+    },
+    {
+     "rank": 19,
+     "name": "Lowie Geens",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:42:55",
+     "gap": "+2:37",
+     "status": null
+    },
+    {
+     "rank": 20,
+     "name": "Mike Jonkheer",
+     "nation": "NED",
+     "team": null,
+     "time": "0:43:05",
+     "gap": "+2:47",
+     "status": null
+    },
+    {
+     "rank": 21,
+     "name": "Alessio Roelandt",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:43:18",
+     "gap": "+3:00",
+     "status": null
+    },
+    {
+     "rank": 22,
+     "name": "Boris Van Alphen Enthoven",
+     "nation": "NED",
+     "team": null,
+     "time": "0:43:26",
+     "gap": "+3:08",
+     "status": null
+    },
+    {
+     "rank": 23,
+     "name": "Bas Van Den Boer",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:43:40",
+     "gap": "+3:22",
+     "status": null
+    },
+    {
+     "rank": 24,
+     "name": "Rube Geuens",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:43:45",
+     "gap": "+3:27",
+     "status": null
+    },
+    {
+     "rank": 25,
+     "name": "Lars Stockman",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:43:49",
+     "gap": "+3:31",
+     "status": null
+    },
+    {
+     "rank": 26,
+     "name": "Matiz Geens",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:43:49",
+     "gap": "+3:31",
+     "status": null
+    },
+    {
+     "rank": 27,
+     "name": "Senne De Loose",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:43:50",
+     "gap": "+3:32",
+     "status": null
+    },
+    {
+     "rank": 28,
+     "name": "Thibault Van Belleghem",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:43:58",
+     "gap": "+3:40",
+     "status": null
+    },
+    {
+     "rank": 29,
+     "name": "Jonas Pauwels",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:44:03",
+     "gap": "+3:45",
+     "status": null
+    },
+    {
+     "rank": 30,
+     "name": "Bas Herman",
+     "nation": "NED",
+     "team": null,
+     "time": "0:44:26",
+     "gap": "+4:08",
+     "status": null
+    },
+    {
+     "rank": 31,
+     "name": "Robbe Verschoore",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:44:35",
+     "gap": "+4:17",
+     "status": null
+    },
+    {
+     "rank": 32,
+     "name": "Nikolaï Ivakhov",
+     "nation": "GBR",
+     "team": null,
+     "time": "0:44:54",
+     "gap": "+4:36",
+     "status": null
+    },
+    {
+     "rank": 33,
+     "name": "Pieter Verbiest",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:45:03",
+     "gap": "+4:45",
+     "status": null
+    },
+    {
+     "rank": 34,
+     "name": "Ban Bonduelle",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:45:11",
+     "gap": "+4:53",
+     "status": null
+    },
+    {
+     "rank": 35,
+     "name": "Iker Slotboom",
+     "nation": "NED",
+     "team": null,
+     "time": "0:45:20",
+     "gap": "+5:02",
+     "status": null
+    },
+    {
+     "rank": 36,
+     "name": "Elias Meere",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:45:28",
+     "gap": "+5:10",
+     "status": null
+    },
+    {
+     "rank": 37,
+     "name": "Floris Wouters",
+     "nation": "NED",
+     "team": null,
+     "time": "0:45:31",
+     "gap": "+5:13",
+     "status": null
+    },
+    {
+     "rank": 38,
+     "name": "Wannes Descan",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:46:08",
+     "gap": "+5:50",
+     "status": null
+    },
+    {
+     "rank": 39,
+     "name": "Lars Jonckheere",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:46:14",
+     "gap": "+5:56",
+     "status": null
+    },
+    {
+     "rank": 40,
+     "name": "Cédric Van Belle",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:46:15",
+     "gap": "+5:57",
+     "status": null
+    },
+    {
+     "rank": 41,
+     "name": "Maurits Smet",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:46:22",
+     "gap": "+6:04",
+     "status": null
+    },
+    {
+     "rank": 42,
+     "name": "Briek De Weweire",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:46:23",
+     "gap": "+6:05",
+     "status": null
+    },
+    {
+     "rank": 43,
+     "name": "Coen De Man",
+     "nation": "NED",
+     "team": null,
+     "time": "0:46:37",
+     "gap": "+6:19",
+     "status": null
+    },
+    {
+     "rank": 44,
+     "name": "Quinten Gysen",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:46:47",
+     "gap": "+6:29",
+     "status": null
+    },
+    {
+     "rank": 45,
+     "name": "Jeff Van Meel",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:46:50",
+     "gap": "+6:32",
+     "status": null
+    },
+    {
+     "rank": 46,
+     "name": "Martijn Mutsaers",
+     "nation": "NED",
+     "team": null,
+     "time": "0:47:12",
+     "gap": "+6:54",
+     "status": null
+    },
+    {
+     "rank": 47,
+     "name": "Tibe Lefevere",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:47:16",
+     "gap": "+6:58",
+     "status": null
+    },
+    {
+     "rank": 48,
+     "name": "Tom Guilmot",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:47:40",
+     "gap": "+7:22",
+     "status": null
+    },
+    {
+     "rank": 49,
+     "name": "Charles Duc",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:48:17",
+     "gap": "+7:59",
+     "status": null
+    },
+    {
+     "rank": 50,
+     "name": "Robbe Van Dyck",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:48:31",
+     "gap": "+8:13",
+     "status": null
+    },
+    {
+     "rank": 51,
+     "name": "Jef Simons",
+     "nation": "BEL",
+     "team": null,
+     "time": "-1 LAP",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 52,
+     "name": "Jens Myngheer",
+     "nation": "BEL",
+     "team": null,
+     "time": "-2 LAPS",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": null,
+     "name": "Senne Cami",
+     "nation": "BEL",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    }
+   ]
+  }
+ ],
+ "fetched_at": "2026-12-02T16:15:56Z"
+}
