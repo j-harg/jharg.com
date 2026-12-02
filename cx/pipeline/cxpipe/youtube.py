@@ -25,10 +25,11 @@ BROWSER_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.3
 
 
 def _video(vid: str, title: str, channel: dict, published: str, description: str = "",
-           source: str = "rss") -> dict:
-    return {"video_id": vid, "url": f"https://www.youtube.com/watch?v={vid}", "title": title.strip(),
+           source: str = "rss", is_short: bool = False) -> dict:
+    url = f"https://www.youtube.com/shorts/{vid}" if is_short else f"https://www.youtube.com/watch?v={vid}"
+    return {"video_id": vid, "url": url, "title": title.strip(),
             "channel": channel["name"], "channel_id": channel["id"], "published": published,
-            "description": description.strip()[:400], "source": source}
+            "description": description.strip()[:400], "source": source, "is_short": is_short}
 
 
 def rss(channel: dict) -> list[dict]:
@@ -38,8 +39,10 @@ def rss(channel: dict) -> list[dict]:
     for e in root.findall("a:entry", NS):
         vid = e.findtext("yt:videoId", "", NS)
         desc = e.findtext("media:group/media:description", "", NS) or ""
+        link = e.find("a:link[@rel='alternate']", NS)
+        is_short = link is not None and "/shorts/" in link.get("href", "")
         out.append(_video(vid, e.findtext("a:title", "", NS), channel,
-                          e.findtext("a:published", "", NS), desc))
+                          e.findtext("a:published", "", NS), desc, is_short=is_short))
     return out
 
 
