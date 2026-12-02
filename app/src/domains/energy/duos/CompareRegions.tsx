@@ -1,21 +1,12 @@
 import {useState} from "react";
 import * as Plot from "@observablehq/plot";
-import {Card, G, HexMap, Legend, SegmentedControl, Select, Slider} from "../../../gridline";
+import {Card, Legend, SegmentedControl, Select, Slider} from "../../../gridline";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
-import {annualCost, BAND_LABEL, BAND_TOKEN, BANDS, cssVar, DNOS, record, STANDARD_SPLIT, STANDING_TOKEN, YEARS, type Costs, type Dno} from "./data";
+import {annualCost, BAND_LABEL, BAND_TOKEN, BANDS, DNOS, record, STANDARD_SPLIT, STANDING_TOKEN, YEARS, type Costs, type Dno} from "./data";
+import {cssVar, RegionMapView} from "../shared";
 
 interface Row extends Costs { dno: Dno }
 
-// Stepped, diverging around the average of the regions shown: cheaper is blue, dearer is orange.
-// These are Gridline's price tokens, used for what they mean: a price relative to the average.
-const STEPS = [
-  {token: "price-neg-2", label: "15%+ below avg", test: (p: number) => p < -0.15},
-  {token: "price-neg-1", label: "5–15% below", test: (p: number) => p < -0.05},
-  {token: "price-mid", label: "within 5%", test: (p: number) => p <= 0.05},
-  {token: "price-pos-1", label: "5–15% above", test: (p: number) => p <= 0.15},
-  {token: "price-pos-2", label: "15%+ above", test: () => true},
-];
-const stepFor = (pctFromAvg: number) => STEPS.find((s) => s.test(pctFromAvg))!;
 
 export function CompareRegions({year: defaultYear, selected, onSelect}: {year: string; selected: string; onSelect: (dno: string) => void}) {
   const [year, setYear] = useState(defaultYear);
@@ -28,41 +19,18 @@ export function CompareRegions({year: defaultYear, selected, onSelect}: {year: s
   }).sort((a, b) => b.total - a.total);
   const avg = rows.reduce((s, r) => s + r.total, 0) / rows.length;
   const missing = DNOS.filter((d) => !rows.some((r) => r.dno.id === d.id));
-  const byRegion = new Map(rows.map((r) => [r.dno.region, r]));
-  const regionToDno = new Map(DNOS.map((d) => [d.region, d.id]));
-  const selRegion = DNOS.find((d) => d.id === selected)?.region;
-
-  const cells = G.data.dnoRegions.map((reg) => {
-    const r = byRegion.get(reg.id);
-    return {id: reg.id, col: reg.col, row: reg.row, label: reg.code, name: r ? `${reg.name} · ${r.dno.short}` : `${reg.name}: no data for ${year}`,
-      value: r ? Math.round(r.total) : undefined, fill: r ? stepFor(r.total / avg - 1).token : "hex-ground"};
-  });
 
   return <Card title="Compare regions" subtitle={`${year} · ${kwh.toLocaleString("en-GB")} kWh a year · 15/45/40 red/amber/green split`}
     actions={<SegmentedControl label="View" value={view} onChange={(v) => setView(v as typeof view)}
       options={[{value: "map", label: "Map"}, {value: "ranking", label: "Ranking"}]} />}
     footer={`Every region gets the same consumption split, so the comparison is like for like. Average across the ${rows.length} regions with data: ${gbp(avg, 2)}.${missing.length ? ` No ${year} data for ${missing.map((d) => d.area).join(", ")}.` : ""}`}>
-    <div className="duos-controls">
+    <div className="en-controls">
       <Select label="Charging year" value={year} onChange={(e) => setYear(e.target.value)} options={YEARS} />
       <Slider label="Annual consumption" min={500} max={6000} step={50} value={kwh} onChange={setKwh} format={(v) => `${v.toLocaleString("en-GB")} kWh`} />
     </div>
 
-    {view === "map" ? <div className="duos-mapview">
-      <div className="duos-map">
-        <HexMap cells={cells} size={64} unit="£ a year" selected={selRegion} label={`Annual DUoS cost by region, ${year}`}
-          onSelect={(c) => { const id = regionToDno.get(c.id); if (id && byRegion.has(c.id)) onSelect(id); }} />
-        <div><div className="caption muted">Compared with the average region</div>
-          <Legend label="Compared with the average region" items={STEPS.map((s) => ({label: s.label, color: s.token}))} /></div>
-      </div>
-      <ol className="duos-rank">
-        {rows.map((r) => <li key={r.dno.id} className={r.dno.id === selected ? "is-selected" : ""}>
-          <button type="button" onClick={() => onSelect(r.dno.id)}>
-            <span className="duos-rank-name" title={r.dno.name}>{r.dno.area}</span>
-            <span className="gl-n">{gbp(r.total)}</span>
-          </button>
-        </li>)}
-      </ol>
-    </div> : <>
+    {view === "map" ? <RegionMapView label={`Annual DUoS cost by region, ${year}`} selected={selected} onSelect={onSelect} missing={`no data for ${year}`}
+      rows={rows.map((r) => ({id: r.dno.id, region: r.dno.region, area: r.dno.area, total: r.total, detail: r.dno.name}))} /> : <>
       <Legend items={[...BANDS.map((b) => ({label: BAND_LABEL[b], color: BAND_TOKEN[b]})), {label: "Standing charge", color: STANDING_TOKEN}]} />
       <GlPlot label={`Annual DUoS cost by region, ${year}, ranked`} deps={[year, kwh, selected]} render={(width) => {
         const narrow = width < 600;

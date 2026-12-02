@@ -1,6 +1,7 @@
 import {Link} from "react-router";
-import {Badge, Breadcrumbs, Select} from "../../../gridline";
+import {Badge, Breadcrumbs} from "../../../gridline";
 import {useTitle} from "../../../shell/useTitle";
+import {RegionPicker} from "../shared";
 import {useRegion} from "../useRegion";
 import {Calculator} from "./Calculator";
 import {CompareZones} from "./CompareZones";
@@ -30,7 +31,7 @@ export function TnuosPage() {
       </p>
     </div>
 
-    <div className="tnuos-prose">
+    <div className="en-prose">
       <p>
         Like DUoS, it never appears by name on a bill. NESO, the National Energy System Operator, charges it to
         suppliers, who pass it on through their tariffs. On a standard variable tariff it's part of what the Ofgem price
@@ -70,11 +71,7 @@ export function TnuosPage() {
       </ol>
     </div>
 
-    <p className="body-s muted tnuos-regionnote">Pick your region: everything below follows it. You can also pick one on the map or the charts.</p>
-    <div className="tnuos-regionbar">
-      <Select label="Your region" value={zone} onChange={(e) => setZone(e.target.value)}
-        options={ZONES.map((r) => ({value: r.id, label: `${r.area} (zone ${r.zoneNo})`}))} />
-    </div>
+    <RegionPicker value={zone} onChange={setZone} options={ZONES.map((r) => ({value: r.id, label: `${r.area} (zone ${r.zoneNo})`}))} />
 
     <section className="section stack">
       <h2 className="heading-2">Your region's charges</h2>
@@ -83,7 +80,7 @@ export function TnuosPage() {
 
     <section className="section stack">
       <h2 className="heading-2">What it costs you</h2>
-      <p className="tnuos-prose">
+      <p className="en-prose">
         Estimate the TNUoS part of a year's electricity bill. Since 2023 it's mostly standing charge, so how much you use
         matters far less than it does for DUoS, and when you use it matters only in the southern zones.
       </p>
@@ -96,7 +93,7 @@ export function TnuosPage() {
       <Trends selected={zone} onSelect={setZone} />
     </section>
 
-    <section className="section tnuos-prose">
+    <section className="section en-prose">
       <h2 className="heading-2">About this data</h2>
       <p>
         Rates come from NESO's tariff statements, published on the NESO Data Portal. For each year the page uses the final
@@ -112,7 +109,7 @@ export function TnuosPage() {
         There was no TDR standing charge before April {TCR_FY - 1}, so for those years the whole charge is on peak use.
         Forecasts and drafts are subject to revision, and they aren't what Ofgem's price cap allows for.
       </p>
-      <p className="tnuos-links">
+      <p className="en-links">
         <Link to={`/energy/duos/${zone === DEFAULT_ZONE ? "" : `?region=${zone}`}`}>DUoS: distribution charges in {z.area} →</Link>
         <a href="/energy/electricity-pricing/">How electricity is priced →</a>
       </p>

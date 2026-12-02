@@ -2,6 +2,7 @@ import {useState, type CSSProperties, type ReactNode} from "react";
 import {Link} from "react-router";
 import {Breadcrumbs, Card, Slider} from "../../../gridline";
 import {useTitle} from "../../../shell/useTitle";
+import "../article.css";
 import "./pricing.css";
 
 type Layer = "wholesale" | "network" | "policy" | "supplier";
@@ -28,7 +29,7 @@ export function PricingPage() {
       </p>
     </div>
 
-    <div className="pricing-prose">
+    <div className="en-prose">
       <p>
         Suppliers model that stack, add up its parts, put a margin on top and set the result as your tariff. This page goes
         through each layer in turn.
@@ -37,7 +38,7 @@ export function PricingPage() {
 
     <section className="section stack">
       <h2 className="heading-2">The cost stack</h2>
-      <p className="pricing-prose">A domestic unit rate in Great Britain is built from four broad layers.</p>
+      <p className="en-prose">A domestic unit rate in Great Britain is built from four broad layers.</p>
       <Card title="What makes up a unit of electricity" subtitle="Indicative share of the unit rate, typical 2024/25 domestic tariff"
         footer="Indicative only. During the 2022–23 energy crisis, wholesale was more than 60% of the unit rate. Click a layer to read about it.">
         <div className="pricing-stack" role="img" aria-label={STACK.map((s) => `${s.label} ${s.pct}%`).join(", ")}>
@@ -54,7 +55,7 @@ export function PricingPage() {
       </Card>
     </section>
 
-    <section className="section pricing-prose">
+    <section className="section en-prose">
       <h2 className="heading-2">The layers in detail</h2>
 
       <Layer id="wholesale" title="Wholesale">
@@ -101,7 +102,7 @@ export function PricingPage() {
 
     <section className="section stack">
       <h2 className="heading-2">Losses and the volume hierarchy</h2>
-      <p className="pricing-prose">
+      <p className="en-prose">
         Some electricity is lost as heat in the wires: roughly 7–10% of what generators put in never reaches a meter. So
         suppliers buy more wholesale energy than their customers use, and each charge is levied on a different volume,
         depending on where in the network it applies.
@@ -111,7 +112,7 @@ export function PricingPage() {
 
     <section className="section stack">
       <h2 className="heading-2">The formula</h2>
-      <p className="pricing-prose">For each half-hour, the cost of serving one unit of metered demand is:</p>
+      <p className="en-prose">For each half-hour, the cost of serving one unit of metered demand is:</p>
       <pre className="pricing-formula" aria-label="The cost formula">
         <span>cost = (  </span><T l="wholesale">f × spot</T>   <span>+ </span><T l="wholesale">f × BSUoS</T>{"\n"}
         <span>        + </span><T l="network">g × TNUoS</T>  <span>+ </span><T l="network">g × AAHEDC</T>{"\n"}
@@ -119,7 +120,7 @@ export function PricingPage() {
         <span>        + </span><T l="supplier">supplier opex + margin</T> <span>)</span>{"\n"}
         <span>       × </span><T l="supplier">1.05</T><span>   VAT</span>
       </pre>
-      <p className="pricing-prose">
+      <p className="en-prose">
         Because the volumes nest (d → g → f), charges at transmission level are scaled up by <strong>both</strong> the line
         loss factor and the transmission loss multiplier. A customer with a high loss factor costs their supplier more in
         wholesale and BSUoS, even at the same spot price.
@@ -156,7 +157,7 @@ function LossChain() {
 
   return <Card title="How much electricity each charge is levied on" subtitle={`For ${kwh(D)} used at the meter`}
     footer="LLF is set per DNO and time period, typically 1.07–1.10 for a household. TLM is set per zone and BSC season, typically 1.00–1.02.">
-    <div className="pricing-loss-controls">
+    <div className="en-controls">
       <Slider label="Line loss factor (LLF)" min={1} max={1.12} step={0.01} value={llf} onChange={setLlf} format={(v) => v.toFixed(2)} />
       <Slider label="Transmission loss multiplier (TLM)" min={1} max={1.03} step={0.001} value={tlm} onChange={setTlm} format={(v) => v.toFixed(3)} />
     </div>

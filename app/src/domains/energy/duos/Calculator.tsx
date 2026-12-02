@@ -2,7 +2,8 @@ import {useState, type CSSProperties} from "react";
 import * as Plot from "@observablehq/plot";
 import {Button, Card, Legend, Select, Slider, Stat} from "../../../gridline";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
-import {annualCost, BAND_LABEL, BAND_TOKEN, BANDS, cssVar, DNO_BY_ID, rate, record, STANDARD_SPLIT, STANDING_TOKEN, yearsFor, type Band, type Split} from "./data";
+import {annualCost, BAND_LABEL, BAND_TOKEN, BANDS, DNO_BY_ID, rate, record, STANDARD_SPLIT, STANDING_TOKEN, yearsFor, type Band, type Split} from "./data";
+import {cssVar} from "../shared";
 
 /** Move one band's share and take the difference from the other two, keeping the total at 100%. */
 function rebalance(split: Split, band: Band, value: number): Split {
@@ -36,8 +37,8 @@ export function Calculator({dno, defaultYear}: {dno: string; defaultYear: string
 
   return <Card title="Annual cost calculator" subtitle={`${d.area} (${d.short}) · ${year}`}
     footer="The split is the share of a year's electricity used in each band. It doesn't change with how much you use: a bigger household has the same daily shape, just more of it.">
-    <div className="duos-calc">
-      <div className="duos-calc-inputs">
+    <div className="en-calc">
+      <div className="en-calc-inputs">
         <Select label="Charging year" value={year} onChange={(e) => setYear(e.target.value)} options={years} />
         <Slider label="Annual consumption" min={500} max={6000} step={50} value={kwh} onChange={setKwh}
           format={(v) => `${v.toLocaleString("en-GB")} kWh`} ticks={KWH_TICKS} />
@@ -55,7 +56,7 @@ export function Calculator({dno, defaultYear}: {dno: string; defaultYear: string
         </fieldset>
       </div>
 
-      <div className="duos-calc-out">
+      <div className="en-calc-out">
         <Stat label="DUoS a year" value={gbp(c.total, 2)} meta={`${(c.total / kwh * 100).toFixed(2)}p per kWh, standing charge included`} />
         <GlPlot label={`Annual DUoS cost split into red, amber, green and standing charge: ${gbp(c.total, 2)} in total`}
           deps={[c.total, c.red, c.amber, c.green]} render={(width) => Plot.plot({
@@ -69,7 +70,7 @@ export function Calculator({dno, defaultYear}: {dno: string; defaultYear: string
             ],
           })} />
         <Legend items={parts.map((p) => ({label: p.label, color: p.token, value: gbp(p.cost, 2)}))} />
-        <div className="gl-table-wrap duos-breakdown">
+        <div className="gl-table-wrap">
           <table className="gl-table gl-table-dense">
             <thead><tr><th scope="col">Part</th><th scope="col" className="gl-num">Share</th><th scope="col" className="gl-num">kWh</th><th scope="col" className="gl-num">Rate</th><th scope="col" className="gl-num">£/year</th></tr></thead>
             <tbody>
@@ -80,7 +81,7 @@ export function Calculator({dno, defaultYear}: {dno: string; defaultYear: string
                 <td className="gl-num">{p.rate}</td>
                 <td className="gl-num">{gbp(p.cost, 2)}</td>
               </tr>)}
-              <tr className="duos-total"><td>Total DUoS</td><td className="gl-num">100%</td><td className="gl-num">{kwh.toLocaleString("en-GB")}</td><td className="gl-num">—</td><td className="gl-num">{gbp(c.total, 2)}</td></tr>
+              <tr className="en-total"><td>Total DUoS</td><td className="gl-num">100%</td><td className="gl-num">{kwh.toLocaleString("en-GB")}</td><td className="gl-num">—</td><td className="gl-num">{gbp(c.total, 2)}</td></tr>
             </tbody>
           </table>
         </div>

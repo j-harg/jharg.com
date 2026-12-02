@@ -2,7 +2,8 @@ import {useState} from "react";
 import * as Plot from "@observablehq/plot";
 import {Card, Legend, Select, Slider, Stat} from "../../../gridline";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
-import {annualCost, cssVar, LLF, PART, PEAK_WINDOW, record, STATUS_LABEL, TYPICAL, YEARS, yearStatus, ZONE_BY_ID, yearLabel} from "./data";
+import {annualCost, LLF, PART, PEAK_WINDOW, record, STATUS_LABEL, TYPICAL, YEARS, yearStatus, ZONE_BY_ID, yearLabel} from "./data";
+import {cssVar} from "../shared";
 
 interface Part { key: string; label: string; token: string; basis: string; rate: string; cost: number }
 
@@ -28,8 +29,8 @@ export function Calculator({zone, defaultYear}: {zone: string; defaultYear: numb
 
   return <Card title="Annual cost calculator" subtitle={`${z.area} · ${rec.year}`}
     footer={`The peak rate is charged on metered use grossed up by a line loss factor of ${LLF} (8%), as NESO bills it at the grid supply point.`}>
-    <div className="tnuos-calc">
-      <div className="tnuos-calc-inputs">
+    <div className="en-calc">
+      <div className="en-calc-inputs">
         <Select label="Charging year" value={String(fy)} onChange={(e) => setFy(+e.target.value)} options={yearOptions} />
         <Slider label="Annual consumption" min={500} max={6000} step={50} value={kwh} onChange={setKwh}
           format={(v) => `${v.toLocaleString("en-GB")} kWh`} ticks={KWH_TICKS} />
@@ -39,7 +40,7 @@ export function Calculator({zone, defaultYear}: {zone: string; defaultYear: numb
         <p className="caption muted">{PEAK_WINDOW}. Around 15% is typical; cooking, heating and charging in that window push it up.</p>
       </div>
 
-      <div className="tnuos-calc-out">
+      <div className="en-calc-out">
         <Stat label="TNUoS a year" value={gbp(c.total, 2)} meta={`${(c.total / kwh * 100).toFixed(2)}p per kWh, standing charge included`} />
         <GlPlot label={`Annual TNUoS split into the evening peak charge and the standing charge: ${gbp(c.total, 2)} in total`}
           deps={[c.total, c.peak]} render={(width) => Plot.plot({
@@ -60,7 +61,7 @@ export function Calculator({zone, defaultYear}: {zone: string; defaultYear: numb
               {parts.map((p) => <tr key={p.key}>
                 <td>{p.label}</td><td className="gl-num">{p.basis}</td><td className="gl-num">{p.rate}</td><td className="gl-num">{gbp(p.cost, 2)}</td>
               </tr>)}
-              <tr className="tnuos-total"><td>Total TNUoS</td><td className="gl-num">—</td><td className="gl-num">—</td><td className="gl-num">{gbp(c.total, 2)}</td></tr>
+              <tr className="en-total"><td>Total TNUoS</td><td className="gl-num">—</td><td className="gl-num">—</td><td className="gl-num">{gbp(c.total, 2)}</td></tr>
             </tbody>
           </table>
         </div>

@@ -2,7 +2,8 @@ import {useState} from "react";
 import * as Plot from "@observablehq/plot";
 import {Card, Legend, SegmentedControl} from "../../../gridline";
 import {GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
-import {BAND_LABEL, BAND_TOKEN, BANDS, cssVar, DNOS, hhmm, rate, record, WINDOWS, type Band} from "./data";
+import {BAND_LABEL, BAND_TOKEN, BANDS, DNOS, hhmm, rate, record, WINDOWS, type Band} from "./data";
+import {cssVar} from "../shared";
 
 interface Row { dno: string; name: string; area: string; label: string; band: Band; start: number; end: number; rate: number | null }
 

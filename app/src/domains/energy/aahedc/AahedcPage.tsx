@@ -4,10 +4,10 @@ import * as Plot from "@observablehq/plot";
 import {Breadcrumbs, Card, Legend, Slider, Stat} from "../../../gridline";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
 import {useTitle} from "../../../shell/useTitle";
-import {annualCost, cssVar, LLF, PART, STATUS_LABEL, TYPICAL_KWH, YEARS, type AahedcYear} from "./data";
+import {annualCost, LLF, PART, STATUS_LABEL, TYPICAL_KWH, YEARS, type AahedcYear} from "./data";
+import {cssVar, pctChange} from "../shared";
 import "./aahedc.css";
 
-const pct = (a: number, b?: number) => (b ? (a / b - 1) * 100 : undefined);
 const p4 = (v: number) => v.toFixed(4);
 
 export function AahedcPage() {
@@ -27,7 +27,7 @@ export function AahedcPage() {
       </p>
     </div>
 
-    <div className="aahedc-prose">
+    <div className="en-prose">
       <p>
         SSEN's distribution network in the north of Scotland covers vast, sparsely populated ground, so its costs per
         customer are structurally higher than any other region's. The scheme takes the excess and charges it to every
@@ -46,11 +46,11 @@ export function AahedcPage() {
       <Card eyebrow="Every region" title={`AAHEDC, ${latest.year}`} subtitle={prev ? `Change on ${prev.year}` : undefined}
         footer="Source: NESO AAHEDC tariff statements. Typical use is Ofgem's 2,700 kWh a year.">
         <div className="aahedc-stats">
-          <Stat label="Total rate" value={p4(latest.total)} unit="p/kWh" delta={pct(latest.total, prev?.total)} deltaUnit="%" deltaDigits={1}
+          <Stat label="Total rate" value={p4(latest.total)} unit="p/kWh" delta={pctChange(latest.total, prev?.total)} deltaUnit="%" deltaDigits={1}
             goodWhen="down" trend={YEARS.map((y) => y.total)} trendColor="ink" />
-          <Stat label={PART.main.label} value={p4(latest.main)} unit="p/kWh" delta={pct(latest.main, prev?.main)} deltaUnit="%" deltaDigits={1}
+          <Stat label={PART.main.label} value={p4(latest.main)} unit="p/kWh" delta={pctChange(latest.main, prev?.main)} deltaUnit="%" deltaDigits={1}
             goodWhen="down" trend={YEARS.map((y) => y.main)} trendColor={PART.main.token} />
-          <Stat label={PART.shetland.label} value={p4(latest.shetland)} unit="p/kWh" delta={pct(latest.shetland, prev?.shetland)} deltaUnit="%" deltaDigits={1}
+          <Stat label={PART.shetland.label} value={p4(latest.shetland)} unit="p/kWh" delta={pctChange(latest.shetland, prev?.shetland)} deltaUnit="%" deltaDigits={1}
             goodWhen="down" trend={YEARS.map((y) => y.shetland)} trendColor={PART.shetland.token} />
           <Stat label="A typical year" value={gbp(annualCost(latest.total, TYPICAL_KWH), 2)} meta={`${TYPICAL_KWH.toLocaleString("en-GB")} kWh, with losses`} />
         </div>
@@ -59,13 +59,13 @@ export function AahedcPage() {
 
     <section className="section stack">
       <h2 className="heading-2">Year by year</h2>
-      <p className="aahedc-prose">
+      <p className="en-prose">
         Remarkably stable: between {p4(lo)} and {p4(hi)}p/kWh in every year since {YEARS[0].year}. On the chart's zero baseline
         the year-to-year changes barely show.
       </p>
       <Card title="AAHEDC rate by year" subtitle={`p/kWh · ${YEARS[0].year} to ${latest.year}`}
         footer={`Annual cost is for metered use grossed up by a line loss factor of ${LLF}; the real factor varies by region and season, typically 1.07 to 1.10.`}>
-        <div className="aahedc-controls">
+        <div className="en-controls">
           <Slider label="Annual consumption" min={500} max={6000} step={50} value={kwh} onChange={setKwh}
             format={(v) => `${v.toLocaleString("en-GB")} kWh`} ticks={["500", "3,250", "6,000"]} />
         </div>
@@ -108,7 +108,7 @@ export function AahedcPage() {
       </Card>
     </section>
 
-    <section className="section aahedc-prose">
+    <section className="section en-prose">
       <h2 className="heading-2">About this data</h2>
       <p>
         Rates are the total scheme tariff from NESO's annual tariff statements, which includes both the main AAHEDC amount and
@@ -119,7 +119,7 @@ export function AahedcPage() {
         Annual costs apply a flat line loss factor of {LLF}. In practice it varies by region and time of year, typically 1.07
         to 1.10 for a household connection.
       </p>
-      <p className="aahedc-links">
+      <p className="en-links">
         <a href="/energy/electricity-pricing/">How electricity is priced →</a>
         <Link to="/energy/tnuos/">TNUoS: transmission charges →</Link>
         <Link to="/energy/duos/">DUoS: distribution charges by region →</Link>

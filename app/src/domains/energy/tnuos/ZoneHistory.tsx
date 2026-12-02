@@ -1,11 +1,10 @@
 import * as Plot from "@observablehq/plot";
 import {Card, Legend, Stat} from "../../../gridline";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
-import {annualCost, cssVar, ET3_FY, PART, PEAK_WINDOW, record, STATUS_LABEL, TCR_FY, TYPICAL, YEARS, ZONE_BY_ID, yearLabel, type TnuosRecord} from "./data";
+import {annualCost, ET3_FY, PART, PEAK_WINDOW, record, STATUS_LABEL, TCR_FY, TYPICAL, YEARS, ZONE_BY_ID, yearLabel, type TnuosRecord} from "./data";
+import {cssVar, pctChange} from "../shared";
 
 interface Bar { rec: TnuosRecord; part: keyof typeof PART; v: number }
-
-const pct = (a: number, b: number) => (b ? (a / b - 1) * 100 : undefined);
 
 /** The selected zone: this year's rates, and how the bill has split between peak and standing charge over time. */
 export function ZoneHistory({zone, fy}: {zone: string; fy: number}) {
@@ -19,19 +18,19 @@ export function ZoneHistory({zone, fy}: {zone: string; fy: number}) {
   return <Card eyebrow={`TNUoS zone ${z.zoneNo} · ${z.zoneName}`} title={z.area}
     subtitle={`TNUoS charges, ${rec.year}${rec.status !== "final" ? ` (${STATUS_LABEL[rec.status].toLowerCase()})` : ""}${prev ? ` · change on ${prev.year}` : ""}`}
     footer="Source: NESO TNUoS tariff statements. Typical use is 2,700 kWh a year with 15% of it in the evening peak.">
-    <div className="tnuos-stats">
+    <div className="en-stats">
       <Stat label="Evening peak rate" value={rec.peakPKwh.toFixed(3)} unit="p/kWh" meta={PEAK_WINDOW}
-        delta={prev && pct(rec.peakPKwh, prev.peakPKwh)} deltaUnit="%" deltaDigits={0} goodWhen="down"
+        delta={pctChange(rec.peakPKwh, prev?.peakPKwh)} deltaUnit="%" deltaDigits={0} goodWhen="down"
         trend={known.map((r) => r.peakPKwh)} trendColor={PART.peak.token} />
       <Stat label="Standing charge (TDR)" value={(rec.tdrGbpDay * 100).toFixed(2)} unit="p/day" meta="Same in every region"
-        delta={prev?.tdrGbpDay ? pct(rec.tdrGbpDay, prev.tdrGbpDay) : undefined} deltaUnit="%" deltaDigits={0} goodWhen="down"
+        delta={pctChange(rec.tdrGbpDay, prev?.tdrGbpDay)} deltaUnit="%" deltaDigits={0} goodWhen="down"
         trend={known.map((r) => r.tdrGbpDay * 100)} trendColor="ink-muted" />
       <Stat label="A typical year" value={gbp(typical(rec), 2)} meta="2,700 kWh, 15% at peak"
-        delta={prev && pct(typical(rec), typical(prev))} deltaUnit="%" deltaDigits={0} goodWhen="down"
+        delta={prev && pctChange(typical(rec), typical(prev))} deltaUnit="%" deltaDigits={0} goodWhen="down"
         trend={known.map(typical)} trendColor="ink" />
     </div>
 
-    <h4 className="heading-4 tnuos-subhead">Where a typical year's TNUoS comes from</h4>
+    <h4 className="heading-4 en-subhead">Where a typical year's TNUoS comes from</h4>
     <p className="caption muted">Faded bars are NESO forecasts or drafts, not final tariffs. Hover a bar for the numbers.</p>
     <Legend items={[{label: PART.peak.label, color: PART.peak.token}, {label: PART.standing.label, color: PART.standing.token}]} />
     <GlPlot label={`Typical annual TNUoS in ${z.area} by year, split into the evening peak charge and the standing charge`} deps={[zone, fy]} render={(width) => {

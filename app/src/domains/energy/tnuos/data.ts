@@ -90,4 +90,3 @@ export const PART = {
   peak: {label: "Evening peak (locational)", token: "critical"},
   standing: {label: "Standing charge (TDR)", token: "line-strong"},
 } as const;
-export const cssVar = (token: string) => `var(--${token})`;
