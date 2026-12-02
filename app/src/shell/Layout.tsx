@@ -33,9 +33,20 @@ function ThemeSwitch() {
 
 export function Layout() {
   const navigate = useNavigate();
-  const {pathname} = useLocation();
+  const {pathname, hash} = useLocation();
 
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  // New page: start at the top, or at its #anchor once the (lazy) page has rendered it.
+  useEffect(() => {
+    if (!hash) { window.scrollTo(0, 0); return; }
+    let tries = 0, timer = 0;
+    const find = () => {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (el) el.scrollIntoView();
+      else if (tries++ < 20) timer = window.setTimeout(find, 100);
+    };
+    find();
+    return () => clearTimeout(timer);
+  }, [pathname]);
 
   // Gridline components (Breadcrumbs, etc.) render plain <a href>. Route the in-app ones
   // through the router instead of reloading the page.
@@ -44,6 +55,8 @@ export function Layout() {
     const a = (e.target as HTMLElement).closest("a");
     if (!a || a.target || a.hasAttribute("download") || a.origin !== location.origin) return;
     if (!isAppPath(a.pathname)) return;
+    // a #link within this page: the browser scrolls to it
+    if (a.hash && a.pathname === location.pathname && a.search === location.search) return;
     e.preventDefault();
     navigate(a.pathname + a.search + a.hash);
   };

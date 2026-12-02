@@ -18,15 +18,7 @@ export default {
   // Links back into the app (Framework's sidebar only accepts its own pages)
   header: `<nav class="jh-appnav"><a href="/">jharg</a><a href="/energy/">Energy</a><a href="/cx/">Cyclocross</a></nav>`,
 
-  pages: [
-    {
-      name: "Energy",
-      open: true,
-      pages: [
-        {name: "Electricity pricing: overview", path: "/energy/electricity-pricing/"},
-      ]
-    }
-  ],
+  pages: [],
 
   footer: "jharg.com",
 };

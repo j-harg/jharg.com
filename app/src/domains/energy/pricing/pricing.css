@@ -1,0 +1,60 @@
+/* Pricing overview. The four cost layers get their own categorical palette: Gridline's fuel, carbon and price
+   scales carry other energy meanings and `current`/`flare` are reserved, so none are reused. */
+:root, [data-theme="day"] {
+  --cost-wholesale: #2a6a9e; --cost-network: #b0592a; --cost-policy: #23806a; --cost-supplier: #5b6670;
+}
+[data-theme="night"] {
+  --cost-wholesale: #74b4e6; --cost-network: #ec9a66; --cost-policy: #5fc9a8; --cost-supplier: #a3afba;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --cost-wholesale: #74b4e6; --cost-network: #ec9a66; --cost-policy: #5fc9a8; --cost-supplier: #a3afba;
+  }
+}
+
+.pricing-prose { max-width: 72ch; }
+.pricing-prose h2 { margin: var(--space-8) 0 var(--space-3); }
+
+/* The stack: one bar, a segment per layer */
+.pricing-stack { display: flex; height: 56px; border-radius: var(--radius-md); overflow: hidden; gap: 2px; background: var(--surface-raised); }
+.pricing-stack a { display: flex; align-items: center; justify-content: center; min-width: 0; background: var(--layer); color: var(--surface);
+  text-decoration: none; transition: filter 120ms; }
+.pricing-stack a:hover { filter: brightness(1.1); }
+.pricing-stack a:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.pricing-stack-pct { font-family: var(--font-mono); font-weight: 600; font-size: 14px; }
+.pricing-stack-key { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3) var(--space-5); }
+.pricing-stack-key li { display: flex; flex-direction: column; gap: 2px; padding-left: var(--space-3); border-left: 4px solid var(--layer); }
+.pricing-stack-key a { color: var(--ink); text-decoration: none; }
+.pricing-stack-key a:hover { text-decoration: underline; }
+
+/* Each layer's section, marked in its colour */
+.pricing-layer { padding-left: var(--space-4); border-left: 4px solid var(--layer); margin: var(--space-6) 0; scroll-margin-top: 80px; }
+.pricing-layer h3 { margin: 0 0 var(--space-2); }
+.pricing-layer p { margin: 0 0 var(--space-3); }
+.pricing-layer .gl-table-wrap { margin-bottom: var(--space-3); }
+.pricing-levies { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-4); margin: 0; }
+.pricing-levies dt { font-family: var(--font-mono); font-weight: 600; font-size: 13px; }
+.pricing-levies dd { margin: 0; }
+
+/* Losses: d → g → f */
+.pricing-loss-controls { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); margin-bottom: var(--space-5); }
+.pricing-loss-controls .gl-slider { flex: 1; min-width: 220px; max-width: 360px; }
+.pricing-chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.pricing-chain li { position: relative; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); background: var(--surface-sunken); border-radius: var(--radius-md); }
+.pricing-chain li + li::before { content: "→"; position: absolute; left: calc(-1 * var(--space-6)); width: var(--space-6); top: 50%; transform: translateY(-50%);
+  text-align: center; color: var(--ink-muted); font-size: 18px; }
+.pricing-chain-head { display: flex; align-items: center; gap: var(--space-2); }
+.pricing-sym { font-family: var(--font-mono); font-weight: 700; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface-raised); border: 1px solid var(--line-strong); font-size: 13px; }
+.pricing-chain-charges { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.pricing-chain-charges .overline { color: var(--ink-muted); }
+.pricing-chain-note { margin: var(--space-4) 0 0; }
+@media (max-width: 720px) {
+  .pricing-chain { grid-template-columns: 1fr; gap: var(--space-5); }
+  .pricing-chain li + li::before { content: "↓"; left: 0; right: 0; width: auto; top: calc(-1 * var(--space-5)); transform: none; height: var(--space-5); line-height: var(--space-5); }
+}
+
+/* The formula, each term in its layer's colour */
+.pricing-formula { margin: 0; padding: var(--space-4) var(--space-5); background: var(--surface-sunken); border: 1px solid var(--line); border-radius: var(--radius-md);
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.8; overflow-x: auto; color: var(--ink-muted); }
+.pricing-term { color: var(--layer); font-weight: 600; }
