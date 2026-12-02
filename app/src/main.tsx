@@ -11,6 +11,7 @@ import {Skeleton} from "./gridline";
 // Sections load on demand, so the home page doesn't download Plot.
 const CalendarPage = lazy(() => import("./domains/cx/CalendarPage").then((m) => ({default: m.CalendarPage})));
 const ResultsPage = lazy(() => import("./domains/cx/ResultsPage").then((m) => ({default: m.ResultsPage})));
+const DuosPage = lazy(() => import("./domains/energy/duos/DuosPage").then((m) => ({default: m.DuosPage})));
 const page = (el: ReactNode) => <Suspense fallback={<Skeleton variant="chart" height={320} />}>{el}</Suspense>;
 
 // Every route here also needs a static HTML file at build time: see scripts/postbuild.mjs.
@@ -21,6 +22,7 @@ createRoot(document.getElementById("root")!).render(
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="energy" element={<EnergyHome />} />
+          <Route path="energy/duos" element={page(<DuosPage />)} />
           <Route path="cx" element={page(<CalendarPage />)} />
           <Route path="cx/results/:race" element={page(<ResultsPage />)} />
           <Route path="*" element={<NotFound />} />

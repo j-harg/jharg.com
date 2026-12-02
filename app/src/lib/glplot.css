@@ -1,0 +1,14 @@
+/* Observable Plot, dressed in Gridline's chart anatomy. */
+.glplot { width: 100%; min-width: 0; --plot-background: var(--surface-raised); }
+.glplot svg { display: block; font-stretch: 87.5%; overflow: visible; }
+.glplot [aria-label$="-grid"] line, .glplot [aria-label$="-grid"] path { stroke: var(--line); stroke-opacity: 1; }
+.glplot [aria-label$="-axis tick"] path { stroke: var(--line-strong); }
+.glplot [aria-label$="-axis tick label"] text, .glplot [aria-label$="-axis label"] text { fill: var(--ink-muted); }
+.glplot [aria-label="rule"] line { stroke-opacity: 1; }
+/* Plot's tooltip: Gridline's raised surface, sans labels, mono values */
+.glplot [aria-label="tip"] path { stroke: var(--line-strong); }
+.glplot [aria-label="tip"] text { fill: var(--ink); font-family: var(--font-sans); }
+/* Plot's built-in legend (swatches) */
+.glplot [class$="-swatches"] { font-family: var(--font-sans); font-size: 12px; color: var(--ink); }
+/* Category labels (region names etc.) read better in the sans */
+.glplot [aria-label="y-axis tick label"] { font-family: var(--font-sans); font-size: 12px; font-stretch: 100%; }
