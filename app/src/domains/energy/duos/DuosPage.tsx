@@ -1,6 +1,6 @@
-import {useSearchParams} from "react-router";
 import {Badge, Breadcrumbs, Callout, Select} from "../../../gridline";
 import {useTitle} from "../../../shell/useTitle";
+import {useRegion} from "../useRegion";
 import {BandGrid} from "./BandGrid";
 import {Calculator} from "./Calculator";
 import {CompareRegions} from "./CompareRegions";
@@ -9,22 +9,9 @@ import {RegionHistory} from "./RegionHistory";
 import {Trends} from "./Trends";
 import "./duos.css";
 
-/** The page-wide region, kept in the URL (?region=EELC) so a view can be shared. */
-function useRegion() {
-  const [params, setParams] = useSearchParams();
-  const q = params.get("region")?.toUpperCase();
-  const region = q && DNO_BY_ID.has(q) ? q : DEFAULT_DNO;
-  const setRegion = (id: string) => setParams((p) => {
-    const next = new URLSearchParams(p);
-    if (id === DEFAULT_DNO) next.delete("region"); else next.set("region", id);
-    return next;
-  }, {replace: true, preventScrollReset: true});
-  return [region, setRegion] as const;
-}
-
 export function DuosPage() {
   useTitle("DUoS: Distribution Use of System");
-  const [region, setRegion] = useRegion();
+  const [region, setRegion] = useRegion(DNO_BY_ID, DEFAULT_DNO);
   const year = currentYear();
 
   return <article className="duos">
