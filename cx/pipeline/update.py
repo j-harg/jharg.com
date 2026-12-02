@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
 OUT_JSON = ROOT / "src" / "cx" / "data" / "events.json"
 OUT_ICS = ROOT / "public" / "cx" / "races.ics"  # public/ is copied verbatim into dist/ by `npm run build`
-PAGE_URL = "https://www.jharg.com/cx/"
+PAGE_URL = "https://jharg.com/cx/"
 
 
 def main() -> int:
@@ -68,9 +68,13 @@ def main() -> int:
     stamp = generated_at.replace("-", "").replace(":", "")
     ics = build.render_ics(events, cfg, PAGE_URL, stamp)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    if changed or not OUT_ICS.exists():
+    if changed or not OUT_JSON.exists():
         OUT_JSON.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
-        OUT_ICS.write_text(ics, newline="")
+    # The ICS is deterministic (DTSTAMP comes from generated_at), so compare text directly;
+    # this also catches feed-only changes such as the page URL or description format.
+    OUT_ICS.parent.mkdir(parents=True, exist_ok=True)
+    if not OUT_ICS.exists() or OUT_ICS.read_bytes() != ics.encode():
+        OUT_ICS.write_bytes(ics.encode())
 
     timed = sum(1 for e in events for r in e["races"] if r["start_utc"])
     print(f"{len(events)} events, {timed} timed races, changed={changed}")
