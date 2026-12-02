@@ -13,6 +13,7 @@ const CalendarPage = lazy(() => import("./domains/cx/CalendarPage").then((m) => 
 const ResultsPage = lazy(() => import("./domains/cx/ResultsPage").then((m) => ({default: m.ResultsPage})));
 const DuosPage = lazy(() => import("./domains/energy/duos/DuosPage").then((m) => ({default: m.DuosPage})));
 const TnuosPage = lazy(() => import("./domains/energy/tnuos/TnuosPage").then((m) => ({default: m.TnuosPage})));
+const AahedcPage = lazy(() => import("./domains/energy/aahedc/AahedcPage").then((m) => ({default: m.AahedcPage})));
 const page = (el: ReactNode) => <Suspense fallback={<Skeleton variant="chart" height={320} />}>{el}</Suspense>;
 
 // Every route here also needs a static HTML file at build time: see scripts/postbuild.mjs.
@@ -25,6 +26,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="energy" element={<EnergyHome />} />
           <Route path="energy/duos" element={page(<DuosPage />)} />
           <Route path="energy/tnuos" element={page(<TnuosPage />)} />
+          <Route path="energy/aahedc" element={page(<AahedcPage />)} />
           <Route path="cx" element={page(<CalendarPage />)} />
           <Route path="cx/results/:race" element={page(<ResultsPage />)} />
           <Route path="*" element={<NotFound />} />
