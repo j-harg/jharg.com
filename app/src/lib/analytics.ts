@@ -61,6 +61,11 @@ export function startAnalytics() {
       // events sent while testing locally are flagged, so "filter out internal and test users" hides them
       internal_or_test_user_hostname: /^(localhost|127\.0\.0\.1)$/,
       debug: m === "debug",
+      // aggregate extras, all within the cookieless promise (rage clicks are on by default)
+      capture_performance: {web_vitals: true, network_timing: false}, // page speed per page
+      capture_dead_clicks: true, // clicks on things that look clickable but aren't
+      capture_exceptions: true, // JavaScript errors visitors hit
+      capture_heatmaps: true, // click and scroll maps, seen through the PostHog toolbar
       // only what we use: no replays (they need cookies anyway), surveys, flags or experiments
       disable_session_recording: true,
       disable_surveys: true,
