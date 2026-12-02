@@ -29,11 +29,14 @@ jobs:
         # A failing source falls back to its cached copy; we still commit what we have,
         # then fail the job at the end so GitHub emails about it.
         run: uv run cx/pipeline/update.py || echo "source_warning=true" >> "$GITHUB_OUTPUT"
+        env:
+          # Video classification. Without it, videos are collected and wait unclassified.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: Commit if changed
         id: commit
         run: |
-          git add src/cx/data public/cx cx/cache
+          git add src/cx/data public/cx cx/cache cx/state
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else

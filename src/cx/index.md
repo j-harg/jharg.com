@@ -72,6 +72,25 @@ display(html`<div class="cx-cards">${nextEvents.map((e) => html`<div class="cx-c
 </div>`)}</div>`);
 ```
 
+## Latest videos
+
+```js
+const KIND_LABEL = {highlights: "Highlights", full_race: "Full race", live_stream: "Race replay", interview: "Interviews"};
+const catShort = (c) => ({"Elite Women": "Women", "Elite Men": "Men", "U23 Women": "U23 W", "U23 Men": "U23 M",
+  "Junior Women": "Junior W", "Junior Men": "Junior M", mixed: "", none: ""}[c] ?? c);
+const allVideos = events.flatMap((e) => (e.videos ?? []).map((v) => ({...v, event: e})))
+  .filter((v) => v.kind !== "interview")
+  .sort((a, b) => d3.descending(a.published, b.published));
+const latest = allVideos.slice(0, 8);
+
+display(latest.length ? html`<div class="cx-videos">${latest.map((v) => html`<a class="cx-video" href="${v.url}" target="_blank" rel="noopener">
+  <img src="https://i.ytimg.com/vi/${v.video_id}/mqdefault.jpg" alt="" loading="lazy">
+  <div class="cx-video-kind" style="--series:${SERIES_COLOR[v.event.series]}">${KIND_LABEL[v.kind]}${catShort(v.category) ? ` · ${catShort(v.category)}` : ""}</div>
+  <div class="cx-video-name">${v.event.name}</div>
+  <div class="cx-muted cx-small">${v.channel} · ${fmtDay.format(new Date(v.published))}</div>
+</a>`)}</div>` : html`<p class="cx-muted">Videos appear here as the official channels post them.</p>`);
+```
+
 ## The season
 
 ```js
@@ -132,6 +151,13 @@ const resultCell = (e) => {
   if (!w["Elite Women"] && !w["Elite Men"]) return e.done ? html`<span class="cx-muted">results soon</span>` : "";
   return html`${w["Elite Women"] ? html`<div>W: ${w["Elite Women"]}</div>` : ""}${w["Elite Men"] ? html`<div>M: ${w["Elite Men"]}</div>` : ""}`;
 };
+const videoCell = (e) => {
+  const vs = (e.videos ?? []).filter((v) => v.kind !== "interview");
+  if (!vs.length) return e.done ? html`<span class="cx-muted cx-small">none yet</span>` : "";
+  const ch = (c) => ({"TNT Sports Cycling": "TNT", "Flanders Classics": "FC", "X²O Badkamers Trofee": "X²O",
+    "Golazo Group": "Golazo", "British Cycling": "BC"}[c] ?? c);
+  return html`${vs.slice(0, 8).map((v) => html`<div class="cx-nowrap"><a href="${v.url}" target="_blank" rel="noopener" title="${v.title} (${v.channel})">▶ ${KIND_LABEL[v.kind]}${catShort(v.category) ? ` · ${catShort(v.category)}` : ""}</a> <span class="cx-muted cx-small">${ch(v.channel)}</span></div>`)}`;
+};
 const timesCell = (e) => {
   const w = raceTime(e, "Elite Women"), m = raceTime(e, "Elite Men");
   const others = e.races.filter((r) => !r.category.startsWith("Elite")).map((r) => r.category);
@@ -141,9 +167,9 @@ const timesCell = (e) => {
 };
 
 display(html`<div class="cx-table-wrap"><table class="cx-table">
-  <thead><tr><th>Date</th><th>Race</th><th>Start (UK)</th><th>Watch (UK)</th><th>Winners</th></tr></thead>
+  <thead><tr><th>Date</th><th>Race</th><th>Start (UK)</th><th>Watch (UK)</th><th>Winners</th><th>Video</th></tr></thead>
   ${byMonth.map(([month, evs]) => html`<tbody>
-    <tr class="cx-month"><td colspan="5">${fmtMonth.format(new Date(month + "-15T12:00:00Z"))}</td></tr>
+    <tr class="cx-month"><td colspan="6">${fmtMonth.format(new Date(month + "-15T12:00:00Z"))}</td></tr>
     ${evs.map((e) => html`<tr class="${e.done ? "cx-done" : ""} ${e.date <= today && e.end_date >= today ? "cx-today" : ""}">
       <td class="cx-nowrap">${dayLabel(e)}</td>
       <td><span class="cx-dot" style="background:${SERIES_COLOR[e.series]}"></span><b>${e.name}</b>${e.confirmed ? "" : html` <span class="cx-tbc">TBC</span>`}
@@ -152,6 +178,7 @@ display(html`<div class="cx-table-wrap"><table class="cx-table">
       <td>${timesCell(e)}</td>
       <td>${watchCell(e)}</td>
       <td>${resultCell(e)}</td>
+      <td>${videoCell(e)}</td>
     </tr>`)}
   </tbody>`)}
 </table></div>`);
@@ -193,5 +220,12 @@ display(html`<div class="cx-muted cx-small">Data last changed ${new Date(data.ge
 .cx-table tr.cx-today td { background: var(--heeler-mist); }
 .cx-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
 .cx-nowrap { white-space: nowrap; }
+.cx-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.cx-video { display: block; color: inherit !important; border: 1px solid var(--ink); background: var(--chalk); box-shadow: var(--shadow-pop-sm); }
+.cx-video:hover { box-shadow: var(--shadow-pop); }
+.cx-video img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--ink); }
+.cx-video-kind { font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: var(--tracking-loose); color: var(--series); font-weight: 700; padding: 6px 10px 0; }
+.cx-video-name { font-weight: 600; font-size: var(--fs-small); padding: 0 10px; }
+.cx-video .cx-small { padding: 0 10px 8px; }
 .cx-tbc { font-size: var(--fs-micro); border: 1px solid var(--signal-amber); color: var(--bingo-deep); padding: 0 4px; }
 </style>
