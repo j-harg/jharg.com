@@ -87,6 +87,8 @@
 .cx-controls .gl-field { min-width: 260px; }
 .cx-cat-scroll { max-width: 100%; overflow-x: auto; }
 .cx-podium { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
+.cx-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-3) var(--space-4); margin: var(--space-4) 0; }
+.cx-u23 { margin-left: var(--space-2); padding: 0 var(--space-1); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink-muted); }
 .cx-step { border-top: 4px solid var(--medal); }
 .cx-step-1 { --medal: var(--cx-gold); }
 .cx-step-2 { --medal: var(--cx-silver); }

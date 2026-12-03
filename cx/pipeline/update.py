@@ -1,12 +1,20 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["pyyaml>=6", "anthropic>=1"]
+# dependencies = ["pyyaml>=6", "anthropic>=1", "pypdf>=5"]
 # ///
 """Rebuild the cyclocross calendar: fetch sources -> merge -> videos -> write events.json + races.ics.
 
 Run:  uv run cx/pipeline/update.py            (from the repo root)
       uv run cx/pipeline/update.py --offline  (reuse cx/cache/ + video store only; no network)
       uv run cx/pipeline/update.py --search-cap 40   (bigger YouTube gap-fill, e.g. a backfill)
+      uv run cx/pipeline/update.py --force    (ignore the schedules below and check everything now)
+
+How often things are looked at (to save fetches and model calls):
+- Off-season (no race within QUIET_DAYS either side of today): only Mondays' runs do anything.
+- Results: see results.py (re-checked on a falling schedule for 14 days after a race).
+- Video search: see video_search in season.yaml (less often as a race gets older).
+- YouTube RSS: every run in season; the feeds only hold a channel's last 15 uploads.
+- The model only sees videos it hasn't classified before, so its cost follows new uploads.
 
 Video classification needs ANTHROPIC_API_KEY. Without it, videos are collected and wait.
 
@@ -19,7 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -31,6 +39,16 @@ CONFIG = ROOT / "cx" / "config" / "season.yaml"
 OUT_JSON = ROOT / "public" / "cx" / "data" / "events.json"
 OUT_ICS = ROOT / "public" / "cx" / "races.ics"  # public/ is copied verbatim into dist/ by `npm run build`
 PAGE_URL = "https://jharg.com/cx/"
+QUIET_DAYS = 21
+
+
+def off_season(today: date) -> bool:
+    """True when the last published calendar has no race within QUIET_DAYS of today."""
+    if not OUT_JSON.exists():
+        return False
+    near = timedelta(days=QUIET_DAYS)
+    return not any(date.fromisoformat(e["date"]) - near <= today <= date.fromisoformat(e["end_date"]) + near
+                   for e in json.loads(OUT_JSON.read_text())["events"] if e["confirmed"])
 
 
 def main() -> int:
@@ -38,8 +56,15 @@ def main() -> int:
     ap.add_argument("--offline", action="store_true", help="use cached source data only")
     ap.add_argument("--search-cap", type=int, default=None, help="max YouTube gap-fill searches this run")
     ap.add_argument("--results-cap", type=int, default=None, help="max races to fetch results for this run")
-    ap.add_argument("--backfill", action="store_true", help="also search races older than give_up_after_days")
+    ap.add_argument("--backfill", action="store_true",
+                    help="also look at older races: video search past its last step, results never found")
+    ap.add_argument("--force", action="store_true", help="ignore the schedules and check everything due now")
     args = ap.parse_args()
+
+    today = datetime.now(timezone.utc).date()
+    if not (args.force or args.offline) and today.weekday() != 0 and off_season(today):
+        print(f"off-season: no race within {QUIET_DAYS} days, so only Monday runs update. Nothing to do.")
+        return 0
 
     cfg = yaml.safe_load(CONFIG.read_text())
     src = cfg["sources"]
@@ -61,12 +86,13 @@ def main() -> int:
     events = build.build_events(cfg, sporza_rows, wc_rows, nt_rows)
 
     fetched_results = 0 if args.offline else results.update(
-        cfg, events, warnings=warnings, notes=notes, cap=args.results_cap)
+        cfg, events, warnings=warnings, notes=notes, cap=args.results_cap, force=args.force, backfill=args.backfill)
     results.attach(events)
 
     vstate = videos.load()
     new_videos = 0 if args.offline else videos.gather(
-        vstate, cfg, events, warnings=warnings, notes=notes, search_cap=args.search_cap, backfill=args.backfill)
+        vstate, cfg, events, warnings=warnings, notes=notes, search_cap=args.search_cap, backfill=args.backfill,
+        force=args.force)
     try:
         classified = videos.classify_new(vstate, events, notes=notes)
     except Exception as e:  # noqa: BLE001 - keep the calendar publishing even if the model call fails

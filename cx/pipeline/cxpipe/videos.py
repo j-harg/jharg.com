@@ -54,8 +54,19 @@ def has_video(state: dict, event_id: str) -> bool:
                for v in state["videos"].values())
 
 
+def search_interval(sc: dict, age: int, *, backfill: bool = False, force: bool = False) -> float | None:
+    """Days between searches for a race `age` days old with no video yet; None = stop searching."""
+    if force:
+        return 0
+    steps = sorted((int(k), v) for k, v in (sc.get("retry_after_days") or {3: 1, 7: 2, 21: 5}).items())
+    for upto, every in steps:
+        if age <= upto:
+            return every
+    return steps[-1][1] if backfill else None
+
+
 def gather(state: dict, cfg: dict, events: list[dict], *, warnings: list[str], notes: list[str],
-           search_cap: int | None = None, backfill: bool = False) -> int:
+           search_cap: int | None = None, backfill: bool = False, force: bool = False) -> int:
     now_dt = datetime.now(timezone.utc)
     now = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     channels = cfg["youtube_channels"]
@@ -74,14 +85,14 @@ def gather(state: dict, cfg: dict, events: list[dict], *, warnings: list[str], n
     due = []
     for ev in events:
         end = date.fromisoformat(ev["end_date"])
-        if not ev["confirmed"] or end >= today or (
-                not backfill and (today - end).days > sc.get("give_up_after_days", 21)):
+        if not ev["confirmed"] or end >= today or has_video(state, ev["id"]):
             continue
-        if has_video(state, ev["id"]):
+        every = search_interval(sc, (today - end).days, backfill=backfill, force=force)
+        if every is None:
             continue
         last = state["searched"].get(ev["id"])
-        if last and (now_dt - datetime.fromisoformat(last.replace("Z", "+00:00"))) < timedelta(
-                days=sc.get("retry_after_days", 2)):
+        # a little slack, so a run a few minutes earlier than yesterday's still counts as a day on
+        if last and (now_dt - datetime.fromisoformat(last.replace("Z", "+00:00"))) < timedelta(days=every, hours=-3):
             continue
         due.append(ev)
     for ev in sorted(due, key=lambda e: e["end_date"], reverse=True)[:cap]:

@@ -39,12 +39,26 @@ export interface Season {
 export interface Rider {
   rank: number | null; name: string; nation: string; team: string | null;
   time: string | null; gap: string | null; status: string | null;
+  /** From the official results sheet (World Cup only so far) */
+  yob?: number; u23?: boolean;
+}
+
+/** One category's race facts, from the official World Cup results sheet (cx/pipeline/cxpipe/wcresults.py). */
+export interface RaceDetails {
+  start_local: string | null;
+  entries?: number; u23_entries?: number | null; nations?: number;
+  fastest_lap?: {name: string; nation: string; time: string; kmh: number | null};
+  /** e.g. "150m+5x3.2km" */
+  config?: string; laps?: number; lap_km?: number | null; start_loop_m?: number; distance_km?: number | null;
+  finished?: number; lapped?: number; dnf?: number; dsq?: number; dns?: number;
+  weather?: string | null; temp_c?: number | null; avg_kmh?: number | null;
+  timing: string; source: string;
 }
 
 export interface RaceResults {
   event_id: string; name: string; series: SeriesKey; round: number | null;
   date: string; end_date: string; place: string; country: string;
   source: {name: string; competition: string; competition_id: number; url: string};
-  categories: {category: Category; date: string; event_id: number; riders: Rider[]}[];
+  categories: {category: Category; date: string; event_id: number; riders: Rider[]; race?: RaceDetails}[];
   fetched_at: string;
 }

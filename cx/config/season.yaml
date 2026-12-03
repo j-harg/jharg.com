@@ -79,8 +79,10 @@ youtube_channels:
 # Gap-filling: for finished races with no video yet, search YouTube (whitelisted channels only)
 video_search:
   max_searches_per_run: 6
-  retry_after_days: 2
-  give_up_after_days: 21     # stop searching for a race this long after it finished
+  # Search again for a race that still has no video, less often as it gets older.
+  # {up to N days after the race: every M days}. Daily for 3 days, every 2 days to day 7,
+  # every 5 days to day 21, then stop.
+  retry_after_days: {3: 1, 7: 2, 21: 5}
 
 # Full results from UCI DataRide (all UCI-classed races, all categories)
 results:
