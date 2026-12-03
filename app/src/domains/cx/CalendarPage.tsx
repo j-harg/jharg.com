@@ -35,19 +35,25 @@ function useStickyToolbar(ready: boolean) {
   return {section, bar};
 }
 
+/** One key per rider whatever the source's spelling ("Mathieu Van Der Poel", "Marion Norbert-Riberolle"). */
+const riderKey = (name: string) => name.normalize("NFKD").replace(/[^A-Za-z]/g, "").toLowerCase();
+const cancelled = (e: EventView) => /^cancell?ed\b/i.test(e.note ?? "");
+
 /** Most elite wins in a season, from each race's winner. Ties share the line. */
 function mostWins(events: EventView[], cat: "Elite Women" | "Elite Men") {
-  const wins = new Map<string, number>();
+  const wins = new Map<string, {name: string; n: number}>();
   for (const e of events) {
     const w = e.winners?.[cat];
-    if (w) wins.set(w, (wins.get(w) ?? 0) + 1);
+    if (!w) continue;
+    const k = riderKey(w);
+    wins.set(k, {name: wins.get(k)?.name ?? w, n: (wins.get(k)?.n ?? 0) + 1});
   }
-  const top = Math.max(0, ...wins.values());
-  return {wins: top, riders: [...wins].filter(([, n]) => n === top).map(([r]) => r), winners: wins.size};
+  const top = Math.max(0, ...[...wins.values()].map((x) => x.n));
+  return {wins: top, riders: [...wins.values()].filter((x) => x.n === top).map((x) => x.name), winners: wins.size};
 }
 
 function SeasonNumbers({events}: {events: EventView[]}) {
-  const raced = events.filter((e) => e.confirmed);
+  const raced = events.filter((e) => e.confirmed && !cancelled(e));
   const countries = new Set(raced.map((e) => e.country)).size;
   const w = mostWins(raced, "Elite Women"), m = mostWins(raced, "Elite Men");
   return <div className="cx-facts">
@@ -188,13 +194,14 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
 
       <section className="section caption muted stack">
         {past ? <p>
-          <strong>How this page works.</strong> This is the {label} season as the site's scheduled job left it. The
-          calendar and winners came from <a href={season.sources.sporza}>Sporza's season calendar</a> and{" "}
-          <a href={season.sources.wikipedia[0]}>Wikipedia</a>, full results from UCI DataRide, and videos only from
+          <strong>How this page works.</strong> A record of the {label} season. The calendar and series winners come
+          from {season.sources.sporza ? <><a href={season.sources.sporza}>Sporza's season calendar</a> and </> : null}
+          <a href={season.sources.wikipedia[0]}>Wikipedia</a>, and the championships and full results from UCI
+          DataRide. World Cup race details come from the official results sheets. Videos are linked only from
           official channels.
         </p> : <p>
           <strong>How this page works.</strong> A scheduled job rebuilds it every day from public sources. The calendar,
-          elite start times (converted from Belgian time) and winners come from <a href={season.sources.sporza}>Sporza's season calendar</a>.
+          elite start times (converted from Belgian time) and winners come from <a href={season.sources.sporza ?? undefined}>Sporza's season calendar</a>.
           World Cup rounds and categories come from <a href={season.sources.wikipedia[0]}>Wikipedia</a>, and the National
           Trophy from <a href={season.sources.wikipedia[1]}>Wikipedia's season page</a>. Full
           results come from UCI DataRide. Videos are linked only from official channels. UK broadcasters are set once per

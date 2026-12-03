@@ -33,7 +33,8 @@ export interface Season {
   display_tz: string;
   series: Record<SeriesKey, {name: string; short: string}>;
   events: CxEvent[];
-  sources: {sporza: string; wikipedia: string[]};
+  /** sporza is null for past seasons built from Wikipedia and DataRide (cx/pipeline/backfill.py) */
+  sources: {sporza: string | null; wikipedia: string[]};
 }
 
 /** public/cx/data/seasons.json: the current season first, then past ones, newest first */

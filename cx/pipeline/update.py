@@ -32,14 +32,12 @@ from pathlib import Path
 
 import yaml
 
-from cxpipe import build, net, results, sporza, videos, wiki
+from cxpipe import build, net, results, seasons, sporza, videos, wiki
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
 OUT_JSON = ROOT / "public" / "cx" / "data" / "events.json"
 OUT_ICS = ROOT / "public" / "cx" / "races.ics"  # public/ is copied verbatim into dist/ by `npm run build`
-SEASONS_DIR = ROOT / "public" / "cx" / "data" / "seasons"  # past seasons, frozen: <season>.json
-SEASONS_INDEX = ROOT / "public" / "cx" / "data" / "seasons.json"  # what the page's season picker lists
 PAGE_URL = "https://jharg.com/cx/"
 QUIET_DAYS = 21
 
@@ -54,36 +52,6 @@ def off_season(today: date, season: str) -> bool:
     near = timedelta(days=QUIET_DAYS)
     return not any(date.fromisoformat(e["date"]) - near <= today <= date.fromisoformat(e["end_date"]) + near
                    for e in published["events"] if e["confirmed"])
-
-
-def archive_previous(season: str) -> str | None:
-    """Rollover: when season.yaml names a new season, keep the old events.json as seasons/<old>.json."""
-    if not OUT_JSON.exists():
-        return None
-    old = json.loads(OUT_JSON.read_text())
-    if old.get("season") in (None, season):
-        return None
-    SEASONS_DIR.mkdir(parents=True, exist_ok=True)
-    dest = SEASONS_DIR / f"{old['season']}.json"
-    if not dest.exists():
-        dest.write_text(json.dumps(old, indent=1, ensure_ascii=False) + "\n")
-    return old["season"]
-
-
-def write_index(current: dict) -> None:
-    """seasons.json: the current season first, then past ones newest first. Written only if it changed."""
-    def entry(doc: dict, url: str) -> dict:
-        evs = [e for e in doc["events"] if e["confirmed"]]
-        return {"season": doc["season"], "url": url, "races": len(evs),
-                "first": min((e["date"] for e in evs), default=None),
-                "last": max((e["end_date"] for e in evs), default=None)}
-    past = sorted(SEASONS_DIR.glob("*.json"), reverse=True) if SEASONS_DIR.exists() else []
-    seasons = [entry(current, "/cx/data/events.json")]
-    seasons += [entry(json.loads(f.read_text()), f"/cx/data/seasons/{f.name}")
-                for f in past if f.stem != current["season"]]
-    text = json.dumps({"current": current["season"], "seasons": seasons}, indent=1, ensure_ascii=False) + "\n"
-    if not SEASONS_INDEX.exists() or SEASONS_INDEX.read_text() != text:
-        SEASONS_INDEX.write_text(text)
 
 
 def main() -> int:
@@ -103,9 +71,9 @@ def main() -> int:
         return 0
 
     src = cfg["sources"]
-    archived = archive_previous(cfg["season"])
+    archived = seasons.archive_previous(cfg["season"])
     if archived:
-        print(f"new season {cfg['season']}: archived {archived} to {SEASONS_DIR.relative_to(ROOT)}/{archived}.json")
+        print(f"new season {cfg['season']}: archived {archived} to public/cx/data/seasons/{archived}.json")
     start_year = int(cfg["season"][:4])
     warnings: list[str] = []   # fail the run (email) - a core source broke
     notes: list[str] = []      # print only - best-effort extras
@@ -156,7 +124,7 @@ def main() -> int:
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     if changed or not OUT_JSON.exists():
         OUT_JSON.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
-    write_index(doc)
+    seasons.write_index(doc)
     # The ICS is deterministic (DTSTAMP comes from generated_at), so compare text directly;
     # this also catches feed-only changes such as the page URL or description format.
     OUT_ICS.parent.mkdir(parents=True, exist_ok=True)

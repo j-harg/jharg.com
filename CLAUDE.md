@@ -61,7 +61,7 @@ cx/config/season.yaml + public sources  →  uv run cx/pipeline/update.py  →  
 - The pipeline decides what's worth fetching each run (a falling re-check schedule after each race, quiet off-season). `--force` (or "force" on a manual workflow run) checks everything now.
 - Don't hand-edit `public/cx/`, `cx/cache/` or `cx/state/` (the persistent YouTube video store and classifications). Change `season.yaml` (overrides, extra events, broadcasters) and re-run.
 - Video classification calls the Claude API (`ANTHROPIC_API_KEY`, a repo secret in CI). Without it, videos are collected but not linked.
-- Seasons: `events.json` is always the current season. Past seasons are frozen in `public/cx/data/seasons/<season>.json`, listed (current first) in `public/cx/data/seasons.json`, and shown at `/cx/<season>/` with a season picker. Changing `season` in `season.yaml` archives the old one on the next run. `scripts/postbuild.mjs` writes a page per season from the index.
+- Seasons: `events.json` is always the current season. Past seasons are frozen in `public/cx/data/seasons/<season>.json`, listed (current first) in `public/cx/data/seasons.json`, and shown at `/cx/<season>/` with a season picker. Changing `season` in `season.yaml` archives the old one on the next run. `scripts/postbuild.mjs` writes a page per season from the index. Older seasons are built once with `uv run cx/pipeline/backfill.py <season>` (calendar from Wikipedia's season page, championships and results from DataRide; series names per season in `cx/config/history.yaml`).
 - The app's types for these files are in `app/src/domains/cx/types.ts`. Keep them in step with the pipeline.
 
 ## Ideas

@@ -23,10 +23,10 @@ function Watch({e}: {e: EventView}) {
   </>;
 }
 
-function Results({e}: {e: EventView}) {
+function Results({e, past}: {e: EventView; past: boolean}) {
   const w = e.winners ?? {};
   const link = e.results && <div><Link to={e.results.page} className="body-s">Full results →</Link> <span className="cx-sub">{Object.keys(e.results.podiums).length} categories</span></div>;
-  if (!w["Elite Women"] && !w["Elite Men"]) return e.done ? (link || <span className="muted">results soon</span>) : null;
+  if (!w["Elite Women"] && !w["Elite Men"]) return e.done ? (link || <span className="muted">{past ? "—" : "results soon"}</span>) : null;
   return <>
     {w["Elite Women"] && <div>W: {w["Elite Women"]}</div>}
     {w["Elite Men"] && <div>M: {w["Elite Men"]}</div>}
@@ -81,7 +81,7 @@ export function SeasonTable({events, season, sort, past = false}: {events: Event
               {e.note && <div className="cx-note caption">{e.note}</div>}
             </td>
             {!past && <><td><Times e={e} /></td><td><Watch e={e} /></td></>}
-            <td className="cx-results-cell"><Results e={e} /></td>
+            <td className="cx-results-cell"><Results e={e} past={past} /></td>
             <td><Videos e={e} past={past} /></td>
           </tr>)}
         </Fragment>)}
