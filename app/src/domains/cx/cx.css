@@ -110,6 +110,14 @@
 .cx-cat-scroll { max-width: 100%; overflow-x: auto; }
 .cx-podium { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
 .cx-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-3) var(--space-4); margin: var(--space-4) 0; }
+/* The season's numbers: fewer, longer stats ("Mathieu van der Poel · 12 different winners"), so wider columns */
+.cx-numbers { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+/* Each stat is three shared rows (label, number, detail), so the numbers line up even when one label wraps
+   to two lines; labels sit at the bottom of their row, just above their number. */
+@supports (grid-template-rows: subgrid) {
+  .cx-facts > .gl-stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 2px; }
+  .cx-facts > .gl-stat > .gl-overline { align-self: end; }
+}
 .cx-u23 { margin-left: var(--space-2); padding: 0 var(--space-1); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink-muted); }
 .cx-step { border-top: 4px solid var(--medal); }
 .cx-step-1 { --medal: var(--cx-gold); }
