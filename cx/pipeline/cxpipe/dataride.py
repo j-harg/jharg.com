@@ -15,7 +15,7 @@ import urllib.request
 from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
 
-from . import net
+from . import names, net
 
 BASE = "https://dataride.uci.ch/iframe"
 CX = 3  # DataRide discipline id for cyclo-cross
@@ -200,7 +200,7 @@ def results_for(competition: dict, tz: ZoneInfo) -> list[dict]:
             team = (r.get("TeamName") or "").strip()
             riders.append({
                 "rank": rank,
-                "name": _name(r),
+                "name": names.fix(_name(r), (r.get("NationName") or "").strip()),
                 "nation": (r.get("NationName") or "").strip(),
                 "team": (_cap(team) if team.isupper() else team) or None,
                 "time": t or None,
