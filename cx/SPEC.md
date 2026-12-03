@@ -48,6 +48,8 @@ GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC; "force" on 
   └─ (by hand) uv run cx/pipeline/backfill.py 2024-25   older seasons: history.py builds the calendar
        from Wikipedia's "<season> UCI Cyclo-cross season" page (series tables, both elite categories)
        and DataRide's championships, then results.py fetches results and World Cup details as usual.
+       Videos: ucivideos.py searches the UCI channel for each World Cup round and the Worlds and
+       matches uploads by title (season, place, category, kind); no Claude call. --videos-only redoes just that.
        └─ writes only if the data changed (so no empty commits)
   └─ commit → calls deploy.yml if public/cx changed (a push from GITHUB_TOKEN can't trigger it by itself)
 ```
