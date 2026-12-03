@@ -43,9 +43,14 @@ def _post(path: str, data: dict) -> dict | list:
     raise AssertionError("unreachable")
 
 
-def _ms_date(s: str, tz: ZoneInfo) -> date:
+UCI_CLOCK = ZoneInfo("Europe/Zurich")
+
+
+def _ms_date(s: str, tz: ZoneInfo | None = None) -> date:
+    """DataRide's /Date(ms)/ is midnight on the UCI's own (Swiss) clock, whatever the venue's time zone:
+    read it there, or a race in Britain or Ireland lands on the day before. `tz` is ignored."""
     ms = int(re.search(r"-?\d+", s).group())
-    return datetime.fromtimestamp(ms / 1000, tz=timezone.utc).astimezone(tz).date()
+    return datetime.fromtimestamp(ms / 1000, tz=timezone.utc).astimezone(UCI_CLOCK).date()
 
 
 def season_id(season: str) -> int:
@@ -79,20 +84,55 @@ def match(events: list[dict], comps: list[dict]) -> dict[str, dict]:
     """Map our event id -> DataRide competition, by country + overlapping dates (+ name when ambiguous)."""
     out = {}
     for ev in events:
-        if not ev["confirmed"] or ev["series"] == "nt":
+        if not ev["confirmed"]:
             continue
-        tz = ZoneInfo(ev["tz"])
-        lo, hi = date.fromisoformat(ev["date"]), date.fromisoformat(ev["end_date"])
-        cands = [c for c in comps if c["CountryIsoCode3"] == ev["country"]
-                 and _ms_date(c["StartDate"], tz) <= hi and _ms_date(c["EndDate"], tz) >= lo]
+        cands = _same_time_and_place(ev, comps)
+        if ev["series"] == "nt" and ev.get("round"):
+            # DataRide dates a National Trophy weekend by its Saturday; the elite races are often on the
+            # Sunday. Its names carry the round number, so match on that within the same season.
+            cands = [c for c in comps if c["CountryIsoCode3"] == "GBR"
+                     and re.search(rf"National Trophy.*\bRound {ev['round']}\b", c["CompetitionName"], re.I)]
+        # A World Cup round can come with a separate junior race at the same venue (class C1)
+        if ev["series"] == "wc" and any(c.get("ClassCode") == "CDM" for c in cands):
+            cands = [c for c in cands if c.get("ClassCode") == "CDM"]
         if len(cands) > 1:
             want = _tokens(" ".join(filter(None, [ev["name"], ev["place"]])))
             scored = sorted(((len(want & _tokens(c["CompetitionName"])), c) for c in cands),
                             key=lambda x: -x[0])
             cands = [scored[0][1]] if scored[0][0] > 0 and (len(scored) == 1 or scored[0][0] > scored[1][0]) else []
+        if not cands:
+            cands = _elsewhere_by_place(ev, comps)
+            if len(cands) == 1 and cands[0]["CountryIsoCode3"]:
+                # the source had the wrong country (Wikipedia flagged Heerde as Belgian): trust DataRide
+                from .build import COUNTRY_TZ
+                ev["country"] = cands[0]["CountryIsoCode3"]
+                ev["tz"] = COUNTRY_TZ.get(ev["country"], ev["tz"])
         if len(cands) == 1:
             out[ev["id"]] = cands[0]
     return out
+
+
+def _elsewhere_by_place(ev: dict, comps: list[dict]) -> list[dict]:
+    """Same dates, any country, and a name sharing the place's first five letters ('Heerde', 'Heerderstrand')."""
+    lo, hi = date.fromisoformat(ev["date"]), date.fromisoformat(ev["end_date"])
+    want = {t[:5] for t in _tokens(ev["place"]) if len(t) >= 5}
+    return [c for c in comps if _ms_date(c["StartDate"]) <= hi and _ms_date(c["EndDate"]) >= lo
+            and want & {t[:5] for t in _tokens(c["CompetitionName"]) if len(t) >= 5}]
+
+
+def _same_time_and_place(ev: dict, comps: list[dict]) -> list[dict]:
+    tz = ZoneInfo(ev["tz"])
+    lo, hi = date.fromisoformat(ev["date"]), date.fromisoformat(ev["end_date"])
+    return [c for c in comps if c["CountryIsoCode3"] == ev["country"]
+            and _ms_date(c["StartDate"], tz) <= hi and _ms_date(c["EndDate"], tz) >= lo]
+
+
+def junior_siblings(ev: dict, main: dict, comps: list[dict]) -> list[dict]:
+    """Junior races run as their own competition at the same venue and time as `main` (World Cups)."""
+    if ev["series"] != "wc":
+        return []
+    return [c for c in _same_time_and_place(ev, comps)
+            if c["CompetitionId"] != main["CompetitionId"] and re.search(r"junior", c["CompetitionName"], re.I)]
 
 
 def _cap(words: str) -> str:

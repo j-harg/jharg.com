@@ -9,7 +9,8 @@ from zoneinfo import ZoneInfo
 COUNTRY_TZ = {"BEL": "Europe/Brussels", "NED": "Europe/Amsterdam", "CZE": "Europe/Prague",
               "GBR": "Europe/London", "FRA": "Europe/Paris", "ESP": "Europe/Madrid",
               "ITA": "Europe/Rome", "LUX": "Europe/Luxembourg", "GER": "Europe/Berlin",
-              "SUI": "Europe/Zurich"}
+              "SUI": "Europe/Zurich", "IRL": "Europe/Dublin", "USA": "America/Chicago",
+              "DEN": "Europe/Copenhagen", "POL": "Europe/Warsaw"}
 BELGIAN_CLOCK = ZoneInfo("Europe/Brussels")
 RACE_MINUTES = 75  # elite race ~60 min plus a little either side
 

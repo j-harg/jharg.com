@@ -40,7 +40,8 @@ def due_reason(ev: dict, doc: dict | None, last: date | None, today: date, *,
                force: bool = False, backfill: bool = False) -> str | None:
     """Why this race's results should be fetched this run, or None to leave it."""
     end = date.fromisoformat(ev["end_date"])
-    if not ev["confirmed"] or ev["series"] == "nt" or end > today:
+    # The National Trophy isn't UCI-classed this season; for past seasons (backfill) it may be
+    if not ev["confirmed"] or (ev["series"] == "nt" and not backfill) or end > today:
         return None
     age = (today - end).days
     if doc is None:
@@ -105,7 +106,8 @@ def _add_details(ev: dict, cats: list[dict], notes: list[str]) -> None:
 
 
 def update(cfg: dict, events: list[dict], *, warnings: list[str], notes: list[str],
-           cap: int | None = None, force: bool = False, backfill: bool = False) -> int:
+           cap: int | None = None, force: bool = False, backfill: bool = False, record: bool = True) -> int:
+    """Fetch due results. `record=False` (past seasons) leaves the check log alone."""
     today = datetime.now(timezone.utc).date()
     rc = cfg.get("results", {})
     cap = rc.get("max_per_run", 12) if cap is None else cap
@@ -142,6 +144,13 @@ def update(cfg: dict, events: list[dict], *, warnings: list[str], notes: list[st
             continue
         if not cats:
             continue  # results not posted yet
+        for sib in dataride.junior_siblings(ev, comp, comps):
+            try:
+                have = {c["category"] for c in cats}
+                cats += [c for c in dataride.results_for(sib, ZoneInfo(ev["tz"])) if c["category"] not in have]
+            except Exception as e:  # noqa: BLE001 - the junior races are an extra
+                notes.append(f"dataride junior results {ev['name']}: {e}")
+        cats.sort(key=lambda c: dataride.CATEGORY_ORDER.index(c["category"]))
         prev = _load(ev["id"])
         _carry_forward(cats, prev)
         _add_details(ev, cats, notes)
@@ -158,6 +167,8 @@ def update(cfg: dict, events: list[dict], *, warnings: list[str], notes: list[st
         doc["fetched_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         (OUT / f"{ev['id']}.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
         n += 1
+    if not record:
+        return n
     CHECKS.parent.mkdir(parents=True, exist_ok=True)
     CHECKS.write_text(json.dumps(dict(sorted(checks.items())), indent=1) + "\n")
     return n

@@ -45,6 +45,9 @@ GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC; "force" on 
        │              Podiums + missing elite winners are copied into events.json.
        ├─ seasons     on a new season in season.yaml, the old events.json is kept as
        │              public/cx/data/seasons/<season>.json; seasons.json lists them all
+  └─ (by hand) uv run cx/pipeline/backfill.py 2024-25   older seasons: history.py builds the calendar
+       from Wikipedia's "<season> UCI Cyclo-cross season" page (series tables, both elite categories)
+       and DataRide's championships, then results.py fetches results and World Cup details as usual.
        └─ writes only if the data changed (so no empty commits)
   └─ commit → calls deploy.yml if public/cx changed (a push from GITHUB_TOKEN can't trigger it by itself)
 ```
@@ -85,6 +88,7 @@ Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens 
 - Start times for non-elite categories, Worlds/Euros/nationals, and the National Trophy are missing.
 - The National Trophy has no results page or women's winners. It isn't UCI-classed this season, so it's not in DataRide, and British Cycling's site blocks bots.
 - Teams and race details exist only for World Cup rounds (DataRide sends no teams). The PDFs leave out riders who didn't finish.
+- DataRide dates are midnight on the UCI's Swiss clock, whatever the venue (read them there, or British and Irish races land a day early). It lists a season's races only once they've been run.
 - DataRide lists a race only after results are posted (usually the same evening). Until then, the page says "results soon".
 - The British and Dutch national championships are placeholders (`confirmed: false`) until a source lists them.
 - UK broadcasters are set per series, not per round.

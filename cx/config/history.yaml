@@ -1,0 +1,14 @@
+# Past seasons shown at /cx/<season>/. Each is built once, by hand:
+#   uv run cx/pipeline/backfill.py 2025-26
+# Calendars come from Wikipedia's season page, championships and results from UCI DataRide
+# (see cx/pipeline/cxpipe/history.py). The daily job never touches them.
+#
+# Series keep their keys (wc, sp, x2o, hg, ...) across years. List here only the names that differ
+# from season.yaml for that season.
+seasons:
+  "2025-26":
+    series:
+      hg: {name: "Exact Cross", short: "Exact Cross"}
+  "2024-25":
+    series:
+      hg: {name: "Exact Cross", short: "Exact Cross"}
