@@ -56,7 +56,7 @@ function SeasonNumbers({events}: {events: EventView[]}) {
   const raced = events.filter((e) => e.confirmed && !cancelled(e));
   const countries = new Set(raced.map((e) => e.country)).size;
   const w = mostWins(raced, "Elite Women"), m = mostWins(raced, "Elite Men");
-  return <div className="cx-facts">
+  return <div className="cx-facts cx-numbers">
     <Stat label="Races" value={String(raced.length)} meta={`in ${countries} countries`} />
     {w.wins > 0 && <Stat label="Most wins, elite women" value={String(w.wins)} meta={`${w.riders.join(", ")} · ${w.winners} different winners`} />}
     {m.wins > 0 && <Stat label="Most wins, elite men" value={String(m.wins)} meta={`${m.riders.join(", ")} · ${m.winners} different winners`} />}
