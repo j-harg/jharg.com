@@ -83,8 +83,12 @@ def _tokens(s: str) -> set[str]:
 def match(events: list[dict], comps: list[dict]) -> dict[str, dict]:
     """Map our event id -> DataRide competition, by country + overlapping dates (+ name when ambiguous)."""
     out = {}
+    by_id = {c["CompetitionId"]: c for c in comps}
     for ev in events:
         if not ev["confirmed"]:
+            continue
+        if ev.get("dataride_id") in by_id:  # built from DataRide in the first place (older past seasons)
+            out[ev["id"]] = by_id[ev["dataride_id"]]
             continue
         cands = _same_time_and_place(ev, comps)
         if ev["series"] == "nt" and ev.get("round"):

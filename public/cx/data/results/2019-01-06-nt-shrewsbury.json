@@ -1,0 +1,735 @@
+{
+ "event_id": "2019-01-06-nt-shrewsbury",
+ "name": "National Trophy Shrewsbury",
+ "series": "nt",
+ "round": 6,
+ "date": "2019-01-06",
+ "end_date": "2019-01-06",
+ "place": "Shrewsbury",
+ "country": "GBR",
+ "source": {
+  "name": "UCI DataRide",
+  "competition": "National Trophy Series Round 6: Shrewsbury",
+  "competition_id": 52784,
+  "url": "https://dataride.uci.ch/iframe/CompetitionResults/52784?disciplineId=3"
+ },
+ "categories": [
+  {
+   "category": "Elite Women",
+   "date": "2019-01-06",
+   "event_id": 165907,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Ffion James",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:43:36",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 2,
+     "name": "Anna Kay",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:44:09",
+     "gap": "+0:33",
+     "status": null
+    },
+    {
+     "rank": 3,
+     "name": "Anna Flynn",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:44:28",
+     "gap": "+0:52",
+     "status": null
+    },
+    {
+     "rank": 4,
+     "name": "Bethany Crumpton",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:44:54",
+     "gap": "+1:18",
+     "status": null
+    },
+    {
+     "rank": 5,
+     "name": "Maddie Wadsworth",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:45:02",
+     "gap": "+1:26",
+     "status": null
+    },
+    {
+     "rank": 6,
+     "name": "Josie Nelson",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:45:02",
+     "gap": "+1:26",
+     "status": null
+    },
+    {
+     "rank": 7,
+     "name": "Harriet Harnden",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:45:11",
+     "gap": "+1:35",
+     "status": null
+    },
+    {
+     "rank": 8,
+     "name": "Sophie Thackray",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:46:18",
+     "gap": "+2:42",
+     "status": null
+    },
+    {
+     "rank": 9,
+     "name": "Emily Wadsworth",
+     "nation": "GBR",
+     "team": "Tp Racing",
+     "time": "00:46:47",
+     "gap": "+3:11",
+     "status": null
+    },
+    {
+     "rank": 10,
+     "name": "Rebecca Preece",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:47:00",
+     "gap": "+3:24",
+     "status": null
+    },
+    {
+     "rank": 11,
+     "name": "Amy Perryman",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:48:04",
+     "gap": "+4:28",
+     "status": null
+    },
+    {
+     "rank": 12,
+     "name": "Fiona Turnbull",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:48:05",
+     "gap": "+4:29",
+     "status": null
+    },
+    {
+     "rank": 13,
+     "name": "Xan Crees",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:48:23",
+     "gap": "+4:47",
+     "status": null
+    },
+    {
+     "rank": 14,
+     "name": "Marie Lynn",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:48:35",
+     "gap": "+4:59",
+     "status": null
+    },
+    {
+     "rank": 15,
+     "name": "Alderney Baker",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:48:47",
+     "gap": "+5:11",
+     "status": null
+    },
+    {
+     "rank": 16,
+     "name": "Christina Wiejak",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:48:57",
+     "gap": "+5:21",
+     "status": null
+    },
+    {
+     "rank": 17,
+     "name": "Louise Heywood-Mahe",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:49:07",
+     "gap": "+5:31",
+     "status": null
+    },
+    {
+     "rank": 18,
+     "name": "Abbie Manley",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:49:36",
+     "gap": "+6:00",
+     "status": null
+    },
+    {
+     "rank": 19,
+     "name": "Ruby James",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:49:49",
+     "gap": "+6:13",
+     "status": null
+    },
+    {
+     "rank": 20,
+     "name": "Nicole Clarke",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:50:28",
+     "gap": "+6:52",
+     "status": null
+    },
+    {
+     "rank": 21,
+     "name": "Lucy Hart",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:50:45",
+     "gap": "+7:09",
+     "status": null
+    },
+    {
+     "rank": 22,
+     "name": "Poppy Cooke",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:50:53",
+     "gap": "+7:17",
+     "status": null
+    },
+    {
+     "rank": 23,
+     "name": "Madeleine Gammons",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:51:41",
+     "gap": "+8:05",
+     "status": null
+    },
+    {
+     "rank": 24,
+     "name": "Poppy Wildman",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:52:25",
+     "gap": "+8:49",
+     "status": null
+    },
+    {
+     "rank": 25,
+     "name": "Melissa Baker",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:52:58",
+     "gap": "+9:22",
+     "status": null
+    },
+    {
+     "rank": 26,
+     "name": "Amy Cantelo",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:53:33",
+     "gap": "+9:57",
+     "status": null
+    },
+    {
+     "rank": 27,
+     "name": "Jessica Cobbe",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:53:57",
+     "gap": "+10:21",
+     "status": null
+    },
+    {
+     "rank": 28,
+     "name": "Emma Collier",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:54:27",
+     "gap": "+10:51",
+     "status": null
+    },
+    {
+     "rank": 29,
+     "name": "Emily Conn",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:54:43",
+     "gap": "+11:07",
+     "status": null
+    },
+    {
+     "rank": 30,
+     "name": "Ella Lawrence",
+     "nation": "GBR",
+     "team": null,
+     "time": "00:55:46",
+     "gap": "+12:10",
+     "status": null
+    },
+    {
+     "rank": 31,
+     "name": "Phoebe Sneddon",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 32,
+     "name": "Connie Hayes",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 33,
+     "name": "Ellie Dilks",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 34,
+     "name": "Stephanie Roche",
+     "nation": "IRL",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 35,
+     "name": "Kate Taylor",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": null,
+     "name": "Annabel Simpson",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    }
+   ]
+  },
+  {
+   "category": "Elite Men",
+   "date": "2019-01-06",
+   "event_id": 165906,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Gosse Van Der Meer",
+     "nation": "NED",
+     "team": null,
+     "time": "01:02:34",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 2,
+     "name": "Ian Field",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:02:54",
+     "gap": "+0:20",
+     "status": null
+    },
+    {
+     "rank": 3,
+     "name": "Cameron Mason",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:04:00",
+     "gap": "+1:26",
+     "status": null
+    },
+    {
+     "rank": 4,
+     "name": "Daniel Tulett",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:04:30",
+     "gap": "+1:56",
+     "status": null
+    },
+    {
+     "rank": 5,
+     "name": "Matthew Taylor",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:04:51",
+     "gap": "+2:17",
+     "status": null
+    },
+    {
+     "rank": 6,
+     "name": "Steven James",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:05:10",
+     "gap": "+2:36",
+     "status": null
+    },
+    {
+     "rank": 7,
+     "name": "Paul Oldham",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:05:17",
+     "gap": "+2:43",
+     "status": null
+    },
+    {
+     "rank": 8,
+     "name": "Grant Ferguson",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:05:25",
+     "gap": "+2:51",
+     "status": null
+    },
+    {
+     "rank": 9,
+     "name": "George Thompson",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:05:31",
+     "gap": "+2:57",
+     "status": null
+    },
+    {
+     "rank": 10,
+     "name": "Toby Barnes",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:05:59",
+     "gap": "+3:25",
+     "status": null
+    },
+    {
+     "rank": 11,
+     "name": "Yorben Van Tichelt",
+     "nation": "BEL",
+     "team": null,
+     "time": "01:06:20",
+     "gap": "+3:46",
+     "status": null
+    },
+    {
+     "rank": 12,
+     "name": "Lewis Craven",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:06:31",
+     "gap": "+3:57",
+     "status": null
+    },
+    {
+     "rank": 13,
+     "name": "Nicholas Craig",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:06:42",
+     "gap": "+4:08",
+     "status": null
+    },
+    {
+     "rank": 14,
+     "name": "Jacob Scott",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:07:47",
+     "gap": "+5:13",
+     "status": null
+    },
+    {
+     "rank": 15,
+     "name": "Lee Williams",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:07:54",
+     "gap": "+5:20",
+     "status": null
+    },
+    {
+     "rank": 16,
+     "name": "Tom Martin",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:08:33",
+     "gap": "+5:59",
+     "status": null
+    },
+    {
+     "rank": 17,
+     "name": "Euan Cameron",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:08:42",
+     "gap": "+6:08",
+     "status": null
+    },
+    {
+     "rank": 18,
+     "name": "Isaac Mundy",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:08:44",
+     "gap": "+6:10",
+     "status": null
+    },
+    {
+     "rank": 19,
+     "name": "Giles Drake",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:08:59",
+     "gap": "+6:25",
+     "status": null
+    },
+    {
+     "rank": 20,
+     "name": "David Earth",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:09:00",
+     "gap": "+6:26",
+     "status": null
+    },
+    {
+     "rank": 21,
+     "name": "Ewan Grivell-Mellor",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:09:06",
+     "gap": "+6:32",
+     "status": null
+    },
+    {
+     "rank": 22,
+     "name": "Stephen Lee",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:09:43",
+     "gap": "+7:09",
+     "status": null
+    },
+    {
+     "rank": 23,
+     "name": "Kieren Brown",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:10:05",
+     "gap": "+7:31",
+     "status": null
+    },
+    {
+     "rank": 24,
+     "name": "Bruce Dalton",
+     "nation": "GBR",
+     "team": null,
+     "time": "01:10:31",
+     "gap": "+7:57",
+     "status": null
+    },
+    {
+     "rank": 25,
+     "name": "Scott Chalmers",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 26,
+     "name": "Scot Easter",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 27,
+     "name": "Chris Metcalfe",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 28,
+     "name": "Leon Mazzone",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 29,
+     "name": "Pete Matthews",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 30,
+     "name": "James Swadling",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 31,
+     "name": "Joshua Jones",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 32,
+     "name": "Joe Howcroft",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 33,
+     "name": "Samuel Morris",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 34,
+     "name": "David Beachill",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 35,
+     "name": "Ian Lee",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 36,
+     "name": "Sebastian Bacon",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 37,
+     "name": "Tyla Loftus",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 38,
+     "name": "Jimmy Smith",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 39,
+     "name": "Claude Binchet",
+     "nation": "FRA",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 40,
+     "name": "Dan Clark",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 41,
+     "name": "Gary Price",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    },
+    {
+     "rank": 42,
+     "name": "Stanimir Bolyarov",
+     "nation": "BUL",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": "LAP"
+    }
+   ]
+  }
+ ],
+ "fetched_at": "2026-12-03T22:02:17Z"
+}

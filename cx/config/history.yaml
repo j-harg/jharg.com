@@ -1,7 +1,9 @@
 # Past seasons shown at /cx/<season>/. Each is built once, by hand:
 #   uv run cx/pipeline/backfill.py 2025-26
 # Calendars come from Wikipedia's season page, championships and results from UCI DataRide
-# (see cx/pipeline/cxpipe/history.py). The daily job never touches them.
+# (see cx/pipeline/cxpipe/history.py). Seasons marked `calendar: dataride` have no usable
+# Wikipedia season page: their calendar is DataRide's competition list instead. The daily job
+# never touches them.
 #
 # Series keep their keys (wc, sp, x2o, hg, ...) across years. List here only the names that differ
 # from season.yaml for that season.
@@ -12,3 +14,29 @@ seasons:
   "2024-25":
     series:
       hg: {name: "Exact Cross", short: "Exact Cross"}
+  "2023-24":
+    calendar: dataride
+    series:
+      hg: {name: "Exact Cross", short: "Exact Cross"}
+  "2022-23":
+    calendar: dataride
+    series:
+      hg: {name: "Exact Cross", short: "Exact Cross"}
+  "2021-22":
+    calendar: dataride
+    series:
+      hg: {name: "Ethias Cross", short: "Ethias Cross"}
+  "2020-21":
+    calendar: dataride
+    series:
+      hg: {name: "Ethias Cross", short: "Ethias Cross"}
+  "2019-20":
+    calendar: dataride
+    series:
+      hg: {name: "Ethias Cross", short: "Ethias Cross"}
+      x2o: {name: "DVV Verzekeringen Trofee", short: "DVV Trofee"}
+  "2018-19":
+    calendar: dataride
+    series:
+      hg: {name: "Brico Cross", short: "Brico Cross"}
+      x2o: {name: "DVV Verzekeringen Trofee", short: "DVV Trofee"}

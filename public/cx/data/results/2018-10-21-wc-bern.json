@@ -1,0 +1,1820 @@
+{
+ "event_id": "2018-10-21-wc-bern",
+ "name": "World Cup Bern",
+ "series": "wc",
+ "round": 3,
+ "date": "2018-10-21",
+ "end_date": "2018-10-21",
+ "place": "Bern",
+ "country": "SUI",
+ "source": {
+  "name": "UCI DataRide",
+  "competition": "2018-2019 Telenet UCI Cyclo-cross World Cup, Bern",
+  "competition_id": 52978,
+  "url": "https://dataride.uci.ch/iframe/CompetitionResults/52978?disciplineId=3"
+ },
+ "categories": [
+  {
+   "category": "Elite Women",
+   "date": "2018-10-21",
+   "event_id": 167477,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Marianne Vos",
+     "nation": "NED",
+     "team": null,
+     "time": "0:41:00",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 2,
+     "name": "Annemarie Worst",
+     "nation": "NED",
+     "team": null,
+     "time": "0:41:09",
+     "gap": "+0:09",
+     "status": null
+    },
+    {
+     "rank": 3,
+     "name": "Katherine Compton",
+     "nation": "USA",
+     "team": null,
+     "time": "0:41:22",
+     "gap": "+0:22",
+     "status": null
+    },
+    {
+     "rank": 4,
+     "name": "Sanne Cant",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:41:34",
+     "gap": "+0:34",
+     "status": null
+    },
+    {
+     "rank": 5,
+     "name": "Ceylin del Carmen Alvarado",
+     "nation": "NED",
+     "team": null,
+     "time": "0:41:35",
+     "gap": "+0:35",
+     "status": null
+    },
+    {
+     "rank": 6,
+     "name": "Maghalie Rochette",
+     "nation": "CAN",
+     "team": null,
+     "time": "0:41:43",
+     "gap": "+0:43",
+     "status": null
+    },
+    {
+     "rank": 7,
+     "name": "Ellen Van Loy",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:41:51",
+     "gap": "+0:51",
+     "status": null
+    },
+    {
+     "rank": 8,
+     "name": "Alice Maria Arzuffi",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:41:53",
+     "gap": "+0:53",
+     "status": null
+    },
+    {
+     "rank": 9,
+     "name": "Eva Lechner",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:41:55",
+     "gap": "+0:55",
+     "status": null
+    },
+    {
+     "rank": 10,
+     "name": "Kaitlin Keough",
+     "nation": "USA",
+     "team": null,
+     "time": "0:41:57",
+     "gap": "+0:57",
+     "status": null
+    },
+    {
+     "rank": 11,
+     "name": "Pavla Havlíková",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:42:02",
+     "gap": "+1:02",
+     "status": null
+    },
+    {
+     "rank": 12,
+     "name": "Laura Verdonschot",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:42:03",
+     "gap": "+1:03",
+     "status": null
+    },
+    {
+     "rank": 13,
+     "name": "Denise Betsema",
+     "nation": "NED",
+     "team": null,
+     "time": "0:42:05",
+     "gap": "+1:05",
+     "status": null
+    },
+    {
+     "rank": 14,
+     "name": "Karla Löffelmann",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:42:06",
+     "gap": "+1:06",
+     "status": null
+    },
+    {
+     "rank": 15,
+     "name": "Lucia Gonzalez Blanco",
+     "nation": "ESP",
+     "team": null,
+     "time": "0:42:13",
+     "gap": "+1:13",
+     "status": null
+    },
+    {
+     "rank": 16,
+     "name": "Manon Bakker",
+     "nation": "NED",
+     "team": null,
+     "time": "0:42:14",
+     "gap": "+1:14",
+     "status": null
+    },
+    {
+     "rank": 17,
+     "name": "Loes Sels",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:42:18",
+     "gap": "+1:18",
+     "status": null
+    },
+    {
+     "rank": 18,
+     "name": "Helen Wyman",
+     "nation": "GBR",
+     "team": null,
+     "time": "0:42:18",
+     "gap": "+1:18",
+     "status": null
+    },
+    {
+     "rank": 19,
+     "name": "Nadja Heigl",
+     "nation": "AUT",
+     "team": null,
+     "time": "0:42:23",
+     "gap": "+1:23",
+     "status": null
+    },
+    {
+     "rank": 20,
+     "name": "Elisabeth Brandau",
+     "nation": "GER",
+     "team": null,
+     "time": "0:42:26",
+     "gap": "+1:26",
+     "status": null
+    },
+    {
+     "rank": 21,
+     "name": "Sophie De Boer",
+     "nation": "NED",
+     "team": null,
+     "time": "0:42:29",
+     "gap": "+1:29",
+     "status": null
+    },
+    {
+     "rank": 22,
+     "name": "Nicole Koller",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:42:31",
+     "gap": "+1:31",
+     "status": null
+    },
+    {
+     "rank": 23,
+     "name": "Rebecca Gariboldi",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:42:37",
+     "gap": "+1:37",
+     "status": null
+    },
+    {
+     "rank": 24,
+     "name": "Aida Nuño Palacio",
+     "nation": "ESP",
+     "team": null,
+     "time": "0:42:46",
+     "gap": "+1:46",
+     "status": null
+    },
+    {
+     "rank": 25,
+     "name": "Francesca Baroni",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:42:48",
+     "gap": "+1:48",
+     "status": null
+    },
+    {
+     "rank": 26,
+     "name": "Fleur Nagengast",
+     "nation": "NED",
+     "team": null,
+     "time": "0:42:52",
+     "gap": "+1:52",
+     "status": null
+    },
+    {
+     "rank": 27,
+     "name": "Inge Van Der Heijden",
+     "nation": "NED",
+     "team": null,
+     "time": "0:43:24",
+     "gap": "+2:24",
+     "status": null
+    },
+    {
+     "rank": 28,
+     "name": "Marlène Petit",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:43:28",
+     "gap": "+2:28",
+     "status": null
+    },
+    {
+     "rank": 29,
+     "name": "Perrine Clauzel",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:43:30",
+     "gap": "+2:30",
+     "status": null
+    },
+    {
+     "rank": 30,
+     "name": "Marion Norbert Riberolle",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:43:35",
+     "gap": "+2:35",
+     "status": null
+    },
+    {
+     "rank": 31,
+     "name": "Zina Barhoumi",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:43:36",
+     "gap": "+2:36",
+     "status": null
+    },
+    {
+     "rank": 32,
+     "name": "Marthe Truyen",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:43:37",
+     "gap": "+2:37",
+     "status": null
+    },
+    {
+     "rank": 33,
+     "name": "Joyce Vanderbeken",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:43:53",
+     "gap": "+2:53",
+     "status": null
+    },
+    {
+     "rank": 34,
+     "name": "Jana Czeczinkarová",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:43:59",
+     "gap": "+2:59",
+     "status": null
+    },
+    {
+     "rank": 35,
+     "name": "Noemi Rüegg",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:44:06",
+     "gap": "+3:06",
+     "status": null
+    },
+    {
+     "rank": 36,
+     "name": "Gaia Realini",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:44:09",
+     "gap": "+3:09",
+     "status": null
+    },
+    {
+     "rank": 37,
+     "name": "Léa Curinier",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:44:18",
+     "gap": "+3:18",
+     "status": null
+    },
+    {
+     "rank": 38,
+     "name": "Crystal Anthony",
+     "nation": "USA",
+     "team": null,
+     "time": "0:44:18",
+     "gap": "+3:18",
+     "status": null
+    },
+    {
+     "rank": 39,
+     "name": "Caroline Mani",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:44:36",
+     "gap": "+3:36",
+     "status": null
+    },
+    {
+     "rank": 40,
+     "name": "Nicole Göldi",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:44:40",
+     "gap": "+3:40",
+     "status": null
+    },
+    {
+     "rank": 41,
+     "name": "Pauline Delhaye",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:44:43",
+     "gap": "+3:43",
+     "status": null
+    },
+    {
+     "rank": 42,
+     "name": "Lauriane Duraffourg",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:44:49",
+     "gap": "+3:49",
+     "status": null
+    },
+    {
+     "rank": 43,
+     "name": "Alessandra Grillo",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:44:58",
+     "gap": "+3:58",
+     "status": null
+    },
+    {
+     "rank": 44,
+     "name": "Elizabeth Ungermanová",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:44:59",
+     "gap": "+3:59",
+     "status": null
+    },
+    {
+     "rank": 45,
+     "name": "Nikola Bajgerová",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:45:00",
+     "gap": "+4:00",
+     "status": null
+    },
+    {
+     "rank": 46,
+     "name": "Marceline Devaux",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:45:01",
+     "gap": "+4:01",
+     "status": null
+    },
+    {
+     "rank": 47,
+     "name": "Kathryn Cumming",
+     "nation": "USA",
+     "team": null,
+     "time": "0:45:13",
+     "gap": "+4:13",
+     "status": null
+    },
+    {
+     "rank": 48,
+     "name": "Emily Wadsworth",
+     "nation": "GBR",
+     "team": null,
+     "time": "0:45:29",
+     "gap": "+4:29",
+     "status": null
+    },
+    {
+     "rank": 49,
+     "name": "Alicia Franck",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:45:53",
+     "gap": "+4:53",
+     "status": null
+    },
+    {
+     "rank": 50,
+     "name": "Mélissa Rouiller",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:46:08",
+     "gap": "+5:08",
+     "status": null
+    },
+    {
+     "rank": 51,
+     "name": "Asia Zontone",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:46:32",
+     "gap": "+5:32",
+     "status": null
+    },
+    {
+     "rank": 52,
+     "name": "Michelle Steiner-Schätti",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:46:41",
+     "gap": "+5:41",
+     "status": null
+    },
+    {
+     "rank": 53,
+     "name": "Tanja Blickenstorfer",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:46:54",
+     "gap": "+5:54",
+     "status": null
+    },
+    {
+     "rank": 54,
+     "name": "Lucie Cottier",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:47:06",
+     "gap": "+6:06",
+     "status": null
+    },
+    {
+     "rank": 55,
+     "name": "Yvonne Waltert",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:47:08",
+     "gap": "+6:08",
+     "status": null
+    },
+    {
+     "rank": 56,
+     "name": "Clea Seidel",
+     "nation": "GER",
+     "team": null,
+     "time": "0:47:15",
+     "gap": "+6:15",
+     "status": null
+    },
+    {
+     "rank": 57,
+     "name": "Lydia Bernhard",
+     "nation": "GER",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    },
+    {
+     "rank": 58,
+     "name": "Svenja Wüthrich",
+     "nation": "SUI",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    },
+    {
+     "rank": null,
+     "name": "Axelle Bellaert",
+     "nation": "BEL",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Nikki Brammeier",
+     "nation": "GBR",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Nicoletta Bresciani",
+     "nation": "ITA",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNS"
+    },
+    {
+     "rank": null,
+     "name": "Nina Küderle",
+     "nation": "GER",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNS"
+    }
+   ]
+  },
+  {
+   "category": "Elite Men",
+   "date": "2018-10-21",
+   "event_id": 167476,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Mathieu Van Der Poel",
+     "nation": "NED",
+     "team": null,
+     "time": "1:04:48",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 2,
+     "name": "Wout Van Aert",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:04:56",
+     "gap": "+0:08",
+     "status": null
+    },
+    {
+     "rank": 3,
+     "name": "Toon Aerts",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:05:46",
+     "gap": "+0:58",
+     "status": null
+    },
+    {
+     "rank": 4,
+     "name": "Michael Vanthourenhout",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:05:55",
+     "gap": "+1:07",
+     "status": null
+    },
+    {
+     "rank": 5,
+     "name": "Quinten Hermans",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:05:58",
+     "gap": "+1:10",
+     "status": null
+    },
+    {
+     "rank": 6,
+     "name": "Daan Soete",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:06:01",
+     "gap": "+1:13",
+     "status": null
+    },
+    {
+     "rank": 7,
+     "name": "Corne Van Kessel",
+     "nation": "NED",
+     "team": null,
+     "time": "1:06:01",
+     "gap": "+1:13",
+     "status": null
+    },
+    {
+     "rank": 8,
+     "name": "Felipe Orts Lloret",
+     "nation": "ESP",
+     "team": null,
+     "time": "1:06:05",
+     "gap": "+1:17",
+     "status": null
+    },
+    {
+     "rank": 9,
+     "name": "Lars Van Der Haar",
+     "nation": "NED",
+     "team": null,
+     "time": "1:06:10",
+     "gap": "+1:22",
+     "status": null
+    },
+    {
+     "rank": 10,
+     "name": "Steve Chainel",
+     "nation": "FRA",
+     "team": null,
+     "time": "1:06:26",
+     "gap": "+1:38",
+     "status": null
+    },
+    {
+     "rank": 11,
+     "name": "Gianni Vermeersch",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:06:38",
+     "gap": "+1:50",
+     "status": null
+    },
+    {
+     "rank": 12,
+     "name": "Tom Meeusen",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:06:39",
+     "gap": "+1:51",
+     "status": null
+    },
+    {
+     "rank": 13,
+     "name": "Vincent Baestaens",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:06:39",
+     "gap": "+1:51",
+     "status": null
+    },
+    {
+     "rank": 14,
+     "name": "Jens Adams",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:06:51",
+     "gap": "+2:03",
+     "status": null
+    },
+    {
+     "rank": 15,
+     "name": "Tim Merlier",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:06:57",
+     "gap": "+2:09",
+     "status": null
+    },
+    {
+     "rank": 16,
+     "name": "Kevin Pauwels",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:07:01",
+     "gap": "+2:13",
+     "status": null
+    },
+    {
+     "rank": 17,
+     "name": "Nicolas Cleppe",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:07:01",
+     "gap": "+2:13",
+     "status": null
+    },
+    {
+     "rank": 18,
+     "name": "Laurens Sweeck",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:07:14",
+     "gap": "+2:26",
+     "status": null
+    },
+    {
+     "rank": 19,
+     "name": "Dieter Vanthourenhout",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:07:16",
+     "gap": "+2:28",
+     "status": null
+    },
+    {
+     "rank": 20,
+     "name": "Fabien Canal",
+     "nation": "FRA",
+     "team": null,
+     "time": "1:07:17",
+     "gap": "+2:29",
+     "status": null
+    },
+    {
+     "rank": 21,
+     "name": "David Van Der Poel",
+     "nation": "NED",
+     "team": null,
+     "time": "1:07:18",
+     "gap": "+2:30",
+     "status": null
+    },
+    {
+     "rank": 22,
+     "name": "Marcel Wildhaber",
+     "nation": "SUI",
+     "team": null,
+     "time": "1:07:21",
+     "gap": "+2:33",
+     "status": null
+    },
+    {
+     "rank": 23,
+     "name": "Michael Boroš",
+     "nation": "CZE",
+     "team": null,
+     "time": "1:07:22",
+     "gap": "+2:34",
+     "status": null
+    },
+    {
+     "rank": 24,
+     "name": "Jim Aernouts",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:07:36",
+     "gap": "+2:48",
+     "status": null
+    },
+    {
+     "rank": 25,
+     "name": "Adam Ťoupalík",
+     "nation": "CZE",
+     "team": null,
+     "time": "1:07:42",
+     "gap": "+2:54",
+     "status": null
+    },
+    {
+     "rank": 26,
+     "name": "Joshua Dubau",
+     "nation": "FRA",
+     "team": null,
+     "time": "1:07:43",
+     "gap": "+2:55",
+     "status": null
+    },
+    {
+     "rank": 27,
+     "name": "Sieben Wouters",
+     "nation": "NED",
+     "team": null,
+     "time": "1:07:51",
+     "gap": "+3:03",
+     "status": null
+    },
+    {
+     "rank": 28,
+     "name": "Diether Sweeck",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:07:53",
+     "gap": "+3:05",
+     "status": null
+    },
+    {
+     "rank": 29,
+     "name": "Matthieu Boulo",
+     "nation": "FRA",
+     "team": null,
+     "time": "1:07:54",
+     "gap": "+3:06",
+     "status": null
+    },
+    {
+     "rank": 30,
+     "name": "Thijs Aerts",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:08:00",
+     "gap": "+3:12",
+     "status": null
+    },
+    {
+     "rank": 31,
+     "name": "Gioele Bertolini",
+     "nation": "ITA",
+     "team": null,
+     "time": "1:08:02",
+     "gap": "+3:14",
+     "status": null
+    },
+    {
+     "rank": 32,
+     "name": "David Menut",
+     "nation": "FRA",
+     "team": null,
+     "time": "1:08:07",
+     "gap": "+3:19",
+     "status": null
+    },
+    {
+     "rank": 33,
+     "name": "Simon Zahner",
+     "nation": "SUI",
+     "team": null,
+     "time": "1:08:07",
+     "gap": "+3:19",
+     "status": null
+    },
+    {
+     "rank": 34,
+     "name": "Timon Rüegg",
+     "nation": "SUI",
+     "team": null,
+     "time": "1:08:09",
+     "gap": "+3:21",
+     "status": null
+    },
+    {
+     "rank": 35,
+     "name": "Nicolas Samparisi",
+     "nation": "ITA",
+     "team": null,
+     "time": "1:08:14",
+     "gap": "+3:26",
+     "status": null
+    },
+    {
+     "rank": 36,
+     "name": "Kevin Suarez Fernandez",
+     "nation": "ESP",
+     "team": null,
+     "time": "1:08:26",
+     "gap": "+3:38",
+     "status": null
+    },
+    {
+     "rank": 37,
+     "name": "Gosse Van Der Meer",
+     "nation": "NED",
+     "team": null,
+     "time": "1:08:37",
+     "gap": "+3:49",
+     "status": null
+    },
+    {
+     "rank": 38,
+     "name": "Marek Konwa",
+     "nation": "POL",
+     "team": null,
+     "time": "1:08:50",
+     "gap": "+4:02",
+     "status": null
+    },
+    {
+     "rank": 39,
+     "name": "Ismael Esteban Aguero",
+     "nation": "ESP",
+     "team": null,
+     "time": "1:09:10",
+     "gap": "+4:22",
+     "status": null
+    },
+    {
+     "rank": 40,
+     "name": "Jan Nesvadba",
+     "nation": "CZE",
+     "team": null,
+     "time": "1:09:18",
+     "gap": "+4:30",
+     "status": null
+    },
+    {
+     "rank": 41,
+     "name": "Stan Godrie",
+     "nation": "NED",
+     "team": null,
+     "time": "1:09:23",
+     "gap": "+4:35",
+     "status": null
+    },
+    {
+     "rank": 42,
+     "name": "Lucas Dubau",
+     "nation": "FRA",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    },
+    {
+     "rank": 43,
+     "name": "Severin Sägesser",
+     "nation": "SUI",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    },
+    {
+     "rank": 44,
+     "name": "Wietse Bosmans",
+     "nation": "BEL",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    },
+    {
+     "rank": 45,
+     "name": "Yan Gras",
+     "nation": "FRA",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    },
+    {
+     "rank": 46,
+     "name": "Alois Falenta",
+     "nation": "FRA",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    },
+    {
+     "rank": 47,
+     "name": "Andreas Moser",
+     "nation": "SUI",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    },
+    {
+     "rank": 48,
+     "name": "Lukas Winterberg",
+     "nation": "SUI",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    },
+    {
+     "rank": 49,
+     "name": "Marvin Schmidt",
+     "nation": "GER",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    },
+    {
+     "rank": null,
+     "name": "Joris Nieuwenhuis",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Marcel Meisen",
+     "nation": "GER",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Sascha Weber",
+     "nation": "GER",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Manuel Müller",
+     "nation": "GER",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNS"
+    },
+    {
+     "rank": null,
+     "name": "Yu Takenouchi",
+     "nation": "JPN",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNS"
+    }
+   ]
+  },
+  {
+   "category": "U23 Men",
+   "date": "2018-10-21",
+   "event_id": 168274,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Eli Iserbyt",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:48:31",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 2,
+     "name": "Eddy Fine",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:48:58",
+     "gap": "+0:27",
+     "status": null
+    },
+    {
+     "rank": 3,
+     "name": "Antoine Benoist",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:49:03",
+     "gap": "+0:32",
+     "status": null
+    },
+    {
+     "rank": 4,
+     "name": "Tom Pidcock",
+     "nation": "GBR",
+     "team": null,
+     "time": "0:49:12",
+     "gap": "+0:41",
+     "status": null
+    },
+    {
+     "rank": 5,
+     "name": "Maik Van Der Heijden",
+     "nation": "NED",
+     "team": null,
+     "time": "0:49:13",
+     "gap": "+0:42",
+     "status": null
+    },
+    {
+     "rank": 6,
+     "name": "Kevin Kuhn",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:49:26",
+     "gap": "+0:55",
+     "status": null
+    },
+    {
+     "rank": 7,
+     "name": "Lander Loockx",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:49:27",
+     "gap": "+0:56",
+     "status": null
+    },
+    {
+     "rank": 8,
+     "name": "Niels Vandeputte",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:49:44",
+     "gap": "+1:13",
+     "status": null
+    },
+    {
+     "rank": 9,
+     "name": "Jens Dekker",
+     "nation": "NED",
+     "team": null,
+     "time": "0:49:49",
+     "gap": "+1:18",
+     "status": null
+    },
+    {
+     "rank": 10,
+     "name": "Sandy Dujardin",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:49:51",
+     "gap": "+1:20",
+     "status": null
+    },
+    {
+     "rank": 11,
+     "name": "Erwann Kerraud",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:49:52",
+     "gap": "+1:21",
+     "status": null
+    },
+    {
+     "rank": 12,
+     "name": "Jakob Dorigoni",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:49:52",
+     "gap": "+1:21",
+     "status": null
+    },
+    {
+     "rank": 13,
+     "name": "Jarno Bellens",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:49:53",
+     "gap": "+1:22",
+     "status": null
+    },
+    {
+     "rank": 14,
+     "name": "Pieter-Jan Vliegen",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:50:10",
+     "gap": "+1:39",
+     "status": null
+    },
+    {
+     "rank": 15,
+     "name": "Maxime Bonsergent",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:50:21",
+     "gap": "+1:50",
+     "status": null
+    },
+    {
+     "rank": 16,
+     "name": "Ryan Kamp",
+     "nation": "NED",
+     "team": null,
+     "time": "0:50:22",
+     "gap": "+1:51",
+     "status": null
+    },
+    {
+     "rank": 17,
+     "name": "Kyle Agterberg",
+     "nation": "NED",
+     "team": null,
+     "time": "0:50:22",
+     "gap": "+1:51",
+     "status": null
+    },
+    {
+     "rank": 18,
+     "name": "Josef Jelínek",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:50:24",
+     "gap": "+1:53",
+     "status": null
+    },
+    {
+     "rank": 19,
+     "name": "Toon Vandebosch",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:50:36",
+     "gap": "+2:05",
+     "status": null
+    },
+    {
+     "rank": 20,
+     "name": "Yentl Bekaert",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:50:44",
+     "gap": "+2:13",
+     "status": null
+    },
+    {
+     "rank": 21,
+     "name": "Roel Van Der Stegen",
+     "nation": "NED",
+     "team": null,
+     "time": "0:50:54",
+     "gap": "+2:23",
+     "status": null
+    },
+    {
+     "rank": 22,
+     "name": "Loris Rouiller",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:50:55",
+     "gap": "+2:24",
+     "status": null
+    },
+    {
+     "rank": 23,
+     "name": "Tomas Kopecký",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:50:55",
+     "gap": "+2:24",
+     "status": null
+    },
+    {
+     "rank": 24,
+     "name": "Mees Hendrikx",
+     "nation": "NED",
+     "team": null,
+     "time": "0:51:07",
+     "gap": "+2:36",
+     "status": null
+    },
+    {
+     "rank": 25,
+     "name": "Joris Ryf",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:51:16",
+     "gap": "+2:45",
+     "status": null
+    },
+    {
+     "rank": 26,
+     "name": "Felix Stehli",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:51:16",
+     "gap": "+2:45",
+     "status": null
+    },
+    {
+     "rank": 27,
+     "name": "Luca Schätti",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:51:18",
+     "gap": "+2:47",
+     "status": null
+    },
+    {
+     "rank": 28,
+     "name": "Quentin Navarro",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:51:33",
+     "gap": "+3:02",
+     "status": null
+    },
+    {
+     "rank": 29,
+     "name": "Jakub Říman",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:51:34",
+     "gap": "+3:03",
+     "status": null
+    },
+    {
+     "rank": 30,
+     "name": "Daniel Mayer",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:51:52",
+     "gap": "+3:21",
+     "status": null
+    },
+    {
+     "rank": 31,
+     "name": "Johan Jacobs",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:52:06",
+     "gap": "+3:35",
+     "status": null
+    },
+    {
+     "rank": 32,
+     "name": "David Conroy",
+     "nation": "IRL",
+     "team": null,
+     "time": "0:52:13",
+     "gap": "+3:42",
+     "status": null
+    },
+    {
+     "rank": 33,
+     "name": "Daniel Tulett",
+     "nation": "GBR",
+     "team": null,
+     "time": "0:52:28",
+     "gap": "+3:57",
+     "status": null
+    },
+    {
+     "rank": 34,
+     "name": "Loïs Dufaux",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:52:32",
+     "gap": "+4:01",
+     "status": null
+    },
+    {
+     "rank": 35,
+     "name": "Martin Meiler",
+     "nation": "GER",
+     "team": null,
+     "time": "0:53:10",
+     "gap": "+4:39",
+     "status": null
+    },
+    {
+     "rank": 36,
+     "name": "Noé Barras",
+     "nation": "SUI",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    },
+    {
+     "rank": 37,
+     "name": "Pascal Tömke",
+     "nation": "GER",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    },
+    {
+     "rank": 38,
+     "name": "Pirmin Benz",
+     "nation": "GER",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    }
+   ]
+  },
+  {
+   "category": "Junior Men",
+   "date": "2018-10-21",
+   "event_id": 168275,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Witse Meeussen",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:38:25",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 2,
+     "name": "Luke Verburg",
+     "nation": "NED",
+     "team": null,
+     "time": "0:38:30",
+     "gap": "+0:05",
+     "status": null
+    },
+    {
+     "rank": 3,
+     "name": "Tomáš Ježek",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:38:32",
+     "gap": "+0:07",
+     "status": null
+    },
+    {
+     "rank": 4,
+     "name": "Noah Vreeswijk",
+     "nation": "NED",
+     "team": null,
+     "time": "0:38:32",
+     "gap": "+0:07",
+     "status": null
+    },
+    {
+     "rank": 5,
+     "name": "Jelle Vermoote",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:38:32",
+     "gap": "+0:07",
+     "status": null
+    },
+    {
+     "rank": 6,
+     "name": "Davide Toneatti",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:38:33",
+     "gap": "+0:08",
+     "status": null
+    },
+    {
+     "rank": 7,
+     "name": "Marco Brenner",
+     "nation": "GER",
+     "team": null,
+     "time": "0:38:36",
+     "gap": "+0:11",
+     "status": null
+    },
+    {
+     "rank": 8,
+     "name": "Florian Richard Andrade",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:38:39",
+     "gap": "+0:14",
+     "status": null
+    },
+    {
+     "rank": 9,
+     "name": "Lars Sommer",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:38:40",
+     "gap": "+0:15",
+     "status": null
+    },
+    {
+     "rank": 10,
+     "name": "Pim Ronhaar",
+     "nation": "NED",
+     "team": null,
+     "time": "0:38:44",
+     "gap": "+0:19",
+     "status": null
+    },
+    {
+     "rank": 11,
+     "name": "Jakub Ťoupalík",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:38:45",
+     "gap": "+0:20",
+     "status": null
+    },
+    {
+     "rank": 12,
+     "name": "Emanuele Huez",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:38:45",
+     "gap": "+0:20",
+     "status": null
+    },
+    {
+     "rank": 13,
+     "name": "Lars Boven",
+     "nation": "NED",
+     "team": null,
+     "time": "0:38:46",
+     "gap": "+0:21",
+     "status": null
+    },
+    {
+     "rank": 14,
+     "name": "Théo Jarnet",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:38:46",
+     "gap": "+0:21",
+     "status": null
+    },
+    {
+     "rank": 15,
+     "name": "Théo Thomas",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:38:48",
+     "gap": "+0:23",
+     "status": null
+    },
+    {
+     "rank": 16,
+     "name": "Wout Vervoort",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:38:48",
+     "gap": "+0:23",
+     "status": null
+    },
+    {
+     "rank": 17,
+     "name": "Matteo Vercher",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:38:48",
+     "gap": "+0:23",
+     "status": null
+    },
+    {
+     "rank": 18,
+     "name": "Thibau Nys",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:38:49",
+     "gap": "+0:24",
+     "status": null
+    },
+    {
+     "rank": 19,
+     "name": "Ward Huybs",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:38:49",
+     "gap": "+0:24",
+     "status": null
+    },
+    {
+     "rank": 20,
+     "name": "Henri Uhlig",
+     "nation": "GER",
+     "team": null,
+     "time": "0:38:54",
+     "gap": "+0:29",
+     "status": null
+    },
+    {
+     "rank": 21,
+     "name": "Antoine Huby",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:38:55",
+     "gap": "+0:30",
+     "status": null
+    },
+    {
+     "rank": 22,
+     "name": "Hugo Kars",
+     "nation": "NED",
+     "team": null,
+     "time": "0:38:55",
+     "gap": "+0:30",
+     "status": null
+    },
+    {
+     "rank": 23,
+     "name": "Jan Zatloukal",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:39:07",
+     "gap": "+0:42",
+     "status": null
+    },
+    {
+     "rank": 24,
+     "name": "Luca Pescarmona",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:39:11",
+     "gap": "+0:46",
+     "status": null
+    },
+    {
+     "rank": 25,
+     "name": "Ryan Cortjens",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:39:15",
+     "gap": "+0:50",
+     "status": null
+    },
+    {
+     "rank": 26,
+     "name": "David Šulc",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:39:17",
+     "gap": "+0:52",
+     "status": null
+    },
+    {
+     "rank": 27,
+     "name": "Dario Lillo",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:39:30",
+     "gap": "+1:05",
+     "status": null
+    },
+    {
+     "rank": 28,
+     "name": "Twan Van Der Drift",
+     "nation": "NED",
+     "team": null,
+     "time": "0:39:33",
+     "gap": "+1:08",
+     "status": null
+    },
+    {
+     "rank": 29,
+     "name": "Gonzalo Inguanzo Macho",
+     "nation": "ESP",
+     "team": null,
+     "time": "0:39:35",
+     "gap": "+1:10",
+     "status": null
+    },
+    {
+     "rank": 30,
+     "name": "Timo Müller",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:39:37",
+     "gap": "+1:12",
+     "status": null
+    },
+    {
+     "rank": 31,
+     "name": "Marino Meyer",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:39:39",
+     "gap": "+1:14",
+     "status": null
+    },
+    {
+     "rank": 32,
+     "name": "Alessandro Verre",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:39:39",
+     "gap": "+1:14",
+     "status": null
+    },
+    {
+     "rank": 33,
+     "name": "Pavel Bittner",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:39:44",
+     "gap": "+1:19",
+     "status": null
+    },
+    {
+     "rank": 34,
+     "name": "Adrian Arnold",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:39:45",
+     "gap": "+1:20",
+     "status": null
+    },
+    {
+     "rank": 35,
+     "name": "Jakub Kučera",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:39:48",
+     "gap": "+1:23",
+     "status": null
+    },
+    {
+     "rank": 36,
+     "name": "Kedup Gyagang",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:39:52",
+     "gap": "+1:27",
+     "status": null
+    },
+    {
+     "rank": 37,
+     "name": "Fabian Weiss",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:40:01",
+     "gap": "+1:36",
+     "status": null
+    },
+    {
+     "rank": 38,
+     "name": "Maxan Tanguy",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:40:17",
+     "gap": "+1:52",
+     "status": null
+    },
+    {
+     "rank": 39,
+     "name": "Tom Lindner",
+     "nation": "GER",
+     "team": null,
+     "time": "0:40:54",
+     "gap": "+2:29",
+     "status": null
+    },
+    {
+     "rank": 40,
+     "name": "Andrin Betl",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:41:32",
+     "gap": "+3:07",
+     "status": null
+    },
+    {
+     "rank": 41,
+     "name": "Jasper Levi Pahlke",
+     "nation": "GER",
+     "team": null,
+     "time": "0:41:33",
+     "gap": "+3:08",
+     "status": null
+    },
+    {
+     "rank": 42,
+     "name": "David Kaufmann",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:42:05",
+     "gap": "+3:40",
+     "status": null
+    },
+    {
+     "rank": 43,
+     "name": "Karol Dziambor",
+     "nation": "POL",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null
+    }
+   ]
+  }
+ ],
+ "fetched_at": "2026-12-03T22:00:43Z"
+}

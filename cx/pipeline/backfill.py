@@ -50,24 +50,31 @@ def backfill(season: str, base: dict, hist: dict) -> int:
     warnings: list[str] = []
     notes: list[str] = []
 
-    page = history.season_page(season)
-    events = history.build(cfg, page, history.championship_rows(season, history.championship_venues(page)))
-    print(f"{season}: {len(events)} events from Wikipedia + DataRide; fetching results…")
+    if hist[season].get("calendar") == "dataride":
+        events = history.dataride_calendar(cfg, season, warnings)
+        wiki = [f"https://en.wikipedia.org/wiki/{history.HG_ARTICLE.replace(' ', '_')}"]
+        print(f"{season}: {len(events)} events from DataRide; fetching results…")
+    else:
+        page = history.season_page(season)
+        events = history.build(cfg, page, history.championship_rows(season, history.championship_venues(page)))
+        wiki = [f"https://en.wikipedia.org/wiki/{season.replace('-', '–')}_UCI_Cyclo-cross_season"]
+        print(f"{season}: {len(events)} events from Wikipedia + DataRide; fetching results…")
     n = results.update(cfg, events, warnings=warnings, notes=notes, cap=1000, backfill=True, record=False)
     history.races_from_results(events, results._load)
     results.attach(events)
     old = _existing(season)
     for ev in events:
+        ev.pop("dataride_id", None)  # only needed to fetch the results
         ev["videos"] = old.get(ev["id"], [])
     nv = add_videos(season, events, warnings)
 
-    wiki = f"https://en.wikipedia.org/wiki/{season.replace('-', '–')}_UCI_Cyclo-cross_season"
     doc = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "season": season, "display_tz": cfg["display_tz"],
         "series": {k: {"name": v["name"], "short": v["short"]} for k, v in cfg["series"].items()},
         "events": events,
-        "sources": {"sporza": None, "wikipedia": [wiki]},
+        "sources": {"sporza": None, "wikipedia": wiki,
+                    "calendar": "dataride" if hist[season].get("calendar") == "dataride" else "wikipedia"},
     }
     path = seasons.write_season(doc)
     seasons.write_index(json.loads(seasons.OUT_JSON.read_text()))

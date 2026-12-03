@@ -1,0 +1,1962 @@
+{
+ "generated_at": "2026-12-03T22:16:59Z",
+ "season": "2020-21",
+ "display_tz": "Europe/London",
+ "series": {
+  "wc": {
+   "name": "UCI Cyclo-cross World Cup",
+   "short": "World Cup"
+  },
+  "sp": {
+   "name": "Superprestige",
+   "short": "Superprestige"
+  },
+  "x2o": {
+   "name": "X²O Badkamers Trofee",
+   "short": "X²O Trofee"
+  },
+  "hg": {
+   "name": "Ethias Cross",
+   "short": "Ethias Cross"
+  },
+  "champs": {
+   "name": "Championships",
+   "short": "Championships"
+  },
+  "nt": {
+   "name": "British National Trophy",
+   "short": "National Trophy"
+  }
+ },
+ "events": [
+  {
+   "id": "2020-09-26-hg-lokeren",
+   "date": "2020-09-26",
+   "end_date": "2020-09-26",
+   "series": "hg",
+   "name": "Ethias Cross Lokeren",
+   "place": "Lokeren",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Aniek Van Alphen",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-09-26-hg-lokeren",
+    "podiums": {
+     "Elite Women": [
+      "Aniek Van Alphen",
+      "Manon Bakker",
+      "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Toon Aerts",
+      "Laurens Sweeck"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 46,
+     "Elite Men": 74
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-10-03-hg-kruibeke",
+   "date": "2020-10-03",
+   "end_date": "2020-10-03",
+   "series": "hg",
+   "name": "Ethias Cross Kruibeke",
+   "place": "Kruibeke",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Toon Aerts"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-10-03-hg-kruibeke",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Yara Kastelijn",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Toon Aerts",
+      "Laurens Sweeck",
+      "Eli Iserbyt"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 47,
+     "Elite Men": 59
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-10-11-sp-gieten",
+   "date": "2020-10-11",
+   "end_date": "2020-10-11",
+   "series": "sp",
+   "name": "Superprestige Gieten",
+   "place": "Gieten",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Toon Aerts"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-10-11-sp-gieten",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Annemarie Worst",
+      "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Toon Aerts",
+      "Eli Iserbyt",
+      "Laurens Sweeck"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 58,
+     "Elite Men": 66
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-10-17-hg-beringen",
+   "date": "2020-10-17",
+   "end_date": "2020-10-17",
+   "series": "hg",
+   "name": "Ethias Cross Beringen",
+   "place": "Beringen",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Denise Betsema",
+    "Elite Men": "Toon Aerts"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-10-17-hg-beringen",
+    "podiums": {
+     "Elite Women": [
+      "Denise Betsema",
+      "Ceylin del Carmen Alvarado",
+      "Eva Lechner"
+     ],
+     "Elite Men": [
+      "Toon Aerts",
+      "Eli Iserbyt",
+      "Lars Van Der Haar"
+     ],
+     "Junior Men": [
+      "Lorenzo Masciarelli",
+      "Lukas Vanderlinden",
+      "Jente Michels"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 39,
+     "Elite Men": 56,
+     "Junior Men": 65
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-10-24-sp-ruddervoorde",
+   "date": "2020-10-24",
+   "end_date": "2020-10-24",
+   "series": "sp",
+   "name": "Superprestige Ruddervoorde",
+   "place": "Ruddervoorde",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-10-24-sp-ruddervoorde",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Annemarie Worst",
+      "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Toon Aerts",
+      "Lars Van Der Haar"
+     ],
+     "Junior Men": [
+      "Jente Michels",
+      "Aaron Dockx",
+      "Jelle Harteel"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 68,
+     "Elite Men": 69,
+     "Junior Men": 73
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-10-31-x2o-oudenaarde",
+   "date": "2020-10-31",
+   "end_date": "2020-10-31",
+   "series": "x2o",
+   "name": "X²O Trofee Oudenaarde",
+   "place": "Oudenaarde",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Annemarie Worst",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-10-31-x2o-oudenaarde",
+    "podiums": {
+     "Elite Women": [
+      "Annemarie Worst",
+      "Lucinda Brand",
+      "Yara Kastelijn"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Lars Van Der Haar",
+      "Toon Aerts"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 51,
+     "Elite Men": 63
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-11-08-champs-uec-european-championships",
+   "date": "2020-11-08",
+   "end_date": "2020-11-08",
+   "series": "champs",
+   "name": "UEC European Championships",
+   "place": "’s-Hertogenbosch",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-11-08-champs-uec-european-championships",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Annemarie Worst",
+      "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Michael Vanthourenhout",
+      "Lars Van Der Haar"
+     ],
+     "U23 Women": [
+      "Puck Pieterse",
+      "Blanka Vas",
+      "Manon Bakker"
+     ],
+     "U23 Men": [
+      "Ryan Kamp",
+      "Thomas Mein",
+      "Cameron Mason"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 26,
+     "Elite Men": 30,
+     "U23 Women": 22,
+     "U23 Men": 36
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-11-11-sp-niel",
+   "date": "2020-11-11",
+   "end_date": "2020-11-11",
+   "series": "sp",
+   "name": "Superprestige Niel",
+   "place": "Niel",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Laurens Sweeck"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-11-11-sp-niel",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Ceylin del Carmen Alvarado",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Laurens Sweeck",
+      "Eli Iserbyt",
+      "Toon Aerts"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 55,
+     "Elite Men": 61
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-11-14-hg-leuven",
+   "date": "2020-11-14",
+   "end_date": "2020-11-14",
+   "series": "hg",
+   "name": "Ethias Cross Leuven",
+   "place": "Leuven",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Laurens Sweeck"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-11-14-hg-leuven",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Denise Betsema",
+      "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Laurens Sweeck",
+      "Toon Aerts",
+      "Michael Vanthourenhout"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 55,
+     "Elite Men": 63
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-11-22-sp-merksplas",
+   "date": "2020-11-22",
+   "end_date": "2020-11-22",
+   "series": "sp",
+   "name": "Superprestige Merksplas",
+   "place": "Merksplas",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Michael Vanthourenhout"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-11-22-sp-merksplas",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Denise Betsema",
+      "Ceylin del Carmen Alvarado"
+     ],
+     "Elite Men": [
+      "Michael Vanthourenhout",
+      "Eli Iserbyt",
+      "Laurens Sweeck"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 54,
+     "Elite Men": 62
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-11-28-x2o-kortrijk",
+   "date": "2020-11-28",
+   "end_date": "2020-11-28",
+   "series": "x2o",
+   "name": "X²O Trofee Kortrijk",
+   "place": "Kortrijk",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-11-28-x2o-kortrijk",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Denise Betsema",
+      "Yara Kastelijn"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Lars Van Der Haar",
+      "Wout Van Aert"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 31,
+     "Elite Men": 42
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-11-29-wc-tabor",
+   "date": "2020-11-29",
+   "end_date": "2020-11-29",
+   "series": "wc",
+   "name": "World Cup Tabor",
+   "place": "Tabor",
+   "country": "CZE",
+   "tz": "Europe/Prague",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Michael Vanthourenhout"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-11-29-wc-tabor",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Ceylin del Carmen Alvarado",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Michael Vanthourenhout",
+      "Eli Iserbyt",
+      "Wout Van Aert"
+     ],
+     "U23 Men": [
+      "Thomas Mein",
+      "Ben Turner",
+      "Ivan Feijoo Alberte"
+     ],
+     "Junior Women": [
+      "Zoe Backstedt",
+      "Marie Schreiber",
+      "Lucia Bramati"
+     ],
+     "Junior Men": [
+      "Matěj Stránský",
+      "Lorenzo Masciarelli",
+      "Matyáš Fiala"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 48,
+     "Elite Men": 38,
+     "U23 Men": 27,
+     "Junior Women": 22,
+     "Junior Men": 32
+    }
+   },
+   "videos": [
+    {
+     "video_id": "NzJl572WqCI",
+     "url": "https://www.youtube.com/watch?v=NzJl572WqCI",
+     "title": "Round 1 - Women Elite Highlights | 2020/21 UCI Cyclo-cross World Cup - Tabor",
+     "channel": "UCI",
+     "published": "2020-12-04T22:16:48Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "7fUiVThOqKA",
+     "url": "https://www.youtube.com/watch?v=7fUiVThOqKA",
+     "title": "Round 1 - Men Elite Highlights | 2020/21 UCI Cyclo-cross World Cup - Tabor",
+     "channel": "UCI",
+     "published": "2020-12-04T22:16:48Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2020-12-06-sp-boom",
+   "date": "2020-12-06",
+   "end_date": "2020-12-06",
+   "series": "sp",
+   "name": "Superprestige Boom",
+   "place": "Boom",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-12-06-sp-boom",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Ceylin del Carmen Alvarado",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Michael Vanthourenhout",
+      "Toon Aerts"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 46,
+     "Elite Men": 54
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-12-12-x2o-antwerp",
+   "date": "2020-12-12",
+   "end_date": "2020-12-12",
+   "series": "x2o",
+   "name": "X²O Trofee Antwerp",
+   "place": "Antwerp",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Denise Betsema",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-12-12-x2o-antwerp",
+    "podiums": {
+     "Elite Women": [
+      "Denise Betsema",
+      "Lucinda Brand",
+      "Annemarie Worst"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Eli Iserbyt",
+      "Tom Pidcock"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 55,
+     "Elite Men": 54
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-12-13-sp-gavere",
+   "date": "2020-12-13",
+   "end_date": "2020-12-13",
+   "series": "sp",
+   "name": "Superprestige Gavere",
+   "place": "Gavere",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Tom Pidcock"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-12-13-sp-gavere",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Denise Betsema",
+      "Ceylin del Carmen Alvarado"
+     ],
+     "Elite Men": [
+      "Tom Pidcock",
+      "Mathieu Van Der Poel",
+      "Toon Aerts"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 49,
+     "Elite Men": 49
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-12-20-wc-namur",
+   "date": "2020-12-20",
+   "end_date": "2020-12-20",
+   "series": "wc",
+   "name": "World Cup Namur",
+   "place": "Namur",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-12-20-wc-namur",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Clara Honsinger",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Tom Pidcock"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 61,
+     "Elite Men": 62
+    }
+   },
+   "videos": [
+    {
+     "video_id": "_xRgiz8TKGo",
+     "url": "https://www.youtube.com/watch?v=_xRgiz8TKGo",
+     "title": "Round 2 - Women Elite Highlights | 2020/21 UCI Cyclo-cross World Cup - Namur",
+     "channel": "UCI",
+     "published": "2021-12-04T22:16:49Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "A1jenmWScwo",
+     "url": "https://www.youtube.com/watch?v=A1jenmWScwo",
+     "title": "Round 2 - Men Elite Highlights | 2020/21 UCI Cyclo-cross World Cup - Namur",
+     "channel": "UCI",
+     "published": "2021-12-04T22:16:48Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2020-12-22-hg-essen",
+   "date": "2020-12-22",
+   "end_date": "2020-12-22",
+   "series": "hg",
+   "name": "Ethias Cross Essen",
+   "place": "Essen",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Marianne Vos",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-12-22-hg-essen",
+    "podiums": {
+     "Elite Women": [
+      "Marianne Vos",
+      "Perrine Clauzel",
+      "Inge Van Der Heijden"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Quinten Hermans",
+      "Tom Pidcock"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 48,
+     "Elite Men": 55
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-12-23-x2o-loenhout",
+   "date": "2020-12-23",
+   "end_date": "2020-12-23",
+   "series": "x2o",
+   "name": "X²O Trofee Loenhout",
+   "place": "Loenhout",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-12-23-x2o-loenhout",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Lucinda Brand",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Mathieu Van Der Poel",
+      "Michael Vanthourenhout"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 56,
+     "Elite Men": 57
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-12-26-sp-heusden-zolder",
+   "date": "2020-12-26",
+   "end_date": "2020-12-26",
+   "series": "sp",
+   "name": "Superprestige Heusden-Zolder",
+   "place": "Heusden-Zolder",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-12-26-sp-heusden-zolder",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Ceylin del Carmen Alvarado",
+      "Annemarie Worst"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Lars Van Der Haar"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 40,
+     "Elite Men": 58
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2020-12-27-wc-dendermonde",
+   "date": "2020-12-27",
+   "end_date": "2020-12-27",
+   "series": "wc",
+   "name": "World Cup Dendermonde",
+   "place": "Dendermonde",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-12-27-wc-dendermonde",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Clara Honsinger",
+      "Ceylin del Carmen Alvarado"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Mathieu Van Der Poel",
+      "Toon Aerts"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 63,
+     "Elite Men": 60
+    }
+   },
+   "videos": [
+    {
+     "video_id": "_5kP9soX-1s",
+     "url": "https://www.youtube.com/watch?v=_5kP9soX-1s",
+     "title": "Round 3 - Women Elite Highlights | 2020/21 UCI Cyclo-cross World Cup - Dendermonde",
+     "channel": "UCI",
+     "published": "2021-12-04T22:16:51Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "MpXA3Imc8lU",
+     "url": "https://www.youtube.com/watch?v=MpXA3Imc8lU",
+     "title": "Round 3 - Men Elite Highlights | 2020/21 UCI Cyclo-cross World Cup - Dendermonde",
+     "channel": "UCI",
+     "published": "2021-12-04T22:16:48Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2020-12-30-hg-bredene",
+   "date": "2020-12-30",
+   "end_date": "2020-12-30",
+   "series": "hg",
+   "name": "Ethias Cross Bredene",
+   "place": "Bredene",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Blanka Vas",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2020-12-30-hg-bredene",
+    "podiums": {
+     "Elite Women": [
+      "Blanka Vas",
+      "Sanne Cant",
+      "Alicia Franck"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Toon Aerts",
+      "Michael Vanthourenhout"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 39,
+     "Elite Men": 42
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2021-01-01-x2o-baal",
+   "date": "2021-01-01",
+   "end_date": "2021-01-01",
+   "series": "x2o",
+   "name": "X²O Trofee Baal",
+   "place": "Baal",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2021-01-01-x2o-baal",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Lucinda Brand",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Tom Pidcock"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 31,
+     "Elite Men": 39
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2021-01-03-wc-hulst",
+   "date": "2021-01-03",
+   "end_date": "2021-01-03",
+   "series": "wc",
+   "name": "World Cup Hulst",
+   "place": "Hulst",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Denise Betsema",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2021-01-03-wc-hulst",
+    "podiums": {
+     "Elite Women": [
+      "Denise Betsema",
+      "Lucinda Brand",
+      "Ceylin del Carmen Alvarado"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Tom Pidcock"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 52,
+     "Elite Men": 50
+    }
+   },
+   "videos": [
+    {
+     "video_id": "vg0ZD4MfRrI",
+     "url": "https://www.youtube.com/watch?v=vg0ZD4MfRrI",
+     "title": "Round 4 - Women Elite Highlights | 2020/21 UCI Cyclo-cross World Cup - Hulst",
+     "channel": "UCI",
+     "published": "2021-12-04T22:16:48Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "M2GcdabTaQM",
+     "url": "https://www.youtube.com/watch?v=M2GcdabTaQM",
+     "title": "Round 4 - Men Elite Highlights | 2020/21 UCI Cyclo-cross World Cup - Hulst",
+     "channel": "UCI",
+     "published": "2021-12-04T22:16:48Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2021-01-09-champs-belgian-national-championships",
+   "date": "2021-01-09",
+   "end_date": "2021-01-10",
+   "series": "champs",
+   "name": "Belgian National Championships",
+   "place": "Belgium",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Sanne Cant",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2021-01-09-champs-belgian-national-championships",
+    "podiums": {
+     "Elite Women": [
+      "Sanne Cant",
+      "Lotte Kopecky",
+      "Alicia Franck"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Toon Aerts",
+      "Michael Vanthourenhout"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 21,
+     "Elite Men": 40
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2021-01-23-x2o-hamme",
+   "date": "2021-01-23",
+   "end_date": "2021-01-23",
+   "series": "x2o",
+   "name": "X²O Trofee Hamme",
+   "place": "Hamme",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2021-01-23-x2o-hamme",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Denise Betsema",
+      "Manon Bakker"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Laurens Sweeck"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 40,
+     "Elite Men": 48
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2021-01-24-wc-overijse",
+   "date": "2021-01-24",
+   "end_date": "2021-01-24",
+   "series": "wc",
+   "name": "World Cup Overijse",
+   "place": "Overijse",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2021-01-24-wc-overijse",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Lucinda Brand",
+      "Manon Bakker"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Mathieu Van Der Poel",
+      "Tom Pidcock"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 58,
+     "Elite Men": 61
+    }
+   },
+   "videos": [
+    {
+     "video_id": "2qgBHnYkbcs",
+     "url": "https://www.youtube.com/watch?v=2qgBHnYkbcs",
+     "title": "Round 5 - Women Elite Highlights | 2020/21 UCI Cyclo-cross World Cup - Overijse",
+     "channel": "UCI",
+     "published": "2021-12-04T22:16:51Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "EX6tBgn861E",
+     "url": "https://www.youtube.com/watch?v=EX6tBgn861E",
+     "title": "Round 5 - Men Elite Highlights | 2020/21 UCI Cyclo-cross World Cup - Overijse",
+     "channel": "UCI",
+     "published": "2021-12-04T22:16:48Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2021-01-30-champs-uci-cyclo-cross-world-championships",
+   "date": "2021-01-30",
+   "end_date": "2021-01-31",
+   "series": "champs",
+   "name": "UCI Cyclo-cross World Championships",
+   "place": "Ostend",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2021-01-30-champs-uci-cyclo-cross-world-championships",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Annemarie Worst",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Toon Aerts"
+     ],
+     "U23 Women": [
+      "Fem Van Empel",
+      "Aniek Van Alphen",
+      "Blanka Vas"
+     ],
+     "U23 Men": [
+      "Pim Ronhaar",
+      "Ryan Kamp",
+      "Timo Kielich"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 39,
+     "Elite Men": 44,
+     "U23 Women": 36,
+     "U23 Men": 43
+    }
+   },
+   "videos": [
+    {
+     "video_id": "CRu1oKc2mXA",
+     "url": "https://www.youtube.com/watch?v=CRu1oKc2mXA",
+     "title": "Women Elite Highlights | 2021 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2021-12-04T21:56:26Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "eeVvWaZ7C8g",
+     "url": "https://www.youtube.com/watch?v=eeVvWaZ7C8g",
+     "title": "Men Elite Highlights | 2021 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2021-12-04T21:56:20Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "OAjhkMyYiKE",
+     "url": "https://www.youtube.com/watch?v=OAjhkMyYiKE",
+     "title": "Women U23 Highlights | 2021 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2021-12-04T21:56:26Z",
+     "kind": "highlights",
+     "category": "U23 Women"
+    },
+    {
+     "video_id": "34JR6fnRnoc",
+     "url": "https://www.youtube.com/watch?v=34JR6fnRnoc",
+     "title": "Men U23 Highlights | 2021 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2021-12-04T21:56:27Z",
+     "kind": "highlights",
+     "category": "U23 Men"
+    },
+    {
+     "video_id": "Xqo4ygLU60g",
+     "url": "https://www.youtube.com/watch?v=Xqo4ygLU60g",
+     "title": "🔴 LIVE | Women Elite – 2021 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2021-12-04T21:56:28Z",
+     "kind": "live_stream",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "DVNYi0N5r-M",
+     "url": "https://www.youtube.com/watch?v=DVNYi0N5r-M",
+     "title": "🔴 LIVE | Men Elite – 2021 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2021-12-04T21:56:20Z",
+     "kind": "live_stream",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "o7uSwJEj4UI",
+     "url": "https://www.youtube.com/watch?v=o7uSwJEj4UI",
+     "title": "🔴 LIVE | Women U23 – 2021 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2021-12-04T21:56:28Z",
+     "kind": "live_stream",
+     "category": "U23 Women"
+    }
+   ]
+  },
+  {
+   "id": "2021-02-06-sp-middelkerke",
+   "date": "2021-02-06",
+   "end_date": "2021-02-06",
+   "series": "sp",
+   "name": "Superprestige Middelkerke",
+   "place": "Middelkerke",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 8,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Denise Betsema",
+    "Elite Men": "Laurens Sweeck"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2021-02-06-sp-middelkerke",
+    "podiums": {
+     "Elite Women": [
+      "Denise Betsema",
+      "Ceylin del Carmen Alvarado",
+      "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Laurens Sweeck",
+      "Michael Vanthourenhout",
+      "Eli Iserbyt"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 30,
+     "Elite Men": 48
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2021-02-07-x2o-lille",
+   "date": "2021-02-07",
+   "end_date": "2021-02-07",
+   "series": "x2o",
+   "name": "X²O Trofee Lille",
+   "place": "Lille",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Laurens Sweeck"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2021-02-07-x2o-lille",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Lucinda Brand",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Laurens Sweeck",
+      "Michael Vanthourenhout",
+      "Corne Van Kessel"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 32,
+     "Elite Men": 47
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2021-02-13-hg-eeklo",
+   "date": "2021-02-13",
+   "end_date": "2021-02-13",
+   "series": "hg",
+   "name": "Ethias Cross Eeklo",
+   "place": "Eeklo",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Denise Betsema",
+    "Elite Men": "Quinten Hermans"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2021-02-13-hg-eeklo",
+    "podiums": {
+     "Elite Women": [
+      "Denise Betsema",
+      "Manon Bakker",
+      "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Quinten Hermans",
+      "Toon Aerts",
+      "Eli Iserbyt"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 29,
+     "Elite Men": 42
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2021-02-14-x2o-brussels",
+   "date": "2021-02-14",
+   "end_date": "2021-02-14",
+   "series": "x2o",
+   "name": "X²O Trofee Brussels",
+   "place": "Brussels",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 8,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Toon Aerts"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2021-02-14-x2o-brussels",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Denise Betsema",
+      "Manon Bakker"
+     ],
+     "Elite Men": [
+      "Toon Aerts",
+      "Quinten Hermans",
+      "Niels Vandeputte"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 28,
+     "Elite Men": 39
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2021-02-20-hg-sint-niklaas",
+   "date": "2021-02-20",
+   "end_date": "2021-02-20",
+   "series": "hg",
+   "name": "Ethias Cross Sint-Niklaas",
+   "place": "Sint-Niklaas",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 8,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Denise Betsema",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2021-02-20-hg-sint-niklaas",
+    "podiums": {
+     "Elite Women": [
+      "Denise Betsema",
+      "Annemarie Worst",
+      "Sanne Cant"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Toon Aerts",
+      "Michael Vanthourenhout"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 30,
+     "Elite Men": 35
+    }
+   },
+   "videos": []
+  }
+ ],
+ "sources": {
+  "sporza": null,
+  "wikipedia": [
+   "https://en.wikipedia.org/wiki/HG_Cross"
+  ],
+  "calendar": "dataride"
+ }
+}
