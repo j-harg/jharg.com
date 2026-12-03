@@ -7,6 +7,8 @@ needed: the UCI names its uploads to a fixed pattern, and the title carries ever
     "LIVE - Men Elite - R6 Zonhoven (BEL) | 2024/25 UCI Cyclo-cross World Cup"
     "Men Elite Highlights | 2026 Rabobank UCI Cyclo-cross World Championships"
     "LIVE - Men Elite Race | 2025 UCI Cyclo-cross World Championships"
+    "2018-2019 Telenet UCI Cyclocross World Cup – Koksijde (BEL) / Men Elite"   (older: no kind in the
+        title, so a video of 30 minutes or more is the full race and one of 2-15 minutes the highlights)
 Season (from the title, not the upload date: search only gives "1 year ago"), competition, place,
 category and kind must all be readable and point at exactly one race, or the video is skipped.
 Only World Cup rounds and the Worlds: the UCI channel doesn't carry the other series.
@@ -20,14 +22,16 @@ from . import youtube
 
 UCI = {"id": "UCloqTh1nPpW13LCntQglS-Q", "name": "UCI"}
 GENDERS = (("women", "Women"), ("men", "Men"))
-LEVELS = (("elite", "Elite"), ("u23", "U23"), ("under 23", "U23"), ("junior", "Junior"), ("u19", "Junior"))
+LEVELS = (("elite", "Elite"), ("u23", "U23"), ("under 23", "U23"), ("juniors?", "Junior"), ("u19", "Junior"))
 # Place names the UCI spells differently from Wikipedia
-ALIASES = {"antwerp": ["antwerpen"], "besancon": ["besançon"], "val di sole": ["vermiglio"]}
+ALIAS_GROUPS = [{"antwerp", "antwerpen"}, {"val di sole", "vermiglio"}, {"tabor", "tábor"},
+                {"hoogerheide", "hoogerheide provincie noord-brabant"}, {"pont-chateau", "pontchateau"}]
 WORLDS = "UCI Cyclo-cross World Championships"
 
 
 def fold(s: str) -> str:
-    s = unicodedata.normalize("NFKD", s.replace("​", "")).encode("ascii", "ignore").decode()
+    s = re.sub(r"[–—|]", " ", s.replace("\u200b", ""))  # 'Cup–Koksijde' must keep the place a word of its own
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     return re.sub(r"\s+", " ", s.lower()).strip()
 
 
@@ -39,10 +43,10 @@ def _season(t: str, worlds: bool) -> str | None:
     return f"{int(m.group(1)) - 1}-{int(m.group(1)) % 100:02d}" if m else None  # the Worlds are in the new year
 
 
-def parse(title: str) -> dict | None:
+def parse(title: str, duration_s: int | None = None) -> dict | None:
     """Title -> {season, competition: 'wc'|'worlds', category, kind} or None if it isn't a race video."""
     t = fold(title)
-    if not re.search(r"cyclo-?\s?cross", t):  # the UCI also posts road, MTB, gravel and BMX Worlds
+    if not re.search(r"cyclo-?\s?cross|\bcx\b", t):  # the UCI also posts road, MTB, gravel and BMX Worlds
         return None
     comp = "worlds" if "world championships" in t else "wc" if "world cup" in t else None
     if not comp:
@@ -55,6 +59,10 @@ def parse(title: str) -> dict | None:
         kind = "highlights"
     elif re.search(r"full (replay|re-?run|race)", t):
         kind = "full_race"
+    elif duration_s and duration_s >= 30 * 60:
+        kind = "full_race"
+    elif duration_s and 2 * 60 <= duration_s <= 15 * 60:
+        kind = "highlights"
     else:
         kind = None
     season = _season(t, comp == "worlds")
@@ -65,12 +73,12 @@ def parse(title: str) -> dict | None:
 
 def _names(ev: dict) -> list[str]:
     p = fold(ev["place"])
-    return [p, *ALIASES.get(p, [])]
+    return [p, *(fold(a) for g in ALIAS_GROUPS if p in {fold(x) for x in g} for a in g)]
 
 
 def match(video: dict, season: str, events: list[dict]) -> dict | None:
     """The one event (and category) this video is of, or None."""
-    p = parse(video["title"])
+    p = parse(video["title"], video.get("duration_s"))
     if not p or p["season"] != season:
         return None
     if p["competition"] == "worlds":
@@ -90,11 +98,13 @@ def queries(season: str, ev: dict) -> list[str]:
     y1, y2 = season.split("-")
     if ev["series"] == "wc":
         return [f"{ev['place']} {y1}/{y2} UCI Cyclo-cross World Cup highlights",
-                f"LIVE {ev['place']} {y1}/{y2} UCI Cyclo-cross World Cup"]
+                f"LIVE {ev['place']} {y1}/{y2} UCI Cyclo-cross World Cup",
+                f"{y1}-{int(y1) + 1} UCI Cyclocross World Cup {ev['place']}"]
     if ev["series"] == "champs" and ev["name"] == WORLDS:
         year = int(y1) + 1
         return [f"{g} Elite highlights {year} UCI Cyclo-cross World Championships" for g in ("Women", "Men")] + [
-            f"{year} UCI Cyclo-cross World Championships highlights", f"LIVE {year} UCI Cyclo-cross World Championships"]
+            f"{year} UCI Cyclo-cross World Championships highlights", f"LIVE {year} UCI Cyclo-cross World Championships",
+            f"{year} UCI Cyclo-cross World Championships {ev['place']}"]
     return []
 
 
@@ -126,8 +136,8 @@ def attach(season: str, events: list[dict], found: dict[str, dict]) -> int:
             continue
         ev = by_id[m["event_id"]]
         vids = ev.setdefault("videos", [])
-        if any(x["video_id"] == v["video_id"] for x in vids):
-            continue
+        if any(x["video_id"] == v["video_id"] or (x["category"], x["kind"]) == (m["category"], m["kind"]) for x in vids):
+            continue  # already have it, or the same race uploaded twice ('Koksijde (BEL)' and 'Koksijde (BE)')
         vids.append({"video_id": v["video_id"], "url": v["url"], "title": v["title"].replace("​", ""),
                      "channel": v["channel"], "published": v["published"], "kind": m["kind"],
                      "category": m["category"]})

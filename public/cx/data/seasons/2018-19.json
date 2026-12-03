@@ -1,0 +1,3362 @@
+{
+ "generated_at": "2026-12-03T22:17:38Z",
+ "season": "2018-19",
+ "display_tz": "Europe/London",
+ "series": {
+  "wc": {
+   "name": "UCI Cyclo-cross World Cup",
+   "short": "World Cup"
+  },
+  "sp": {
+   "name": "Superprestige",
+   "short": "Superprestige"
+  },
+  "x2o": {
+   "name": "DVV Verzekeringen Trofee",
+   "short": "DVV Trofee"
+  },
+  "hg": {
+   "name": "Brico Cross",
+   "short": "Brico Cross"
+  },
+  "champs": {
+   "name": "Championships",
+   "short": "Championships"
+  },
+  "nt": {
+   "name": "British National Trophy",
+   "short": "National Trophy"
+  }
+ },
+ "events": [
+  {
+   "id": "2018-09-16-hg-geraardsbergen",
+   "date": "2018-09-16",
+   "end_date": "2018-09-16",
+   "series": "hg",
+   "name": "Brico Cross Geraardsbergen",
+   "place": "Geraardsbergen",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Eva Lechner",
+    "Elite Men": "Lars Van Der Haar"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-09-16-hg-geraardsbergen",
+    "podiums": {
+     "Elite Women": [
+      "Eva Lechner",
+      "Alice Maria Arzuffi",
+      "Ceylin del Carmen Alvarado"
+     ],
+     "Elite Men": [
+      "Lars Van Der Haar",
+      "Wout Van Aert",
+      "Daan Soete"
+     ],
+     "U23 Men": [
+      "Maik Van Der Heijden",
+      "Timo Kielich",
+      "Niels Derveaux"
+     ],
+     "Junior Men": [
+      "Pim Ronhaar",
+      "Witse Meeussen",
+      "Ward Huybs"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 32,
+     "Elite Men": 27,
+     "U23 Men": 32,
+     "Junior Men": 47
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-09-23-wc-waterloo",
+   "date": "2018-09-23",
+   "end_date": "2018-09-23",
+   "series": "wc",
+   "name": "World Cup Waterloo",
+   "place": "Waterloo",
+   "country": "USA",
+   "tz": "America/Chicago",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Marianne Vos",
+    "Elite Men": "Toon Aerts"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-09-23-wc-waterloo",
+    "podiums": {
+     "Elite Women": [
+      "Marianne Vos",
+      "Ellen Noble",
+      "Katerina Nash"
+     ],
+     "Elite Men": [
+      "Toon Aerts",
+      "Wout Van Aert",
+      "Laurens Sweeck"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 39,
+     "Elite Men": 44
+    }
+   },
+   "videos": [
+    {
+     "video_id": "RAhGWv-1SxE",
+     "url": "https://www.youtube.com/watch?v=RAhGWv-1SxE",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Waterloo (USA) / Women Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:19Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "b62ueUISMKY",
+     "url": "https://www.youtube.com/watch?v=b62ueUISMKY",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Waterloo (USA) / Men Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:19Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "GFxQJUDBm-U",
+     "url": "https://www.youtube.com/watch?v=GFxQJUDBm-U",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Waterloo (USA) / Women Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:19Z",
+     "kind": "full_race",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "SRGOhQKTZ6Q",
+     "url": "https://www.youtube.com/watch?v=SRGOhQKTZ6Q",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Waterloo (USA) / Men Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:19Z",
+     "kind": "full_race",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2018-09-29-wc-iowa-city",
+   "date": "2018-09-29",
+   "end_date": "2018-09-29",
+   "series": "wc",
+   "name": "World Cup Iowa City",
+   "place": "Iowa City",
+   "country": "USA",
+   "tz": "America/Chicago",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Kaitlin Keough",
+    "Elite Men": "Toon Aerts"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-09-29-wc-iowa-city",
+    "podiums": {
+     "Elite Women": [
+      "Kaitlin Keough",
+      "Evie Richards",
+      "Marianne Vos"
+     ],
+     "Elite Men": [
+      "Toon Aerts",
+      "Wout Van Aert",
+      "Michael Vanthourenhout"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 40,
+     "Elite Men": 47
+    }
+   },
+   "videos": [
+    {
+     "video_id": "uuZse0X_dWo",
+     "url": "https://www.youtube.com/watch?v=uuZse0X_dWo",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Jingle Cross Iowa City (USA) / Women Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:21Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "HmmCdAXG8dA",
+     "url": "https://www.youtube.com/watch?v=HmmCdAXG8dA",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Jingle Cross Iowa City (USA) / Men Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:21Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2018-10-06-hg-meulebeke",
+   "date": "2018-10-06",
+   "end_date": "2018-10-06",
+   "series": "hg",
+   "name": "Brico Cross Meulebeke",
+   "place": "Meulebeke",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Sanne Cant",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-10-06-hg-meulebeke",
+    "podiums": {
+     "Elite Women": [
+      "Sanne Cant",
+      "Ellen Van Loy",
+      "Loes Sels"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Quinten Hermans"
+     ],
+     "Junior Men": [
+      "Luke Verburg",
+      "Yente Peirens",
+      "Théo Jarnet"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 36,
+     "Elite Men": 35,
+     "Junior Men": 42
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-10-07-hg-ronse",
+   "date": "2018-10-07",
+   "end_date": "2018-10-07",
+   "series": "hg",
+   "name": "Brico Cross Ronse",
+   "place": "Ronse",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Marianne Vos",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-10-07-hg-ronse",
+    "podiums": {
+     "Elite Women": [
+      "Marianne Vos",
+      "Alice Maria Arzuffi",
+      "Annemarie Worst"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Michael Vanthourenhout"
+     ],
+     "U23 Men": [
+      "Jens Dekker",
+      "Lander Loockx",
+      "Yentl Bekaert"
+     ],
+     "Junior Men": [
+      "Witse Meeussen",
+      "Pim Ronhaar",
+      "Thibau Nys"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 22,
+     "Elite Men": 23,
+     "U23 Men": 33,
+     "Junior Men": 35
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-10-07-nt-derby",
+   "date": "2018-10-07",
+   "end_date": "2018-10-07",
+   "series": "nt",
+   "name": "National Trophy Derby",
+   "place": "Derby",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Bethany Crumpton",
+    "Elite Men": "Braam Merlier"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-10-07-nt-derby",
+    "podiums": {
+     "Elite Women": [
+      "Bethany Crumpton",
+      "Anna Kay",
+      "Ffion James"
+     ],
+     "Elite Men": [
+      "Braam Merlier",
+      "Thomas Mein",
+      "Wietse Bosmans"
+     ],
+     "Junior Men": [
+      "Ben Tulett",
+      "Jenson Young",
+      "Simon Wyllie"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 51,
+     "Elite Men": 77,
+     "Junior Men": 62
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-10-13-hg-lokeren",
+   "date": "2018-10-13",
+   "end_date": "2018-10-13",
+   "series": "hg",
+   "name": "Brico Cross Lokeren",
+   "place": "Lokeren",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Sanne Cant",
+    "Elite Men": "Daan Soete"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-10-13-hg-lokeren",
+    "podiums": {
+     "Elite Women": [
+      "Sanne Cant",
+      "Laura Verdonschot",
+      "Loes Sels"
+     ],
+     "Elite Men": [
+      "Daan Soete",
+      "Laurens Sweeck",
+      "Toon Aerts"
+     ],
+     "U23 Men": [
+      "Toon Vandebosch",
+      "Jarno Bellens",
+      "Loris Rouiller"
+     ],
+     "Junior Men": [
+      "Joran Wyseure",
+      "Ward Huybs",
+      "Lennert Meulemans"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 30,
+     "Elite Men": 29,
+     "U23 Men": 34,
+     "Junior Men": 31
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-10-14-sp-gieten",
+   "date": "2018-10-14",
+   "end_date": "2018-10-14",
+   "series": "sp",
+   "name": "Superprestige Gieten",
+   "place": "Gieten",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Annemarie Worst",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-10-14-sp-gieten",
+    "podiums": {
+     "Elite Women": [
+      "Annemarie Worst",
+      "Marianne Vos",
+      "Alice Maria Arzuffi"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Toon Aerts"
+     ],
+     "Junior Men": [
+      "Witse Meeussen",
+      "Luke Verburg",
+      "Thibau Nys"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 61,
+     "Elite Men": 50,
+     "Junior Men": 65
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-10-20-sp-boom",
+   "date": "2018-10-20",
+   "end_date": "2018-10-20",
+   "series": "sp",
+   "name": "Superprestige Boom",
+   "place": "Boom",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Kim Van De Steene",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-10-20-sp-boom",
+    "podiums": {
+     "Elite Women": [
+      "Kim Van De Steene",
+      "Alice Maria Arzuffi",
+      "Sanne Cant"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Toon Aerts",
+      "Gianni Vermeersch"
+     ],
+     "Junior Men": [
+      "Lennert Belmans",
+      "Yorben Lauryssen",
+      "Joachim Van Looveren"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 38,
+     "Elite Men": 44,
+     "Junior Men": 51
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-10-21-wc-bern",
+   "date": "2018-10-21",
+   "end_date": "2018-10-21",
+   "series": "wc",
+   "name": "World Cup Bern",
+   "place": "Bern",
+   "country": "SUI",
+   "tz": "Europe/Zurich",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Marianne Vos",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-10-21-wc-bern",
+    "podiums": {
+     "Elite Women": [
+      "Marianne Vos",
+      "Annemarie Worst",
+      "Katherine Compton"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Toon Aerts"
+     ],
+     "U23 Men": [
+      "Eli Iserbyt",
+      "Eddy Fine",
+      "Antoine Benoist"
+     ],
+     "Junior Men": [
+      "Witse Meeussen",
+      "Luke Verburg",
+      "Tomáš Ježek"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 58,
+     "Elite Men": 49,
+     "U23 Men": 38,
+     "Junior Men": 43
+    }
+   },
+   "videos": [
+    {
+     "video_id": "VwPLTuG-3W4",
+     "url": "https://www.youtube.com/watch?v=VwPLTuG-3W4",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Bern (SUI) / Women Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:23Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "OZALoWK3WUs",
+     "url": "https://www.youtube.com/watch?v=OZALoWK3WUs",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Bern (SUI) / Men Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:22Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "YMeI1daHUrE",
+     "url": "https://www.youtube.com/watch?v=YMeI1daHUrE",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Bern (CH) / Women Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:24Z",
+     "kind": "full_race",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "r-wcFCXQbHE",
+     "url": "https://www.youtube.com/watch?v=r-wcFCXQbHE",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Bern (CH) / Men Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:23Z",
+     "kind": "full_race",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2018-10-28-nt-irvine",
+   "date": "2018-10-28",
+   "end_date": "2018-10-28",
+   "series": "nt",
+   "name": "National Trophy Irvine",
+   "place": "Irvine",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ffion James",
+    "Elite Men": "Ian Field"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-10-28-nt-irvine",
+    "podiums": {
+     "Elite Women": [
+      "Ffion James",
+      "Bethany Crumpton",
+      "Anna Kay"
+     ],
+     "Elite Men": [
+      "Ian Field",
+      "Yorben Van Tichelt",
+      "Callum Macleod"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 42,
+     "Elite Men": 57
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-10-28-sp-ruddervoorde",
+   "date": "2018-10-28",
+   "end_date": "2018-10-28",
+   "series": "sp",
+   "name": "Superprestige Ruddervoorde",
+   "place": "Ruddervoorde",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Marianne Vos",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-10-28-sp-ruddervoorde",
+    "podiums": {
+     "Elite Women": [
+      "Marianne Vos",
+      "Annemarie Worst",
+      "Kim Van De Steene"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Toon Aerts"
+     ],
+     "Junior Men": [
+      "Witse Meeussen",
+      "Ryan Cortjens",
+      "Pim Ronhaar"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 37,
+     "Elite Men": 48,
+     "Junior Men": 44
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-11-01-x2o-oudenaarde",
+   "date": "2018-11-01",
+   "end_date": "2018-11-01",
+   "series": "x2o",
+   "name": "DVV Trofee Oudenaarde",
+   "place": "Oudenaarde",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Kim Van De Steene",
+    "Elite Men": "Toon Aerts"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-11-01-x2o-oudenaarde",
+    "podiums": {
+     "Elite Women": [
+      "Kim Van De Steene",
+      "Alice Maria Arzuffi",
+      "Annemarie Worst"
+     ],
+     "Elite Men": [
+      "Toon Aerts",
+      "Michael Vanthourenhout",
+      "Wout Van Aert"
+     ],
+     "U23 Men": [
+      "Thymen Arensman",
+      "Eddy Fine",
+      "Ben Turner"
+     ],
+     "Junior Men": [
+      "Yorben Lauryssen",
+      "Yente Peirens",
+      "Joran Wyseure"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 29,
+     "Elite Men": 39,
+     "U23 Men": 53,
+     "Junior Men": 43
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-11-03-champs-uec-european-championships",
+   "date": "2018-11-03",
+   "end_date": "2018-11-04",
+   "series": "champs",
+   "name": "UEC European Championships",
+   "place": "’s-Hertogenbosch",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Annemarie Worst",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-11-03-champs-uec-european-championships",
+    "podiums": {
+     "Elite Women": [
+      "Annemarie Worst",
+      "Marianne Vos",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Laurens Sweeck"
+     ],
+     "U23 Women": [
+      "Ceylin del Carmen Alvarado",
+      "Inge Van Der Heijden",
+      "Fleur Nagengast"
+     ],
+     "U23 Men": [
+      "Tom Pidcock",
+      "Eli Iserbyt",
+      "Antoine Benoist"
+     ],
+     "Junior Men": [
+      "Pim Ronhaar",
+      "Witse Meeussen",
+      "Thibau Nys"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 24,
+     "Elite Men": 39,
+     "U23 Women": 34,
+     "U23 Men": 45,
+     "Junior Men": 57
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-11-10-x2o-niel",
+   "date": "2018-11-10",
+   "end_date": "2018-11-10",
+   "series": "x2o",
+   "name": "DVV Trofee Niel",
+   "place": "Niel",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Sanne Cant",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-11-10-x2o-niel",
+    "podiums": {
+     "Elite Women": [
+      "Sanne Cant",
+      "Loes Sels",
+      "Ellen Van Loy"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Toon Aerts",
+      "Laurens Sweeck"
+     ],
+     "U23 Men": [
+      "Ben Turner",
+      "Timo Kielich",
+      "Thomas Mein"
+     ],
+     "Junior Men": [
+      "Dante Coremans",
+      "Cedric Vandesompel",
+      "Michael Bervoets"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 36,
+     "Elite Men": 27,
+     "U23 Men": 47,
+     "Junior Men": 29
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-11-11-nt-crawley",
+   "date": "2018-11-11",
+   "end_date": "2018-11-11",
+   "series": "nt",
+   "name": "National Trophy Crawley",
+   "place": "Crawley",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Anna Kay",
+    "Elite Men": "Thomas Joseph"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-11-11-nt-crawley",
+    "podiums": {
+     "Elite Women": [
+      "Anna Kay",
+      "Bethany Crumpton",
+      "Ffion James"
+     ],
+     "Elite Men": [
+      "Thomas Joseph",
+      "Lander Loockx",
+      "Ian Field"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 39,
+     "Elite Men": 80
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-11-11-sp-gavere",
+   "date": "2018-11-11",
+   "end_date": "2018-11-11",
+   "series": "sp",
+   "name": "Superprestige Gavere",
+   "place": "Gavere",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Alice Maria Arzuffi",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-11-11-sp-gavere",
+    "podiums": {
+     "Elite Women": [
+      "Alice Maria Arzuffi",
+      "Nikki Brammeier",
+      "Sanne Cant"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Toon Aerts",
+      "Wout Van Aert"
+     ],
+     "Junior Men": [
+      "Ryan Cortjens",
+      "Witse Meeussen",
+      "Pim Ronhaar"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 37,
+     "Elite Men": 47,
+     "Junior Men": 51
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-11-17-wc-tabor",
+   "date": "2018-11-17",
+   "end_date": "2018-11-17",
+   "series": "wc",
+   "name": "World Cup Tabor",
+   "place": "Tabor",
+   "country": "CZE",
+   "tz": "Europe/Prague",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-11-17-wc-tabor",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Annemarie Worst",
+      "Alice Maria Arzuffi"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Michael Vanthourenhout",
+      "Lars Van Der Haar"
+     ],
+     "U23 Men": [
+      "Tom Pidcock",
+      "Jakob Dorigoni",
+      "Antoine Benoist"
+     ],
+     "Junior Men": [
+      "Witse Meeussen",
+      "Thibau Nys",
+      "Tom Lindner"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 55,
+     "Elite Men": 55,
+     "U23 Men": 36,
+     "Junior Men": 51
+    }
+   },
+   "videos": [
+    {
+     "video_id": "nQs4r4PAYak",
+     "url": "https://www.youtube.com/watch?v=nQs4r4PAYak",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Tabor (CZE) / Women Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:26Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "ulrgFD-ZjWo",
+     "url": "https://www.youtube.com/watch?v=ulrgFD-ZjWo",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Tabor (CZE) / Men Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:25Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "AK4IKiiOfQ4",
+     "url": "https://www.youtube.com/watch?v=AK4IKiiOfQ4",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Tabor (CZ) / Women Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:25Z",
+     "kind": "full_race",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "OnElBjtc-aE",
+     "url": "https://www.youtube.com/watch?v=OnElBjtc-aE",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Tabor (CZ) / Men Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:24Z",
+     "kind": "full_race",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2018-11-18-x2o-hamme",
+   "date": "2018-11-18",
+   "end_date": "2018-11-18",
+   "series": "x2o",
+   "name": "DVV Trofee Hamme",
+   "place": "Hamme",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Annemarie Worst",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-11-18-x2o-hamme",
+    "podiums": {
+     "Elite Women": [
+      "Annemarie Worst",
+      "Sanne Cant",
+      "Ellen Van Loy"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Tom Meeusen",
+      "Laurens Sweeck"
+     ],
+     "U23 Men": [
+      "Timo Kielich",
+      "Yentl Bekaert",
+      "Jenko Bonne"
+     ],
+     "Junior Men": [
+      "Thibau Nys",
+      "Joran Wyseure",
+      "Joachim Van Looveren"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 39,
+     "Elite Men": 27,
+     "U23 Men": 47,
+     "Junior Men": 45
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-11-25-nt-york",
+   "date": "2018-11-25",
+   "end_date": "2018-11-25",
+   "series": "nt",
+   "name": "National Trophy York",
+   "place": "York",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Harriet Harnden",
+    "Elite Men": "Gianni Siebens"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-11-25-nt-york",
+    "podiums": {
+     "Elite Women": [
+      "Harriet Harnden",
+      "Eileen Roe",
+      "Bethany Crumpton"
+     ],
+     "Elite Men": [
+      "Gianni Siebens",
+      "Yorben Van Tichelt",
+      "Nicholas Craig"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 42,
+     "Elite Men": 59
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-11-25-wc-koksijde",
+   "date": "2018-11-25",
+   "end_date": "2018-11-25",
+   "series": "wc",
+   "name": "World Cup Koksijde",
+   "place": "Koksijde",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Denise Betsema",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-11-25-wc-koksijde",
+    "podiums": {
+     "Elite Women": [
+      "Denise Betsema",
+      "Nikki Brammeier",
+      "Annemarie Worst"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Toon Aerts"
+     ],
+     "U23 Men": [
+      "Tom Pidcock",
+      "Antoine Benoist",
+      "Jens Dekker"
+     ],
+     "Junior Men": [
+      "Pim Ronhaar",
+      "Witse Meeussen",
+      "Tom Lindner"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 63,
+     "Elite Men": 47,
+     "U23 Men": 39,
+     "Junior Men": 53
+    }
+   },
+   "videos": [
+    {
+     "video_id": "Fbt7oH3Phfs",
+     "url": "https://www.youtube.com/watch?v=Fbt7oH3Phfs",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Koksijde (BEL) / Men Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:24Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "-iYgc8gU-2o",
+     "url": "https://www.youtube.com/watch?v=-iYgc8gU-2o",
+     "title": "2018-2019  TelenetUCI  CyclocrossWorld  Cup–Koksijde  (BE)/  Women Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:27Z",
+     "kind": "full_race",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "gdlH6Q18S8Y",
+     "url": "https://www.youtube.com/watch?v=gdlH6Q18S8Y",
+     "title": "2018-2019  TelenetUCI  CyclocrossWorld  Cup–Koksijde  (BE)/  Men Elite",
+     "channel": "UCI",
+     "published": "2018-12-05T22:17:20Z",
+     "kind": "full_race",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2018-12-08-hg-essen",
+   "date": "2018-12-08",
+   "end_date": "2018-12-08",
+   "series": "hg",
+   "name": "Brico Cross Essen",
+   "place": "Essen",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Maud Kaptheijns",
+    "Elite Men": "Laurens Sweeck"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-12-08-hg-essen",
+    "podiums": {
+     "Elite Women": [
+      "Maud Kaptheijns",
+      "Lucinda Brand",
+      "Eva Lechner"
+     ],
+     "Elite Men": [
+      "Laurens Sweeck",
+      "Gianni Vermeersch",
+      "David Van Der Poel"
+     ],
+     "Junior Men": [
+      "Ryan Cortjens",
+      "Lewis Askey",
+      "Tom Lindner"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 40,
+     "Elite Men": 25,
+     "Junior Men": 29
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-12-09-nt-ipswich",
+   "date": "2018-12-09",
+   "end_date": "2018-12-09",
+   "series": "nt",
+   "name": "National Trophy Ipswich",
+   "place": "Ipswich",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Bethany Crumpton",
+    "Elite Men": "Braam Merlier"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-12-09-nt-ipswich",
+    "podiums": {
+     "Elite Women": [
+      "Bethany Crumpton",
+      "Anna Kay",
+      "Josie Nelson"
+     ],
+     "Elite Men": [
+      "Braam Merlier",
+      "Ian Field",
+      "Arne Vrachten"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 38,
+     "Elite Men": 48
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-12-15-x2o-antwerp",
+   "date": "2018-12-15",
+   "end_date": "2018-12-15",
+   "series": "x2o",
+   "name": "DVV Trofee Antwerp",
+   "place": "Antwerp",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Denise Betsema",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-12-15-x2o-antwerp",
+    "podiums": {
+     "Elite Women": [
+      "Denise Betsema",
+      "Lucinda Brand",
+      "Laura Verdonschot"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Toon Aerts"
+     ],
+     "U23 Men": [
+      "Niels Vandeputte",
+      "Timo Kielich",
+      "Antoine Benoist"
+     ],
+     "Junior Men": [
+      "Lars Boven",
+      "Jelle Vermoote",
+      "Yorben Lauryssen"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 45,
+     "Elite Men": 27,
+     "U23 Men": 55,
+     "Junior Men": 31
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-12-16-sp-zonhoven",
+   "date": "2018-12-16",
+   "end_date": "2018-12-16",
+   "series": "sp",
+   "name": "Superprestige Zonhoven",
+   "place": "Zonhoven",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Sanne Cant",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-12-16-sp-zonhoven",
+    "podiums": {
+     "Elite Women": [
+      "Sanne Cant",
+      "Denise Betsema",
+      "Ceylin del Carmen Alvarado"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Toon Aerts"
+     ],
+     "Junior Men": [
+      "Ryan Cortjens",
+      "Ben Tulett",
+      "Thibau Nys"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 44,
+     "Elite Men": 47,
+     "Junior Men": 43
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-12-23-wc-namur",
+   "date": "2018-12-23",
+   "end_date": "2018-12-23",
+   "series": "wc",
+   "name": "World Cup Namur",
+   "place": "Namur",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-12-23-wc-namur",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Marianne Vos",
+      "Annemarie Worst"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Toon Aerts"
+     ],
+     "U23 Men": [
+      "Tom Pidcock",
+      "Jakob Dorigoni",
+      "Eli Iserbyt"
+     ],
+     "Junior Men": [
+      "Ryan Cortjens",
+      "Ben Tulett",
+      "Witse Meeussen"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 78,
+     "Elite Men": 64,
+     "U23 Men": 50,
+     "Junior Men": 58
+    }
+   },
+   "videos": [
+    {
+     "video_id": "g_jd8ban2qY",
+     "url": "https://www.youtube.com/watch?v=g_jd8ban2qY",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Namur (BEL) / Women Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:29Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "keH-4ieUW5c",
+     "url": "https://www.youtube.com/watch?v=keH-4ieUW5c",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Namur (BEL) / Men Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:29Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "N-ubDhyenkQ",
+     "url": "https://www.youtube.com/watch?v=N-ubDhyenkQ",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Namur (BE) / Women Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:29Z",
+     "kind": "full_race",
+     "category": "Elite Women"
+    }
+   ]
+  },
+  {
+   "id": "2018-12-26-wc-heusden-zolder",
+   "date": "2018-12-26",
+   "end_date": "2018-12-26",
+   "series": "wc",
+   "name": "World Cup Heusden-Zolder",
+   "place": "Heusden-Zolder",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Marianne Vos",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-12-26-wc-heusden-zolder",
+    "podiums": {
+     "Elite Women": [
+      "Marianne Vos",
+      "Lucinda Brand",
+      "Sanne Cant"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Joris Nieuwenhuis"
+     ],
+     "U23 Men": [
+      "Eli Iserbyt",
+      "Maik Van Der Heijden",
+      "Timo Kielich"
+     ],
+     "Junior Men": [
+      "Ryan Cortjens",
+      "Luke Verburg",
+      "Lewis Askey"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 86,
+     "Elite Men": 65,
+     "U23 Men": 56,
+     "Junior Men": 62
+    }
+   },
+   "videos": [
+    {
+     "video_id": "N-8fMzBWEIQ",
+     "url": "https://www.youtube.com/watch?v=N-8fMzBWEIQ",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Heusden-Zolder (BEL) / Women Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:31Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "rnAS2WEGozg",
+     "url": "https://www.youtube.com/watch?v=rnAS2WEGozg",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Heusden-Zolder (BEL) / Men Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:31Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "2T2ScxczOS0",
+     "url": "https://www.youtube.com/watch?v=2T2ScxczOS0",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Heusden-Zolder (BE) / Women Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:24Z",
+     "kind": "full_race",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "jQDErJElzjg",
+     "url": "https://www.youtube.com/watch?v=jQDErJElzjg",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Heusden-Zolder (BE) / Men Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:26Z",
+     "kind": "full_race",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2018-12-28-x2o-loenhout",
+   "date": "2018-12-28",
+   "end_date": "2018-12-28",
+   "series": "x2o",
+   "name": "DVV Trofee Loenhout",
+   "place": "Loenhout",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-12-28-x2o-loenhout",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Sanne Cant",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Toon Aerts"
+     ],
+     "U23 Men": [
+      "Ben Turner",
+      "Timo Kielich",
+      "Loris Rouiller"
+     ],
+     "Junior Men": [
+      "Ryan Cortjens",
+      "Ben Tulett",
+      "Lewis Askey"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 59,
+     "Elite Men": 49,
+     "U23 Men": 75,
+     "Junior Men": 57
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-12-29-hg-bredene",
+   "date": "2018-12-29",
+   "end_date": "2018-12-29",
+   "series": "hg",
+   "name": "Brico Cross Bredene",
+   "place": "Bredene",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-12-29-hg-bredene",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Loes Sels",
+      "Eva Lechner"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Quinten Hermans",
+      "Jens Adams"
+     ],
+     "Junior Men": [
+      "Joran Wyseure",
+      "Jetze Van Campenhout",
+      "Jelle Vermoote"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 54,
+     "Elite Men": 67,
+     "Junior Men": 33
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2018-12-30-sp-diegem",
+   "date": "2018-12-30",
+   "end_date": "2018-12-30",
+   "series": "sp",
+   "name": "Superprestige Diegem",
+   "place": "Diegem",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Sanne Cant",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2018-12-30-sp-diegem",
+    "podiums": {
+     "Elite Women": [
+      "Sanne Cant",
+      "Annemarie Worst",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Michael Vanthourenhout",
+      "Toon Aerts"
+     ],
+     "Junior Men": [
+      "Witse Meeussen",
+      "Ben Tulett",
+      "Ryan Cortjens"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 62,
+     "Elite Men": 67,
+     "Junior Men": 59
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2019-01-01-x2o-baal",
+   "date": "2019-01-01",
+   "end_date": "2019-01-01",
+   "series": "x2o",
+   "name": "DVV Trofee Baal",
+   "place": "Baal",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Jolanda Neff",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-01-01-x2o-baal",
+    "podiums": {
+     "Elite Women": [
+      "Jolanda Neff",
+      "Sanne Cant",
+      "Nikki Brammeier"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Toon Aerts",
+      "Laurens Sweeck"
+     ],
+     "U23 Men": [
+      "Ben Turner",
+      "Lander Loockx",
+      "Loris Rouiller"
+     ],
+     "Junior Men": [
+      "Thibau Nys",
+      "Gonzalo Inguanzo Macho",
+      "Ward Huybs"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 47,
+     "Elite Men": 30,
+     "U23 Men": 55,
+     "Junior Men": 38
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2019-01-06-nt-shrewsbury",
+   "date": "2019-01-06",
+   "end_date": "2019-01-06",
+   "series": "nt",
+   "name": "National Trophy Shrewsbury",
+   "place": "Shrewsbury",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ffion James",
+    "Elite Men": "Gosse Van Der Meer"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-01-06-nt-shrewsbury",
+    "podiums": {
+     "Elite Women": [
+      "Ffion James",
+      "Anna Kay",
+      "Anna Flynn"
+     ],
+     "Elite Men": [
+      "Gosse Van Der Meer",
+      "Ian Field",
+      "Cameron Mason"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 35,
+     "Elite Men": 42
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2019-01-06-x2o-brussels",
+   "date": "2019-01-06",
+   "end_date": "2019-01-06",
+   "series": "x2o",
+   "name": "DVV Trofee Brussels",
+   "place": "Brussels",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-01-06-x2o-brussels",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Loes Sels",
+      "Laura Verdonschot"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Toon Aerts",
+      "Michael Vanthourenhout"
+     ],
+     "U23 Men": [
+      "Lander Loockx",
+      "Toon Vandebosch",
+      "Maik Van Der Heijden"
+     ],
+     "Junior Men": [
+      "Ryan Cortjens",
+      "Witse Meeussen",
+      "Wout Vervoort"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 34,
+     "Elite Men": 27,
+     "U23 Men": 34,
+     "Junior Men": 25
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2019-01-12-champs-belgian-national-championships",
+   "date": "2019-01-12",
+   "end_date": "2019-01-13",
+   "series": "champs",
+   "name": "Belgian National Championships",
+   "place": "Belgium",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Sanne Cant",
+    "Elite Men": "Toon Aerts"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-01-12-champs-belgian-national-championships",
+    "podiums": {
+     "Elite Women": [
+      "Sanne Cant",
+      "Loes Sels",
+      "Laura Verdonschot"
+     ],
+     "Elite Men": [
+      "Toon Aerts",
+      "Wout Van Aert",
+      "Michael Vanthourenhout"
+     ],
+     "U23 Men": [
+      "Timo Kielich",
+      "Lander Loockx",
+      "Niels Vandeputte"
+     ],
+     "Junior Men": [
+      "Ryan Cortjens",
+      "Witse Meeussen",
+      "Thibau Nys"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 28,
+     "Elite Men": 36,
+     "U23 Men": 42,
+     "Junior Men": 60
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2019-01-12-champs-british-national-championships",
+   "date": "2019-01-12",
+   "end_date": "2019-01-13",
+   "series": "champs",
+   "name": "British National Championships",
+   "place": "Great Britain",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Nikki Brammeier",
+    "Elite Men": "Tom Pidcock"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-01-12-champs-british-national-championships",
+    "podiums": {
+     "Elite Women": [
+      "Nikki Brammeier",
+      "Anna Kay",
+      "Helen Wyman"
+     ],
+     "Elite Men": [
+      "Tom Pidcock",
+      "Ben Turner",
+      "Thomas Mein"
+     ],
+     "Junior Men": [
+      "Ben Tulett",
+      "Lewis Askey",
+      "Jenson Young"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 37,
+     "Elite Men": 84,
+     "Junior Men": 54
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2019-01-12-champs-dutch-national-championships",
+   "date": "2019-01-12",
+   "end_date": "2019-01-13",
+   "series": "champs",
+   "name": "Dutch National Championships",
+   "place": "Netherlands",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-01-12-champs-dutch-national-championships",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Marianne Vos",
+      "Maud Kaptheijns"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Lars Van Der Haar",
+      "Corne Van Kessel"
+     ],
+     "U23 Women": [
+      "Ceylin del Carmen Alvarado",
+      "Fleur Nagengast",
+      "Inge Van Der Heijden"
+     ],
+     "U23 Men": [
+      "Ryan Kamp",
+      "Roel Van Der Stegen",
+      "Kyle Agterberg"
+     ],
+     "Junior Men": [
+      "Pim Ronhaar",
+      "Lars Boven",
+      "Salvador Alvarado"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 25,
+     "Elite Men": 17,
+     "U23 Women": 33,
+     "U23 Men": 18,
+     "Junior Men": 63
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2019-01-20-wc-pont-chateau",
+   "date": "2019-01-20",
+   "end_date": "2019-01-20",
+   "series": "wc",
+   "name": "World Cup Pont-Chateau",
+   "place": "Pont-Chateau",
+   "country": "FRA",
+   "tz": "Europe/Paris",
+   "round": 8,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Marianne Vos",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-01-20-wc-pont-chateau",
+    "podiums": {
+     "Elite Women": [
+      "Marianne Vos",
+      "Denise Betsema",
+      "Maud Kaptheijns"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Toon Aerts",
+      "Michael Vanthourenhout"
+     ],
+     "U23 Men": [
+      "Tom Pidcock",
+      "Antoine Benoist",
+      "Jakob Dorigoni"
+     ],
+     "Junior Men": [
+      "Thibau Nys",
+      "Witse Meeussen",
+      "Carlos Canal Blanco"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 47,
+     "Elite Men": 51,
+     "U23 Men": 42,
+     "Junior Men": 45
+    }
+   },
+   "videos": [
+    {
+     "video_id": "dSl1bI9VOPk",
+     "url": "https://www.youtube.com/watch?v=dSl1bI9VOPk",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Pont-Chateau (FRA) / Men Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:32Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "RAWKk59lNB4",
+     "url": "https://www.youtube.com/watch?v=RAWKk59lNB4",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Pont-Château (FRA) / Women Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:21Z",
+     "kind": "full_race",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "AUdHo4jaEyY",
+     "url": "https://www.youtube.com/watch?v=AUdHo4jaEyY",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Pont-Château (FRA) / Men Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:19Z",
+     "kind": "full_race",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2019-01-27-wc-hoogerheide",
+   "date": "2019-01-27",
+   "end_date": "2019-01-27",
+   "series": "wc",
+   "name": "World Cup Hoogerheide",
+   "place": "Hoogerheide",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": 9,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-01-27-wc-hoogerheide",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Katherine Compton",
+      "Marianne Vos"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Toon Aerts",
+      "Wout Van Aert"
+     ],
+     "U23 Men": [
+      "Eli Iserbyt",
+      "Antoine Benoist",
+      "Ben Turner"
+     ],
+     "Junior Men": [
+      "Witse Meeussen",
+      "Carlos Canal Blanco",
+      "Lennert Belmans"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 73,
+     "Elite Men": 67,
+     "U23 Men": 48,
+     "Junior Men": 58
+    }
+   },
+   "videos": [
+    {
+     "video_id": "bPXlG0nVY3E",
+     "url": "https://www.youtube.com/watch?v=bPXlG0nVY3E",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Hoogerheide (NED) / Women Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:33Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "zGQTWQDQ19k",
+     "url": "https://www.youtube.com/watch?v=zGQTWQDQ19k",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup - Hoogerheide  (NED) / Men Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:24Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "UUrO4SDjEVA",
+     "url": "https://www.youtube.com/watch?v=UUrO4SDjEVA",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Hoogerheide (NED) / Women Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:22Z",
+     "kind": "full_race",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "e9qBNusms7w",
+     "url": "https://www.youtube.com/watch?v=e9qBNusms7w",
+     "title": "2018-2019 Telenet UCI Cyclocross World Cup – Hoogerheide (NED) / Men Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:19Z",
+     "kind": "full_race",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2019-02-02-champs-uci-cyclo-cross-world-championships",
+   "date": "2019-02-02",
+   "end_date": "2019-02-03",
+   "series": "champs",
+   "name": "UCI Cyclo-cross World Championships",
+   "place": "Bogense",
+   "country": "DEN",
+   "tz": "Europe/Copenhagen",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Sanne Cant",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-02-02-champs-uci-cyclo-cross-world-championships",
+    "podiums": {
+     "Elite Women": [
+      "Sanne Cant",
+      "Lucinda Brand",
+      "Marianne Vos"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Toon Aerts"
+     ],
+     "U23 Women": [
+      "Inge Van Der Heijden",
+      "Fleur Nagengast",
+      "Ceylin del Carmen Alvarado"
+     ],
+     "U23 Men": [
+      "Tom Pidcock",
+      "Eli Iserbyt",
+      "Antoine Benoist"
+     ],
+     "Junior Men": [
+      "Ben Tulett",
+      "Witse Meeussen",
+      "Ryan Cortjens"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 39,
+     "Elite Men": 58,
+     "U23 Women": 48,
+     "U23 Men": 63,
+     "Junior Men": 68
+    }
+   },
+   "videos": [
+    {
+     "video_id": "cWc8m-9Rv9E",
+     "url": "https://www.youtube.com/watch?v=cWc8m-9Rv9E",
+     "title": "2019 UCI Cyclo-cross World Championships - Bogense (DEN) / Women Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:36Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "nGdemIWbpk8",
+     "url": "https://www.youtube.com/watch?v=nGdemIWbpk8",
+     "title": "2019 UCI Cyclo-cross World Championships - Bogense (DEN) / Men Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:36Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "dcb8HwX-EJA",
+     "url": "https://www.youtube.com/watch?v=dcb8HwX-EJA",
+     "title": "2019 UCI Cyclo-cross World Championships - Bogense (DEN) / Women Under 23",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:38Z",
+     "kind": "highlights",
+     "category": "U23 Women"
+    },
+    {
+     "video_id": "NbU3hw00Zd4",
+     "url": "https://www.youtube.com/watch?v=NbU3hw00Zd4",
+     "title": "2019 UCI Cyclo-cross World Championships - Bogense (DEN) / Men U23",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:38Z",
+     "kind": "highlights",
+     "category": "U23 Men"
+    },
+    {
+     "video_id": "XydYHmeiAf0",
+     "url": "https://www.youtube.com/watch?v=XydYHmeiAf0",
+     "title": "2019 UCI Cyclo-cross World Championships – Bogense (DEN) / Women Elite",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:36Z",
+     "kind": "full_race",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "bK_p_wmGOlE",
+     "url": "https://www.youtube.com/watch?v=bK_p_wmGOlE",
+     "title": "2019 UCI Cyclo-cross World Championships – Bogense (DEN) / Men Under 23",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:37Z",
+     "kind": "full_race",
+     "category": "U23 Men"
+    },
+    {
+     "video_id": "HjtVy8Jn-iI",
+     "url": "https://www.youtube.com/watch?v=HjtVy8Jn-iI",
+     "title": "2019 UCI Cyclo-cross World Championships – Bogense (DEN) / Men Juniors",
+     "channel": "UCI",
+     "published": "2019-12-05T22:17:38Z",
+     "kind": "full_race",
+     "category": "Junior Men"
+    }
+   ]
+  },
+  {
+   "id": "2019-02-06-hg-maldegem",
+   "date": "2019-02-06",
+   "end_date": "2019-02-06",
+   "series": "hg",
+   "name": "Brico Cross Maldegem",
+   "place": "Maldegem",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Laura Verdonschot",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-02-06-hg-maldegem",
+    "podiums": {
+     "Elite Women": [
+      "Laura Verdonschot",
+      "Annemarie Worst",
+      "Yara Kastelijn"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Michael Vanthourenhout",
+      "Toon Aerts"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 26,
+     "Elite Men": 43
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2019-02-09-x2o-lille",
+   "date": "2019-02-09",
+   "end_date": "2019-02-09",
+   "series": "x2o",
+   "name": "DVV Trofee Lille",
+   "place": "Lille",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 8,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Sanne Cant",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-02-09-x2o-lille",
+    "podiums": {
+     "Elite Women": [
+      "Sanne Cant",
+      "Loes Sels",
+      "Inge Van Der Heijden"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Michael Vanthourenhout",
+      "Toon Aerts"
+     ],
+     "U23 Men": [
+      "Tom Pidcock",
+      "Niels Vandeputte",
+      "Ben Turner"
+     ],
+     "Junior Men": [
+      "Thibau Nys",
+      "Witse Meeussen",
+      "Jetze Van Campenhout"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 53,
+     "Elite Men": 46,
+     "U23 Men": 58,
+     "Junior Men": 61
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2019-02-10-sp-hoogstraten",
+   "date": "2019-02-10",
+   "end_date": "2019-02-10",
+   "series": "sp",
+   "name": "Superprestige Hoogstraten",
+   "place": "Hoogstraten",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Sanne Cant",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-02-10-sp-hoogstraten",
+    "podiums": {
+     "Elite Women": [
+      "Sanne Cant",
+      "Annemarie Worst",
+      "Loes Sels"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Toon Aerts",
+      "Corne Van Kessel"
+     ],
+     "Junior Men": [
+      "Thibau Nys",
+      "Ryan Cortjens",
+      "Witse Meeussen"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 49,
+     "Elite Men": 50,
+     "Junior Men": 31
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2019-02-16-sp-middelkerke",
+   "date": "2019-02-16",
+   "end_date": "2019-02-16",
+   "series": "sp",
+   "name": "Superprestige Middelkerke",
+   "place": "Middelkerke",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 8,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-02-16-sp-middelkerke",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Loes Sels",
+      "Sanne Cant"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Michael Vanthourenhout",
+      "Toon Aerts"
+     ],
+     "Junior Men": [
+      "Witse Meeussen",
+      "Thibau Nys",
+      "Joran Wyseure"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 34,
+     "Elite Men": 55,
+     "Junior Men": 29
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2019-02-17-hg-hulst",
+   "date": "2019-02-17",
+   "end_date": "2019-02-17",
+   "series": "hg",
+   "name": "Brico Cross Hulst",
+   "place": "Hulst",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": 8,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Annemarie Worst",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2019-02-17-hg-hulst",
+    "podiums": {
+     "Elite Women": [
+      "Annemarie Worst",
+      "Inge Van Der Heijden",
+      "Katherine Compton"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Lars Van Der Haar",
+      "Tom Pidcock"
+     ],
+     "U23 Men": [
+      "Loris Rouiller",
+      "Niels Vandeputte",
+      "Maik Van Der Heijden"
+     ],
+     "Junior Men": [
+      "Lennert Belmans",
+      "Emiel Verstrynge",
+      "Wout Vervoort"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 38,
+     "Elite Men": 34,
+     "U23 Men": 29,
+     "Junior Men": 33
+    }
+   },
+   "videos": []
+  }
+ ],
+ "sources": {
+  "sporza": null,
+  "wikipedia": [
+   "https://en.wikipedia.org/wiki/HG_Cross"
+  ],
+  "calendar": "dataride"
+ }
+}

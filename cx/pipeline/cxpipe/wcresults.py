@@ -55,6 +55,23 @@ def parse_index(html: str) -> dict[str, dict[str, str]]:
     return out
 
 
+_locations: dict[str, str] | None = None
+
+
+def locations() -> dict[str, str]:
+    """{ISO date: location} for every round on the results page ('Beekse Bergen', 'Val di Sole')."""
+    global _locations
+    if _locations is None:
+        _locations = {}
+        for chunk in net.fetch(RESULTS_PAGE).split('accordion--uitslagen-location">')[1:]:
+            loc = re.match(r"\s*([^<]+?)\s*<", chunk)
+            m = re.search(r'accordion--uitslagen-date">\s*(\d{2})/(\d{2})/(\d{2})\s*<', chunk)
+            if loc and m:
+                d, mo, y = (int(x) for x in m.groups())
+                _locations[date(2000 + y, mo, d).isoformat()] = loc.group(1)
+    return _locations
+
+
 # ---------------------------------------------------------------------------------- the PDF
 
 _REPEAT = re.compile(r"(.{2,}?)\1{3}")

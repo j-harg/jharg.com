@@ -1,0 +1,3156 @@
+{
+ "event_id": "2024-01-28-wc-hoogerheide",
+ "name": "World Cup Hoogerheide",
+ "series": "wc",
+ "round": 14,
+ "date": "2024-01-28",
+ "end_date": "2024-01-28",
+ "place": "Hoogerheide",
+ "country": "NED",
+ "source": {
+  "name": "UCI DataRide",
+  "competition": "2023-2024 UCI Cyclo-cross World Cup #14, Hoogerheide Noord Brabant",
+  "competition_id": 70385,
+  "url": "https://dataride.uci.ch/iframe/CompetitionResults/70385?disciplineId=3"
+ },
+ "categories": [
+  {
+   "category": "Elite Women",
+   "date": "2024-01-28",
+   "event_id": 303731,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Fem Van Empel",
+     "nation": "NED",
+     "team": "Team Visma | Lease A Bike",
+     "time": "0:46:48",
+     "gap": null,
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 2,
+     "name": "Blanka Vas",
+     "nation": "HUN",
+     "team": "Team SD Worx",
+     "time": "0:46:49",
+     "gap": "+0:01",
+     "status": null,
+     "yob": 2001
+    },
+    {
+     "rank": 3,
+     "name": "Lucinda Brand",
+     "nation": "NED",
+     "team": "Baloise Trek Lions",
+     "time": "0:46:58",
+     "gap": "+0:10",
+     "status": null,
+     "yob": 1989
+    },
+    {
+     "rank": 4,
+     "name": "Zoe Backstedt",
+     "nation": "GBR",
+     "team": "Canyon//Sram Racing",
+     "time": "0:47:12",
+     "gap": "+0:24",
+     "status": null,
+     "yob": 2004,
+     "u23": true
+    },
+    {
+     "rank": 5,
+     "name": "Marie Schreiber",
+     "nation": "LUX",
+     "team": "Team SD Worx",
+     "time": "0:47:25",
+     "gap": "+0:37",
+     "status": null,
+     "yob": 2003,
+     "u23": true
+    },
+    {
+     "rank": 6,
+     "name": "Laura Verdonschot",
+     "nation": "BEL",
+     "team": "De Ceuster - Bonache",
+     "time": "0:47:50",
+     "gap": "+1:02",
+     "status": null,
+     "yob": 1996
+    },
+    {
+     "rank": 7,
+     "name": "Sanne Cant",
+     "nation": "BEL",
+     "team": "Crelan-Corendon",
+     "time": "0:48:00",
+     "gap": "+1:12",
+     "status": null,
+     "yob": 1990
+    },
+    {
+     "rank": 8,
+     "name": "Puck Pieterse",
+     "nation": "NED",
+     "team": "Fenix-Deceuninck",
+     "time": "0:48:02",
+     "gap": "+1:14",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 9,
+     "name": "Kristýna Zemanová",
+     "nation": "CZE",
+     "team": "Brilon Racing Team MB",
+     "time": "0:48:06",
+     "gap": "+1:18",
+     "status": null,
+     "yob": 2003,
+     "u23": true
+    },
+    {
+     "rank": 10,
+     "name": "Isabella Holmgren",
+     "nation": "CAN",
+     "team": "Lidl - Trek",
+     "time": "0:48:10",
+     "gap": "+1:22",
+     "status": null,
+     "yob": 2005,
+     "u23": true
+    },
+    {
+     "rank": 11,
+     "name": "Leonie Bentveld",
+     "nation": "NED",
+     "team": "Pauwels Sauzen - Bingoal",
+     "time": "0:48:17",
+     "gap": "+1:29",
+     "status": null,
+     "yob": 2004,
+     "u23": true
+    },
+    {
+     "rank": 12,
+     "name": "Ava Holmgren",
+     "nation": "CAN",
+     "team": "Lidl - Trek",
+     "time": "0:48:25",
+     "gap": "+1:37",
+     "status": null,
+     "yob": 2005,
+     "u23": true
+    },
+    {
+     "rank": 13,
+     "name": "Annemarie Worst",
+     "nation": "NED",
+     "team": "Cyclocross Reds",
+     "time": "0:48:30",
+     "gap": "+1:42",
+     "status": null,
+     "yob": 1995
+    },
+    {
+     "rank": 14,
+     "name": "Amandine Fouquenet",
+     "nation": "FRA",
+     "team": "Arkea - B&B Hotels Women",
+     "time": "0:48:37",
+     "gap": "+1:49",
+     "status": null,
+     "yob": 2001
+    },
+    {
+     "rank": 15,
+     "name": "Ceylin del Carmen Alvarado",
+     "nation": "NED",
+     "team": "Alpecin-Deceuninck",
+     "time": "0:48:50",
+     "gap": "+2:02",
+     "status": null,
+     "yob": 1998
+    },
+    {
+     "rank": 16,
+     "name": "Denise Betsema",
+     "nation": "NED",
+     "team": "Pauwels Sauzen - Bingoal",
+     "time": "0:48:56",
+     "gap": "+2:08",
+     "status": null,
+     "yob": 1993
+    },
+    {
+     "rank": 17,
+     "name": "Manon Bakker",
+     "nation": "NED",
+     "team": "Crelan-Corendon",
+     "time": "0:49:05",
+     "gap": "+2:17",
+     "status": null,
+     "yob": 1999
+    },
+    {
+     "rank": 18,
+     "name": "Maghalie Rochette",
+     "nation": "CAN",
+     "team": null,
+     "time": "0:49:15",
+     "gap": "+2:27",
+     "status": null,
+     "yob": 1993
+    },
+    {
+     "rank": 19,
+     "name": "Inge Van Der Heijden",
+     "nation": "NED",
+     "team": "Crelan-Corendon",
+     "time": "0:49:28",
+     "gap": "+2:40",
+     "status": null,
+     "yob": 1999
+    },
+    {
+     "rank": 20,
+     "name": "Fleur Moors",
+     "nation": "BEL",
+     "team": "Baloise Trek Lions",
+     "time": "0:49:38",
+     "gap": "+2:50",
+     "status": null,
+     "yob": 2005,
+     "u23": true
+    },
+    {
+     "rank": 21,
+     "name": "Judith Krahl",
+     "nation": "GER",
+     "team": "Heizomat Radteam P/B Kloster Kitchen",
+     "time": "0:50:01",
+     "gap": "+3:13",
+     "status": null,
+     "yob": 2001
+    },
+    {
+     "rank": 22,
+     "name": "Alicia Franck",
+     "nation": "BEL",
+     "team": "De Ceuster - Bonache",
+     "time": "0:50:02",
+     "gap": "+3:14",
+     "status": null,
+     "yob": 1994
+    },
+    {
+     "rank": 23,
+     "name": "Aniek Van Alphen",
+     "nation": "NED",
+     "team": "Cyclocross Reds",
+     "time": "0:50:03",
+     "gap": "+3:15",
+     "status": null,
+     "yob": 1999
+    },
+    {
+     "rank": 24,
+     "name": "Hélène Clauzel",
+     "nation": "FRA",
+     "team": "As Bike Racing",
+     "time": "0:50:17",
+     "gap": "+3:29",
+     "status": null,
+     "yob": 1998
+    },
+    {
+     "rank": 25,
+     "name": "Larissa Hartog",
+     "nation": "NED",
+     "team": null,
+     "time": "0:50:22",
+     "gap": "+3:34",
+     "status": null,
+     "yob": 2001
+    },
+    {
+     "rank": 26,
+     "name": "Clara Honsinger",
+     "nation": "USA",
+     "team": null,
+     "time": "0:50:26",
+     "gap": "+3:38",
+     "status": null,
+     "yob": 1997
+    },
+    {
+     "rank": 27,
+     "name": "Julie Brouwers",
+     "nation": "BEL",
+     "team": "Charles Liégeois Roastery CX",
+     "time": "0:50:40",
+     "gap": "+3:52",
+     "status": null,
+     "yob": 2002,
+     "u23": true
+    },
+    {
+     "rank": 28,
+     "name": "Sidney Mcgill",
+     "nation": "CAN",
+     "team": null,
+     "time": "0:50:43",
+     "gap": "+3:55",
+     "status": null,
+     "yob": 1999
+    },
+    {
+     "rank": 29,
+     "name": "Marion Norbert Riberolle",
+     "nation": "BEL",
+     "team": "Crelan-Corendon",
+     "time": "0:50:50",
+     "gap": "+4:02",
+     "status": null,
+     "yob": 1999
+    },
+    {
+     "rank": 30,
+     "name": "Iris Offerein",
+     "nation": "NED",
+     "team": "Deschacht-Hens-Maes",
+     "time": "0:50:52",
+     "gap": "+4:04",
+     "status": null,
+     "yob": 2003,
+     "u23": true
+    },
+    {
+     "rank": 31,
+     "name": "Lauriane Duraffourg",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:51:04",
+     "gap": "+4:16",
+     "status": null,
+     "yob": 2002,
+     "u23": true
+    },
+    {
+     "rank": 32,
+     "name": "Lauren Molengraaf",
+     "nation": "NED",
+     "team": "Charles Liégeois Roastery CX",
+     "time": "0:51:08",
+     "gap": "+4:20",
+     "status": null,
+     "yob": 2005,
+     "u23": true
+    },
+    {
+     "rank": 33,
+     "name": "Lucia Gonzalez Blanco",
+     "nation": "ESP",
+     "team": "Nesta - MMR CX Team",
+     "time": "0:51:16",
+     "gap": "+4:28",
+     "status": null,
+     "yob": 1990
+    },
+    {
+     "rank": 34,
+     "name": "Sofia Rodriguez Revert",
+     "nation": "ESP",
+     "team": "Nesta - MMR CX Team",
+     "time": "0:51:25",
+     "gap": "+4:37",
+     "status": null,
+     "yob": 1999
+    },
+    {
+     "rank": 35,
+     "name": "Valentina Corvi",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:51:50",
+     "gap": "+5:02",
+     "status": null,
+     "yob": 2005,
+     "u23": true
+    },
+    {
+     "rank": 36,
+     "name": "Kiona Crabbé",
+     "nation": "BEL",
+     "team": "Proximus - Cyclis - Alphamotorhomes CT",
+     "time": "0:51:54",
+     "gap": "+5:06",
+     "status": null,
+     "yob": 2001
+    },
+    {
+     "rank": 37,
+     "name": "Francesca Baroni",
+     "nation": "ITA",
+     "team": "Hubo - Remotive",
+     "time": "0:52:09",
+     "gap": "+5:21",
+     "status": null,
+     "yob": 1999
+    },
+    {
+     "rank": 38,
+     "name": "Elizabeth Gunsalus",
+     "nation": "USA",
+     "team": null,
+     "time": "0:52:15",
+     "gap": "+5:27",
+     "status": null,
+     "yob": 2003,
+     "u23": true
+    },
+    {
+     "rank": 39,
+     "name": "Xaydee Van Sinaey",
+     "nation": "BEL",
+     "team": "Crelan-Corendon",
+     "time": "0:52:31",
+     "gap": "+5:43",
+     "status": null,
+     "yob": 2005,
+     "u23": true
+    },
+    {
+     "rank": 40,
+     "name": "Electa Gallezot",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:52:33",
+     "gap": "+5:45",
+     "status": null,
+     "yob": 2004,
+     "u23": true
+    },
+    {
+     "rank": 41,
+     "name": "Bára Jeřábková",
+     "nation": "CZE",
+     "team": "Brilon Racing Team MB",
+     "time": "0:52:36",
+     "gap": "+5:48",
+     "status": null,
+     "yob": 2004,
+     "u23": true
+    },
+    {
+     "rank": 42,
+     "name": "Liv Wenzel",
+     "nation": "LUX",
+     "team": "Sebmotobikes CX Team",
+     "time": "0:52:53",
+     "gap": "+6:05",
+     "status": null,
+     "yob": 2004,
+     "u23": true
+    },
+    {
+     "rank": 43,
+     "name": "Raylyn Nuss",
+     "nation": "USA",
+     "team": null,
+     "time": "0:53:06",
+     "gap": "+6:18",
+     "status": null,
+     "yob": 1991
+    },
+    {
+     "rank": 44,
+     "name": "Lauren Zoerner",
+     "nation": "USA",
+     "team": null,
+     "time": "0:53:28",
+     "gap": "+6:40",
+     "status": null,
+     "yob": 2003,
+     "u23": true
+    },
+    {
+     "rank": 45,
+     "name": "Olivia Onesti",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:53:35",
+     "gap": "+6:47",
+     "status": null,
+     "yob": 2003,
+     "u23": true
+    },
+    {
+     "rank": 46,
+     "name": "Femke Gort",
+     "nation": "NED",
+     "team": "Proximus - Cyclis - Alphamotorhomes CT",
+     "time": "0:53:43",
+     "gap": "+6:55",
+     "status": null,
+     "yob": 2003,
+     "u23": true
+    },
+    {
+     "rank": 47,
+     "name": "Nadja Heigl",
+     "nation": "AUT",
+     "team": "KTM Alchemist Powered By Brenta Brakes",
+     "time": "0:53:50",
+     "gap": "+7:02",
+     "status": null,
+     "yob": 1996
+    },
+    {
+     "rank": 48,
+     "name": "Tereza Vaníčková",
+     "nation": "CZE",
+     "team": "Brilon Racing Team MB",
+     "time": "0:53:56",
+     "gap": "+7:08",
+     "status": null,
+     "yob": 2000
+    },
+    {
+     "rank": 49,
+     "name": "Adèle Hurteloup",
+     "nation": "FRA",
+     "team": "Proximus - Cyclis - Alphamotorhomes CT",
+     "time": "0:54:00",
+     "gap": "+7:12",
+     "status": null,
+     "yob": 2004,
+     "u23": true
+    },
+    {
+     "rank": 50,
+     "name": "Irene Trabazo Bragado",
+     "nation": "ESP",
+     "team": null,
+     "time": "0:54:57",
+     "gap": "+8:09",
+     "status": null,
+     "yob": 1998
+    },
+    {
+     "rank": 51,
+     "name": "Febe De Smedt",
+     "nation": "BEL",
+     "team": "Proximus - Cyclis - Alphamotorhomes CT",
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2004,
+     "u23": true
+    },
+    {
+     "rank": 52,
+     "name": "Kaya Musgrave",
+     "nation": "USA",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2005,
+     "u23": true
+    },
+    {
+     "rank": 53,
+     "name": "Kasuga Watabe",
+     "nation": "JPN",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2003,
+     "u23": true
+    },
+    {
+     "rank": 54,
+     "name": "Ella Brenneman",
+     "nation": "USA",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2005,
+     "u23": true
+    },
+    {
+     "rank": 55,
+     "name": "Katelyn Walcroft",
+     "nation": "CAN",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2000
+    },
+    {
+     "rank": 56,
+     "name": "Christiane Bilodeau",
+     "nation": "CAN",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2001
+    },
+    {
+     "rank": 57,
+     "name": "Mia Aseltine",
+     "nation": "USA",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2004,
+     "u23": true
+    },
+    {
+     "rank": 58,
+     "name": "Emily Shields",
+     "nation": "USA",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 1993
+    },
+    {
+     "rank": 59,
+     "name": "Maria Modenes Garcia De Motiloa",
+     "nation": "ESP",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2004,
+     "u23": true
+    },
+    {
+     "rank": 60,
+     "name": "Madeleine Pollock",
+     "nation": "CAN",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2005,
+     "u23": true
+    },
+    {
+     "rank": 61,
+     "name": "Fiona Morris",
+     "nation": "AUS",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 1985
+    },
+    {
+     "rank": 62,
+     "name": "Sophie Sutton",
+     "nation": "AUS",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2004,
+     "u23": true
+    },
+    {
+     "rank": 63,
+     "name": "Tereza Kurnická",
+     "nation": "SVK",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2003,
+     "u23": true
+    },
+    {
+     "rank": null,
+     "name": "Lucia Bramati",
+     "nation": "ITA",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Sara Casasola",
+     "nation": "ITA",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Perrine Clauzel",
+     "nation": "FRA",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNS"
+    },
+    {
+     "rank": null,
+     "name": "Tereza Tvarůžková",
+     "nation": "CZE",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNS"
+    }
+   ],
+   "race": {
+    "start_local": "13:40",
+    "entries": 67,
+    "u23_entries": 31,
+    "nations": 16,
+    "fastest_lap": {
+     "name": "Fem Van Empel",
+     "nation": "NED",
+     "time": "7:33",
+     "kmh": 24.63
+    },
+    "config": "120m+6x3.1km",
+    "distance_km": 18.72,
+    "laps": 6,
+    "lap_km": 3.1,
+    "start_loop_m": 120,
+    "finished": 50,
+    "lapped": 13,
+    "dnf": 2,
+    "dsq": 0,
+    "dns": 2,
+    "weather": "Sunny",
+    "temp_c": 7.0,
+    "avg_kmh": 23.997,
+    "timing": "ChronoRace",
+    "source": "https://www.ucicyclocrossworldcup.com/storage/rankings/file_results/378/378.pdf"
+   }
+  },
+  {
+   "category": "Elite Men",
+   "date": "2024-01-28",
+   "event_id": 303730,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Mathieu Van Der Poel",
+     "nation": "NED",
+     "team": "Alpecin-Deceuninck",
+     "time": "1:02:57",
+     "gap": null,
+     "status": null,
+     "yob": 1995
+    },
+    {
+     "rank": 2,
+     "name": "Joris Nieuwenhuis",
+     "nation": "NED",
+     "team": "Baloise Trek Lions",
+     "time": "1:03:02",
+     "gap": "+0:05",
+     "status": null,
+     "yob": 1996
+    },
+    {
+     "rank": 3,
+     "name": "Pim Ronhaar",
+     "nation": "NED",
+     "team": "Baloise Trek Lions",
+     "time": "1:03:06",
+     "gap": "+0:09",
+     "status": null,
+     "yob": 2001
+    },
+    {
+     "rank": 4,
+     "name": "Thibau Nys",
+     "nation": "BEL",
+     "team": "Baloise Trek Lions",
+     "time": "1:03:06",
+     "gap": "+0:09",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 5,
+     "name": "Eli Iserbyt",
+     "nation": "BEL",
+     "team": "Pauwels Sauzen - Bingoal",
+     "time": "1:03:06",
+     "gap": "+0:09",
+     "status": null,
+     "yob": 1997
+    },
+    {
+     "rank": 6,
+     "name": "Joran Wyseure",
+     "nation": "BEL",
+     "team": "Crelan-Corendon",
+     "time": "1:03:18",
+     "gap": "+0:21",
+     "status": null,
+     "yob": 2001
+    },
+    {
+     "rank": 7,
+     "name": "Lars Van Der Haar",
+     "nation": "NED",
+     "team": "Baloise Trek Lions",
+     "time": "1:03:25",
+     "gap": "+0:28",
+     "status": null,
+     "yob": 1991
+    },
+    {
+     "rank": 8,
+     "name": "Clement Venturini",
+     "nation": "FRA",
+     "team": "Arkea-B&B Hotels",
+     "time": "1:03:35",
+     "gap": "+0:38",
+     "status": null,
+     "yob": 1993
+    },
+    {
+     "rank": 9,
+     "name": "Felipe Orts Lloret",
+     "nation": "ESP",
+     "team": null,
+     "time": "1:03:42",
+     "gap": "+0:45",
+     "status": null,
+     "yob": 1995
+    },
+    {
+     "rank": 10,
+     "name": "Timon Rüegg",
+     "nation": "SUI",
+     "team": "Heizomat Radteam P/B Kloster Kitchen",
+     "time": "1:03:53",
+     "gap": "+0:56",
+     "status": null,
+     "yob": 1996
+    },
+    {
+     "rank": 11,
+     "name": "Niels Vandeputte",
+     "nation": "BEL",
+     "team": "Alpecin-Deceuninck",
+     "time": "1:04:02",
+     "gap": "+1:05",
+     "status": null,
+     "yob": 2000
+    },
+    {
+     "rank": 12,
+     "name": "Michael Boroš",
+     "nation": "CZE",
+     "team": "Elkov - Kasper",
+     "time": "1:04:11",
+     "gap": "+1:14",
+     "status": null,
+     "yob": 1992
+    },
+    {
+     "rank": 13,
+     "name": "Laurens Sweeck",
+     "nation": "BEL",
+     "team": "Crelan-Corendon",
+     "time": "1:04:21",
+     "gap": "+1:24",
+     "status": null,
+     "yob": 1993
+    },
+    {
+     "rank": 14,
+     "name": "Michael Vanthourenhout",
+     "nation": "BEL",
+     "team": "Pauwels Sauzen - Bingoal",
+     "time": "1:04:33",
+     "gap": "+1:36",
+     "status": null,
+     "yob": 1993
+    },
+    {
+     "rank": 15,
+     "name": "Toon Vandebosch",
+     "nation": "BEL",
+     "team": "Crelan-Corendon",
+     "time": "1:04:40",
+     "gap": "+1:43",
+     "status": null,
+     "yob": 1999
+    },
+    {
+     "rank": 16,
+     "name": "Marek Konwa",
+     "nation": "POL",
+     "team": null,
+     "time": "1:04:42",
+     "gap": "+1:45",
+     "status": null,
+     "yob": 1990
+    },
+    {
+     "rank": 17,
+     "name": "Kevin Suarez Fernandez",
+     "nation": "ESP",
+     "team": "Nesta - MMR CX Team",
+     "time": "1:05:01",
+     "gap": "+2:04",
+     "status": null,
+     "yob": 1994
+    },
+    {
+     "rank": 18,
+     "name": "David Menut",
+     "nation": "FRA",
+     "team": "As Bike Racing",
+     "time": "1:05:05",
+     "gap": "+2:08",
+     "status": null,
+     "yob": 1992
+    },
+    {
+     "rank": 19,
+     "name": "Jakub Říman",
+     "nation": "CZE",
+     "team": null,
+     "time": "1:05:05",
+     "gap": "+2:08",
+     "status": null,
+     "yob": 2000
+    },
+    {
+     "rank": 20,
+     "name": "Gioele Bertolini",
+     "nation": "ITA",
+     "team": "Fas Airport Services - Guerciotti",
+     "time": "1:05:06",
+     "gap": "+2:09",
+     "status": null,
+     "yob": 1995
+    },
+    {
+     "rank": 21,
+     "name": "Mees Hendrikx",
+     "nation": "NED",
+     "team": "Crelan-Corendon",
+     "time": "1:05:20",
+     "gap": "+2:23",
+     "status": null,
+     "yob": 2000
+    },
+    {
+     "rank": 22,
+     "name": "Ryan Kamp",
+     "nation": "NED",
+     "team": null,
+     "time": "1:05:27",
+     "gap": "+2:30",
+     "status": null,
+     "yob": 2000
+    },
+    {
+     "rank": 23,
+     "name": "Kevin Kuhn",
+     "nation": "SUI",
+     "team": "Charles Liégeois Roastery CX",
+     "time": "1:05:43",
+     "gap": "+2:46",
+     "status": null,
+     "yob": 1998
+    },
+    {
+     "rank": 24,
+     "name": "Thijs Aerts",
+     "nation": "BEL",
+     "team": "Charles Liégeois Roastery CX",
+     "time": "1:05:43",
+     "gap": "+2:46",
+     "status": null,
+     "yob": 1996
+    },
+    {
+     "rank": 25,
+     "name": "Thomas Mein",
+     "nation": "GBR",
+     "team": "Hope Factory Racing",
+     "time": "1:05:50",
+     "gap": "+2:53",
+     "status": null,
+     "yob": 1999
+    },
+    {
+     "rank": 26,
+     "name": "Curtis White",
+     "nation": "USA",
+     "team": null,
+     "time": "1:06:00",
+     "gap": "+3:03",
+     "status": null,
+     "yob": 1995
+    },
+    {
+     "rank": 27,
+     "name": "Zdeněk Štybar",
+     "nation": "CZE",
+     "team": null,
+     "time": "1:06:10",
+     "gap": "+3:13",
+     "status": null,
+     "yob": 1985
+    },
+    {
+     "rank": 28,
+     "name": "Cameron Mason",
+     "nation": "GBR",
+     "team": "Cyclocross Reds",
+     "time": "1:06:19",
+     "gap": "+3:22",
+     "status": null,
+     "yob": 2000
+    },
+    {
+     "rank": 29,
+     "name": "Mickaël Crispin",
+     "nation": "FRA",
+     "team": null,
+     "time": "1:06:27",
+     "gap": "+3:30",
+     "status": null,
+     "yob": 1998
+    },
+    {
+     "rank": 30,
+     "name": "Marcel Meisen",
+     "nation": "GER",
+     "team": null,
+     "time": "1:06:34",
+     "gap": "+3:37",
+     "status": null,
+     "yob": 1989
+    },
+    {
+     "rank": 31,
+     "name": "Jens Adams",
+     "nation": "BEL",
+     "team": null,
+     "time": "1:06:44",
+     "gap": "+3:47",
+     "status": null,
+     "yob": 1992
+    },
+    {
+     "rank": 32,
+     "name": "Scott Funston",
+     "nation": "USA",
+     "team": null,
+     "time": "1:06:49",
+     "gap": "+3:52",
+     "status": null,
+     "yob": 2000
+    },
+    {
+     "rank": 33,
+     "name": "Lorenzo Marasco",
+     "nation": "FRA",
+     "team": "Sebmotobikes CX Team",
+     "time": "1:06:54",
+     "gap": "+3:57",
+     "status": null,
+     "yob": 1998
+    },
+    {
+     "rank": 34,
+     "name": "Mario Junquera San Millan",
+     "nation": "ESP",
+     "team": null,
+     "time": "1:06:58",
+     "gap": "+4:01",
+     "status": null,
+     "yob": 1997
+    },
+    {
+     "rank": 35,
+     "name": "Lucas Dubau",
+     "nation": "FRA",
+     "team": "Van Rysel CX Racing Team",
+     "time": "1:07:01",
+     "gap": "+4:04",
+     "status": null,
+     "yob": 1996
+    },
+    {
+     "rank": 36,
+     "name": "Gilles Mottiez",
+     "nation": "SUI",
+     "team": null,
+     "time": "1:07:19",
+     "gap": "+4:22",
+     "status": null,
+     "yob": 1997
+    },
+    {
+     "rank": 37,
+     "name": "Eric Brunner",
+     "nation": "USA",
+     "team": null,
+     "time": "1:07:24",
+     "gap": "+4:27",
+     "status": null,
+     "yob": 1998
+    },
+    {
+     "rank": 38,
+     "name": "Tyler Clark",
+     "nation": "CAN",
+     "team": null,
+     "time": "1:07:41",
+     "gap": "+4:44",
+     "status": null,
+     "yob": 2000
+    },
+    {
+     "rank": 39,
+     "name": "Jan Sommer",
+     "nation": "SUI",
+     "team": null,
+     "time": "1:07:51",
+     "gap": "+4:54",
+     "status": null,
+     "yob": 2000
+    },
+    {
+     "rank": 40,
+     "name": "Cyprien Gilles",
+     "nation": "FRA",
+     "team": null,
+     "time": "1:07:58",
+     "gap": "+5:01",
+     "status": null,
+     "yob": 2000
+    },
+    {
+     "rank": 41,
+     "name": "Witse Meeussen",
+     "nation": "BEL",
+     "team": "Crelan-Corendon",
+     "time": "1:08:18",
+     "gap": "+5:21",
+     "status": null,
+     "yob": 2001
+    },
+    {
+     "rank": 42,
+     "name": "Stan Godrie",
+     "nation": "NED",
+     "team": null,
+     "time": "1:08:23",
+     "gap": "+5:26",
+     "status": null,
+     "yob": 1993
+    },
+    {
+     "rank": 43,
+     "name": "Lukas Herrmann",
+     "nation": "GER",
+     "team": "Heizomat Radteam P/B Kloster Kitchen",
+     "time": "1:08:47",
+     "gap": "+5:50",
+     "status": null,
+     "yob": 2001
+    },
+    {
+     "rank": 44,
+     "name": "Matej Ulík",
+     "nation": "SVK",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 1997
+    },
+    {
+     "rank": 45,
+     "name": "Toki Sawada",
+     "nation": "JPN",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 1994
+    },
+    {
+     "rank": 46,
+     "name": "Evan Russell",
+     "nation": "CAN",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2001
+    },
+    {
+     "rank": 47,
+     "name": "Simon Maillefer",
+     "nation": "SUI",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2000
+    },
+    {
+     "rank": 48,
+     "name": "Philipp Heigl",
+     "nation": "AUT",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 1993
+    },
+    {
+     "rank": 49,
+     "name": "Garry Millburn",
+     "nation": "AUS",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 1987
+    },
+    {
+     "rank": 50,
+     "name": "Robert Doyle",
+     "nation": "AUS",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 1986
+    },
+    {
+     "rank": null,
+     "name": "Tom Meeusen",
+     "nation": "BEL",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Corne Van Kessel",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNS"
+    }
+   ],
+   "race": {
+    "start_local": "15:10",
+    "entries": 52,
+    "u23_entries": null,
+    "nations": 16,
+    "fastest_lap": {
+     "name": "Mathieu Van Der Poel",
+     "nation": "NED",
+     "time": "6:37",
+     "kmh": 28.07
+    },
+    "config": "120m+9x3.1km",
+    "distance_km": 28.02,
+    "laps": 9,
+    "lap_km": 3.1,
+    "start_loop_m": 120,
+    "finished": 43,
+    "lapped": 7,
+    "dnf": 1,
+    "dsq": 0,
+    "dns": 1,
+    "weather": "Sunny",
+    "temp_c": 10.0,
+    "avg_kmh": 26.704,
+    "timing": "ChronoRace",
+    "source": "https://www.ucicyclocrossworldcup.com/storage/rankings/file_results/379/379.pdf"
+   }
+  },
+  {
+   "category": "U23 Men",
+   "date": "2024-01-28",
+   "event_id": 305223,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Tibor Del Grosso",
+     "nation": "NED",
+     "team": null,
+     "time": "0:50:24",
+     "gap": null,
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 2,
+     "name": "Rémi Lelandais",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:50:38",
+     "gap": "+0:14",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 3,
+     "name": "Jente Michels",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:50:40",
+     "gap": "+0:16",
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 4,
+     "name": "Danny Van Lierop",
+     "nation": "NED",
+     "team": null,
+     "time": "0:50:57",
+     "gap": "+0:33",
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 5,
+     "name": "Andrew Strohmeyer",
+     "nation": "USA",
+     "team": null,
+     "time": "0:50:57",
+     "gap": "+0:33",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 6,
+     "name": "Ward Huybs",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:51:22",
+     "gap": "+0:58",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 7,
+     "name": "Lucas Janssen",
+     "nation": "NED",
+     "team": null,
+     "time": "0:51:33",
+     "gap": "+1:09",
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 8,
+     "name": "Daniel Nielsen",
+     "nation": "DEN",
+     "team": null,
+     "time": "0:51:35",
+     "gap": "+1:11",
+     "status": null,
+     "yob": 2005
+    },
+    {
+     "rank": 9,
+     "name": "Martin Groslambert",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:51:36",
+     "gap": "+1:12",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 10,
+     "name": "Václav Ježek",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:51:38",
+     "gap": "+1:14",
+     "status": null,
+     "yob": 2005
+    },
+    {
+     "rank": 11,
+     "name": "Ian Ackert",
+     "nation": "CAN",
+     "team": null,
+     "time": "0:51:39",
+     "gap": "+1:15",
+     "status": null,
+     "yob": 2005
+    },
+    {
+     "rank": 12,
+     "name": "Yorben Lauryssen",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:52:01",
+     "gap": "+1:37",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 13,
+     "name": "Yordi Corsus",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:52:02",
+     "gap": "+1:38",
+     "status": null,
+     "yob": 2005
+    },
+    {
+     "rank": 14,
+     "name": "Corran Carrick-Anderson",
+     "nation": "GBR",
+     "team": null,
+     "time": "0:52:05",
+     "gap": "+1:41",
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 15,
+     "name": "Jan Zatloukal",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:52:09",
+     "gap": "+1:45",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 16,
+     "name": "Filippo Agostinacchio",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:52:11",
+     "gap": "+1:47",
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 17,
+     "name": "David Haverdings",
+     "nation": "NED",
+     "team": null,
+     "time": "0:52:27",
+     "gap": "+2:03",
+     "status": null,
+     "yob": 2004
+    },
+    {
+     "rank": 18,
+     "name": "Aaron Dockx",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:52:41",
+     "gap": "+2:17",
+     "status": null,
+     "yob": 2004
+    },
+    {
+     "rank": 19,
+     "name": "Daniel Barnes",
+     "nation": "GBR",
+     "team": null,
+     "time": "0:52:42",
+     "gap": "+2:18",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 20,
+     "name": "Jonas Köpsel",
+     "nation": "GER",
+     "team": null,
+     "time": "0:52:47",
+     "gap": "+2:23",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 21,
+     "name": "Bailey Groenendaal",
+     "nation": "NED",
+     "team": null,
+     "time": "0:52:58",
+     "gap": "+2:34",
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 22,
+     "name": "Hannes Degenkolb",
+     "nation": "GER",
+     "team": null,
+     "time": "0:53:07",
+     "gap": "+2:43",
+     "status": null,
+     "yob": 2004
+    },
+    {
+     "rank": 23,
+     "name": "Corentin Lequet",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:53:16",
+     "gap": "+2:52",
+     "status": null,
+     "yob": 2004
+    },
+    {
+     "rank": 24,
+     "name": "Luca Paletti",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:53:24",
+     "gap": "+3:00",
+     "status": null,
+     "yob": 2004
+    },
+    {
+     "rank": 25,
+     "name": "Lars Sommer",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:53:25",
+     "gap": "+3:01",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 26,
+     "name": "Raul Mira Bonastre",
+     "nation": "ESP",
+     "team": null,
+     "time": "0:53:26",
+     "gap": "+3:02",
+     "status": null,
+     "yob": 2004
+    },
+    {
+     "rank": 27,
+     "name": "Marcis Shelton",
+     "nation": "USA",
+     "team": null,
+     "time": "0:53:27",
+     "gap": "+3:03",
+     "status": null,
+     "yob": 2004
+    },
+    {
+     "rank": 28,
+     "name": "Silas Kuschla",
+     "nation": "GER",
+     "team": null,
+     "time": "0:53:48",
+     "gap": "+3:24",
+     "status": null,
+     "yob": 2004
+    },
+    {
+     "rank": 29,
+     "name": "Eike Behrens",
+     "nation": "GER",
+     "team": null,
+     "time": "0:54:00",
+     "gap": "+3:36",
+     "status": null,
+     "yob": 2005
+    },
+    {
+     "rank": 30,
+     "name": "Matyáš Fiala",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:54:10",
+     "gap": "+3:46",
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 31,
+     "name": "Alain Suarez Fernandez",
+     "nation": "ESP",
+     "team": null,
+     "time": "0:54:15",
+     "gap": "+3:51",
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 32,
+     "name": "Joseph Gerardo Ramirez Venegas",
+     "nation": "CRC",
+     "team": null,
+     "time": "0:54:17",
+     "gap": "+3:53",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 33,
+     "name": "Diego Ruiz De Arcaute Diaz De Alda",
+     "nation": "ESP",
+     "team": null,
+     "time": "0:54:17",
+     "gap": "+3:53",
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 34,
+     "name": "Patrik Černý",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:54:19",
+     "gap": "+3:55",
+     "status": null,
+     "yob": 2004
+    },
+    {
+     "rank": 35,
+     "name": "Filip Mård",
+     "nation": "SWE",
+     "team": null,
+     "time": "0:54:19",
+     "gap": "+3:55",
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 36,
+     "name": "Shingen Yunoki",
+     "nation": "JPN",
+     "team": null,
+     "time": "0:54:36",
+     "gap": "+4:12",
+     "status": null,
+     "yob": 2004
+    },
+    {
+     "rank": 37,
+     "name": "Raito Suzuki",
+     "nation": "JPN",
+     "team": null,
+     "time": "0:54:37",
+     "gap": "+4:13",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 38,
+     "name": "Luca Harter",
+     "nation": "GER",
+     "team": null,
+     "time": "0:54:47",
+     "gap": "+4:23",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 39,
+     "name": "Dylan Zakrajsek",
+     "nation": "USA",
+     "team": null,
+     "time": "0:55:10",
+     "gap": "+4:46",
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 40,
+     "name": "Matteo Oppizzi",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:55:26",
+     "gap": "+5:02",
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 41,
+     "name": "Jules Van Kempen",
+     "nation": "USA",
+     "team": null,
+     "time": "0:55:32",
+     "gap": "+5:08",
+     "status": null,
+     "yob": 2002
+    },
+    {
+     "rank": 42,
+     "name": "Silas Koech",
+     "nation": "GER",
+     "team": null,
+     "time": "0:55:48",
+     "gap": "+5:24",
+     "status": null,
+     "yob": 2003
+    },
+    {
+     "rank": 43,
+     "name": "Carden King",
+     "nation": "USA",
+     "team": null,
+     "time": "0:55:58",
+     "gap": "+5:34",
+     "status": null,
+     "yob": 2005
+    },
+    {
+     "rank": 44,
+     "name": "Máté Endrédi",
+     "nation": "HUN",
+     "team": null,
+     "time": "0:56:03",
+     "gap": "+5:39",
+     "status": null,
+     "yob": 2005
+    },
+    {
+     "rank": 45,
+     "name": "Morgan Guérin",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:56:04",
+     "gap": "+5:40",
+     "status": null,
+     "yob": 2004
+    },
+    {
+     "rank": 46,
+     "name": "Ksawier Garnek",
+     "nation": "POL",
+     "team": null,
+     "time": "0:56:38",
+     "gap": "+6:14",
+     "status": null,
+     "yob": 2005
+    },
+    {
+     "rank": 47,
+     "name": "Jelte Jochems",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2005
+    },
+    {
+     "rank": 48,
+     "name": "Beñat Fernandez De La Peña Aguirre",
+     "nation": "ESP",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2005
+    },
+    {
+     "rank": null,
+     "name": "Emiel Verstrynge",
+     "nation": "BEL",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Cody Scott",
+     "nation": "CAN",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Nathan Bommenel",
+     "nation": "FRA",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Finn Kane",
+     "nation": "AUS",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Pavel Jindřich",
+     "nation": "CZE",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Léo Bisiaux",
+     "nation": "FRA",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Maximilian Kerl",
+     "nation": "CZE",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    }
+   ],
+   "race": {
+    "start_local": "12:00",
+    "entries": 55,
+    "u23_entries": null,
+    "nations": 18,
+    "fastest_lap": {
+     "name": "Tibor Del Grosso",
+     "nation": "NED",
+     "time": "6:56",
+     "kmh": 26.77
+    },
+    "config": "120m+7x3.1km",
+    "distance_km": 21.82,
+    "laps": 7,
+    "lap_km": 3.1,
+    "start_loop_m": 120,
+    "finished": 46,
+    "lapped": 2,
+    "dnf": 7,
+    "dsq": 0,
+    "dns": 0,
+    "weather": "Sunny",
+    "temp_c": 6.0,
+    "avg_kmh": 25.969,
+    "timing": "ChronoRace",
+    "source": "https://www.ucicyclocrossworldcup.com/storage/rankings/file_results/377/377.pdf"
+   }
+  },
+  {
+   "category": "Junior Women",
+   "date": "2024-01-28",
+   "event_id": 305222,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Viktória Chladoňová",
+     "nation": "SVK",
+     "team": null,
+     "time": "0:41:34",
+     "gap": null,
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 2,
+     "name": "Catrin Ferguson",
+     "nation": "GBR",
+     "team": null,
+     "time": "0:41:52",
+     "gap": "+0:18",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 3,
+     "name": "Puck Langenbarg",
+     "nation": "NED",
+     "team": null,
+     "time": "0:43:01",
+     "gap": "+1:27",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 4,
+     "name": "Célia Gery",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:43:11",
+     "gap": "+1:37",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 5,
+     "name": "Rafaelle Carrier",
+     "nation": "CAN",
+     "team": null,
+     "time": "0:43:23",
+     "gap": "+1:49",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 6,
+     "name": "Amandine Muller",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:43:24",
+     "gap": "+1:50",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 7,
+     "name": "Regina Bruchner",
+     "nation": "HUN",
+     "team": null,
+     "time": "0:43:26",
+     "gap": "+1:52",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 8,
+     "name": "Noï Moes",
+     "nation": "NED",
+     "team": null,
+     "time": "0:43:46",
+     "gap": "+2:12",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 9,
+     "name": "Daniela Hezinová",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:43:58",
+     "gap": "+2:24",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 10,
+     "name": "Amálie Gottwaldová",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:44:01",
+     "gap": "+2:27",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 11,
+     "name": "Shanyl De Schoesitter",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:44:08",
+     "gap": "+2:34",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 12,
+     "name": "Nico Knoll",
+     "nation": "CAN",
+     "team": null,
+     "time": "0:44:13",
+     "gap": "+2:39",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 13,
+     "name": "Vida Lopez De San Roman",
+     "nation": "USA",
+     "team": null,
+     "time": "0:44:15",
+     "gap": "+2:41",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 14,
+     "name": "Lidia Cusack",
+     "nation": "USA",
+     "team": null,
+     "time": "0:44:15",
+     "gap": "+2:41",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 15,
+     "name": "Mae Cabaca",
+     "nation": "NED",
+     "team": null,
+     "time": "0:44:20",
+     "gap": "+2:46",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 16,
+     "name": "Elisa Ferri",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:44:28",
+     "gap": "+2:54",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 17,
+     "name": "Bloeme Kalis",
+     "nation": "NED",
+     "team": null,
+     "time": "0:44:48",
+     "gap": "+3:14",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 18,
+     "name": "Imogen Wolff",
+     "nation": "GBR",
+     "team": null,
+     "time": "0:44:56",
+     "gap": "+3:22",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 19,
+     "name": "Sofia Ungerová",
+     "nation": "SVK",
+     "team": null,
+     "time": "0:44:58",
+     "gap": "+3:24",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 20,
+     "name": "Kateřina Douděrová",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:45:04",
+     "gap": "+3:30",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 21,
+     "name": "Dorota Vojtíšková",
+     "nation": "SVK",
+     "team": null,
+     "time": "0:45:10",
+     "gap": "+3:36",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 22,
+     "name": "Hanka Viková",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:45:14",
+     "gap": "+3:40",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 23,
+     "name": "Sanne Laurijssen",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:45:18",
+     "gap": "+3:44",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 24,
+     "name": "Alyssa Sarkisov",
+     "nation": "USA",
+     "team": null,
+     "time": "0:45:19",
+     "gap": "+3:45",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 25,
+     "name": "Jorja Bond",
+     "nation": "USA",
+     "team": null,
+     "time": "0:45:20",
+     "gap": "+3:46",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 26,
+     "name": "Ilaria Tambosco",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:45:30",
+     "gap": "+3:56",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 27,
+     "name": "Sara Sonnemans",
+     "nation": "NED",
+     "team": null,
+     "time": "0:45:52",
+     "gap": "+4:18",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 28,
+     "name": "Sara Aaboe Kallestrup",
+     "nation": "DEN",
+     "team": null,
+     "time": "0:45:56",
+     "gap": "+4:22",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 29,
+     "name": "Aika Hiyoshi",
+     "nation": "JPN",
+     "team": null,
+     "time": "0:45:57",
+     "gap": "+4:23",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 30,
+     "name": "Lily Rose Marois",
+     "nation": "CAN",
+     "team": null,
+     "time": "0:46:02",
+     "gap": "+4:28",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 31,
+     "name": "Anna Panušová",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:46:07",
+     "gap": "+4:33",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 32,
+     "name": "Kaija Budde",
+     "nation": "GER",
+     "team": null,
+     "time": "0:46:10",
+     "gap": "+4:36",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 33,
+     "name": "Alexe De Raedemaeker",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:46:11",
+     "gap": "+4:37",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 34,
+     "name": "Alice Colling",
+     "nation": "GBR",
+     "team": null,
+     "time": "0:46:11",
+     "gap": "+4:37",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 35,
+     "name": "Mille Nielsen",
+     "nation": "DEN",
+     "team": null,
+     "time": "0:46:21",
+     "gap": "+4:47",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 36,
+     "name": "Alyssa White",
+     "nation": "USA",
+     "team": null,
+     "time": "0:46:35",
+     "gap": "+5:01",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 37,
+     "name": "Anaïs Moulin",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:46:50",
+     "gap": "+5:16",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 38,
+     "name": "Ana Lopez Burgos",
+     "nation": "ESP",
+     "team": null,
+     "time": "0:47:21",
+     "gap": "+5:47",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 39,
+     "name": "Nahia Garcia Bidaburu",
+     "nation": "ESP",
+     "team": null,
+     "time": "0:47:31",
+     "gap": "+5:57",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 40,
+     "name": "Gwen Nothum",
+     "nation": "LUX",
+     "team": null,
+     "time": "0:47:52",
+     "gap": "+6:18",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 41,
+     "name": "Dorothee Perron",
+     "nation": "CAN",
+     "team": null,
+     "time": "0:47:58",
+     "gap": "+6:24",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 42,
+     "name": "Anna Hrdinová",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:48:08",
+     "gap": "+6:34",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 43,
+     "name": "Finley Aspholm",
+     "nation": "FIN",
+     "team": null,
+     "time": "0:48:14",
+     "gap": "+6:40",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 44,
+     "name": "Aislin Hallahan",
+     "nation": "CAN",
+     "team": null,
+     "time": "0:48:24",
+     "gap": "+6:50",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 45,
+     "name": "Sophia Knaubert",
+     "nation": "AUT",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": null,
+     "name": "Nelia Kabetaj",
+     "nation": "ALB",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Lorena Patiño Villanueva",
+     "nation": "ESP",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Flavie Landrin Zebert",
+     "nation": "FRA",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Katrine Frederiksen",
+     "nation": "DEN",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNS"
+    }
+   ],
+   "race": {
+    "start_local": "10:30",
+    "entries": 49,
+    "u23_entries": null,
+    "nations": 18,
+    "fastest_lap": {
+     "name": "FERGUSON Cat",
+     "nation": "GBR",
+     "time": "8:00",
+     "kmh": 23.23
+    },
+    "config": "120m+5x3.1km",
+    "distance_km": 15.62,
+    "laps": 5,
+    "lap_km": 3.1,
+    "start_loop_m": 120,
+    "finished": 44,
+    "lapped": 1,
+    "dnf": 3,
+    "dsq": 0,
+    "dns": 1,
+    "weather": "Sunny",
+    "temp_c": 2.0,
+    "avg_kmh": 22.543,
+    "timing": "ChronoRace",
+    "source": "https://www.ucicyclocrossworldcup.com/storage/rankings/file_results/376/376.pdf"
+   }
+  },
+  {
+   "category": "Junior Men",
+   "date": "2024-01-28",
+   "event_id": 305221,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Stefano Viezzi",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:43:34",
+     "gap": null,
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 2,
+     "name": "Senna Remijn",
+     "nation": "NED",
+     "team": null,
+     "time": "0:43:54",
+     "gap": "+0:20",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 3,
+     "name": "Jules Simon",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:43:54",
+     "gap": "+0:20",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 4,
+     "name": "Aubin Sparfel",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:43:54",
+     "gap": "+0:20",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 5,
+     "name": "Keije Solen",
+     "nation": "NED",
+     "team": null,
+     "time": "0:43:55",
+     "gap": "+0:21",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 6,
+     "name": "Michiel Mouris",
+     "nation": "NED",
+     "team": null,
+     "time": "0:43:56",
+     "gap": "+0:22",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 7,
+     "name": "Mats Vanden Eynde",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:43:58",
+     "gap": "+0:24",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 8,
+     "name": "Maxime Vezie",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:44:08",
+     "gap": "+0:34",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 9,
+     "name": "Théophile Vassal",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:44:10",
+     "gap": "+0:36",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 10,
+     "name": "Kryštof Bažant",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:44:11",
+     "gap": "+0:37",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 11,
+     "name": "Arthur Van Den Boer",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:44:14",
+     "gap": "+0:40",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 12,
+     "name": "David John Thompson",
+     "nation": "USA",
+     "team": null,
+     "time": "0:44:22",
+     "gap": "+0:48",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 13,
+     "name": "Albert Philipsen",
+     "nation": "DEN",
+     "team": null,
+     "time": "0:44:23",
+     "gap": "+0:49",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 14,
+     "name": "Alfie Amey",
+     "nation": "GBR",
+     "team": null,
+     "time": "0:44:32",
+     "gap": "+0:58",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 15,
+     "name": "Mattia Proietti Gagliardoni",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:44:37",
+     "gap": "+1:03",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 16,
+     "name": "Nicolas Halter",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:44:38",
+     "gap": "+1:04",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 17,
+     "name": "Ettore Fabbro",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:44:40",
+     "gap": "+1:06",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 18,
+     "name": "Louis Tanguy",
+     "nation": "FRA",
+     "team": null,
+     "time": "0:44:41",
+     "gap": "+1:07",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 19,
+     "name": "Lorenzo De Longhi",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:44:50",
+     "gap": "+1:16",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 20,
+     "name": "Oscar Amey",
+     "nation": "GBR",
+     "team": null,
+     "time": "0:44:55",
+     "gap": "+1:21",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 21,
+     "name": "Max Heiner Oertzen",
+     "nation": "GER",
+     "team": null,
+     "time": "0:45:06",
+     "gap": "+1:32",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 22,
+     "name": "Henry Coote",
+     "nation": "USA",
+     "team": null,
+     "time": "0:45:12",
+     "gap": "+1:38",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 23,
+     "name": "Patrik Lienert",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:45:17",
+     "gap": "+1:43",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 24,
+     "name": "Benedikt Benz",
+     "nation": "GER",
+     "team": null,
+     "time": "0:45:23",
+     "gap": "+1:49",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 25,
+     "name": "Valentin Hofer",
+     "nation": "AUT",
+     "team": null,
+     "time": "0:45:24",
+     "gap": "+1:50",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 26,
+     "name": "Fabian Maes",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:45:26",
+     "gap": "+1:52",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 27,
+     "name": "Zsombor Takács",
+     "nation": "HUN",
+     "team": null,
+     "time": "0:45:35",
+     "gap": "+2:01",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 28,
+     "name": "Miles Mattern",
+     "nation": "USA",
+     "team": null,
+     "time": "0:45:41",
+     "gap": "+2:07",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 29,
+     "name": "Max Rijvers",
+     "nation": "NED",
+     "team": null,
+     "time": "0:45:45",
+     "gap": "+2:11",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 30,
+     "name": "Senn Bossaerts",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:45:45",
+     "gap": "+2:11",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 31,
+     "name": "Pepe Albrecht",
+     "nation": "GER",
+     "team": null,
+     "time": "0:46:11",
+     "gap": "+2:37",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 32,
+     "name": "Tomáš Kraus",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:46:12",
+     "gap": "+2:38",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 33,
+     "name": "Jan Janout",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:46:22",
+     "gap": "+2:48",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 34,
+     "name": "Matěj Havel",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:46:26",
+     "gap": "+2:52",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 35,
+     "name": "Luke Walter",
+     "nation": "USA",
+     "team": null,
+     "time": "0:46:36",
+     "gap": "+3:02",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 36,
+     "name": "Keano Geens",
+     "nation": "BEL",
+     "team": null,
+     "time": "0:46:41",
+     "gap": "+3:07",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 37,
+     "name": "Innes Mcdonald",
+     "nation": "GBR",
+     "team": null,
+     "time": "0:46:41",
+     "gap": "+3:07",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 38,
+     "name": "Peter Šoltés",
+     "nation": "SVK",
+     "team": null,
+     "time": "0:46:48",
+     "gap": "+3:14",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 39,
+     "name": "Mattia Agostinacchio",
+     "nation": "ITA",
+     "team": null,
+     "time": "0:46:54",
+     "gap": "+3:20",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 40,
+     "name": "Koshi Narita",
+     "nation": "JPN",
+     "team": null,
+     "time": "0:46:57",
+     "gap": "+3:23",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 41,
+     "name": "Tobias Hajkovský",
+     "nation": "SVK",
+     "team": null,
+     "time": "0:47:03",
+     "gap": "+3:29",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 42,
+     "name": "Rick Meylender",
+     "nation": "LUX",
+     "team": null,
+     "time": "0:47:10",
+     "gap": "+3:36",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 43,
+     "name": "Lenny Hochstrasser",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:47:15",
+     "gap": "+3:41",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 44,
+     "name": "Felix Antoine Leclair",
+     "nation": "CAN",
+     "team": null,
+     "time": "0:47:23",
+     "gap": "+3:49",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 45,
+     "name": "Calvin Conaway",
+     "nation": "USA",
+     "team": null,
+     "time": "0:47:30",
+     "gap": "+3:56",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 46,
+     "name": "Zenshin Nozaki",
+     "nation": "JPN",
+     "team": null,
+     "time": "0:47:30",
+     "gap": "+3:56",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 47,
+     "name": "Vilmer Ekman",
+     "nation": "SWE",
+     "team": null,
+     "time": "0:47:34",
+     "gap": "+4:00",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 48,
+     "name": "Samuel Fedor",
+     "nation": "SVK",
+     "team": null,
+     "time": "0:47:51",
+     "gap": "+4:17",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 49,
+     "name": "Tomáš Hájek",
+     "nation": "CZE",
+     "team": null,
+     "time": "0:48:03",
+     "gap": "+4:29",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 50,
+     "name": "Anton Kochanowski",
+     "nation": "GER",
+     "team": null,
+     "time": "0:48:07",
+     "gap": "+4:33",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 51,
+     "name": "James Halverson",
+     "nation": "USA",
+     "team": null,
+     "time": "0:48:14",
+     "gap": "+4:40",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 52,
+     "name": "Arkaitz Suso Arakama",
+     "nation": "ESP",
+     "team": null,
+     "time": "0:48:29",
+     "gap": "+4:55",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 53,
+     "name": "Tristan Taillefer",
+     "nation": "CAN",
+     "team": null,
+     "time": "0:48:31",
+     "gap": "+4:57",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 54,
+     "name": "Yannis Lang",
+     "nation": "LUX",
+     "team": null,
+     "time": "0:48:36",
+     "gap": "+5:02",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 55,
+     "name": "Jonah Flammang-Lies",
+     "nation": "LUX",
+     "team": null,
+     "time": "0:48:42",
+     "gap": "+5:08",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 56,
+     "name": "Asier Beraza Menoyo",
+     "nation": "ESP",
+     "team": null,
+     "time": "0:49:41",
+     "gap": "+6:07",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 57,
+     "name": "Lenn Schmitz",
+     "nation": "LUX",
+     "team": null,
+     "time": "0:49:45",
+     "gap": "+6:11",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 58,
+     "name": "Jakub Benča",
+     "nation": "SVK",
+     "team": null,
+     "time": "0:50:00",
+     "gap": "+6:26",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 59,
+     "name": "Sven Wabel",
+     "nation": "SUI",
+     "team": null,
+     "time": "0:50:04",
+     "gap": "+6:30",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 60,
+     "name": "Lucas Goertz",
+     "nation": "CAN",
+     "team": null,
+     "time": "0:50:04",
+     "gap": "+6:30",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 61,
+     "name": "Oskar Koudal",
+     "nation": "DEN",
+     "team": null,
+     "time": "0:50:04",
+     "gap": "+6:30",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 62,
+     "name": "Finlay Mcrobbie",
+     "nation": "AUS",
+     "team": null,
+     "time": "0:50:14",
+     "gap": "+6:40",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 63,
+     "name": "Finley Börner",
+     "nation": "GER",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 64,
+     "name": "Alix Brunelle",
+     "nation": "CAN",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2006
+    },
+    {
+     "rank": 65,
+     "name": "Dominik Sochan",
+     "nation": "SVK",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 66,
+     "name": "Liam Cuthbertson",
+     "nation": "AUS",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": 67,
+     "name": "Martin Surman",
+     "nation": "SVK",
+     "team": null,
+     "time": null,
+     "gap": "lapped",
+     "status": null,
+     "yob": 2007
+    },
+    {
+     "rank": null,
+     "name": "Floris Haverdings",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Vilmar Aastrup",
+     "nation": "SWE",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Jayden Mcmullen",
+     "nation": "CAN",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Lucas Kraus",
+     "nation": "AUT",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Lennox Papi",
+     "nation": "LUX",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Boldizsár Zsembery",
+     "nation": "HUN",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    }
+   ],
+   "race": {
+    "start_local": "9:30",
+    "entries": 73,
+    "u23_entries": null,
+    "nations": 19,
+    "fastest_lap": {
+     "name": "Stefano Viezzi",
+     "nation": "ITA",
+     "time": "6:56",
+     "kmh": 26.8
+    },
+    "config": "120m+6x3.1km",
+    "distance_km": 18.72,
+    "laps": 6,
+    "lap_km": 3.1,
+    "start_loop_m": 120,
+    "finished": 62,
+    "lapped": 5,
+    "dnf": 6,
+    "dsq": 0,
+    "dns": 0,
+    "weather": "Sunny",
+    "temp_c": 2.0,
+    "avg_kmh": 25.773,
+    "timing": "ChronoRace",
+    "source": "https://www.ucicyclocrossworldcup.com/storage/rankings/file_results/375/375.pdf"
+   }
+  }
+ ],
+ "fetched_at": "2026-12-03T21:45:52Z"
+}

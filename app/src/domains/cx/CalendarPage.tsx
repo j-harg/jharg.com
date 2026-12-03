@@ -124,7 +124,7 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
       </div>
       <p className="body-l lede">
         {past
-          ? <>The {label} season as it finished: every World Cup, Superprestige, X²O Trofee, HG Cross and championship
+          ? <>The {label} season as it finished: every World Cup, Superprestige, {season?.series.x2o.short ?? "X²O Trofee"}, {season?.series.hg.short ?? "HG Cross"} and championship
             race, with the winners, full results and official videos.</>
           : <>The whole season on one page: World Cup, Superprestige, X²O Trofee, HG Cross, the championships and the
             British National Trophy. It refreshes itself every day. Times are UK time.</>}
@@ -194,10 +194,13 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
 
       <section className="section caption muted stack">
         {past ? <p>
-          <strong>How this page works.</strong> A record of the {label} season. The calendar and series winners come
-          from {season.sources.sporza ? <><a href={season.sources.sporza}>Sporza's season calendar</a> and </> : null}
-          <a href={season.sources.wikipedia[0]}>Wikipedia</a>, and the championships and full results from UCI
-          DataRide. World Cup race details come from the official results sheets. Videos are linked only from
+          <strong>How this page works.</strong> A record of the {label} season. {season.sources.calendar === "dataride"
+            ? <>The calendar, championships and full results come from UCI DataRide, with
+              the {season.series.hg.name} rounds from <a href={season.sources.wikipedia[0]}>Wikipedia</a>.</>
+            : <>The calendar and series winners come
+              from {season.sources.sporza ? <><a href={season.sources.sporza}>Sporza's season calendar</a> and </> : null}
+              <a href={season.sources.wikipedia[0]}>Wikipedia</a>, and the championships and full results from UCI
+              DataRide.</>} World Cup race details come from the official results sheets. Videos are linked only from
           official channels.
         </p> : <p>
           <strong>How this page works.</strong> A scheduled job rebuilds it every day from public sources. The calendar,

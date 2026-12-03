@@ -1,0 +1,591 @@
+{
+ "event_id": "2022-02-05-champs-dutch-national-championships",
+ "name": "Dutch National Championships",
+ "series": "champs",
+ "round": null,
+ "date": "2022-02-05",
+ "end_date": "2022-02-05",
+ "place": "Netherlands",
+ "country": "NED",
+ "source": {
+  "name": "UCI DataRide",
+  "competition": "Dutch National Championships - Juniors",
+  "competition_id": 67413,
+  "url": "https://dataride.uci.ch/iframe/CompetitionResults/67413?disciplineId=3"
+ },
+ "categories": [
+  {
+   "category": "Junior Women",
+   "date": "2022-02-05",
+   "event_id": 274252,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "Leonie Bentveld",
+     "nation": "NED",
+     "team": null,
+     "time": "0:41:32",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 2,
+     "name": "Lauren Molengraaf",
+     "nation": "NED",
+     "team": null,
+     "time": "0:43:18",
+     "gap": "+1:46",
+     "status": null
+    },
+    {
+     "rank": 3,
+     "name": "Pem Hoefmans",
+     "nation": "NED",
+     "team": null,
+     "time": "0:45:03",
+     "gap": "+3:31",
+     "status": null
+    },
+    {
+     "rank": 4,
+     "name": "Julia Van Der Meulen",
+     "nation": "NED",
+     "team": null,
+     "time": "0:45:25",
+     "gap": "+3:53",
+     "status": null
+    },
+    {
+     "rank": 5,
+     "name": "Luna Cnossen",
+     "nation": "NED",
+     "team": null,
+     "time": "0:45:39",
+     "gap": "+4:07",
+     "status": null
+    },
+    {
+     "rank": 6,
+     "name": "Emma Brouwer",
+     "nation": "NED",
+     "team": null,
+     "time": "0:47:29",
+     "gap": "+5:57",
+     "status": null
+    },
+    {
+     "rank": 7,
+     "name": "Isa Looienga",
+     "nation": "NED",
+     "team": null,
+     "time": "0:47:58",
+     "gap": "+6:26",
+     "status": null
+    },
+    {
+     "rank": 8,
+     "name": "Silje Bader",
+     "nation": "NED",
+     "team": null,
+     "time": "0:48:36",
+     "gap": "+7:04",
+     "status": null
+    },
+    {
+     "rank": 9,
+     "name": "Carmen Van Der Veen",
+     "nation": "NED",
+     "team": null,
+     "time": "0:48:55",
+     "gap": "+7:23",
+     "status": null
+    },
+    {
+     "rank": 10,
+     "name": "Elise Timmerman",
+     "nation": "NED",
+     "team": null,
+     "time": "0:52:00",
+     "gap": "+10:28",
+     "status": null
+    },
+    {
+     "rank": 11,
+     "name": "Joyce Mulder",
+     "nation": "NED",
+     "team": null,
+     "time": "2 Laps",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 12,
+     "name": "Lieke Vos",
+     "nation": "NED",
+     "team": null,
+     "time": "2 Laps",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": null,
+     "name": "Nienke Vinke",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNS"
+    }
+   ]
+  },
+  {
+   "category": "Junior Men",
+   "date": "2022-02-05",
+   "event_id": 274251,
+   "riders": [
+    {
+     "rank": 1,
+     "name": "David Haverdings",
+     "nation": "NED",
+     "team": null,
+     "time": "0:43:44",
+     "gap": null,
+     "status": null
+    },
+    {
+     "rank": 2,
+     "name": "Guus Van Den Eijnden",
+     "nation": "NED",
+     "team": null,
+     "time": "0:45:22",
+     "gap": "+1:38",
+     "status": null
+    },
+    {
+     "rank": 3,
+     "name": "Jelte Jochems",
+     "nation": "NED",
+     "team": null,
+     "time": "0:45:28",
+     "gap": "+1:44",
+     "status": null
+    },
+    {
+     "rank": 4,
+     "name": "Bart Kortleve",
+     "nation": "NED",
+     "team": null,
+     "time": "0:47:03",
+     "gap": "+3:19",
+     "status": null
+    },
+    {
+     "rank": 5,
+     "name": "Juul Nagengast",
+     "nation": "NED",
+     "team": null,
+     "time": "0:47:23",
+     "gap": "+3:39",
+     "status": null
+    },
+    {
+     "rank": 6,
+     "name": "Yaël Plas",
+     "nation": "NED",
+     "team": null,
+     "time": "0:47:31",
+     "gap": "+3:47",
+     "status": null
+    },
+    {
+     "rank": 7,
+     "name": "Jari Prins",
+     "nation": "NED",
+     "team": null,
+     "time": "0:47:59",
+     "gap": "+4:15",
+     "status": null
+    },
+    {
+     "rank": 8,
+     "name": "Christiaan Van Rees",
+     "nation": "NED",
+     "team": null,
+     "time": "0:48:49",
+     "gap": "+5:05",
+     "status": null
+    },
+    {
+     "rank": 9,
+     "name": "Patrick Nieuwenhuis",
+     "nation": "NED",
+     "team": null,
+     "time": "0:49:00",
+     "gap": "+5:16",
+     "status": null
+    },
+    {
+     "rank": 10,
+     "name": "Nick Klijn",
+     "nation": "NED",
+     "team": null,
+     "time": "0:50:17",
+     "gap": "+6:33",
+     "status": null
+    },
+    {
+     "rank": 11,
+     "name": "Felix Van Hemert",
+     "nation": "NED",
+     "team": null,
+     "time": "0:51:10",
+     "gap": "+7:26",
+     "status": null
+    },
+    {
+     "rank": 12,
+     "name": "Toinne Vriezen",
+     "nation": "NED",
+     "team": null,
+     "time": "0:51:26",
+     "gap": "+7:42",
+     "status": null
+    },
+    {
+     "rank": 13,
+     "name": "Freek Bouten",
+     "nation": "NED",
+     "team": null,
+     "time": "0:51:52",
+     "gap": "+8:08",
+     "status": null
+    },
+    {
+     "rank": 14,
+     "name": "Mees De Vos",
+     "nation": "NED",
+     "team": null,
+     "time": "0:51:54",
+     "gap": "+8:10",
+     "status": null
+    },
+    {
+     "rank": 15,
+     "name": "Nauk Ten Thije",
+     "nation": "NED",
+     "team": null,
+     "time": "0:52:22",
+     "gap": "+8:38",
+     "status": null
+    },
+    {
+     "rank": 16,
+     "name": "Ed Uptegrove",
+     "nation": "NED",
+     "team": null,
+     "time": "0:52:39",
+     "gap": "+8:55",
+     "status": null
+    },
+    {
+     "rank": 17,
+     "name": "Casper Turk",
+     "nation": "NED",
+     "team": null,
+     "time": "0:52:45",
+     "gap": "+9:01",
+     "status": null
+    },
+    {
+     "rank": 18,
+     "name": "Ties Veldkamp",
+     "nation": "NED",
+     "team": null,
+     "time": "0:53:02",
+     "gap": "+9:18",
+     "status": null
+    },
+    {
+     "rank": 19,
+     "name": "Quin De Groot",
+     "nation": "NED",
+     "team": null,
+     "time": "1 Lap",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 20,
+     "name": "Daan Schoofs",
+     "nation": "NED",
+     "team": null,
+     "time": "1 Lap",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 21,
+     "name": "Laurens Keuning",
+     "nation": "NED",
+     "team": null,
+     "time": "1 Lap",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 22,
+     "name": "Patrick Diepstra",
+     "nation": "NED",
+     "team": null,
+     "time": "1 Lap",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 23,
+     "name": "Halvar De Jager",
+     "nation": "NED",
+     "team": null,
+     "time": "1 Lap",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 24,
+     "name": "Jordy Brouwer",
+     "nation": "NED",
+     "team": null,
+     "time": "1 Lap",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 25,
+     "name": "Lars Wit",
+     "nation": "NED",
+     "team": null,
+     "time": "1 Lap",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 26,
+     "name": "Dylan Fox",
+     "nation": "NED",
+     "team": null,
+     "time": "1 Lap",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 27,
+     "name": "Rens Grömmel",
+     "nation": "NED",
+     "team": null,
+     "time": "1 Lap",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 28,
+     "name": "Mees Van Duren",
+     "nation": "NED",
+     "team": null,
+     "time": "1 Lap",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 29,
+     "name": "Sjoerd Van Der Linden",
+     "nation": "NED",
+     "team": null,
+     "time": "1 Lap",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 30,
+     "name": "Ruben Van Kerkvoorde",
+     "nation": "NED",
+     "team": null,
+     "time": "2 Laps",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 31,
+     "name": "Igor Ouwerkerk",
+     "nation": "NED",
+     "team": null,
+     "time": "2 Laps",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 32,
+     "name": "Thorben Segers",
+     "nation": "NED",
+     "team": null,
+     "time": "2 Laps",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 33,
+     "name": "Beau Van Steijn",
+     "nation": "NED",
+     "team": null,
+     "time": "2 Laps",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 34,
+     "name": "Jesper Beiboer",
+     "nation": "NED",
+     "team": null,
+     "time": "2 Laps",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 35,
+     "name": "Yorick Brethouwer",
+     "nation": "NED",
+     "team": null,
+     "time": "2 Laps",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 36,
+     "name": "Max Van Heeswijk",
+     "nation": "NED",
+     "team": null,
+     "time": "2 Laps",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 37,
+     "name": "Tom Buls",
+     "nation": "NED",
+     "team": null,
+     "time": "2 Laps",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 38,
+     "name": "Jelmer Bassa",
+     "nation": "NED",
+     "team": null,
+     "time": "3 Laps",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 39,
+     "name": "Sven Hooghordel",
+     "nation": "NED",
+     "team": null,
+     "time": "3 Laps",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": 40,
+     "name": "Siemen Hooiveld",
+     "nation": "NED",
+     "team": null,
+     "time": "3 Laps",
+     "gap": null,
+     "status": "LAP"
+    },
+    {
+     "rank": null,
+     "name": "Swen Vonk",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Daniël Hessels",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Niels Brinkman",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNS"
+    },
+    {
+     "rank": null,
+     "name": "Jurgen Van Oudenhoven",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Dante Broeren",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Sven Nijzink",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNS"
+    },
+    {
+     "rank": null,
+     "name": "Thijs Wemmers",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Stefan Jansen",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNF"
+    },
+    {
+     "rank": null,
+     "name": "Jelte Boom",
+     "nation": "NED",
+     "team": null,
+     "time": null,
+     "gap": null,
+     "status": "DNS"
+    }
+   ]
+  }
+ ],
+ "fetched_at": "2026-12-03T21:53:55Z"
+}

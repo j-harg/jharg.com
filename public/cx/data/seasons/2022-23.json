@@ -1,0 +1,4040 @@
+{
+ "generated_at": "2026-12-03T22:16:16Z",
+ "season": "2022-23",
+ "display_tz": "Europe/London",
+ "series": {
+  "wc": {
+   "name": "UCI Cyclo-cross World Cup",
+   "short": "World Cup"
+  },
+  "sp": {
+   "name": "Superprestige",
+   "short": "Superprestige"
+  },
+  "x2o": {
+   "name": "X²O Badkamers Trofee",
+   "short": "X²O Trofee"
+  },
+  "hg": {
+   "name": "Exact Cross",
+   "short": "Exact Cross"
+  },
+  "champs": {
+   "name": "Championships",
+   "short": "Championships"
+  },
+  "nt": {
+   "name": "British National Trophy",
+   "short": "National Trophy"
+  }
+ },
+ "events": [
+  {
+   "id": "2022-09-18-hg-kruibeke",
+   "date": "2022-09-18",
+   "end_date": "2022-09-18",
+   "series": "hg",
+   "name": "Exact Cross Kruibeke",
+   "place": "Kruibeke",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Michael Vanthourenhout"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-09-18-hg-kruibeke",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Annemarie Worst",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Michael Vanthourenhout",
+      "Eli Iserbyt",
+      "Laurens Sweeck"
+     ],
+     "Junior Men": [
+      "Senna Remijn",
+      "Daniel Nielsen",
+      "Wies Nuyens"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 41,
+     "Elite Men": 37,
+     "Junior Men": 59
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-09-25-hg-beringen",
+   "date": "2022-09-25",
+   "end_date": "2022-09-25",
+   "series": "hg",
+   "name": "Exact Cross Beringen",
+   "place": "Beringen",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-09-25-hg-beringen",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Lucinda Brand",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Michael Vanthourenhout",
+      "Lars Van Der Haar"
+     ],
+     "Junior Men": [
+      "Viktor Vandenberghe",
+      "Yordi Corsus",
+      "Daniel Nielsen"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 36,
+     "Elite Men": 34,
+     "Junior Men": 45
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-10-01-hg-meulebeke",
+   "date": "2022-10-01",
+   "end_date": "2022-10-01",
+   "series": "hg",
+   "name": "Exact Cross Meulebeke",
+   "place": "Meulebeke",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Michael Vanthourenhout"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-10-01-hg-meulebeke",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Fem Van Empel",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Michael Vanthourenhout",
+      "Eli Iserbyt",
+      "Lars Van Der Haar"
+     ],
+     "Junior Men": [
+      "Yordi Corsus",
+      "Guus Van Den Eijnden",
+      "Senna Remijn"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 65,
+     "Elite Men": 71,
+     "Junior Men": 60
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-10-09-nt-derby",
+   "date": "2022-10-09",
+   "end_date": "2022-10-09",
+   "series": "nt",
+   "name": "National Trophy Derby",
+   "place": "Derby",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Anna Kay",
+    "Elite Men": "Witse Meeussen"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-10-09-nt-derby",
+    "podiums": {
+     "Elite Women": [
+      "Anna Kay",
+      "Nikki Brammeier",
+      "Xan Crees"
+     ],
+     "Elite Men": [
+      "Witse Meeussen",
+      "Thomas Mein",
+      "Toby Barnes"
+     ],
+     "Junior Women": [
+      "Catrin Ferguson",
+      "Libby Bell",
+      "Imogen Wolff"
+     ],
+     "Junior Men": [
+      "Oliver Akers",
+      "Alfie Amey",
+      "Jacob Bush"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 32,
+     "Elite Men": 71,
+     "Junior Women": 46,
+     "Junior Men": 76
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-10-09-wc-waterloo",
+   "date": "2022-10-09",
+   "end_date": "2022-10-09",
+   "series": "wc",
+   "name": "World Cup Waterloo",
+   "place": "Waterloo",
+   "country": "USA",
+   "tz": "America/Chicago",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-10-09-wc-waterloo",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Ceylin del Carmen Alvarado",
+      "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Laurens Sweeck",
+      "Lars Van Der Haar"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 34,
+     "Elite Men": 46
+    }
+   },
+   "videos": [
+    {
+     "video_id": "yQT2gKxkiGw",
+     "url": "https://www.youtube.com/watch?v=yQT2gKxkiGw",
+     "title": "Women Elite Highlights | RD 1 Waterloo (USA) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:47Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "W-7SGPg6N0M",
+     "url": "https://www.youtube.com/watch?v=W-7SGPg6N0M",
+     "title": "Men Elite Highlights | RD 1 Waterloo (USA) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:47Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2022-10-16-wc-fayetteville",
+   "date": "2022-10-16",
+   "end_date": "2022-10-16",
+   "series": "wc",
+   "name": "World Cup Fayetteville",
+   "place": "Fayetteville",
+   "country": "USA",
+   "tz": "America/Chicago",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-10-16-wc-fayetteville",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Lucinda Brand",
+      "Annemarie Worst"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Laurens Sweeck",
+      "Michael Vanthourenhout"
+     ],
+     "Junior Women": [
+      "Samantha Scott",
+      "Sophie Bradbury",
+      "Isabelle Jensen"
+     ],
+     "Junior Men": [
+      "Ian Ackert",
+      "James Halverson",
+      "Ben Boroff"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 33,
+     "Elite Men": 44,
+     "Junior Women": 3,
+     "Junior Men": 10
+    }
+   },
+   "videos": [
+    {
+     "video_id": "XkJqlXH1Lxo",
+     "url": "https://www.youtube.com/watch?v=XkJqlXH1Lxo",
+     "title": "Women Elite Highlights | RD 2 Fayetteville (USA) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:49Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "-Fe2jI8TNc4",
+     "url": "https://www.youtube.com/watch?v=-Fe2jI8TNc4",
+     "title": "Men Elite Highlights | RD 2 Fayetteville (USA) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:49Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "3gYzzdP-N88",
+     "url": "https://www.youtube.com/watch?v=3gYzzdP-N88",
+     "title": "LIVE - Men Elite RD 2 Fayetteville (USA) | 2022/23 UCI Cyclo-cross World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:48Z",
+     "kind": "live_stream",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2022-10-23-nt-falkirk",
+   "date": "2022-10-23",
+   "end_date": "2022-10-23",
+   "series": "nt",
+   "name": "National Trophy Falkirk",
+   "place": "Falkirk",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Millie Couzens",
+    "Elite Men": "Cameron Mason"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-10-23-nt-falkirk",
+    "podiums": {
+     "Elite Women": [
+      "Millie Couzens",
+      "Alderney Baker",
+      "Ishbel Strathdee"
+     ],
+     "Elite Men": [
+      "Cameron Mason",
+      "Ben Chilton",
+      "Toby Barnes"
+     ],
+     "Junior Women": [
+      "Elizabeth Mckinnon",
+      "Alice Colling",
+      "Emily Carrick-Anderson"
+     ],
+     "Junior Men": [
+      "Oliver Akers",
+      "Max Greensill",
+      "Alfie Amey"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 24,
+     "Elite Men": 52,
+     "Junior Women": 25,
+     "Junior Men": 56
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-10-23-wc-tabor",
+   "date": "2022-10-23",
+   "end_date": "2022-10-23",
+   "series": "wc",
+   "name": "World Cup Tábor",
+   "place": "Tábor",
+   "country": "CZE",
+   "tz": "Europe/Prague",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-10-23-wc-tabor",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Puck Pieterse",
+      "Annemarie Worst"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Lars Van Der Haar",
+      "Michael Vanthourenhout"
+     ],
+     "U23 Men": [
+      "Thibau Nys",
+      "Jente Michels",
+      "Emiel Verstrynge"
+     ],
+     "Junior Women": [
+      "Lauren Molengraaf",
+      "Viktória Chladoňová",
+      "Fleur Moors"
+     ],
+     "Junior Men": [
+      "Léo Bisiaux",
+      "Václav Ježek",
+      "Viktor Vandenberghe"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 54,
+     "Elite Men": 34,
+     "U23 Men": 41,
+     "Junior Women": 38,
+     "Junior Men": 60
+    }
+   },
+   "videos": [
+    {
+     "video_id": "28URMoTDlys",
+     "url": "https://www.youtube.com/watch?v=28URMoTDlys",
+     "title": "Women Elite Highlights | RD 3 Tabor (CZE) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:52Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "SvEguVgKJPo",
+     "url": "https://www.youtube.com/watch?v=SvEguVgKJPo",
+     "title": "Men Elite Highlights | RD 3 Tabor (CZE) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:51Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2022-10-29-sp-ruddervoorde",
+   "date": "2022-10-29",
+   "end_date": "2022-10-29",
+   "series": "sp",
+   "name": "Superprestige Ruddervoorde",
+   "place": "Ruddervoorde",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Denise Betsema",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-10-29-sp-ruddervoorde",
+    "podiums": {
+     "Elite Women": [
+      "Denise Betsema",
+      "Inge Van Der Heijden",
+      "Ceylin del Carmen Alvarado"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Laurens Sweeck",
+      "Lars Van Der Haar"
+     ],
+     "Junior Men": [
+      "Willem Janssens",
+      "Sil De Brauwere",
+      "Stan Van Grieken"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 36,
+     "Elite Men": 47,
+     "Junior Men": 57
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-10-30-nt-south-shields",
+   "date": "2022-10-30",
+   "end_date": "2022-10-30",
+   "series": "nt",
+   "name": "National Trophy South Shields",
+   "place": "South Shields",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Anna Kay",
+    "Elite Men": "Thomas Mein"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-10-30-nt-south-shields",
+    "podiums": {
+     "Elite Women": [
+      "Anna Kay",
+      "Alderney Baker",
+      "Christina Wiejak"
+     ],
+     "Elite Men": [
+      "Thomas Mein",
+      "Jenson Young",
+      "Joseph Beckingsale"
+     ],
+     "Junior Women": [
+      "Niamh Murphy",
+      "Hope Inglis",
+      "Daisy Taylor"
+     ],
+     "Junior Men": [
+      "Reuben Oakley",
+      "Mark Lightfoot",
+      "Sebastian Grindley"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 17,
+     "Elite Men": 60,
+     "Junior Women": 30,
+     "Junior Men": 51
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-10-30-wc-maasmechelen",
+   "date": "2022-10-30",
+   "end_date": "2022-10-30",
+   "series": "wc",
+   "name": "World Cup Maasmechelen",
+   "place": "Maasmechelen",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Laurens Sweeck"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-10-30-wc-maasmechelen",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Puck Pieterse",
+      "Shirin Van Anrooij"
+     ],
+     "Elite Men": [
+      "Laurens Sweeck",
+      "Lars Van Der Haar",
+      "Eli Iserbyt"
+     ],
+     "U23 Men": [
+      "Thibau Nys",
+      "Pim Ronhaar",
+      "Witse Meeussen"
+     ],
+     "Junior Women": [
+      "Lauren Molengraaf",
+      "Fleur Moors",
+      "Ava Holmgren"
+     ],
+     "Junior Men": [
+      "Guus Van Den Eijnden",
+      "Léo Bisiaux",
+      "Viktor Vandenberghe"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 63,
+     "Elite Men": 37,
+     "U23 Men": 53,
+     "Junior Women": 41,
+     "Junior Men": 57
+    }
+   },
+   "videos": [
+    {
+     "video_id": "coDUNxJIYNQ",
+     "url": "https://www.youtube.com/watch?v=coDUNxJIYNQ",
+     "title": "Women Elite Highlights | RD 4 Maasmechelen (BEL) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:53Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "8sH94T16d5s",
+     "url": "https://www.youtube.com/watch?v=8sH94T16d5s",
+     "title": "Men Elite Highlights | RD 4 Maasmechelen (BEL) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:53Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2022-11-01-x2o-oudenaarde",
+   "date": "2022-11-01",
+   "end_date": "2022-11-01",
+   "series": "x2o",
+   "name": "X²O Trofee Oudenaarde",
+   "place": "Oudenaarde",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 1,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Lars Van Der Haar"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-11-01-x2o-oudenaarde",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Denise Betsema",
+      "Shirin Van Anrooij"
+     ],
+     "Elite Men": [
+      "Lars Van Der Haar",
+      "Eli Iserbyt",
+      "Michael Vanthourenhout"
+     ],
+     "U23 Men": [
+      "Victor Van De Putte",
+      "Joran Wyseure",
+      "Jente Michels"
+     ],
+     "Junior Men": [
+      "Andrew August",
+      "Oliver Akers",
+      "Václav Ježek"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 52,
+     "Elite Men": 27,
+     "U23 Men": 52,
+     "Junior Men": 79
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-11-05-champs-uec-european-championships",
+   "date": "2022-11-05",
+   "end_date": "2022-11-06",
+   "series": "champs",
+   "name": "UEC European Championships",
+   "place": "Namur",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Michael Vanthourenhout"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-11-05-champs-uec-european-championships",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Ceylin del Carmen Alvarado",
+      "Blanka Vas"
+     ],
+     "Elite Men": [
+      "Michael Vanthourenhout",
+      "Lars Van Der Haar",
+      "Laurens Sweeck"
+     ],
+     "U23 Women": [
+      "Puck Pieterse",
+      "Line Burquier",
+      "Shirin Van Anrooij"
+     ],
+     "U23 Men": [
+      "Emiel Verstrynge",
+      "Thibau Nys",
+      "Witse Meeussen"
+     ],
+     "Junior Women": [
+      "Lauren Molengraaf",
+      "Valentina Corvi",
+      "Xaydee Van Sinaey"
+     ],
+     "Junior Men": [
+      "Léo Bisiaux",
+      "Daniel Nielsen",
+      "Guus Van Den Eijnden"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 21,
+     "Elite Men": 26,
+     "U23 Women": 32,
+     "U23 Men": 49,
+     "Junior Women": 44,
+     "Junior Men": 55
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-11-11-sp-niel",
+   "date": "2022-11-11",
+   "end_date": "2022-11-11",
+   "series": "sp",
+   "name": "Superprestige Niel",
+   "place": "Niel",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Laurens Sweeck"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-11-11-sp-niel",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Denise Betsema",
+      "Inge Van Der Heijden"
+     ],
+     "Elite Men": [
+      "Laurens Sweeck",
+      "Lars Van Der Haar",
+      "Michael Vanthourenhout"
+     ],
+     "Junior Men": [
+      "Guus Van Den Eijnden",
+      "Robbe Marchand",
+      "Wies Nuyens"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 47,
+     "Elite Men": 51,
+     "Junior Men": 70
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-11-13-wc-beekse-bergen",
+   "date": "2022-11-13",
+   "end_date": "2022-11-13",
+   "series": "wc",
+   "name": "World Cup Beekse Bergen",
+   "place": "Beekse Bergen",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Shirin Van Anrooij",
+    "Elite Men": "Laurens Sweeck"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-11-13-wc-beekse-bergen",
+    "podiums": {
+     "Elite Women": [
+      "Shirin Van Anrooij",
+      "Fem Van Empel",
+      "Puck Pieterse"
+     ],
+     "Elite Men": [
+      "Laurens Sweeck",
+      "Lars Van Der Haar",
+      "Michael Vanthourenhout"
+     ],
+     "Junior Women": [
+      "Puck Langenbarg",
+      "Imogen Wolff",
+      "Jana Van Der Veken"
+     ],
+     "Junior Men": [
+      "Guus Van Den Eijnden",
+      "Mika Vijfvinkel",
+      "Floris Haverdings"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 37,
+     "Elite Men": 47,
+     "Junior Women": 23,
+     "Junior Men": 54
+    }
+   },
+   "videos": [
+    {
+     "video_id": "tFGoVlvIXc0",
+     "url": "https://www.youtube.com/watch?v=tFGoVlvIXc0",
+     "title": "Women Elite Highlights | RD 5 Beekse Bergen (NED) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:49Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "PF2Yh89y7y8",
+     "url": "https://www.youtube.com/watch?v=PF2Yh89y7y8",
+     "title": "Men Elite Highlights | RD 5 Beekse Bergen (NED) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:49Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "TzRLHR1zCfI",
+     "url": "https://www.youtube.com/watch?v=TzRLHR1zCfI",
+     "title": "LIVE - Women Elite RD 5 Beekse Bergen (NED) | 2022/23 UCI Cyclo-cross World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:48Z",
+     "kind": "live_stream",
+     "category": "Elite Women"
+    }
+   ]
+  },
+  {
+   "id": "2022-11-19-sp-merksplas",
+   "date": "2022-11-19",
+   "end_date": "2022-11-19",
+   "series": "sp",
+   "name": "Superprestige Merksplas",
+   "place": "Merksplas",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Laurens Sweeck"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-11-19-sp-merksplas",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Denise Betsema",
+      "Inge Van Der Heijden"
+     ],
+     "Elite Men": [
+      "Laurens Sweeck",
+      "Lars Van Der Haar",
+      "Michael Vanthourenhout"
+     ],
+     "Junior Men": [
+      "Wies Nuyens",
+      "Floris Haverdings",
+      "Lars Van Loocke"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 44,
+     "Elite Men": 59,
+     "Junior Men": 49
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-11-20-nt-paignton",
+   "date": "2022-11-20",
+   "end_date": "2022-11-20",
+   "series": "nt",
+   "name": "National Trophy Paignton",
+   "place": "Paignton",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Annie Last",
+    "Elite Men": "Toby Barnes"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-11-20-nt-paignton",
+    "podiums": {
+     "Elite Women": [
+      "Annie Last",
+      "Millie Couzens",
+      "Christina Wiejak"
+     ],
+     "Elite Men": [
+      "Toby Barnes",
+      "Joseph Blackmore",
+      "Jenson Young"
+     ],
+     "Junior Women": [
+      "Elizabeth Mckinnon",
+      "Hope Inglis",
+      "Alice Colling"
+     ],
+     "Junior Men": [
+      "Oliver Akers",
+      "Max Greensill",
+      "Sebastian Grindley"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 24,
+     "Elite Men": 49,
+     "Junior Women": 17,
+     "Junior Men": 37
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-11-20-wc-overijse",
+   "date": "2022-11-20",
+   "end_date": "2022-11-20",
+   "series": "wc",
+   "name": "World Cup Overijse",
+   "place": "Overijse",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Puck Pieterse",
+    "Elite Men": "Michael Vanthourenhout"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-11-20-wc-overijse",
+    "podiums": {
+     "Elite Women": [
+      "Puck Pieterse",
+      "Fem Van Empel",
+      "Shirin Van Anrooij"
+     ],
+     "Elite Men": [
+      "Michael Vanthourenhout",
+      "Tom Pidcock",
+      "Lars Van Der Haar"
+     ],
+     "Junior Women": [
+      "Lore De Schepper",
+      "Shanyl De Schoesitter",
+      "Roxanne Takken"
+     ],
+     "Junior Men": [
+      "Yordi Corsus",
+      "Viktor Vandenberghe",
+      "Floris Haverdings"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 44,
+     "Elite Men": 41,
+     "Junior Women": 10,
+     "Junior Men": 43
+    }
+   },
+   "videos": [
+    {
+     "video_id": "3v5hrP3vZPc",
+     "url": "https://www.youtube.com/watch?v=3v5hrP3vZPc",
+     "title": "Women Elite Highlights | RD 6 Overijse (BEL) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:56Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "WCSgAC3ST_8",
+     "url": "https://www.youtube.com/watch?v=WCSgAC3ST_8",
+     "title": "Men Elite Highlights | RD 6 Overijse (BEL) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:53Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "LmgoSwB5MWc",
+     "url": "https://www.youtube.com/watch?v=LmgoSwB5MWc",
+     "title": "LIVE - Women Elite RD 6 Overijse (BEL) | 2022/23 UCI Cyclo-cross World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:48Z",
+     "kind": "live_stream",
+     "category": "Elite Women"
+    }
+   ]
+  },
+  {
+   "id": "2022-11-26-x2o-kortrijk",
+   "date": "2022-11-26",
+   "end_date": "2022-11-26",
+   "series": "x2o",
+   "name": "X²O Trofee Kortrijk",
+   "place": "Kortrijk",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 2,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Marianne Vos",
+    "Elite Men": "Tom Pidcock"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-11-26-x2o-kortrijk",
+    "podiums": {
+     "Elite Women": [
+      "Marianne Vos",
+      "Ceylin del Carmen Alvarado",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Tom Pidcock",
+      "Lars Van Der Haar",
+      "Eli Iserbyt"
+     ],
+     "U23 Men": [
+      "Emiel Verstrynge",
+      "Witse Meeussen",
+      "Joran Wyseure"
+     ],
+     "Junior Women": [
+      "Fleur Moors",
+      "Vanda Dlasková",
+      "Niamh Murphy"
+     ],
+     "Junior Men": [
+      "Viktor Vandenberghe",
+      "Wies Nuyens",
+      "Guus Van Den Eijnden"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 42,
+     "Elite Men": 28,
+     "U23 Men": 49,
+     "Junior Women": 13,
+     "Junior Men": 51
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-11-27-wc-hulst",
+   "date": "2022-11-27",
+   "end_date": "2022-11-27",
+   "series": "wc",
+   "name": "World Cup Hulst",
+   "place": "Hulst",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": 7,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Puck Pieterse",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-11-27-wc-hulst",
+    "podiums": {
+     "Elite Women": [
+      "Puck Pieterse",
+      "Fem Van Empel",
+      "Shirin Van Anrooij"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Laurens Sweeck",
+      "Eli Iserbyt"
+     ],
+     "Junior Men": [
+      "Yordi Corsus",
+      "Guus Van Den Eijnden",
+      "Seppe Van Den Boer"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 45,
+     "Elite Men": 55,
+     "Junior Men": 41
+    }
+   },
+   "videos": [
+    {
+     "video_id": "gK1vtqLLrvY",
+     "url": "https://www.youtube.com/watch?v=gK1vtqLLrvY",
+     "title": "Women Elite Highlights | RD 7 Hulst (NED) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:58Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "JuEaq-uJk04",
+     "url": "https://www.youtube.com/watch?v=JuEaq-uJk04",
+     "title": "Men Elite Highlights | RD 7 Hulst (NED) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:58Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "LPGsQQo69mQ",
+     "url": "https://www.youtube.com/watch?v=LPGsQQo69mQ",
+     "title": "LIVE - Women Elite RD 7 Hulst (NED) | 2022/23 UCI Cyclo-cross World Cup",
+     "channel": "UCI",
+     "published": "2022-12-04T22:15:48Z",
+     "kind": "live_stream",
+     "category": "Elite Women"
+    }
+   ]
+  },
+  {
+   "id": "2022-12-03-sp-boom",
+   "date": "2022-12-03",
+   "end_date": "2022-12-03",
+   "series": "sp",
+   "name": "Superprestige Boom",
+   "place": "Boom",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Aniek Van Alphen",
+    "Elite Men": "Tom Pidcock"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-12-03-sp-boom",
+    "podiums": {
+     "Elite Women": [
+      "Aniek Van Alphen",
+      "Denise Betsema",
+      "Shirin Van Anrooij"
+     ],
+     "Elite Men": [
+      "Tom Pidcock",
+      "Lars Van Der Haar",
+      "Eli Iserbyt"
+     ],
+     "Junior Men": [
+      "Guus Van Den Eijnden",
+      "Seppe Van Den Boer",
+      "Václav Ježek"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 37,
+     "Elite Men": 44,
+     "Junior Men": 35
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-12-04-wc-antwerpen",
+   "date": "2022-12-04",
+   "end_date": "2022-12-04",
+   "series": "wc",
+   "name": "World Cup Antwerpen",
+   "place": "Antwerpen",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 8,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-12-04-wc-antwerpen",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Puck Pieterse",
+      "Shirin Van Anrooij"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Michael Vanthourenhout"
+     ],
+     "Junior Women": [
+      "Shanyl De Schoesitter",
+      "Sara Sonnemans",
+      "Elizabeth Mckinnon"
+     ],
+     "Junior Men": [
+      "Seppe Van Den Boer",
+      "Floris Haverdings",
+      "Viktor Vandenberghe"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 43,
+     "Elite Men": 41,
+     "Junior Women": 14,
+     "Junior Men": 26
+    }
+   },
+   "videos": [
+    {
+     "video_id": "r6kHbRHR2Z0",
+     "url": "https://www.youtube.com/watch?v=r6kHbRHR2Z0",
+     "title": "Men Elite Highlights | RD 8 Antwerpen (BEL) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:16:00Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "MAC5Pz4auk4",
+     "url": "https://www.youtube.com/watch?v=MAC5Pz4auk4",
+     "title": "LIVE - Women Elite RD 8 Antwerp (BEL) | 2022/23 UCI Cyclo-cross World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:15:48Z",
+     "kind": "live_stream",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "LidW7CA6DJI",
+     "url": "https://www.youtube.com/watch?v=LidW7CA6DJI",
+     "title": "LIVE - Men Elite RD 8 Antwerp (BEL) | 2022/23 UCI Cyclo-cross World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:15:48Z",
+     "kind": "live_stream",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2022-12-10-hg-essen",
+   "date": "2022-12-10",
+   "end_date": "2022-12-10",
+   "series": "hg",
+   "name": "Exact Cross Essen",
+   "place": "Essen",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Aniek Van Alphen",
+    "Elite Men": "Gerben Kuypers"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-12-10-hg-essen",
+    "podiums": {
+     "Elite Women": [
+      "Aniek Van Alphen",
+      "Alicia Franck",
+      "Yara Kastelijn"
+     ],
+     "Elite Men": [
+      "Gerben Kuypers",
+      "Jens Adams",
+      "Emiel Verstrynge"
+     ],
+     "Junior Men": [
+      "Yordi Corsus",
+      "Senna Remijn",
+      "Seppe Van Den Boer"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 39,
+     "Elite Men": 43,
+     "Junior Men": 21
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-12-11-wc-dublin",
+   "date": "2022-12-11",
+   "end_date": "2022-12-11",
+   "series": "wc",
+   "name": "World Cup Dublin",
+   "place": "Dublin",
+   "country": "IRL",
+   "tz": "Europe/Dublin",
+   "round": 9,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-12-11-wc-dublin",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Puck Pieterse",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Laurens Sweeck",
+      "Tom Pidcock"
+     ],
+     "Junior Women": [
+      "Katie Reilly",
+      "Elena Wallace",
+      "Elena Wallace"
+     ],
+     "Junior Men": [
+      "Oliver Akers",
+      "Sebastian Grindley",
+      "Liam O Brien"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 30,
+     "Elite Men": 37,
+     "Junior Women": 6,
+     "Junior Men": 26
+    }
+   },
+   "videos": [
+    {
+     "video_id": "xUQ5yEayfbE",
+     "url": "https://www.youtube.com/watch?v=xUQ5yEayfbE",
+     "title": "Women Elite Highlights | RD 9 Dublin (IRL) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:16:02Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "HpYNudMtOfM",
+     "url": "https://www.youtube.com/watch?v=HpYNudMtOfM",
+     "title": "Men Elite Highlights | RD 9 Dublin (IRL) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:16:02Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "xHIJglwORVU",
+     "url": "https://www.youtube.com/watch?v=xHIJglwORVU",
+     "title": "LIVE - Men Elite RD 9 Dublin (IRL) | 2022/23 UCI Cyclo-cross World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:15:47Z",
+     "kind": "live_stream",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2022-12-17-wc-val-di-sole",
+   "date": "2022-12-17",
+   "end_date": "2022-12-17",
+   "series": "wc",
+   "name": "World Cup Val di Sole",
+   "place": "Val di Sole",
+   "country": "ITA",
+   "tz": "Europe/Rome",
+   "round": 10,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Puck Pieterse",
+    "Elite Men": "Michael Vanthourenhout"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-12-17-wc-val-di-sole",
+    "podiums": {
+     "Elite Women": [
+      "Puck Pieterse",
+      "Ceylin del Carmen Alvarado",
+      "Manon Bakker"
+     ],
+     "Elite Men": [
+      "Michael Vanthourenhout",
+      "Niels Vandeputte",
+      "Kevin Kuhn"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 42,
+     "Elite Men": 45
+    }
+   },
+   "videos": [
+    {
+     "video_id": "eqy4a9fZgm4",
+     "url": "https://www.youtube.com/watch?v=eqy4a9fZgm4",
+     "title": "Women Elite Highlights | RD 10 Val di Sole (ITA) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:16:05Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "oT5pWPP6pmA",
+     "url": "https://www.youtube.com/watch?v=oT5pWPP6pmA",
+     "title": "Men Elite Highlights | RD 10 Val di Sole (ITA) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:15:56Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2022-12-18-nt-skipton",
+   "date": "2022-12-18",
+   "end_date": "2022-12-18",
+   "series": "nt",
+   "name": "National Trophy Skipton",
+   "place": "Skipton",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ella Maclean-Howell",
+    "Elite Men": "Corran Carrick-Anderson"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-12-18-nt-skipton",
+    "podiums": {
+     "Elite Women": [
+      "Ella Maclean-Howell",
+      "Annie Last",
+      "Millie Couzens"
+     ],
+     "Elite Men": [
+      "Corran Carrick-Anderson",
+      "Joseph Blackmore",
+      "Thomas Mein"
+     ],
+     "Junior Women": [
+      "Catrin Ferguson",
+      "Libby Bell",
+      "Imogen Wolff"
+     ],
+     "Junior Men": [
+      "Oliver Akers",
+      "Sebastian Grindley",
+      "Scott Fisher"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 21,
+     "Elite Men": 48,
+     "Junior Women": 30,
+     "Junior Men": 43
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-12-23-hg-mol",
+   "date": "2022-12-23",
+   "end_date": "2022-12-23",
+   "series": "hg",
+   "name": "Exact Cross Mol",
+   "place": "Mol",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Shirin Van Anrooij",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-12-23-hg-mol",
+    "podiums": {
+     "Elite Women": [
+      "Shirin Van Anrooij",
+      "Lucinda Brand",
+      "Annemarie Worst"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Mathieu Van Der Poel",
+      "Tom Pidcock"
+     ],
+     "Junior Men": [
+      "Senna Remijn",
+      "Guus Van Den Eijnden",
+      "Keije Solen"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 56,
+     "Elite Men": 78,
+     "Junior Men": 63
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-12-26-wc-gavere",
+   "date": "2022-12-26",
+   "end_date": "2022-12-26",
+   "series": "wc",
+   "name": "World Cup Gavere",
+   "place": "Gavere",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 11,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Shirin Van Anrooij",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-12-26-wc-gavere",
+    "podiums": {
+     "Elite Women": [
+      "Shirin Van Anrooij",
+      "Lucinda Brand",
+      "Puck Pieterse"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Tom Pidcock"
+     ],
+     "Junior Men": [
+      "Seppe Van Den Boer",
+      "Ian Ackert",
+      "Viktor Vandenberghe"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 73,
+     "Elite Men": 87,
+     "Junior Men": 39
+    }
+   },
+   "videos": [
+    {
+     "video_id": "Cew0kSO9Mew",
+     "url": "https://www.youtube.com/watch?v=Cew0kSO9Mew",
+     "title": "Women Elite Highlights | RD 11 Gavere (BEL) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:16:06Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "JgMYHs7oRAQ",
+     "url": "https://www.youtube.com/watch?v=JgMYHs7oRAQ",
+     "title": "Men Elite Highlights | RD 11 Gavere (BEL) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:16:06Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2022-12-27-sp-heusden-zolder",
+   "date": "2022-12-27",
+   "end_date": "2022-12-27",
+   "series": "sp",
+   "name": "Superprestige Heusden-Zolder",
+   "place": "Heusden-Zolder",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-12-27-sp-heusden-zolder",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Inge Van Der Heijden",
+      "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Mathieu Van Der Poel",
+      "Lars Van Der Haar"
+     ],
+     "Junior Men": [
+      "Seppe Van Den Boer",
+      "Yordi Corsus",
+      "Václav Ježek"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 86,
+     "Elite Men": 80,
+     "Junior Men": 65
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-12-28-sp-diegem",
+   "date": "2022-12-28",
+   "end_date": "2022-12-28",
+   "series": "sp",
+   "name": "Superprestige Diegem",
+   "place": "Diegem",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Puck Pieterse",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-12-28-sp-diegem",
+    "podiums": {
+     "Elite Women": [
+      "Puck Pieterse",
+      "Shirin Van Anrooij",
+      "Ceylin del Carmen Alvarado"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Tom Pidcock",
+      "Mathieu Van Der Poel"
+     ],
+     "Junior Men": [
+      "Senna Remijn",
+      "Viktor Vandenberghe",
+      "Václav Ježek"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 80,
+     "Elite Men": 88,
+     "Junior Men": 64
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2022-12-30-hg-loenhout",
+   "date": "2022-12-30",
+   "end_date": "2022-12-30",
+   "series": "hg",
+   "name": "Exact Cross Loenhout",
+   "place": "Loenhout",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Shirin Van Anrooij",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2022-12-30-hg-loenhout",
+    "podiums": {
+     "Elite Women": [
+      "Shirin Van Anrooij",
+      "Marie Schreiber",
+      "Manon Bakker"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Mathieu Van Der Poel",
+      "Tom Pidcock"
+     ],
+     "Junior Men": [
+      "Senna Remijn",
+      "Keije Solen",
+      "Václav Ježek"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 76,
+     "Elite Men": 81,
+     "Junior Men": 67
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-01-01-x2o-baal",
+   "date": "2023-01-01",
+   "end_date": "2023-01-01",
+   "series": "x2o",
+   "name": "X²O Trofee Baal",
+   "place": "Baal",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 3,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-01-01-x2o-baal",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Lucinda Brand",
+      "Ceylin del Carmen Alvarado"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Michael Vanthourenhout",
+      "Tom Pidcock"
+     ],
+     "U23 Men": [
+      "David Haverdings",
+      "Joran Wyseure",
+      "Dario Lillo"
+     ],
+     "Junior Women": [
+      "Isabella Holmgren",
+      "Ava Holmgren",
+      "Vida Lopez De San Roman"
+     ],
+     "Junior Men": [
+      "Seppe Van Den Boer",
+      "Viktor Vandenberghe",
+      "Mika Vijfvinkel"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 50,
+     "Elite Men": 51,
+     "U23 Men": 59,
+     "Junior Women": 32,
+     "Junior Men": 48
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-01-03-x2o-herentals",
+   "date": "2023-01-03",
+   "end_date": "2023-01-03",
+   "series": "x2o",
+   "name": "X²O Trofee Herentals",
+   "place": "Herentals",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 4,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Puck Pieterse",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-01-03-x2o-herentals",
+    "podiums": {
+     "Elite Women": [
+      "Puck Pieterse",
+      "Lucinda Brand",
+      "Annemarie Worst"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Eli Iserbyt"
+     ],
+     "U23 Men": [
+      "Emiel Verstrynge",
+      "Joran Wyseure",
+      "Victor Van De Putte"
+     ],
+     "Junior Women": [
+      "Lauren Molengraaf",
+      "Ava Holmgren",
+      "Isabella Holmgren"
+     ],
+     "Junior Men": [
+      "Viktor Vandenberghe",
+      "Wies Nuyens",
+      "Mika Vijfvinkel"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 53,
+     "Elite Men": 40,
+     "U23 Men": 72,
+     "Junior Women": 34,
+     "Junior Men": 56
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-01-05-x2o-koksijde",
+   "date": "2023-01-05",
+   "end_date": "2023-01-05",
+   "series": "x2o",
+   "name": "X²O Trofee Koksijde",
+   "place": "Koksijde",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 5,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Shirin Van Anrooij",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-01-05-x2o-koksijde",
+    "podiums": {
+     "Elite Women": [
+      "Shirin Van Anrooij",
+      "Fem Van Empel",
+      "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Mathieu Van Der Poel",
+      "Laurens Sweeck"
+     ],
+     "U23 Men": [
+      "Joran Wyseure",
+      "Emiel Verstrynge",
+      "Witse Meeussen"
+     ],
+     "Junior Men": [
+      "Yordi Corsus",
+      "Daniel Nielsen",
+      "David John Thompson"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 58,
+     "Elite Men": 52,
+     "U23 Men": 77,
+     "Junior Men": 62
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-01-07-sp-gullegem",
+   "date": "2023-01-07",
+   "end_date": "2023-01-07",
+   "series": "sp",
+   "name": "Superprestige Gullegem",
+   "place": "Gullegem",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-01-07-sp-gullegem",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Inge Van Der Heijden",
+      "Denise Betsema"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Eli Iserbyt",
+      "Michael Vanthourenhout"
+     ],
+     "Junior Women": [
+      "Lise Klaes",
+      "Roxanne Takken",
+      "Haylee Johnson"
+     ],
+     "Junior Men": [
+      "Zsombor Takács",
+      "Yoren Vanhoudt",
+      "Lars Van Loocke"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 38,
+     "Elite Men": 43,
+     "Junior Women": 13,
+     "Junior Men": 41
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-01-08-nt-gravesend",
+   "date": "2023-01-08",
+   "end_date": "2023-01-08",
+   "series": "nt",
+   "name": "National Trophy Gravesend",
+   "place": "Gravesend",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Millie Couzens",
+    "Elite Men": "Thomas Mein"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-01-08-nt-gravesend",
+    "podiums": {
+     "Elite Women": [
+      "Millie Couzens",
+      "Ella Maclean-Howell",
+      "Meg De Bruyne"
+     ],
+     "Elite Men": [
+      "Thomas Mein",
+      "Joseph Blackmore",
+      "Daniel Barnes"
+     ],
+     "Junior Women": [
+      "Elizabeth Mckinnon",
+      "Kacey Eyeington",
+      "Emily Carrick-Anderson"
+     ],
+     "Junior Men": [
+      "Oliver Akers",
+      "Alfie Amey",
+      "Nathaniel Henderson"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 16,
+     "Elite Men": 52,
+     "Junior Women": 27,
+     "Junior Men": 42
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-01-08-wc-zonhoven",
+   "date": "2023-01-08",
+   "end_date": "2023-01-08",
+   "series": "wc",
+   "name": "World Cup Zonhoven",
+   "place": "Zonhoven",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 12,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Shirin Van Anrooij",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-01-08-wc-zonhoven",
+    "podiums": {
+     "Elite Women": [
+      "Shirin Van Anrooij",
+      "Puck Pieterse",
+      "Fem Van Empel"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Mathieu Van Der Poel",
+      "Laurens Sweeck"
+     ],
+     "U23 Men": [
+      "Thibau Nys",
+      "Witse Meeussen",
+      "Tibor Del Grosso"
+     ],
+     "Junior Women": [
+      "Lauren Molengraaf",
+      "Célia Gery",
+      "Isabella Holmgren"
+     ],
+     "Junior Men": [
+      "Léo Bisiaux",
+      "Yordi Corsus",
+      "Guus Van Den Eijnden"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 60,
+     "Elite Men": 44,
+     "U23 Men": 52,
+     "Junior Women": 44,
+     "Junior Men": 58
+    }
+   },
+   "videos": [
+    {
+     "video_id": "kB39uwjDy5c",
+     "url": "https://www.youtube.com/watch?v=kB39uwjDy5c",
+     "title": "Women Elite Highlights | RD 12 Zonhoven (BEL) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:16:07Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "hI8BaQbKmhg",
+     "url": "https://www.youtube.com/watch?v=hI8BaQbKmhg",
+     "title": "Men Elite Highlights | RD 12 Zonhoven (BEL) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:15:56Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "A1D5g8jEXog",
+     "url": "https://www.youtube.com/watch?v=A1D5g8jEXog",
+     "title": "LIVE - Women Elite RD 12 Zonhoven (BEL) | 2022/23 UCI Cyclo-cross World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:15:48Z",
+     "kind": "live_stream",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "BeJF6Tvjgjs",
+     "url": "https://www.youtube.com/watch?v=BeJF6Tvjgjs",
+     "title": "LIVE - Men Elite RD 12 Zonhoven (BEL) | 2022/23 UCI Cyclo-cross World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:15:48Z",
+     "kind": "live_stream",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2023-01-14-champs-belgian-national-championships",
+   "date": "2023-01-14",
+   "end_date": "2023-01-15",
+   "series": "champs",
+   "name": "Belgian National Championships",
+   "place": "Belgium",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Sanne Cant",
+    "Elite Men": "Michael Vanthourenhout"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-01-14-champs-belgian-national-championships",
+    "podiums": {
+     "Elite Women": [
+      "Sanne Cant",
+      "Marion Norbert Riberolle",
+      "Alicia Franck"
+     ],
+     "Elite Men": [
+      "Michael Vanthourenhout",
+      "Laurens Sweeck",
+      "Thibau Nys"
+     ],
+     "U23 Men": [
+      "Witse Meeussen",
+      "Lennert Belmans",
+      "Victor Van De Putte"
+     ],
+     "Junior Women": [
+      "Fleur Moors",
+      "Lore De Schepper",
+      "Shanyl De Schoesitter"
+     ],
+     "Junior Men": [
+      "Viktor Vandenberghe",
+      "Wies Nuyens",
+      "Seppe Van Den Boer"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 46,
+     "Elite Men": 39,
+     "U23 Men": 44,
+     "Junior Women": 12,
+     "Junior Men": 69
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-01-15-champs-british-national-championships",
+   "date": "2023-01-15",
+   "end_date": "2023-01-15",
+   "series": "champs",
+   "name": "British National Championships",
+   "place": "Great Britain",
+   "country": "GBR",
+   "tz": "Europe/London",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Zoe Backstedt",
+    "Elite Men": "Cameron Mason"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-01-15-champs-british-national-championships",
+    "podiums": {
+     "Elite Women": [
+      "Zoe Backstedt",
+      "Annie Last",
+      "Ella Maclean-Howell"
+     ],
+     "Elite Men": [
+      "Cameron Mason",
+      "Joseph Blackmore",
+      "Thomas Mein"
+     ],
+     "Junior Women": [
+      "Imogen Wolff",
+      "Elizabeth Mckinnon",
+      "Florence Lissaman"
+     ],
+     "Junior Men": [
+      "Sebastian Grindley",
+      "Oliver Peace",
+      "Jacob Bush"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 30,
+     "Elite Men": 58,
+     "Junior Women": 31,
+     "Junior Men": 51
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-01-15-champs-dutch-national-championships",
+   "date": "2023-01-15",
+   "end_date": "2023-01-15",
+   "series": "champs",
+   "name": "Dutch National Championships",
+   "place": "Netherlands",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Puck Pieterse",
+    "Elite Men": "Lars Van Der Haar"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-01-15-champs-dutch-national-championships",
+    "podiums": {
+     "Elite Women": [
+      "Puck Pieterse",
+      "Ceylin del Carmen Alvarado",
+      "Fem Van Empel"
+     ],
+     "Elite Men": [
+      "Lars Van Der Haar",
+      "Joris Nieuwenhuis",
+      "Ryan Kamp"
+     ],
+     "U23 Women": [
+      "Leonie Bentveld",
+      "Iris Offerein",
+      "Larissa Hartog"
+     ],
+     "U23 Men": [
+      "Tibor Del Grosso",
+      "Luke Verburg",
+      "Danny Van Lierop"
+     ],
+     "Junior Women": [
+      "Lauren Molengraaf",
+      "Sara Sonnemans",
+      "Roxanne Takken"
+     ],
+     "Junior Men": [
+      "Keije Solen",
+      "Senna Remijn",
+      "Floris Haverdings"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 21,
+     "Elite Men": 15,
+     "U23 Women": 15,
+     "U23 Men": 28,
+     "Junior Women": 12,
+     "Junior Men": 54
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-01-21-hg-zonnebeke",
+   "date": "2023-01-21",
+   "end_date": "2023-01-21",
+   "series": "hg",
+   "name": "Exact Cross Zonnebeke",
+   "place": "Zonnebeke",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Denise Betsema",
+    "Elite Men": "Tim Merlier"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-01-21-hg-zonnebeke",
+    "podiums": {
+     "Elite Women": [
+      "Denise Betsema",
+      "Marion Norbert Riberolle",
+      "Austin Killips"
+     ],
+     "Elite Men": [
+      "Tim Merlier",
+      "Ryan Kamp",
+      "David Van Der Poel"
+     ],
+     "Junior Men": [
+      "Sil De Brauwere",
+      "Toon Heirbaut",
+      "Tibo Vancompernolle"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 37,
+     "Elite Men": 42,
+     "Junior Men": 36
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-01-22-wc-benidorm",
+   "date": "2023-01-22",
+   "end_date": "2023-01-22",
+   "series": "wc",
+   "name": "World Cup Benidorm",
+   "place": "Benidorm",
+   "country": "ESP",
+   "tz": "Europe/Madrid",
+   "round": 13,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-01-22-wc-benidorm",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Puck Pieterse",
+      "Shirin Van Anrooij"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Eli Iserbyt"
+     ],
+     "U23 Men": [
+      "Thibau Nys",
+      "Tibor Del Grosso",
+      "Emiel Verstrynge"
+     ],
+     "Junior Women": [
+      "Lauren Molengraaf",
+      "Isabella Holmgren",
+      "Ava Holmgren"
+     ],
+     "Junior Men": [
+      "Yordi Corsus",
+      "Seppe Van Den Boer",
+      "Viktor Vandenberghe"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 51,
+     "Elite Men": 44,
+     "U23 Men": 40,
+     "Junior Women": 27,
+     "Junior Men": 40
+    }
+   },
+   "videos": [
+    {
+     "video_id": "iGAuqkdkVRc",
+     "url": "https://www.youtube.com/watch?v=iGAuqkdkVRc",
+     "title": "Women Elite Highlights | RD 13 Benidorm (ESP) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:16:09Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "j6YpyjkpR0k",
+     "url": "https://www.youtube.com/watch?v=j6YpyjkpR0k",
+     "title": "Men Elite Highlights | RD 13 Benidorm (ESP) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:16:07Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2023-01-28-x2o-hamme",
+   "date": "2023-01-28",
+   "end_date": "2023-01-28",
+   "series": "x2o",
+   "name": "X²O Trofee Hamme",
+   "place": "Hamme",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 6,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Wout Van Aert"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-01-28-x2o-hamme",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Shirin Van Anrooij",
+      "Ceylin del Carmen Alvarado"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Eli Iserbyt",
+      "Michael Vanthourenhout"
+     ],
+     "U23 Men": [
+      "Joran Wyseure",
+      "Lukas Vanderlinden",
+      "Kay De Bruyckere"
+     ],
+     "Junior Women": [
+      "Xenna De Bruyckere",
+      "Alicja Matula",
+      "Maud Adams"
+     ],
+     "Junior Men": [
+      "Guus Van Den Eijnden",
+      "Sil De Brauwere",
+      "Stan Van Grieken"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 34,
+     "Elite Men": 25,
+     "U23 Men": 37,
+     "Junior Women": 8,
+     "Junior Men": 44
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-01-29-wc-besancon",
+   "date": "2023-01-29",
+   "end_date": "2023-01-29",
+   "series": "wc",
+   "name": "World Cup Besançon",
+   "place": "Besançon",
+   "country": "FRA",
+   "tz": "Europe/Paris",
+   "round": 14,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Puck Pieterse",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-01-29-wc-besancon",
+    "podiums": {
+     "Elite Women": [
+      "Puck Pieterse",
+      "Annemarie Worst",
+      "Inge Van Der Heijden"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Laurens Sweeck",
+      "Joris Nieuwenhuis"
+     ],
+     "U23 Men": [
+      "Tibor Del Grosso",
+      "Witse Meeussen",
+      "Emiel Verstrynge"
+     ],
+     "Junior Women": [
+      "Ava Holmgren",
+      "Xaydee Van Sinaey",
+      "Isabella Holmgren"
+     ],
+     "Junior Men": [
+      "Seppe Van Den Boer",
+      "Viktor Vandenberghe",
+      "Senna Remijn"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 55,
+     "Elite Men": 51,
+     "U23 Men": 38,
+     "Junior Women": 40,
+     "Junior Men": 53
+    }
+   },
+   "videos": [
+    {
+     "video_id": "4aZNBEr35_w",
+     "url": "https://www.youtube.com/watch?v=4aZNBEr35_w",
+     "title": "Women Elite Highlights | RD 14 Besançon (FRA) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:16:11Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "F0EvWpLCkIs",
+     "url": "https://www.youtube.com/watch?v=F0EvWpLCkIs",
+     "title": "Men Elite Highlights | RD 14 Besançon (FRA) - 2022/23 UCI CX World Cup",
+     "channel": "UCI",
+     "published": "2023-12-04T22:16:02Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
+  },
+  {
+   "id": "2023-02-03-champs-uci-cyclo-cross-world-championships",
+   "date": "2023-02-03",
+   "end_date": "2023-02-05",
+   "series": "champs",
+   "name": "UCI Cyclo-cross World Championships",
+   "place": "Hoogerheide",
+   "country": "NED",
+   "tz": "Europe/Amsterdam",
+   "round": null,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Mathieu Van Der Poel"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-02-03-champs-uci-cyclo-cross-world-championships",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Puck Pieterse",
+      "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Mathieu Van Der Poel",
+      "Wout Van Aert",
+      "Eli Iserbyt"
+     ],
+     "U23 Women": [
+      "Shirin Van Anrooij",
+      "Zoe Backstedt",
+      "Kristýna Zemanová"
+     ],
+     "U23 Men": [
+      "Thibau Nys",
+      "Tibor Del Grosso",
+      "Witse Meeussen"
+     ],
+     "Junior Women": [
+      "Isabella Holmgren",
+      "Ava Holmgren",
+      "Célia Gery"
+     ],
+     "Junior Men": [
+      "Léo Bisiaux",
+      "Senna Remijn",
+      "Yordi Corsus"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 28,
+     "Elite Men": 39,
+     "U23 Women": 32,
+     "U23 Men": 51,
+     "Junior Women": 46,
+     "Junior Men": 70
+    }
+   },
+   "videos": [
+    {
+     "video_id": "yoy2jrnkm5w",
+     "url": "https://www.youtube.com/watch?v=yoy2jrnkm5w",
+     "title": "Women Elite Highlights | 2023 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2023-12-04T21:42:41Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "-2iwAMj_Y54",
+     "url": "https://www.youtube.com/watch?v=-2iwAMj_Y54",
+     "title": "Men Elite Highlights | 2023 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2023-12-04T21:42:42Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "6WW76wJHKos",
+     "url": "https://www.youtube.com/watch?v=6WW76wJHKos",
+     "title": "Women Under 23 Highlights | 2023 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2023-12-04T21:42:41Z",
+     "kind": "highlights",
+     "category": "U23 Women"
+    },
+    {
+     "video_id": "aj9SB1KJnG8",
+     "url": "https://www.youtube.com/watch?v=aj9SB1KJnG8",
+     "title": "Men Under 23 Highlights | 2023 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2023-12-04T21:42:42Z",
+     "kind": "highlights",
+     "category": "U23 Men"
+    },
+    {
+     "video_id": "QuC7ADMo0rg",
+     "url": "https://www.youtube.com/watch?v=QuC7ADMo0rg",
+     "title": "Women Junior Highlights | 2023 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2023-12-04T21:42:42Z",
+     "kind": "highlights",
+     "category": "Junior Women"
+    },
+    {
+     "video_id": "RnJSSSDIuHM",
+     "url": "https://www.youtube.com/watch?v=RnJSSSDIuHM",
+     "title": "Men Junior Highlights | 2023 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2023-12-04T21:42:42Z",
+     "kind": "highlights",
+     "category": "Junior Men"
+    },
+    {
+     "video_id": "VdbFbwKQQDY",
+     "url": "https://www.youtube.com/watch?v=VdbFbwKQQDY",
+     "title": "LIVE - Women Elite Finals | 2023 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2023-12-04T21:42:41Z",
+     "kind": "live_stream",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "0_0c79DjKG0",
+     "url": "https://www.youtube.com/watch?v=0_0c79DjKG0",
+     "title": "LIVE - Men Elite | 2023 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2023-12-04T21:42:42Z",
+     "kind": "live_stream",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "Hvb7Y7PQS6I",
+     "url": "https://www.youtube.com/watch?v=Hvb7Y7PQS6I",
+     "title": "LIVE - Women Under 23 Finals | 2023 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2023-12-04T21:42:43Z",
+     "kind": "live_stream",
+     "category": "U23 Women"
+    },
+    {
+     "video_id": "pqA5Pg9rzJw",
+     "url": "https://www.youtube.com/watch?v=pqA5Pg9rzJw",
+     "title": "LIVE - Men Under 23 Finals | 2023 UCI Cyclo-cross World Championships",
+     "channel": "UCI",
+     "published": "2023-12-04T21:42:43Z",
+     "kind": "live_stream",
+     "category": "U23 Men"
+    }
+   ]
+  },
+  {
+   "id": "2023-02-11-sp-middelkerke",
+   "date": "2023-02-11",
+   "end_date": "2023-02-11",
+   "series": "sp",
+   "name": "Superprestige Middelkerke",
+   "place": "Middelkerke",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 8,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Ceylin del Carmen Alvarado",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-02-11-sp-middelkerke",
+    "podiums": {
+     "Elite Women": [
+      "Ceylin del Carmen Alvarado",
+      "Lucinda Brand",
+      "Annemarie Worst"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Lars Van Der Haar",
+      "Laurens Sweeck"
+     ],
+     "Junior Men": [
+      "Yordi Corsus",
+      "Seppe Van Den Boer",
+      "Robbe Marchand"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 31,
+     "Elite Men": 37,
+     "Junior Men": 23
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-02-12-x2o-lille",
+   "date": "2023-02-12",
+   "end_date": "2023-02-12",
+   "series": "x2o",
+   "name": "X²O Trofee Lille",
+   "place": "Lille",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 7,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Laurens Sweeck"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-02-12-x2o-lille",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Ceylin del Carmen Alvarado",
+      "Annemarie Worst"
+     ],
+     "Elite Men": [
+      "Laurens Sweeck",
+      "Lars Van Der Haar",
+      "Eli Iserbyt"
+     ],
+     "U23 Men": [
+      "David Haverdings",
+      "Emiel Verstrynge",
+      "Victor Van De Putte"
+     ],
+     "Junior Men": [
+      "Seppe Van Den Boer",
+      "Guus Van Den Eijnden",
+      "Yordi Corsus"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 38,
+     "Elite Men": 32,
+     "U23 Men": 41,
+     "Junior Men": 38
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-02-18-hg-sint-niklaas",
+   "date": "2023-02-18",
+   "end_date": "2023-02-18",
+   "series": "hg",
+   "name": "Exact Cross Sint-Niklaas",
+   "place": "Sint-Niklaas",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 8,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Annemarie Worst",
+    "Elite Men": "Laurens Sweeck"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-02-18-hg-sint-niklaas",
+    "podiums": {
+     "Elite Women": [
+      "Annemarie Worst",
+      "Ceylin del Carmen Alvarado",
+      "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Laurens Sweeck",
+      "Lars Van Der Haar",
+      "Eli Iserbyt"
+     ],
+     "Junior Men": [
+      "Seppe Van Den Boer",
+      "Yordi Corsus",
+      "Toon Heirbaut"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 37,
+     "Elite Men": 39,
+     "Junior Men": 24
+    }
+   },
+   "videos": []
+  },
+  {
+   "id": "2023-02-19-x2o-brussels",
+   "date": "2023-02-19",
+   "end_date": "2023-02-19",
+   "series": "x2o",
+   "name": "X²O Trofee Brussels",
+   "place": "Brussels",
+   "country": "BEL",
+   "tz": "Europe/Brussels",
+   "round": 8,
+   "categories_confirmed": true,
+   "races": [
+    {
+     "category": "Elite Women",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Elite Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "U23 Men",
+     "start_utc": null,
+     "time_source": null
+    },
+    {
+     "category": "Junior Men",
+     "start_utc": null,
+     "time_source": null
+    }
+   ],
+   "winners": {
+    "Elite Women": "Fem Van Empel",
+    "Elite Men": "Eli Iserbyt"
+   },
+   "broadcast_uk": null,
+   "broadcast_be": [],
+   "confirmed": true,
+   "note": null,
+   "results": {
+    "page": "/cx/results/2023-02-19-x2o-brussels",
+    "podiums": {
+     "Elite Women": [
+      "Fem Van Empel",
+      "Lucinda Brand",
+      "Annemarie Worst"
+     ],
+     "Elite Men": [
+      "Eli Iserbyt",
+      "Michael Vanthourenhout",
+      "Lars Van Der Haar"
+     ],
+     "U23 Men": [
+      "Joran Wyseure",
+      "Witse Meeussen",
+      "Ward Huybs"
+     ],
+     "Junior Men": [
+      "Yordi Corsus",
+      "Guus Van Den Eijnden",
+      "Seppe Van Den Boer"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 31,
+     "Elite Men": 28,
+     "U23 Men": 28,
+     "Junior Men": 18
+    }
+   },
+   "videos": []
+  }
+ ],
+ "sources": {
+  "sporza": null,
+  "wikipedia": [
+   "https://en.wikipedia.org/wiki/HG_Cross"
+  ],
+  "calendar": "dataride"
+ }
+}

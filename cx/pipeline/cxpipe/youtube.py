@@ -99,6 +99,9 @@ def search(query: str, channels: list[dict]) -> list[dict]:
                     if approx:
                         item = _video(v["videoId"], title, ch, approx[0], source="search")
                         item["published_uncertainty_days"] = approx[1]
+                        length = v.get("lengthText", {}).get("simpleText", "")
+                        if re.fullmatch(r"\d+(?::\d{2}){1,2}", length):
+                            item["duration_s"] = sum(int(x) * 60 ** i for i, x in enumerate(reversed(length.split(":"))))
                         out.append(item)
                 return
             for x in o.values():
