@@ -17,20 +17,35 @@ const CAT_LABEL: Record<Category, string> = {
 const km = (n: number | null | undefined, digits = 1) => n == null ? "" : n.toFixed(digits).replace(/\.0+$/, "");
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-/** The race facts from the official results sheet, as a row of small stats. Each one shows only if parsed. */
-function RaceFacts({d}: {d: RaceDetails}) {
-  const fl = d.fastest_lap;
-  const out = [d.lapped ? `${d.lapped} lapped` : "", d.dnf ? `${d.dnf} DNF` : ""].filter(Boolean).join(", ");
+/** Starters, nations, lapped and DNF worked out from the results, for races with no results sheet. */
+function fieldCounts(riders: Rider[]) {
+  const started = riders.filter((r) => r.status !== "DNS");
+  return {
+    entries: started.length,
+    nations: new Set(started.map((r) => r.nation).filter(Boolean)).size,
+    lapped: riders.filter((r) => r.gap === "lapped" || r.status === "LAP").length,
+    dnf: riders.filter((r) => r.status === "DNF").length,
+  };
+}
+
+/** The race facts as a row of small stats: course, weather, fastest lap and speed from the official results
+ * sheet (World Cup rounds), and the field for every race (the sheet's figures when there is one). */
+function RaceFacts({d, riders}: {d?: RaceDetails; riders: Rider[]}) {
+  const c = d?.entries != null ? {entries: d.entries, nations: d.nations ?? 0, lapped: d.lapped ?? 0, dnf: d.dnf ?? 0}
+    : fieldCounts(riders);
+  if (!c.entries) return null;
+  const fl = d?.fastest_lap;
+  const out = [c.lapped ? `${c.lapped} lapped` : "", c.dnf ? `${c.dnf} DNF` : ""].filter(Boolean).join(", ");
   return <div className="cx-facts">
-    {d.laps != null && d.lap_km != null && <Stat size="sm" label="Course" value={`${d.laps} × ${km(d.lap_km)}`} unit="km"
+    {d && d.laps != null && d.lap_km != null && <Stat size="sm" label="Course" value={`${d.laps} × ${km(d.lap_km)}`} unit="km"
       meta={[d.start_loop_m ? `plus a ${d.start_loop_m}m start loop` : "", d.distance_km ? `${km(d.distance_km, 2)}km in all` : ""].filter(Boolean).join(" · ")} />}
-    {d.temp_c != null && <Stat size="sm" label="Conditions" value={`${d.temp_c < 0 ? "−" : ""}${km(Math.abs(d.temp_c))}`} unit="°C"
+    {d?.temp_c != null && <Stat size="sm" label="Conditions" value={`${d.temp_c < 0 ? "−" : ""}${km(Math.abs(d.temp_c))}`} unit="°C"
       meta={d.weather ?? undefined} />}
     {fl && <Stat size="sm" label="Fastest lap" value={fl.time} meta={`${fl.name}${fl.kmh ? ` · ${km(fl.kmh)}km/h` : ""}`} />}
-    {d.avg_kmh != null && <Stat size="sm" label="Winner's average" value={km(d.avg_kmh)} unit="km/h"
+    {d?.avg_kmh != null && <Stat size="sm" label="Winner's average" value={km(d.avg_kmh)} unit="km/h"
       meta={d.start_local ? `Started ${d.start_local} local time` : undefined} />}
-    {d.entries != null && <Stat size="sm" label="Starters" value={String(d.entries)}
-      meta={[d.nations ? plural(d.nations, "nation") : "", d.u23_entries ? `${d.u23_entries} U23` : "", out].filter(Boolean).join(" · ")} />}
+    <Stat size="sm" label="Starters" value={String(c.entries)}
+      meta={[c.nations ? plural(c.nations, "nation") : "", d?.u23_entries ? `${d.u23_entries} U23` : "", out].filter(Boolean).join(" · ")} />
   </div>;
 }
 
@@ -98,7 +113,7 @@ export function ResultsPage() {
       </Card>)}
     </div>}
 
-    {cat.race && <RaceFacts d={cat.race} />}
+    <RaceFacts d={cat.race} riders={cat.riders} />
 
     <p className="caption muted">
       {cat.category}: {classified} classified{out ? `, ${out} DNF/DNS` : ""}
