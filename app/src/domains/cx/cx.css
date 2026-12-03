@@ -110,8 +110,12 @@
 .cx-cat-scroll { max-width: 100%; overflow-x: auto; }
 .cx-podium { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
 .cx-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-3) var(--space-4); margin: var(--space-4) 0; }
-/* The season's numbers: fewer, longer stats ("Mathieu van der Poel · 12 different winners"), so wider columns */
-.cx-numbers { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+/* The season's numbers: three longer stats ("Mathieu van der Poel · 12 different winners"). Each column is as
+   wide as its stat, with a fixed gap, side by side; stacked on narrow screens. */
+.cx-numbers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: max-content; column-gap: var(--space-10); }
+@media (max-width: 760px) {
+  .cx-numbers { grid-auto-flow: row; grid-auto-columns: auto; }
+}
 /* Each stat is three shared rows (label, number, detail), so the numbers line up even when one label wraps
    to two lines; labels sit at the bottom of their row, just above their number. */
 @supports (grid-template-rows: subgrid) {
