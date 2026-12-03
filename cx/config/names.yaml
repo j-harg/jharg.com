@@ -1,0 +1,17 @@
+# How riders' names are spelled on /cx/. Read by cx/pipeline/cxpipe/names.py.
+#
+# UCI DataRide gives names as "VAN DER POEL Mathieu", so the pipeline has to guess the case of a
+# surname. Every run re-applies these rules to all stored results and seasons, so an edit here fixes
+# the whole site on the next run (no refetching).
+#
+# When one rider turns up spelled two ways (same letters and nation, different accents or case), the
+# run picks one: the spelling under `riders` if there is one, else the one with accents, else the
+# most common. It prints a NOTE when it does; add the rider under `riders` if it chose wrong.
+
+# Surname particles to write in lower case after the first name ("Mathieu van der Poel"), by nation.
+# Belgians keep the capital ("Wout Van Aert"), so BEL isn't listed.
+particles:
+  NED: [van, der, den, de, del, ter, ten, te, "'t", het, in, op]
+
+# Exact spellings: "as the pipeline would write it": "as it should be".
+riders: {}

@@ -24,7 +24,7 @@ from pathlib import Path
 
 import yaml
 
-from cxpipe import history, results, seasons, ucivideos
+from cxpipe import history, names, results, seasons, ucivideos
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
@@ -60,6 +60,7 @@ def backfill(season: str, base: dict, hist: dict) -> int:
         wiki = [f"https://en.wikipedia.org/wiki/{season.replace('-', '–')}_UCI_Cyclo-cross_season"]
         print(f"{season}: {len(events)} events from Wikipedia + DataRide; fetching results…")
     n = results.update(cfg, events, warnings=warnings, notes=notes, cap=1000, backfill=True, record=False)
+    names.normalize(notes)  # one spelling per rider, everywhere (cx/config/names.yaml)
     history.races_from_results(events, results._load)
     results.attach(events)
     old = _existing(season)
