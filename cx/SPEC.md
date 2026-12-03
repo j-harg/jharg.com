@@ -12,21 +12,22 @@ A self-updating cyclocross page at **jharg.com/cx**. The goal is near-zero upkee
 | Categories | All categories are tracked. Elite times exist now; U23 and junior times come in phase 2. |
 | Viewer | UK: times shown in Europe/London, UK broadcasters first, Belgian broadcasters marked geo-locked. |
 | Reminders | An ICS feed (`/cx/races.ics`) with a 30-minute alarm per timed race. Push notifications come in phase 3. |
-| LLM | Claude (`claude-opus-5-5`, low effort, structured JSON output) matches YouTube videos to races. That's the only LLM job. It picks only from races dated near each upload, and every answer is re-validated. Cost is pennies a day. |
+| LLM | Claude (`claude-haiku-5-5`, low effort, structured JSON output) matches YouTube videos to races. That's the only LLM job. It picks only from races dated near each upload, and every answer is re-validated. Cost is pennies a day. |
 | Video | Official channels only (whitelist in `season.yaml`), so no re-uploads. RSS every run, plus YouTube search to fill gaps for finished races with no video. |
 
 ## Architecture
 
 ```
-GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC)
-  └─ uv run cx/pipeline/update.py
+GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC; "force" on a manual run)
+  └─ uv run cx/pipeline/update.py   (off-season, with no race within 21 days: Mondays only)
        ├─ sources (each wrapped in net.with_cache: on failure, reuse last good parse)
        │    ├─ sporza.py  Sporza season-calendar article → dates, places, series, BE broadcasters,
        │    │             elite start times (Belgian clock), winners
        │    └─ wiki.py    Wikipedia WC page → round numbers, categories (Elite vs All)
        │                  Wikipedia season page → National Trophy rounds + men's winners
        ├─ build.py    merge + cx/config/season.yaml (series, UK broadcasters, extra events, overrides)
-       ├─ videos.py   youtube.py: channel RSS (latest 15/channel) + gap-fill search (whitelisted channels)
+       ├─ videos.py   youtube.py: channel RSS (latest 15/channel) + gap-fill search (whitelisted channels;
+       │              less often as a race ages: video_search.retry_after_days in season.yaml)
        │              → store in cx/state/videos.json (each video seen and classified once)
        │              classify.py: new videos → Claude → {event_id, category, kind}
        │              → attach to events (highlights / full race / replay / interviews)
@@ -34,10 +35,16 @@ GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC)
        ├─ results.py  dataride.py: UCI DataRide (the JSON behind uci.org results) → every category,
        │              every rider → public/cx/data/results/<event_id>.json (one page each
        │              at /cx/results/<event_id>, rendered by the React app). Matched by country + dates.
-       │              Re-checked daily for 7 days after a race (corrections), then frozen.
+       │              Until found: every run for 2 days, then daily (up to 30 days). Once found:
+       │              re-checked 1, 2, 3, 5, 7, 10 and 14 days after (corrections), then final.
+       │              Last checks in cx/state/results.json.
+       │              wcresults.py: World Cup rounds also get the official results PDFs (ChronoRace,
+       │              linked from ucicyclocrossworldcup.com/en/results) → per category `race`
+       │              (course, laps, distance, weather, fastest lap, field) + per rider team,
+       │              year of birth, U23. Fetched once per category, retried daily while missing.
        │              Podiums + missing elite winners are copied into events.json.
        └─ writes only if the data changed (so no empty commits)
-  └─ commit → calls deploy.yml (a push from GITHUB_TOKEN can't trigger it by itself)
+  └─ commit → calls deploy.yml if public/cx changed (a push from GITHUB_TOKEN can't trigger it by itself)
 ```
 
 - `public/` is served as-is (Vite's public dir), so the ICS and the data files keep stable, unhashed URLs.
@@ -70,11 +77,12 @@ Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens 
 
 ## Known gaps
 
-- YouTube RSS only holds a channel's latest 15 uploads (about 3 days for TNT and UCI), so the daily run must keep going. A missed week is recovered by gap-fill search.
+- YouTube RSS only holds a channel's latest 15 uploads (about 3 days for TNT and UCI), so the daily run must keep going in season. A missed week is recovered by gap-fill search.
 - Gap-fill search scrapes the YouTube results page, which is unofficial and may break. It's best-effort and logs a note rather than failing the run. A YouTube Data API key would be the robust upgrade.
 
 - Start times for non-elite categories, Worlds/Euros/nationals, and the National Trophy are missing.
 - The National Trophy has no results page or women's winners. It isn't UCI-classed this season, so it's not in DataRide, and British Cycling's site blocks bots.
+- Teams and race details exist only for World Cup rounds (DataRide sends no teams). The PDFs leave out riders who didn't finish.
 - DataRide lists a race only after results are posted (usually the same evening). Until then, the page says "results soon".
 - The British and Dutch national championships are placeholders (`confirmed: false`) until a source lists them.
 - UK broadcasters are set per series, not per round.

@@ -3,10 +3,16 @@ name: Cyclocross data update
 on:
   schedule:
     # Daily at 05:17 UTC, plus 18:47 UTC on race days (Fri–Sun) for same-day winners.
-    # Odd minutes dodge GitHub's top-of-the-hour queue.
+    # Odd minutes dodge GitHub's top-of-the-hour queue. The pipeline itself decides what's worth
+    # fetching each run (and does nothing off-season except on Mondays): see cx/pipeline/update.py.
     - cron: "17 5 * * *"
     - cron: "47 18 * * 5,6,0"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Ignore the schedules and check everything now"
+        type: boolean
+        default: false
 
 concurrency:
   group: cx-update
@@ -19,6 +25,7 @@ jobs:
       contents: write
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+      publish: ${{ steps.commit.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
 
@@ -28,7 +35,7 @@ jobs:
         id: run
         # A failing source falls back to its cached copy; we still commit what we have,
         # then fail the job at the end so GitHub emails about it.
-        run: uv run cx/pipeline/update.py || echo "source_warning=true" >> "$GITHUB_OUTPUT"
+        run: uv run cx/pipeline/update.py ${{ inputs.force && '--force' || '' }} || echo "source_warning=true" >> "$GITHUB_OUTPUT"
         env:
           # Video classification. Without it, videos are collected and wait unclassified.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -40,6 +47,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
+            # Only published files need a deploy; bookkeeping in cx/state or cx/cache doesn't
+            git diff --cached --quiet -- public/cx || echo "publish=true" >> "$GITHUB_OUTPUT"
             git config user.name "cx-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "cx: data update $(date -u +%Y-%m-%d)"
@@ -55,8 +64,8 @@ jobs:
 
   deploy:
     needs: update
-    # Deploy even if the warning step failed, as long as new data was committed
-    if: always() && needs.update.outputs.changed == 'true'
+    # Deploy even if the warning step failed, as long as new published data was committed
+    if: always() && needs.update.outputs.publish == 'true'
     permissions:
       contents: read
       pages: write

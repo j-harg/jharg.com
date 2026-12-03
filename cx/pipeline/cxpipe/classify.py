@@ -15,7 +15,7 @@ import json
 import os
 from datetime import date, datetime, timedelta
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-haiku-5-5"  # a narrow matching job; Haiku is the cheap, fast tier
 BATCH = 40
 KINDS = ["highlights", "full_race", "live_stream", "interview", "preview", "clip", "other"]
 LONG_FORM = ("highlights", "full_race", "live_stream")
@@ -118,11 +118,9 @@ def classify(videos: list[dict], events: list[dict]) -> dict[str, dict]:
                         "is_short": bool(v.get("is_short")),
                         "candidates": [e["id"] for e in cands]} for v, cands in chunk],
         }
-        resp = client.beta.messages.create(
+        resp = client.messages.create(  # Haiku 5.5 has no server-side fallback model
             model=MODEL,
             max_tokens=16000,
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
             output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
             system=SYSTEM,
             messages=[{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],

@@ -13,12 +13,16 @@ CACHE_DIR = Path(__file__).resolve().parents[2] / "cache"
 
 
 def fetch(url: str, *, retries: int = 3, timeout: int = 30) -> str:
+    return fetch_bytes(url, retries=retries, timeout=timeout).decode("utf-8", errors="replace")
+
+
+def fetch_bytes(url: str, *, retries: int = 3, timeout: int = 30) -> bytes:
     last: Exception | None = None
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.read().decode("utf-8", errors="replace")
+                return resp.read()
         except Exception as e:  # noqa: BLE001 - retry on anything network-ish
             last = e
             time.sleep(2 * (attempt + 1))

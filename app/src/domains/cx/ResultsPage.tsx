@@ -1,11 +1,11 @@
 import {useMemo, useState} from "react";
 import {useParams} from "react-router";
-import {Breadcrumbs, Card, Callout, EmptyState, SegmentedControl, Skeleton, TextField} from "../../gridline";
+import {Breadcrumbs, Card, Callout, EmptyState, SegmentedControl, Skeleton, Stat, TextField} from "../../gridline";
 import {useTitle} from "../../shell/useTitle";
 import {SeriesTag, VideoChips} from "./components";
 import {useResults, useSeason} from "./data";
 import {dayLabel} from "./format";
-import type {Category, Rider} from "./types";
+import type {Category, RaceDetails, Rider} from "./types";
 import "./cx.css";
 import {track} from "../../lib/analytics";
 
@@ -13,6 +13,26 @@ const CAT_LABEL: Record<Category, string> = {
   "Elite Women": "Elite W", "Elite Men": "Elite M", "U23 Women": "U23 W", "U23 Men": "U23 M",
   "Junior Women": "Junior W", "Junior Men": "Junior M",
 };
+
+const km = (n: number | null | undefined, digits = 1) => n == null ? "" : n.toFixed(digits).replace(/\.0+$/, "");
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+/** The race facts from the official results sheet, as a row of small stats. Each one shows only if parsed. */
+function RaceFacts({d}: {d: RaceDetails}) {
+  const fl = d.fastest_lap;
+  const out = [d.lapped ? `${d.lapped} lapped` : "", d.dnf ? `${d.dnf} DNF` : ""].filter(Boolean).join(", ");
+  return <div className="cx-facts">
+    {d.laps != null && d.lap_km != null && <Stat size="sm" label="Course" value={`${d.laps} × ${km(d.lap_km)}`} unit="km"
+      meta={[d.start_loop_m ? `plus a ${d.start_loop_m}m start loop` : "", d.distance_km ? `${km(d.distance_km, 2)}km in all` : ""].filter(Boolean).join(" · ")} />}
+    {d.temp_c != null && <Stat size="sm" label="Conditions" value={`${d.temp_c < 0 ? "−" : ""}${km(Math.abs(d.temp_c))}`} unit="°C"
+      meta={d.weather ?? undefined} />}
+    {fl && <Stat size="sm" label="Fastest lap" value={fl.time} meta={`${fl.name}${fl.kmh ? ` · ${km(fl.kmh)}km/h` : ""}`} />}
+    {d.avg_kmh != null && <Stat size="sm" label="Winner's average" value={km(d.avg_kmh)} unit="km/h"
+      meta={d.start_local ? `Started ${d.start_local} local time` : undefined} />}
+    {d.entries != null && <Stat size="sm" label="Starters" value={String(d.entries)}
+      meta={[d.nations ? plural(d.nations, "nation") : "", d.u23_entries ? `${d.u23_entries} U23` : "", out].filter(Boolean).join(" · ")} />}
+  </div>;
+}
 
 const matches = (r: Rider, q: string) =>
   !q || [r.name, r.nation, r.team ?? ""].some((s) => s.toLowerCase().includes(q));
@@ -44,6 +64,8 @@ export function ResultsPage() {
   const podium = cat.riders.filter((x) => x.rank && x.rank <= 3);
   const classified = cat.riders.filter((x) => x.rank).length;
   const out = cat.riders.length - classified;
+  const markU23 = cat.category.startsWith("Elite") && cat.riders.some((x) => x.u23);
+  const details = r.categories.some((c) => c.race);
 
   return <>
     <div className="page-head cx-results-head">
@@ -73,9 +95,11 @@ export function ResultsPage() {
       </Card>)}
     </div>}
 
+    {cat.race && <RaceFacts d={cat.race} />}
+
     <p className="caption muted">
       {cat.category}: {classified} classified{out ? `, ${out} DNF/DNS` : ""}
-      {cat.date !== r.date ? ` · raced ${dayLabel({date: cat.date, end_date: cat.date})}` : ""} · British riders highlighted
+      {cat.date !== r.date ? ` · raced ${dayLabel({date: cat.date, end_date: cat.date})}` : ""} · British riders highlighted{markU23 ? " · U23 riders marked" : ""}
     </p>
 
     {rows.length === 0
@@ -91,7 +115,7 @@ export function ResultsPage() {
             {rows.map((x, i) => <tr key={`${x.rank ?? "x"}-${x.name}-${i}`}
               className={`${x.nation === "GBR" ? "cx-gb" : ""} ${x.rank ? "" : "cx-out"}`}>
               <td className="gl-n">{x.rank ?? x.status ?? ""}</td>
-              <td className="label">{x.name}</td>
+              <td className="label">{x.name}{markU23 && x.u23 && <span className="cx-u23 caption" title="Under 23">U23</span>}</td>
               <td>{x.nation}</td>
               {hasTeams && <td className="body-s">{x.team ?? ""}</td>}
               <td className="gl-num">{x.time ?? ""}</td>
@@ -102,10 +126,13 @@ export function ResultsPage() {
       </div>}
 
     <p className="caption muted" style={{marginTop: "var(--space-6)"}}>
-      Results from <a href={r.source.url} target="_blank" rel="noopener">UCI DataRide</a> ({r.source.competition}), checked{" "}
-      {new Date(r.fetched_at).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"})}. They're
-      refreshed daily for a week after the race to pick up corrections. "lapped" means pulled out under the 80% rule
-      but still classified.
+      Results from <a href={r.source.url} target="_blank" rel="noopener">UCI DataRide</a> ({r.source.competition}), last
+      changed {new Date(r.fetched_at).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"})}.
+      They're checked again 1, 2, 3, 5, 7, 10 and 14 days after the race to pick up corrections. "lapped" means
+      pulled out under the 80% rule but still classified.
+      {details && <> Teams, years of birth and the race facts come from the official{" "}
+        {cat.race ? <a href={cat.race.source} target="_blank" rel="noopener">results sheet</a> : "results sheets"}{" "}
+        (timing by {cat.race?.timing ?? "ChronoRace"}); riders who didn't finish aren't on it.</>}
     </p>
   </>;
 }

@@ -57,10 +57,15 @@ Self-updating, and separate from the energy pipeline. See `cx/SPEC.md`.
 cx/config/season.yaml + public sources  →  uv run cx/pipeline/update.py  →  public/cx/data/events.json, public/cx/data/results/*.json, public/cx/races.ics
 ```
 - Runs daily via `.github/workflows/cx-update.yml`, which commits changed data and then calls `deploy.yml`.
-- Full results come from UCI DataRide, written to `public/cx/data/results/<event_id>.json`. The app renders each one at `/cx/results/<event_id>`.
+- Full results come from UCI DataRide, written to `public/cx/data/results/<event_id>.json`. The app renders each one at `/cx/results/<event_id>`. World Cup rounds add teams and race details from the official results PDFs (`cxpipe/wcresults.py`).
+- The pipeline decides what's worth fetching each run (a falling re-check schedule after each race, quiet off-season). `--force` (or "force" on a manual workflow run) checks everything now.
 - Don't hand-edit `public/cx/`, `cx/cache/` or `cx/state/` (the persistent YouTube video store and classifications). Change `season.yaml` (overrides, extra events, broadcasters) and re-run.
 - Video classification calls the Claude API (`ANTHROPIC_API_KEY`, a repo secret in CI). Without it, videos are collected but not linked.
 - The app's types for these files are in `app/src/domains/cx/types.ts`. Keep them in step with the pipeline.
+
+## Ideas
+
+`ideas/` holds local notes on possible future work (gitignored, never committed). For example, `ideas/cx-youtube-shorts.md` is about Shorts made from the cx data. Check it before starting something similar.
 
 ## Dev
 
