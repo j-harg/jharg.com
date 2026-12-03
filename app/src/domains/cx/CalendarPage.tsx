@@ -1,9 +1,11 @@
 import {useLayoutEffect, useMemo, useRef, useState} from "react";
-import {Breadcrumbs, Callout, Checkbox, SegmentedControl, Skeleton} from "../../gridline";
+import {Link, useNavigate, useParams} from "react-router";
+import {Breadcrumbs, Callout, Checkbox, EmptyState, SegmentedControl, Select, Skeleton, Stat} from "../../gridline";
+import {NotFound} from "../../shell/NotFound";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
 import {EventCard, Subscribe, VideoGrid, type VideoWithEvent} from "./components";
-import {todayIso, useSeason, type EventView} from "./data";
+import {SEASON_KEY, seasonLabel, seasonPath, todayIso, useSeason, type EventView} from "./data";
 import {SERIES_ORDER} from "./format";
 import {SeasonTable, type SeasonSort} from "./SeasonTable";
 import {SeasonTimeline} from "./SeasonTimeline";
@@ -33,15 +35,46 @@ function useStickyToolbar(ready: boolean) {
   return {section, bar};
 }
 
+/** Most elite wins in a season, from each race's winner. Ties share the line. */
+function mostWins(events: EventView[], cat: "Elite Women" | "Elite Men") {
+  const wins = new Map<string, number>();
+  for (const e of events) {
+    const w = e.winners?.[cat];
+    if (w) wins.set(w, (wins.get(w) ?? 0) + 1);
+  }
+  const top = Math.max(0, ...wins.values());
+  return {wins: top, riders: [...wins].filter(([, n]) => n === top).map(([r]) => r), winners: wins.size};
+}
+
+function SeasonNumbers({events}: {events: EventView[]}) {
+  const raced = events.filter((e) => e.confirmed);
+  const countries = new Set(raced.map((e) => e.country)).size;
+  const w = mostWins(raced, "Elite Women"), m = mostWins(raced, "Elite Men");
+  return <div className="cx-facts">
+    <Stat label="Races" value={String(raced.length)} meta={`in ${countries} countries`} />
+    {w.wins > 0 && <Stat label="Most wins, elite women" value={String(w.wins)} meta={`${w.riders.join(", ")} · ${w.winners} different winners`} />}
+    {m.wins > 0 && <Stat label="Most wins, elite men" value={String(m.wins)} meta={`${m.riders.join(", ")} · ${m.winners} different winners`} />}
+  </div>;
+}
+
+/** /cx/ is the current season; /cx/<season>/ any season, current or past. Each season gets a fresh page state. */
 export function CalendarPage() {
-  const {state, season, events} = useSeason();
+  const {season: key} = useParams();
+  if (key && !SEASON_KEY.test(key)) return <NotFound />;
+  return <SeasonPage key={key ?? "current"} seasonKey={key} />;
+}
+
+function SeasonPage({seasonKey}: {seasonKey?: string}) {
+  const {state, season, events, index, past} = useSeason(seasonKey);
+  const navigate = useNavigate();
   const [picked, setPicked] = useState<SeriesKey[]>(SERIES_ORDER);
   const [show, setShow] = useState<Show>("all");
-  const [sort, setSort] = useState<SeasonSort>("newest");
+  const [sort, setSort] = useState<SeasonSort | null>(null);
+  const sortBy: SeasonSort = sort ?? (past ? "oldest" : "newest"); // a past season reads best in order
   const toolbar = useStickyToolbar(Boolean(season));
   const today = todayIso();
-  useTitle(season ? `Cyclocross ${season.season.replace("-", "–")}` : "Cyclocross");
-
+  const label = seasonLabel(season?.season ?? seasonKey ?? "");
+  useTitle(label ? `Cyclocross ${label}` : "Cyclocross");
   const nextEvents = useMemo(() => {
     const upcoming = events.filter((e) => !e.done && e.confirmed);
     const days = [...new Set(upcoming.map((e) => e.date))].slice(0, 3); // the next three race days
@@ -60,20 +93,53 @@ export function CalendarPage() {
   const shown = events.filter((e) => picked.includes(e.series) && inRange(e));
   const toggle = (s: SeriesKey) => setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
 
+  if (seasonKey && state.status === "error") {
+    return <EmptyState title={`No ${seasonLabel(seasonKey)} season here`}>
+      This site doesn't have that season. <Link to="/cx/">Go to this season</Link>.
+    </EmptyState>;
+  }
+
+  const pick = (v: string) => {
+    track("season_switched", {season: v, from: season?.season});
+    navigate(seasonPath(v, index?.current));
+  };
+
   return <>
     <div className="page-head">
-      <Breadcrumbs items={[{label: "Home", href: "/"}, {label: "Cyclocross"}]} />
-      <h1 className="display-l">Cyclocross {season ? season.season.replace("-", "–") : ""}</h1>
+      <Breadcrumbs items={past
+        ? [{label: "Home", href: "/"}, {label: "Cyclocross", href: "/cx/"}, {label}]
+        : [{label: "Home", href: "/"}, {label: "Cyclocross"}]} />
+      <div className="cx-title-row">
+        <h1 className="display-l">Cyclocross {label}</h1>
+        {index && index.seasons.length > 1 && <div className="cx-season-pick">
+          <Select label="Season" value={season?.season ?? seasonKey ?? index.current} onChange={(e) => pick(e.target.value)}
+            options={index.seasons.map((x) => ({value: x.season, label: x.season === index.current ? `${seasonLabel(x.season)} (this season)` : seasonLabel(x.season)}))} />
+        </div>}
+      </div>
       <p className="body-l lede">
-        The whole season on one page: World Cup, Superprestige, X²O Trofee, HG Cross, the championships and the
-        British National Trophy. It refreshes itself every day. Times are UK time.
+        {past
+          ? <>The {label} season as it finished: every World Cup, Superprestige, X²O Trofee, HG Cross and championship
+            race, with the winners, full results and official videos.</>
+          : <>The whole season on one page: World Cup, Superprestige, X²O Trofee, HG Cross, the championships and the
+            British National Trophy. It refreshes itself every day. Times are UK time.</>}
       </p>
     </div>
 
     {state.status === "error" && <Callout tone="critical" title="Couldn't load the season data">{state.error.message}</Callout>}
     {state.status === "loading" && <Skeleton variant="chart" height={320} />}
 
-    {season && <>
+    {season && past && <>
+      <Callout tone="info" action={<Link to="/cx/" className="gl-link">Go to this season</Link>}>
+        This is a past season. Its results and videos are kept as they were when it ended.
+      </Callout>
+
+      <section className="section">
+        <h2 className="heading-2">In numbers</h2>
+        <SeasonNumbers events={events} />
+      </section>
+    </>}
+
+    {season && !past && <>
       <Subscribe />
 
       <section className="section">
@@ -89,6 +155,9 @@ export function CalendarPage() {
           ? <VideoGrid videos={latestVideos} season={season} />
           : <p className="muted">Videos appear here as the official channels post them.</p>}
       </section>
+    </>}
+
+    {season && <>
 
       <section className="section cx-season" ref={toolbar.section}>
         <h2 className="heading-2">The season</h2>
@@ -99,26 +168,31 @@ export function CalendarPage() {
             {SERIES_ORDER.map((s) => <Checkbox key={s} label={season.series[s].short} checked={picked.includes(s)} onChange={() => toggle(s)} />)}
           </div>
           <div className="cx-toolbar-row">
-            <div className="cx-control"><span className="caption muted">Show</span>
+            {!past && <div className="cx-control"><span className="caption muted">Show</span>
               <SegmentedControl label="Show races" value={show}
                 onChange={(v) => { setShow(v as Show); track("season_filtered", {show: v}); }}
                 options={SHOW_OPTIONS} />
-            </div>
+            </div>}
             <div className="cx-control"><span className="caption muted">Sort</span>
-              <SegmentedControl label="Sort races" value={sort}
-                onChange={(v) => { setSort(v as SeasonSort); track("season_sorted", {sort: v}); }}
+              <SegmentedControl label="Sort races" value={sortBy}
+                onChange={(v) => { setSort(v as SeasonSort); track("season_sorted", {sort: v, past}); }}
                 options={[{value: "newest", label: "Newest first"}, {value: "oldest", label: "Oldest first"}, {value: "az", label: "A–Z"}]} />
             </div>
           </div>
         </div>
-        {series.length > 0 && <SeasonTimeline events={shown} season={season} series={series} today={today} />}
+        {series.length > 0 && <SeasonTimeline events={shown} season={season} series={series} today={past ? null : today} />}
         {shown.length
-          ? <div className="cx-table-gap"><SeasonTable events={shown} season={season} sort={sort} /></div>
+          ? <div className="cx-table-gap"><SeasonTable events={shown} season={season} sort={sortBy} past={past} /></div>
           : <p className="muted cx-table-gap">No races match these filters.</p>}
       </section>
 
       <section className="section caption muted stack">
-        <p>
+        {past ? <p>
+          <strong>How this page works.</strong> This is the {label} season as the site's scheduled job left it. The
+          calendar and winners came from <a href={season.sources.sporza}>Sporza's season calendar</a> and{" "}
+          <a href={season.sources.wikipedia[0]}>Wikipedia</a>, full results from UCI DataRide, and videos only from
+          official channels.
+        </p> : <p>
           <strong>How this page works.</strong> A scheduled job rebuilds it every day from public sources. The calendar,
           elite start times (converted from Belgian time) and winners come from <a href={season.sources.sporza}>Sporza's season calendar</a>.
           World Cup rounds and categories come from <a href={season.sources.wikipedia[0]}>Wikipedia</a>, and the National
@@ -126,7 +200,7 @@ export function CalendarPage() {
           results come from UCI DataRide. Videos are linked only from official channels. UK broadcasters are set once per
           season and can change round to round, so check listings. "BE" lists Belgian broadcasters, which are geo-locked.
           A "?" after the support categories means they haven't been confirmed for that event.
-        </p>
+        </p>}
         <p>Data last changed {new Date(season.generated_at).toLocaleString("en-GB", {timeZone: "Europe/London", dateStyle: "medium", timeStyle: "short"})}.</p>
       </section>
     </>}

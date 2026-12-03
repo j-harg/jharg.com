@@ -32,6 +32,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="energy/electricity-pricing" element={page(<PricingPage />)} />
           <Route path="cx" element={page(<CalendarPage />)} />
           <Route path="cx/results/:race" element={page(<ResultsPage />)} />
+          <Route path="cx/:season" element={page(<CalendarPage />)} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

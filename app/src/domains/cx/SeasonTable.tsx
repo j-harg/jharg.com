@@ -34,9 +34,9 @@ function Results({e}: {e: EventView}) {
   </>;
 }
 
-function Videos({e}: {e: EventView}) {
+function Videos({e, past}: {e: EventView; past: boolean}) {
   const vs = (e.videos ?? []).filter((v) => v.kind !== "interview");
-  if (!vs.length) return e.done ? <span className="cx-sub">none yet</span> : null;
+  if (!vs.length) return e.done ? <span className="cx-sub">{past ? "—" : "none yet"}</span> : null;
   return <>{vs.slice(0, 8).map((v) => <div key={v.video_id} className="cx-nowrap">
     <a href={v.url} target="_blank" rel="noopener" title={`${v.title} (${v.channel})`}>
       ▶ {KIND_LABEL[v.kind]}{catShort(v.category) && ` · ${catShort(v.category)}`}
@@ -54,18 +54,21 @@ function arrange(events: EventView[], sort: SeasonSort): [string | null, EventVi
   return groupBy(dated, (e) => e.date.slice(0, 7));
 }
 
-export function SeasonTable({events, season, sort}: {events: EventView[]; season: Season; sort: SeasonSort}) {
+/** `past`: a finished season, so no start times or where-to-watch, and rows aren't greyed out as done. */
+export function SeasonTable({events, season, sort, past = false}: {events: EventView[]; season: Season; sort: SeasonSort; past?: boolean}) {
   const groups = arrange(events, sort);
+  const cols = past ? 4 : 6;
   return <div className="gl-table-wrap cx-season-wrap">
     <table className="gl-table cx-table">
       <thead><tr>
-        <th scope="col">Date</th><th scope="col">Race</th><th scope="col">Start (UK)</th>
-        <th scope="col">Watch (UK)</th><th scope="col">Results</th><th scope="col">Video</th>
+        <th scope="col">Date</th><th scope="col">Race</th>
+        {!past && <><th scope="col">Start (UK)</th><th scope="col">Watch (UK)</th></>}
+        <th scope="col">Results</th><th scope="col">Video</th>
       </tr></thead>
       <tbody>
         {groups.map(([month, evs]) => <Fragment key={month ?? "all"}>
-          {month && <tr className="cx-month"><td colSpan={6} className="overline">{monthLabel(month)}</td></tr>}
-          {evs.map((e) => <tr key={e.id} className={`${e.done ? "cx-done" : ""} ${e.live ? "cx-live" : ""}`}>
+          {month && <tr className="cx-month"><td colSpan={cols} className="overline">{monthLabel(month)}</td></tr>}
+          {evs.map((e) => <tr key={e.id} className={`${e.done && !past ? "cx-done" : ""} ${e.live ? "cx-live" : ""}`}>
             <td className="cx-nowrap">{dayLabel(e)}</td>
             <td>
               <div className="cx-race-name" style={seriesStyle(e.series)}>
@@ -77,10 +80,9 @@ export function SeasonTable({events, season, sort}: {events: EventView[]; season
               <div className="cx-sub">{season.series[e.series].short}{e.round ? ` R${e.round}` : ""} · {e.place}, {e.country}</div>
               {e.note && <div className="cx-note caption">{e.note}</div>}
             </td>
-            <td><Times e={e} /></td>
-            <td><Watch e={e} /></td>
+            {!past && <><td><Times e={e} /></td><td><Watch e={e} /></td></>}
             <td className="cx-results-cell"><Results e={e} /></td>
-            <td><Videos e={e} /></td>
+            <td><Videos e={e} past={past} /></td>
           </tr>)}
         </Fragment>)}
       </tbody>

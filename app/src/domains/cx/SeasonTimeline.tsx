@@ -17,7 +17,8 @@ function useWidth<T extends HTMLElement>() {
 }
 
 export function SeasonTimeline({events, season, series, today}: {
-  events: EventView[]; season: Season; series: SeriesKey[]; today: string;
+  /** null for a past season: no "today" marker (it would stretch the axis to now) */
+  events: EventView[]; season: Season; series: SeriesKey[]; today: string | null;
 }) {
   const [ref, width] = useWidth<HTMLDivElement>();
 
@@ -34,8 +35,8 @@ export function SeasonTimeline({events, season, series, today}: {
       x: {type: "utc", label: null, grid: true, ticks: narrow ? 4 : 8},
       y: {domain: series, tickFormat: short, label: null, tickSize: 0},
       marks: [
-        Plot.ruleX([new Date(today)], {stroke: "var(--current)", strokeDasharray: "4,3"}),
-        Plot.text([new Date(today)], {x: (d: Date) => d, frameAnchor: "top", text: () => "today", dy: -4, fill: "var(--current)", fontWeight: 600}),
+        Plot.ruleX(today ? [new Date(today)] : [], {stroke: "var(--current)", strokeDasharray: "4,3"}),
+        Plot.text(today ? [new Date(today)] : [], {x: (d: Date) => d, frameAnchor: "top", text: () => "today", dy: -4, fill: "var(--current)", fontWeight: 600}),
         Plot.link(events.filter((e) => e.end_date !== e.date), {
           x1: (e: EventView) => new Date(e.date), x2: (e: EventView) => new Date(e.end_date), y1: "series", y2: "series",
           stroke: (e: EventView) => seriesVar(e.series), strokeWidth: 6, strokeLinecap: "round",
@@ -57,6 +58,8 @@ export function SeasonTimeline({events, season, series, today}: {
 
   return <figure className="cx-timeline" style={{margin: 0}}>
     <div ref={ref} aria-label="Season timeline by series" role="img" />
-    <figcaption className="caption muted cx-timeline-key">Filled dot = completed · hollow = upcoming · bar = multi-day event. Hover a dot for details.</figcaption>
+    <figcaption className="caption muted cx-timeline-key">
+      {today ? "Filled dot = completed · hollow = upcoming · " : ""}Bar = multi-day event. Hover a dot for details.
+    </figcaption>
   </figure>;
 }
