@@ -3,7 +3,7 @@ import {useParams} from "react-router";
 import {Breadcrumbs, Card, Callout, EmptyState, SegmentedControl, Skeleton, Stat, TextField} from "../../gridline";
 import {useTitle} from "../../shell/useTitle";
 import {SeriesTag, VideoChips} from "./components";
-import {useResults, useSeason} from "./data";
+import {seasonLabel, seasonOf, seasonPath, useResults, useSeason} from "./data";
 import {dayLabel} from "./format";
 import type {Category, RaceDetails, Rider} from "./types";
 import "./cx.css";
@@ -40,11 +40,12 @@ const matches = (r: Rider, q: string) =>
 export function ResultsPage() {
   const {race} = useParams();
   const res = useResults(race);
-  const {season, events} = useSeason();
+  const r = res.status === "ready" ? res.data : null;
+  // this race's own season (past races aren't in events.json)
+  const {season, events, index, past} = useSeason(r ? seasonOf(r.date) : undefined);
   const [picked, setPicked] = useState<Category | null>(null);
   const [query, setQuery] = useState("");
 
-  const r = res.status === "ready" ? res.data : null;
   useTitle(r ? `${r.name} results` : "Race results");
 
   const cat = r ? (r.categories.find((c) => c.category === picked) ?? r.categories[0]) : null;
@@ -53,7 +54,7 @@ export function ResultsPage() {
 
   if (res.status === "error") {
     return <EmptyState title="No results for this race">
-      <p>There's no results page at this address. <a href="/cx/">Back to the season calendar</a>.</p>
+      There's no results page at this address. <a href="/cx/">Back to the season calendar</a>.
     </EmptyState>;
   }
   if (!r || !cat) return <Skeleton variant="chart" height={420} />;
@@ -69,7 +70,9 @@ export function ResultsPage() {
 
   return <>
     <div className="page-head cx-results-head">
-      <Breadcrumbs items={[{label: "Home", href: "/"}, {label: "Cyclocross", href: "/cx/"}, {label: r.name}]} />
+      <Breadcrumbs items={[{label: "Home", href: "/"}, {label: "Cyclocross", href: "/cx/"},
+        ...(past && season ? [{label: seasonLabel(season.season), href: seasonPath(season.season, index?.current)}] : []),
+        {label: r.name}]} />
       <h1 className="display-l">{r.name}</h1>
       <div className="cx-meta body-s">
         {season && <SeriesTag season={season} series={r.series} round={r.round} />}

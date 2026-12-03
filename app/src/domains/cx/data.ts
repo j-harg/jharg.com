@@ -1,6 +1,6 @@
 import {useMemo} from "react";
-import {useJson} from "../../lib/useJson";
-import type {CxEvent, RaceResults, Season} from "./types";
+import {useJson, type Loadable} from "../../lib/useJson";
+import type {CxEvent, RaceResults, Season, SeasonIndex} from "./types";
 
 export const SEASON_URL = "/cx/data/events.json";
 export const resultsUrl = (id: string) => `/cx/data/results/${encodeURIComponent(id)}.json`;
@@ -12,14 +12,46 @@ export interface EventView extends CxEvent {
   live: boolean;
 }
 
-export function useSeason() {
-  const s = useJson<Season>(SEASON_URL);
+export const SEASONS_URL = "/cx/data/seasons.json";
+/** "2025-26" style keys, as in the URL /cx/2025-26/ */
+export const SEASON_KEY = /^\d{4}-\d{2}$/;
+
+/** "2025-26" -> "2025–26" */
+export const seasonLabel = (key: string) => key.replace("-", "–");
+
+/** The season a race date belongs to. Seasons run from autumn to the end of winter, so July is the cut-over. */
+export function seasonOf(isoDate: string): string {
+  const y = Number(isoDate.slice(0, 4)), m = Number(isoDate.slice(5, 7));
+  const start = m >= 7 ? y : y - 1;
+  return `${start}-${String((start + 1) % 100).padStart(2, "0")}`;
+}
+
+/** Where a season's calendar page lives: /cx/ for the current one, /cx/<season>/ for the rest. */
+export const seasonPath = (key: string, current: string | null | undefined) => (key === current ? "/cx/" : `/cx/${key}/`);
+
+export function useSeasons() {
+  const s = useJson<SeasonIndex>(SEASONS_URL);
+  return s.status === "ready" ? s.data : null;
+}
+
+/**
+ * One season's calendar. No key, or the current season's key, loads events.json (so the home page needs
+ * nothing else); a past season loads its frozen file once the index has said where it is.
+ */
+export function useSeason(key?: string) {
+  const index = useSeasons();
+  const entry = key ? index?.seasons.find((x) => x.season === key) : undefined;
+  const unknown = Boolean(key && index && !entry);
+  const url = !key ? SEASON_URL : entry ? entry.url : null;
+  const s = useJson<Season>(url);
+  const state: Loadable<Season> = unknown ? {status: "error", error: new Error(`No data for the ${seasonLabel(key!)} season`)} : s;
   const events = useMemo<EventView[]>(() => {
-    if (s.status !== "ready") return [];
+    if (state.status !== "ready") return [];
     const today = todayIso();
-    return s.data.events.map((e) => ({...e, done: e.end_date < today, live: e.date <= today && e.end_date >= today}));
-  }, [s]);
-  return {state: s, season: s.status === "ready" ? s.data : null, events};
+    return state.data.events.map((e) => ({...e, done: e.end_date < today, live: e.date <= today && e.end_date >= today}));
+  }, [state]);
+  const season = state.status === "ready" ? state.data : null;
+  return {state, season, events, index, past: Boolean(season && index && season.season !== index.current)};
 }
 
 export function useResults(id: string | undefined) {

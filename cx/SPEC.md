@@ -43,6 +43,8 @@ GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC; "force" on 
        │              (course, laps, distance, weather, fastest lap, field) + per rider team,
        │              year of birth, U23. Fetched once per category, retried daily while missing.
        │              Podiums + missing elite winners are copied into events.json.
+       ├─ seasons     on a new season in season.yaml, the old events.json is kept as
+       │              public/cx/data/seasons/<season>.json; seasons.json lists them all
        └─ writes only if the data changed (so no empty commits)
   └─ commit → calls deploy.yml if public/cx changed (a push from GITHUB_TOKEN can't trigger it by itself)
 ```
@@ -71,7 +73,7 @@ GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC; "force" on 
 ## Yearly upkeep (each August/September)
 
 1. Update `cx/config/season.yaml`: the `season` field, the new Sporza calendar article URL, Wikipedia page titles, `broadcast_uk`, and `extra_events`.
-2. Run `uv run cx/pipeline/update.py` and check the page.
+2. Run `uv run cx/pipeline/update.py` and check the page. The first run archives last season (it stays at `/cx/<old season>/`).
 
 Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens a PR.
 

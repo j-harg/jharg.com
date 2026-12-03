@@ -100,3 +100,7 @@
 .cx-table { min-width: 960px; }
 .cx-table td.cx-results-cell { min-width: 190px; }
 .cx-table td:first-child { width: 7.5em; }
+
+/* Page title with the season picker beside it (under it on narrow screens) */
+.cx-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3) var(--space-6); }
+.cx-season-pick { min-width: 220px; }

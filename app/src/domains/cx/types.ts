@@ -36,6 +36,12 @@ export interface Season {
   sources: {sporza: string; wikipedia: string[]};
 }
 
+/** public/cx/data/seasons.json: the current season first, then past ones, newest first */
+export interface SeasonIndex {
+  current: string;
+  seasons: {season: string; url: string; races: number; first: string | null; last: string | null}[];
+}
+
 export interface Rider {
   rank: number | null; name: string; nation: string; team: string | null;
   time: string | null; gap: string | null; status: string | null;
