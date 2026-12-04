@@ -39,18 +39,31 @@ function useStickyToolbar(ready: boolean) {
 const riderKey = (name: string) => name.normalize("NFKD").replace(/[^A-Za-z]/g, "").toLowerCase();
 const cancelled = (e: EventView) => /^cancell?ed\b/i.test(e.note ?? "");
 
-/** Most elite wins in a season, from each race's winner. Ties share the line. */
+/** The races that say who was strongest: the international series and the Worlds and Europeans. The National
+ * Trophy (mostly a separate British field) and national championships would only add their own winners. */
+const international = (e: EventView) =>
+  ["wc", "sp", "x2o", "hg"].includes(e.series) || (e.series === "champs" && /World|European/.test(e.name));
+
+/** Most elite wins in the season's international races. Ties share the line. */
 function mostWins(events: EventView[], cat: "Elite Women" | "Elite Men") {
   const wins = new Map<string, {name: string; n: number}>();
-  for (const e of events) {
+  let races = 0;
+  for (const e of events.filter(international)) {
     const w = e.winners?.[cat];
     if (!w) continue;
+    races++;
     const k = riderKey(w);
     wins.set(k, {name: wins.get(k)?.name ?? w, n: (wins.get(k)?.n ?? 0) + 1});
   }
   const top = Math.max(0, ...[...wins.values()].map((x) => x.n));
-  return {wins: top, riders: [...wins.values()].filter((x) => x.n === top).map((x) => x.name), winners: wins.size};
+  const riders = [...wins.values()].filter((x) => x.n === top).map((x) => x.name);
+  return {wins: top, riders, races, others: wins.size - riders.length};
 }
+
+/** "Lucinda Brand: 19 of 30 international races · 5 other winners" */
+const winsMeta = (m: ReturnType<typeof mostWins>) =>
+  `${m.riders.join(", ")}${m.riders.length > 1 ? " each" : ""}: ${m.wins} of ${m.races} international races · ` +
+  (m.others ? `${m.others} other winner${m.others === 1 ? "" : "s"}` : "no other winner");
 
 function SeasonNumbers({events}: {events: EventView[]}) {
   const raced = events.filter((e) => e.confirmed && !cancelled(e));
@@ -58,8 +71,8 @@ function SeasonNumbers({events}: {events: EventView[]}) {
   const w = mostWins(raced, "Elite Women"), m = mostWins(raced, "Elite Men");
   return <div className="cx-facts cx-numbers">
     <Stat label="Races" value={String(raced.length)} meta={`in ${countries} countries`} />
-    {w.wins > 0 && <Stat label="Most wins, elite women" value={String(w.wins)} meta={`${w.riders.join(", ")} · ${w.winners} different winners`} />}
-    {m.wins > 0 && <Stat label="Most wins, elite men" value={String(m.wins)} meta={`${m.riders.join(", ")} · ${m.winners} different winners`} />}
+    {w.wins > 0 && <Stat label="Most wins, elite women" value={String(w.wins)} meta={winsMeta(w)} />}
+    {m.wins > 0 && <Stat label="Most wins, elite men" value={String(m.wins)} meta={winsMeta(m)} />}
   </div>;
 }
 

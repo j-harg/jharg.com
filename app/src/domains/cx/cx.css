@@ -110,9 +110,11 @@
 .cx-cat-scroll { max-width: 100%; overflow-x: auto; }
 .cx-podium { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
 .cx-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-3) var(--space-4); margin: var(--space-4) 0; }
-/* The season's numbers: three longer stats ("Mathieu van der Poel · 12 different winners"). Each column is as
-   wide as its stat, with a fixed gap, side by side; stacked on narrow screens. */
-.cx-numbers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: max-content; column-gap: var(--space-10); }
+/* The season's numbers: three longer stats ("Mathieu van der Poel: 27 of 35 international races · 5 other
+   winners"). Each column is as wide as its stat, with a fixed gap; when the row runs out of room the text
+   wraps (the numbers stay level), and narrow screens stack them. */
+.cx-numbers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, max-content);
+  column-gap: var(--space-10); }
 @media (max-width: 760px) {
   .cx-numbers { grid-auto-flow: row; grid-auto-columns: auto; }
 }
