@@ -37,6 +37,8 @@ for (const {season} of seasons.seasons) {
   page(`cx/${season}/index.html`, `Cyclocross ${label(season)} | jharg`,
     season === seasons.current ? undefined : `The ${label(season)} cyclocross season: every race, its winners, full results and videos.`);
 }
+page("cx/stats/index.html", "Cyclocross in numbers | jharg",
+  "Who wins, which nations fill the top 10, how close the racing is and head-to-heads, across every season since 2018–19.");
 page("energy/index.html", "Energy | jharg", "Data-driven pieces on how UK electricity prices are built.");
 page("energy/duos/index.html", "DUoS: Distribution Use of System | jharg",
   "How the network charge on a GB electricity bill varies by region and time of day, with a cost calculator for all 14 regions.");
@@ -61,4 +63,4 @@ for (const f of readdirSync(resultsDir).filter((f) => f.endsWith(".json"))) {
 // Article URLs from before the energy section existed
 for (const p of ["duos", "tnuos", "aahedc", "electricity-pricing"]) redirect(`${p}/index.html`, `/energy/${p}/`);
 
-console.log(`postbuild: ${n} results pages, ${seasons.seasons.length} season pages, 7 app pages, 4 redirects`);
+console.log(`postbuild: ${n} results pages, ${seasons.seasons.length} season pages, 8 app pages, 4 redirects`);

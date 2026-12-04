@@ -11,6 +11,7 @@ import {startAnalytics} from "./lib/analytics";
 
 // Sections load on demand, so the home page doesn't download Plot.
 const CalendarPage = lazy(() => import("./domains/cx/CalendarPage").then((m) => ({default: m.CalendarPage})));
+const StatsPage = lazy(() => import("./domains/cx/StatsPage").then((m) => ({default: m.StatsPage})));
 const ResultsPage = lazy(() => import("./domains/cx/ResultsPage").then((m) => ({default: m.ResultsPage})));
 const DuosPage = lazy(() => import("./domains/energy/duos/DuosPage").then((m) => ({default: m.DuosPage})));
 const TnuosPage = lazy(() => import("./domains/energy/tnuos/TnuosPage").then((m) => ({default: m.TnuosPage})));
@@ -32,6 +33,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="energy/electricity-pricing" element={page(<PricingPage />)} />
           <Route path="cx" element={page(<CalendarPage />)} />
           <Route path="cx/results/:race" element={page(<ResultsPage />)} />
+          <Route path="cx/stats" element={page(<StatsPage />)} />
           <Route path="cx/:season" element={page(<CalendarPage />)} />
           <Route path="*" element={<NotFound />} />
         </Route>

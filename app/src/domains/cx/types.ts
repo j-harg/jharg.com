@@ -71,3 +71,42 @@ export interface RaceResults {
   categories: {category: Category; date: string; event_id: number; riders: Rider[]; race?: RaceDetails}[];
   fetched_at: string;
 }
+
+// public/cx/data/derived/ (cx/pipeline/cxpipe/derived.py): every stored result, for charts across seasons.
+
+/** One race: an event's category. */
+export interface DerivedRace {
+  event: string; category: Category; date: string; season: string; series: SeriesKey;
+  name: string; place: string; country: string; finishers: number;
+  /** the winner's time in seconds, when the source gives one */
+  winner_s: number | null;
+  details?: Partial<Pick<RaceDetails, "laps" | "lap_km" | "distance_km" | "avg_kmh" | "temp_c" | "weather" | "entries" | "nations">>;
+}
+
+/** A rider is name + nation; `id` is a slug of both ("mathieu-van-der-poel-ned"). */
+export interface DerivedRider { id: string; name: string; nation: string; yob?: number }
+
+export type ResultStatus = "LAP" | "DNF" | "DNS" | "DSQ";
+
+/** derived/results.json: one entry per finish, stored as a list per field (same length, same order). */
+export interface DerivedResults {
+  generated_at: string;
+  races: DerivedRace[];
+  riders: DerivedRider[];
+  teams: string[];
+  rows: {
+    race: number[]; rider: number[]; rank: (number | null)[];
+    /** seconds behind the winner; null when lapped, out, or the source's format didn't parse */
+    gap_s: (number | null)[]; status: (ResultStatus | null)[];
+    /** index into `teams` (World Cup rounds only) */
+    team: (number | null)[];
+  };
+}
+
+/** derived/riders.json: totals and one line per season and category. Same riders, same order as results.json. */
+export interface DerivedRiderIndex {
+  generated_at: string;
+  fields: ["season", "category", "starts", "wins", "podiums", "top10", "best"];
+  riders: (DerivedRider & {starts: number; wins: number; podiums: number; top10: number;
+    seasons: [string, Category, number, number, number, number, number | null][]})[];
+}

@@ -6,7 +6,7 @@ import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
 import {EventCard, Subscribe, VideoGrid, type VideoWithEvent} from "./components";
 import {SEASON_KEY, seasonLabel, seasonPath, todayIso, useSeason, type EventView} from "./data";
-import {SERIES_ORDER} from "./format";
+import {international, SERIES_ORDER} from "./format";
 import {SeasonTable, type SeasonSort} from "./SeasonTable";
 import {SeasonTimeline} from "./SeasonTimeline";
 import type {SeriesKey} from "./types";
@@ -39,10 +39,6 @@ function useStickyToolbar(ready: boolean) {
 const riderKey = (name: string) => name.normalize("NFKD").replace(/[^A-Za-z]/g, "").toLowerCase();
 const cancelled = (e: EventView) => /^cancell?ed\b/i.test(e.note ?? "");
 
-/** The races that say who was strongest: the international series and the Worlds and Europeans. The National
- * Trophy (mostly a separate British field) and national championships would only add their own winners. */
-const international = (e: EventView) =>
-  ["wc", "sp", "x2o", "hg"].includes(e.series) || (e.series === "champs" && /World|European/.test(e.name));
 
 /** Most elite wins in the season's international races. Ties share the line. */
 function mostWins(events: EventView[], cat: "Elite Women" | "Elite Men") {
@@ -142,6 +138,7 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
           : <>The whole season on one page: World Cup, Superprestige, X²O Trofee, HG Cross, the championships and the
             British National Trophy. It refreshes itself every day. Times are UK time.</>}
       </p>
+      <p className="cx-more"><Link to="/cx/stats/" className="gl-link">Every season since 2018–19 in numbers →</Link></p>
     </div>
 
     {state.status === "error" && <Callout tone="critical" title="Couldn't load the season data">{state.error.message}</Callout>}
