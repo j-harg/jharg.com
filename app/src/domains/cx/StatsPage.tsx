@@ -6,7 +6,7 @@ import {GlPlot, PLOT_BASE} from "../../lib/GlPlot";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
 import {seasonLabel, useAllResults, type Finish} from "./data";
-import {international} from "./format";
+import {international, shortDate} from "./format";
 import type {Category} from "./types";
 import "./cx.css";
 
@@ -31,15 +31,21 @@ const minuteTicks = (max: number) => {
 /** Wins per season: the season's top three winners by name, everyone else together. */
 function Wins({rows, seasons}: {rows: Finish[]; seasons: string[]}) {
   const data = useMemo(() => seasons.flatMap((season) => {
-    const wins = new Map<string, {name: string; n: number}>();
+    const wins = new Map<string, {name: string; nation: string; n: number; races: Finish["race"][]}>();
     for (const f of rows) if (f.race.season === season && f.rank === 1) {
-      const w = wins.get(f.rider.id) ?? {name: f.rider.name, n: 0};
-      w.n++; wins.set(f.rider.id, w);
+      const w = wins.get(f.rider.id) ?? {name: f.rider.name, nation: f.rider.nation, n: 0, races: []};
+      w.n++; w.races.push(f.race); wins.set(f.rider.id, w);
     }
     const top = [...wins.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
-    const rest = top.slice(3).reduce((s, w) => s + w.n, 0);
-    return [...top.slice(0, 3).map((w, slot) => ({season, name: w.name, n: w.n, slot})),
-      ...(rest ? [{season, name: `${top.length - 3} others`, n: rest, slot: 3}] : [])];
+    const others = top.slice(3), rest = others.reduce((s, w) => s + w.n, 0);
+    const plural = (n: number) => `${n} win${n === 1 ? "" : "s"}`;
+    // tooltips: a named rider's wins by date and race; "others" lists who they are
+    return [...top.slice(0, 3).map((w, slot) => ({season, name: w.name, n: w.n, slot,
+      tip: `${w.name}: ${plural(w.n)}\n` + [...w.races].sort((a, b) => a.date.localeCompare(b.date))
+        .map((r) => `${shortDate(r.date)} · ${r.name}`).join("\n")})),
+      ...(rest ? [{season, name: `${others.length} others`, n: rest, slot: 3,
+        tip: `${others.length} other winners: ${plural(rest)}\n` +
+          others.map((w) => `${w.name} (${w.nation}): ${w.n}`).join("\n")}] : [])];
   }), [rows, seasons]);
   const most = Math.max(1, ...seasons.map((s) => data.filter((d) => d.season === s).reduce((t, d) => t + d.n, 0)));
   const FILL = [A, A, A, "var(--line-strong)"], OPACITY = [1, 0.6, 0.35, 0.5];
@@ -53,7 +59,7 @@ function Wins({rows, seasons}: {rows: Finish[]; seasons: string[]}) {
       marks: [
         Plot.barX(data, {...stack, fill: (d) => FILL[d.slot], fillOpacity: (d) => OPACITY[d.slot],
           stroke: "var(--surface-raised)", strokeWidth: 1,
-          title: (d) => `${d.name}: ${d.n} win${d.n === 1 ? "" : "s"}`, tip: true}),
+          title: "tip", tip: {lineWidth: 40}}),
         Plot.text(data, {...stack, text: (d) => {
           const label = d.slot === 3 ? d.name : `${surname(d.name)} ${d.n}`;
           return d.n * perWin > label.length * 6.2 + 8 ? label : d.n * perWin > 22 ? String(d.n) : "";
