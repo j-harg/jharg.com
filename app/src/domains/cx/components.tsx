@@ -1,4 +1,4 @@
-import type {CSSProperties} from "react";
+import {useEffect, useRef, useState, type CSSProperties} from "react";
 import {Badge, Card, Icon} from "../../gridline";
 import {catShort, countdown, dayLabel, KIND_LABEL, raceTime, seriesVar, shortDate, thumb} from "./format";
 import type {EventView} from "./data";
@@ -15,20 +15,34 @@ export function SeriesTag({season, series, round}: {season: Season; series: Seri
 
 export const WEBCAL = "webcal://jharg.com/cx/races.ics";
 
-export function Subscribe() {
-  return <Card className="cx-subscribe" eyebrow="Reminders" title="Add the season to your calendar">
-    <p className="body-s muted">
-      Every elite race with its UK start time and where to watch, with a 30-minute reminder. It updates
-      itself as the season changes.
-    </p>
-    {/* Links styled as Gridline buttons: a <button> inside an <a> isn't valid HTML */}
-    <div className="cx-subscribe-actions">
-      <a className="gl-btn gl-btn-primary" href={WEBCAL} onClick={() => track("calendar_subscribed", {method: "webcal"})}><Icon name="calendar" size={16} />Apple / Outlook</a>
-      <a className="gl-btn" href={`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(WEBCAL)}`} target="_blank" rel="noopener"
-        onClick={() => track("calendar_subscribed", {method: "google"})}><Icon name="calendar" size={16} />Google Calendar</a>
-      <a className="gl-btn gl-btn-ghost" href="/cx/races.ics" download onClick={() => track("calendar_subscribed", {method: "download"})}><Icon name="download" size={16} />Download .ics</a>
-    </div>
-  </Card>;
+/** "Add to calendar" with a menu of the ways to subscribe. Sits beside the season picker. */
+export function AddToCalendar() {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", away);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  const chose = (method: string) => { track("calendar_subscribed", {method}); setOpen(false); };
+
+  return <div className="cx-addcal" ref={root}>
+    <button type="button" className="gl-btn" aria-expanded={open} aria-haspopup="true" aria-controls="cx-addcal-menu"
+      onClick={() => setOpen((o) => !o)}>
+      <Icon name="calendar" size={16} />Add to calendar<Icon name="chevron-down" size={16} />
+    </button>
+    {open && <div className="cx-addcal-menu" id="cx-addcal-menu">
+      <a href={WEBCAL} onClick={() => chose("webcal")}><Icon name="calendar" size={16} />Apple / Outlook</a>
+      <a href={`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(WEBCAL)}`} target="_blank" rel="noopener"
+        onClick={() => chose("google")}><Icon name="calendar" size={16} />Google Calendar</a>
+      <a href="/cx/races.ics" download onClick={() => chose("download")}><Icon name="download" size={16} />Download .ics</a>
+      <p className="caption muted">Every elite race with its UK start time and where to watch, and a reminder 30 minutes
+        before. It updates itself as the season changes.</p>
+    </div>}
+  </div>;
 }
 
 export function EventCard({e, season, today}: {e: EventView; season: Season; today: string}) {

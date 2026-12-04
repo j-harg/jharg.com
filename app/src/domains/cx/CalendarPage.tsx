@@ -4,7 +4,7 @@ import {Breadcrumbs, Callout, Checkbox, EmptyState, SegmentedControl, Select, Sk
 import {NotFound} from "../../shell/NotFound";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
-import {EventCard, Subscribe, VideoGrid, type VideoWithEvent} from "./components";
+import {AddToCalendar, EventCard, VideoGrid, type VideoWithEvent} from "./components";
 import {SEASON_KEY, seasonLabel, seasonPath, todayIso, useSeason, type EventView} from "./data";
 import {international, SERIES_ORDER} from "./format";
 import {SeasonTable, type SeasonSort} from "./SeasonTable";
@@ -126,10 +126,13 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
         : [{label: "Home", href: "/"}, {label: "Cyclocross"}]} />
       <div className="cx-title-row">
         <h1 className="display-l">Cyclocross {label}</h1>
-        {index && index.seasons.length > 1 && <div className="cx-season-pick">
-          <Select label="Season" value={season?.season ?? seasonKey ?? index.current} onChange={(e) => pick(e.target.value)}
-            options={index.seasons.map((x) => ({value: x.season, label: x.season === index.current ? `${seasonLabel(x.season)} (this season)` : seasonLabel(x.season)}))} />
-        </div>}
+        <div className="cx-title-actions">
+          {season && !past && <AddToCalendar />}
+          {index && index.seasons.length > 1 && <div className="cx-season-pick">
+            <Select label="Season" value={season?.season ?? seasonKey ?? index.current} onChange={(e) => pick(e.target.value)}
+              options={index.seasons.map((x) => ({value: x.season, label: x.season === index.current ? `${seasonLabel(x.season)} (this season)` : seasonLabel(x.season)}))} />
+          </div>}
+        </div>
       </div>
       <p className="body-l lede">
         {past
@@ -156,8 +159,6 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
     </>}
 
     {season && !past && <>
-      <Subscribe />
-
       <section className="section">
         <h2 className="heading-2">Next up</h2>
         {nextEvents.length
