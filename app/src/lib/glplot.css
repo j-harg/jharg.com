@@ -1,6 +1,9 @@
 /* Observable Plot, dressed in Gridline's chart anatomy. */
 .glplot { width: 100%; min-width: 0; --plot-background: var(--surface-raised); }
-.glplot svg { display: block; font-stretch: 87.5%; overflow: visible; }
+/* Plot gives each chart its own white --plot-background (the tooltip's fill), so set it on the svg itself */
+.glplot svg { display: block; font-stretch: 87.5%; overflow: visible; --plot-background: var(--surface-raised); }
+/* a tall tooltip can run past the chart: keep it above whatever follows while the pointer is on the chart */
+.glplot:hover { position: relative; z-index: 2; }
 .glplot [aria-label$="-grid"] line, .glplot [aria-label$="-grid"] path { stroke: var(--line); stroke-opacity: 1; }
 .glplot [aria-label$="-axis tick"] path { stroke: var(--line-strong); }
 .glplot [aria-label$="-axis tick label"] text, .glplot [aria-label$="-axis label"] text { fill: var(--ink-muted); }
