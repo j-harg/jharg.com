@@ -45,6 +45,8 @@ GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC; "force" on 
        │              Podiums + missing elite winners are copied into events.json.
        ├─ names       cx/config/names.yaml re-applied to every results and season file each run: Dutch
        │              particles in lower case, one spelling per rider (accents win), exact overrides
+       ├─ derived.py  public/cx/data/derived/results.json (every finish, stored by column) and riders.json
+       │              (per-rider totals by season), rebuilt from the stored results for /cx/stats/
        ├─ seasons     on a new season in season.yaml, the old events.json is kept as
        │              public/cx/data/seasons/<season>.json; seasons.json lists them all
   └─ (by hand) uv run cx/pipeline/backfill.py 2024-25   older seasons: history.py builds the calendar

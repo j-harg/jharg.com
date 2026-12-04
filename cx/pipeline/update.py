@@ -32,7 +32,7 @@ from pathlib import Path
 
 import yaml
 
-from cxpipe import build, names, net, results, seasons, sporza, videos, wiki
+from cxpipe import build, derived, names, net, results, seasons, sporza, videos, wiki
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
@@ -126,6 +126,7 @@ def main() -> int:
     if changed or not OUT_JSON.exists():
         OUT_JSON.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     seasons.write_index(doc)
+    derived.build()  # the cross-season tables in public/cx/data/derived/
     # The ICS is deterministic (DTSTAMP comes from generated_at), so compare text directly;
     # this also catches feed-only changes such as the page URL or description format.
     OUT_ICS.parent.mkdir(parents=True, exist_ok=True)

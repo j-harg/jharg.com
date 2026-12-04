@@ -24,7 +24,7 @@ from pathlib import Path
 
 import yaml
 
-from cxpipe import history, names, results, seasons, ucivideos
+from cxpipe import derived, history, names, results, seasons, ucivideos
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
@@ -78,6 +78,7 @@ def backfill(season: str, base: dict, hist: dict) -> int:
                     "calendar": "dataride" if hist[season].get("calendar") == "dataride" else "wikipedia"},
     }
     path = seasons.write_season(doc)
+    derived.build()  # the cross-season tables in public/cx/data/derived/
     seasons.write_index(json.loads(seasons.OUT_JSON.read_text()))
 
     with_results = sum(1 for e in events if e["results"])

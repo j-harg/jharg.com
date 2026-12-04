@@ -1,6 +1,6 @@
 import {useMemo} from "react";
 import {useJson, type Loadable} from "../../lib/useJson";
-import type {CxEvent, RaceResults, Season, SeasonIndex} from "./types";
+import type {CxEvent, DerivedResults, RaceResults, Season, SeasonIndex} from "./types";
 
 export const SEASON_URL = "/cx/data/events.json";
 export const resultsUrl = (id: string) => `/cx/data/results/${encodeURIComponent(id)}.json`;
@@ -56,4 +56,26 @@ export function useSeason(key?: string) {
 
 export function useResults(id: string | undefined) {
   return useJson<RaceResults>(id ? resultsUrl(id) : null);
+}
+
+export const DERIVED_RESULTS_URL = "/cx/data/derived/results.json";
+
+/** One finish, unpacked from derived/results.json's columns. */
+export interface Finish {
+  race: DerivedResults["races"][number]; rider: DerivedResults["riders"][number];
+  rank: number | null; gap_s: number | null; status: DerivedResults["rows"]["status"][number]; team: string | null;
+}
+
+/** Every stored result across all seasons, as one list of finishes (about 62,000 rows, ~330 KB gzipped). */
+export function useAllResults() {
+  const s = useJson<DerivedResults>(DERIVED_RESULTS_URL);
+  const finishes = useMemo<Finish[]>(() => {
+    if (s.status !== "ready") return [];
+    const {races, riders, teams, rows} = s.data;
+    return rows.race.map((ri, i) => ({
+      race: races[ri], rider: riders[rows.rider[i]], rank: rows.rank[i], gap_s: rows.gap_s[i],
+      status: rows.status[i], team: rows.team[i] == null ? null : teams[rows.team[i]!],
+    }));
+  }, [s]);
+  return {state: s, finishes};
 }

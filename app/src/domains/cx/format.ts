@@ -58,3 +58,8 @@ export function groupBy<T, K>(xs: T[], key: (x: T) => K): [K, T[]][] {
   }
   return [...m];
 }
+
+/** The races that say who was strongest: the international series plus the Worlds and Europeans. The National
+ * Trophy (mostly a separate British field) and national championships would only add their own winners. */
+export const international = (e: {series: SeriesKey; name: string}) =>
+  ["wc", "sp", "x2o", "hg"].includes(e.series) || (e.series === "champs" && /World|European/.test(e.name));

@@ -140,3 +140,14 @@
 /* Page title with the season picker beside it (under it on narrow screens) */
 .cx-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3) var(--space-6); }
 .cx-season-pick { min-width: 220px; }
+
+/* In numbers (/cx/stats/) */
+.cx-more { margin-top: var(--space-2); }
+.cx-stats-controls { margin-bottom: var(--space-2); }
+.cx-stats-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6); margin-bottom: var(--space-3); }
+.cx-stats-row p { margin: 0; max-width: 60ch; }
+.cx-h2h-pick { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); margin-bottom: var(--space-3); }
+.cx-h2h-pick .gl-field { min-width: 260px; }
+.cx-h2h-pick > .caption { padding-bottom: var(--space-2); }
+.cx-h2h-sum { line-height: 1.7; }
+.cx-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: var(--space-2); }

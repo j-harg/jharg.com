@@ -8,7 +8,7 @@ Personal website for jharg.com, published via GitHub Pages. It's one site with s
 
 - `/` home page
 - `/energy/` UK electricity pricing pieces (DUoS, TNUoS, AAHEDC, pricing overview)
-- `/cx/` self-updating cyclocross season tracker (calendar, results, videos, ICS feed); past seasons at `/cx/<season>/`
+- `/cx/` self-updating cyclocross season tracker (calendar, results, videos, ICS feed); past seasons at `/cx/<season>/`; charts across seasons at `/cx/stats/`
 
 ## Stack
 
@@ -63,6 +63,7 @@ cx/config/season.yaml + public sources  →  uv run cx/pipeline/update.py  →  
 - Video classification calls the Claude API (`ANTHROPIC_API_KEY`, a repo secret in CI). Without it, videos are collected but not linked.
 - Seasons: `events.json` is always the current season. Past seasons are frozen in `public/cx/data/seasons/<season>.json`, listed (current first) in `public/cx/data/seasons.json`, and shown at `/cx/<season>/` with a season picker. Changing `season` in `season.yaml` archives the old one on the next run. `scripts/postbuild.mjs` writes a page per season from the index. Older seasons are built once with `uv run cx/pipeline/backfill.py <season>` (calendar from Wikipedia's season page for 2024–25 on; before that, `calendar: dataride` in `cx/config/history.yaml` builds it from DataRide's competition list, with the third Belgian series' rounds from Wikipedia's "HG Cross" article. Championships and results from DataRide; series names per season in `history.yaml`). Seasons go back to 2018–19, where the World Cup results sheets start. Its videos are World Cup and Worlds uploads from the UCI channel, matched by title with no API call (`cxpipe/ucivideos.py`); `--videos-only` looks again without refetching results.
 - Riders' names: `cx/config/names.yaml` (surname particles in lower case for Dutch riders, exact spellings). Every run re-applies it to all stored results and seasons (`cxpipe/names.py`) and settles a rider spelled two ways (accents win); it prints a NOTE when it does. Fix a name there, not in the data.
+- Cross-season tables: every run (and backfill) rebuilds `public/cx/data/derived/` from the stored results (`cxpipe/derived.py`). `results.json` is every finish as columns (races, riders, then rows pointing into both), with gaps parsed to seconds; `riders.json` is per-rider totals by season and category. Only races a season file lists are included. `/cx/stats/` (`StatsPage.tsx`, loaded with `useAllResults()` in `data.ts`) charts them. Never edit them by hand.
 - The app's types for these files are in `app/src/domains/cx/types.ts`. Keep them in step with the pipeline.
 
 ## Ideas
