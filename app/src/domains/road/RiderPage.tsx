@@ -3,6 +3,7 @@ import {Breadcrumbs, EmptyState, Skeleton, Stat} from "../../gridline";
 import {useTitle} from "../../shell/useTitle";
 import {editionPath, useRoadRider} from "./data";
 import {rangeLabel, stageShort} from "./format";
+import {RaceMark} from "./RoadTimeline";
 import type {Kind, RiderFileResult} from "./types";
 import "./road.css";
 
@@ -55,7 +56,7 @@ export function RiderPage() {
               const race = x.race;
               return <tr key={race.race}>
                 <td className="road-nowrap">{rangeLabel(race.start, race.end)}</td>
-                <td><a href={editionPath(race.race, sr.year)} className="label">{race.name}</a>
+                <td><span className="road-race-name"><RaceMark e={race} /><a href={editionPath(race.race, sr.year)} className="label">{race.name}</a></span>
                   {x.team != null && <div className="caption muted">{x.team}</div>}</td>
                 <td className="gl-n">{result(x, !!race.prologue)}</td>
                 <td>{x.stage_wins?.map((n, i) => <span key={n}>{i ? ", " : ""}<a href={editionPath(race.race, sr.year, n)}>{stageShort(n, !!race.prologue)}</a></span>)}</td>

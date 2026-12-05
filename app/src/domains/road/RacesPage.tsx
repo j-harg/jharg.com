@@ -58,7 +58,7 @@ export function RacesPage() {
         </div>
       </div>
 
-      {list.length === 0 ? <p className="body muted">No races match.</p> : <div className="gl-table-wrap road-grid-wrap">
+      {list.length === 0 ? <p className="body muted">No races match these filters.</p> : <div className="gl-table-wrap road-grid-wrap">
         <table className="gl-table road-table road-grid">
           <thead><tr><th scope="col">Race</th>
             {years.map((y) => <th key={y} scope="col"><a href={`/road/${y}/`} className="road-quiet">{y}</a></th>)}</tr></thead>
@@ -84,5 +84,7 @@ export function RacesPage() {
         </table>
       </div>}
     </section>
+    <p className="caption muted road-sources">Results from UCI DataRide; dates and class from the UCI calendar; stage
+      routes and terrain from Wikipedia. Each race's page links to its sources.</p>
   </>;
 }

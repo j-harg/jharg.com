@@ -163,8 +163,14 @@ def _standing(rows: list[dict], kind: str, riders: Riders) -> tuple[list, float 
             lead, value = seconds(v), 0
         else:
             value = seconds(v)
-        out.append([riders.at(r), rank, value])
-    return out, lead
+        out.append([riders.at(r), rank, value, v.startswith("+")])
+    # some tables (the 2023 Giro Donne) give the others' total times, not gaps: a time without a "+" that's
+    # at least the leader's is a total
+    if lead:
+        for row in out:
+            if row[1] != 1 and not row[3] and row[2] is not None and row[2] >= lead:
+                row[2] = row[2] - lead
+    return [row[:3] for row in out], lead
 
 
 def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, notes: list[str],
@@ -213,6 +219,11 @@ def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, 
                     standings[kind], t = _standing(tables[table], kind, riders)
                     if t is not None:
                         lead[kind] = t
+            # the best young rider can't be faster than the overall leader: DataRide's table is something else
+            # (the 2025 Giro Women after stage 6 has points in it). Dropped, so the one before carries over
+            if "youth" in lead and "gc" in lead and lead["youth"] < lead["gc"]:
+                notes.append(f"{where} stage {n}: DataRide's youth table isn't times; left out")
+                del standings["youth"], lead["youth"]
             st["standings"], st["leader_time_s"] = standings, lead
             gc = {row[0] for row in standings.get("gc", [])}
             left = [[row[0], row[3]] for row in result if row[3]]

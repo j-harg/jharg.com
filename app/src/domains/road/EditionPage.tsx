@@ -320,8 +320,9 @@ export function EditionPage() {
       <p className="road-meta body-s muted">
         {rangeLabel(e.start, e.end)} · {raceKind(e)}
         {!oneDay && <> · {e.stages.length} stages</>}{total > 0 && <> · {km(total)} km</>}
-        {" · "}<a href={racePath(e.race)} className="gl-link">{years.length > 1 ? `Every edition since ${years[years.length - 1]}` : "Every edition"}</a>
       </p>
+      <p className="road-more"><a href={racePath(e.race)} className="gl-link">{years.length > 1
+        ? `Every ${e.name} since ${years[years.length - 1]}, with its winners →` : `Every ${e.name}, with its winners →`}</a></p>
     </div>
 
     {!oneDay && <Leaders e={e} at={at} />}

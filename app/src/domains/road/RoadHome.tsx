@@ -6,8 +6,8 @@ import {useTitle} from "../../shell/useTitle";
 import {editionPath, useRoadRiders, useRoadSeason, useRoadSeasons} from "./data";
 import {Leaderboards} from "./Leaderboards";
 import {RoadTimeline} from "./RoadTimeline";
-import {raceKind, rangeLabel, TERRAIN_LABEL} from "./format";
-import {GENDERS, isStage, Jerseys, RACE_FILTERS, type Sort, SORTS, useStickyToolbar, Winner} from "./parts";
+import {raceKind, rangeLabel} from "./format";
+import {GENDERS, isStage, Jerseys, RACE_FILTERS, type Sort, SORTS, Stages, useStickyToolbar, Winner} from "./parts";
 import type {Gender} from "./types";
 import {RaceMark} from "./RoadTimeline";
 import "./road.css";
@@ -85,7 +85,7 @@ export function RoadHome() {
 
     <div className="road-section">
       <h2 className="heading-2">Races and winners</h2>
-      {eds.length === 0 ? <p className="body muted">No races match.</p> : <div className="gl-table-wrap road-season-wrap">
+      {eds.length === 0 ? <p className="body muted">No races match these filters.</p> : <div className="gl-table-wrap road-season-wrap">
         <table className="gl-table road-table road-season-table">
           <thead><tr><th scope="col">Dates</th><th scope="col">Race</th><th scope="col">Stages</th>
             <th scope="col">Winner</th><th scope="col">Other jerseys</th></tr></thead>
@@ -98,12 +98,7 @@ export function RoadHome() {
                 <td className="road-nowrap">{rangeLabel(e.start, e.end)}</td>
                 <td><span className="road-race-name"><RaceMark e={e} /><a href={editionPath(e.race, season.year)} className="label">{e.name}</a></span>
                   <div className="caption muted">{raceKind(e)}</div></td>
-                <td>{isStage(e) ? <>
-                  <span className="road-mini" aria-label={e.types.map((x) => (x ? TERRAIN_LABEL[x] : "Stage")).join(", ")}>
-                    {e.types.map((x, i) => <span key={i} className={`road-t-${x ?? "none"}`} />)}
-                  </span>
-                  <span className="caption muted"> {e.stages}</span></> : <span className="caption muted">
-                  {e.types[0] === "itt" ? "Time trial" : "One day"}</span>}</td>
+                <td><Stages e={e} /></td>
                 <td><Winner e={e} /></td>
                 <td><Jerseys e={e} /></td>
               </tr>];
@@ -116,5 +111,7 @@ export function RoadHome() {
     {riders.status === "ready" && <Leaderboards data={riders.data} genders={genders}
       keep={(r) => (gender === "all" || r.gender === gender) && SORTS[sort](r)} />}
     </section>
+    <p className="caption muted road-sources">Results from UCI DataRide; dates and class from the UCI calendar; stage
+      routes and terrain from Wikipedia. Each race's page links to its sources.</p>
   </>;
 }

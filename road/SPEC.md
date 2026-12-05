@@ -223,3 +223,5 @@ Earlier seasons (2020–2025):
 - No Wikipedia page: Simac Ladies Tour, the Vårgårda races, the 2021 women's San Sebastián, the 2020 Europeans' events and a few early women's editions. They have results but no stage routes or terrain.
 - Wikipedia's stage table couldn't be read for the 2023 Tour of Chongming Island and RideLondon Classique (unusual layouts): no routes or terrain there.
 - A one-day team time trial (Vårgårda 2022) is won by a team: the pages show the team, not its first rider.
+- Some standings tables give the other riders' total times instead of gaps (the 2023 Giro Donne); a time without a "+" that's at least the leader's is turned into a gap.
+- DataRide's youth table after stage 6 of the 2025 Giro Women holds points, not times; a youth table whose leader is faster than the overall leader is left out (with a NOTE), and the one before carries over.

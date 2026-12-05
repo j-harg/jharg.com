@@ -3,7 +3,7 @@ import {useNavigate} from "react-router";
 import * as Plot from "@observablehq/plot";
 import {editionPath} from "./data";
 import {rangeLabel} from "./format";
-import type {EditionSummary, Gender} from "./types";
+import type {EditionSummary, Gender, Tier} from "./types";
 
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -19,21 +19,22 @@ function useWidth<T extends HTMLElement>() {
 
 const DAY = 864e5;
 const GROUP_GAP = 14, GAP_PX = 3;
-/** Only the Grand Tours get a label, and only when their pill has room for it */
+/** Only the Grand Tours get a label: the name when their pill has room for it, else the initial */
 const SHORT: Record<string, string> = {
   "giro-d-italia": "Giro", "tour-de-france": "Tour", "vuelta-a-espana": "Vuelta",
   "giro-d-italia-women": "Giro", "tour-de-france-femmes": "Tour", "la-vuelta-femenina": "Vuelta",
 };
-const isChamps = (e: EditionSummary) => e.class === "CM" || e.class === "CC";
-const isStage = (e: EditionSummary) => e.class.startsWith("2.");
+type Classed = {class: string; tier?: Tier};
+const isChamps = (e: Classed) => e.class === "CM" || e.class === "CC";
+const isStage = (e: Classed) => e.class.startsWith("2.");
 const colour = (e: EditionSummary) =>
   isChamps(e) ? "var(--current)" : e.tier ? "var(--road-classic)" : isStage(e) ? "var(--ink-muted)" : "var(--ink)";
 /** The mark a race gets, on the timeline and beside its name in the table */
-const markOf = (e: EditionSummary) =>
+const markOf = (e: Classed) =>
   isChamps(e) ? "champs" : e.tier === "monument" ? "monument" : e.tier ? "classic" : isStage(e) ? "stage" : "day";
 
 /** A race's timeline mark as a small inline shape, for the table (as /cx/ puts a series dot beside a race) */
-export function RaceMark({e}: {e: EditionSummary}) {
+export function RaceMark({e}: {e: Classed}) {
   return <i className={`road-mark road-mark-${markOf(e)}`} aria-hidden="true" />;
 }
 
@@ -116,10 +117,12 @@ export function RoadTimeline({eds, year, genders}: {eds: EditionSummary[]; year:
           const line = {x1: a + R, x2: b - R, y1: cy, y2: cy, "stroke-linecap": "round"};
           add("line", {...line, stroke: BG, "stroke-width": 2 * (R + RING)});
           add("line", {...line, stroke: c, "stroke-width": 2 * R + 2});
-          const label = SHORT[m.e.race];
-          if (label && !narrow && b - a >= label.length * 7 + 14) {
-            add("text", {x: (a + b) / 2, y: cy, dy: "0.35em", "text-anchor": "middle", "font-size": 9, "font-weight": 700,
-              fill: BG}, label);
+          // a Grand Tour's name when its pill has room, else its initial (G, T, V)
+          const label = SHORT[m.e.race], fs = narrow ? 8 : 9, room = b - a - 2 * R;
+          const text = !label ? null : room >= label.length * fs * 0.62 + 4 ? label : room >= fs ? label[0] : null;
+          if (text) {
+            add("text", {x: (a + b) / 2, y: cy, dy: "0.35em", "text-anchor": "middle", "font-size": fs, "font-weight": 700,
+              fill: BG}, text);
           }
         } else {
           const cx = x(new Date(m.a)) as number;

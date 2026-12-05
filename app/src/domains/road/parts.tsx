@@ -1,6 +1,6 @@
 import {useLayoutEffect, useRef} from "react";
 import {riderPath} from "./data";
-import {surname} from "./format";
+import {surname, TERRAIN_LABEL} from "./format";
 import type {EditionSummary, Gender, Kind, Tier} from "./types";
 
 type Classed = {class: string; tier?: Tier};
@@ -15,6 +15,16 @@ export function Winner({e}: {e: EditionSummary}) {
   if (isTeamRace(e)) return <><span className="label">{e.winner.team}</span><div className="caption muted">Team time trial</div></>;
   return <><a href={riderPath(e.winner.id)} className="label">{e.winner.name}</a>
     <div className="caption muted">{isChamps(e) ? e.winner.nation : e.winner.team ?? e.winner.nation}</div></>;
+}
+
+/** A stage race's stages as a row of terrain bars and the count; a one-day race's kind */
+export function Stages({e}: {e: EditionSummary}) {
+  if (!isStage(e)) return <span className="caption muted">{isTeamRace(e) ? "Team time trial" : e.types[0] === "itt" ? "Time trial" : "One day"}</span>;
+  return <>
+    <span className="road-mini" aria-label={e.types.map((x) => (x ? TERRAIN_LABEL[x] : "Stage")).join(", ")}>
+      {e.types.map((x, i) => <span key={i} className={`road-t-${x ?? "none"}`} />)}
+    </span>
+    <span className="caption muted"> {e.stages}</span></>;
 }
 
 export const JERSEY_KINDS: Exclude<Kind, "gc">[] = ["points", "mountains", "youth"];

@@ -191,3 +191,11 @@
   .road-grid tbody th { min-width: 140px; max-width: 160px; }
   .road-grid tbody th .caption { display: none; }
 }
+/* Wide screens: the whole grid fits (names wrap), so its header can stick under the toolbar as the season
+   table's does */
+@media (min-width: 1024px) {
+  .road-grid-wrap { overflow: clip; }
+  .road-grid td { white-space: normal; }
+  .road-grid thead th { top: calc(var(--shell-top-height) + var(--road-toolbar-height, 0px)); z-index: 1; }
+  .road-grid tbody th { position: static; min-width: 200px; }
+}

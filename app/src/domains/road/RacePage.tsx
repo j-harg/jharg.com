@@ -3,8 +3,7 @@ import {Breadcrumbs, EmptyState, Skeleton, Stat} from "../../gridline";
 import {useTitle} from "../../shell/useTitle";
 import {editionPath, editionsOf, useAllRoadSeasons} from "./data";
 import {raceKind, rangeLabel} from "./format";
-import {isStage, Jerseys, Winner} from "./parts";
-import {RaceMark} from "./RoadTimeline";
+import {isStage, Jerseys, Stages, Winner} from "./parts";
 import "./road.css";
 
 /** /road/races/<race>/: every edition of a race since our seasons begin, newest first, with its winners. */
@@ -41,7 +40,7 @@ export function RacePage() {
     <div className="page-head">
       <Breadcrumbs items={[{label: "Home", href: "/"}, {label: "Road", href: "/road/"}, {label: "Races", href: "/road/races/"},
         {label: latest.name}]} />
-      <h1 className="display-l"><span className="road-race-name"><RaceMark e={latest} />{latest.name}</span></h1>
+      <h1 className="display-l">{latest.name}</h1>
       <p className="body-l lede">
         {raceKind(latest)}: {eds.length === 1
           ? `run once in our seasons, in ${first}` : `${eds.length} editions since ${first}`}.
@@ -68,7 +67,7 @@ export function RacePage() {
               <td><a href={editionPath(e.race, e.year)} className="label">{e.year}</a>
                 {e.name !== latest.name && <div className="caption muted">{e.name}</div>}</td>
               <td className="road-nowrap">{rangeLabel(e.start, e.end)}</td>
-              {stage && <td className="gl-n">{e.stages}</td>}
+              {stage && <td><Stages e={e} /></td>}
               <td><Winner e={e} /></td>
               {stage && <td><Jerseys e={e} /></td>}
             </tr>)}
