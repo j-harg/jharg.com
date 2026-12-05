@@ -1,0 +1,93 @@
+{
+ "title": "2023 Volta a Catalunya",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2023-03-20",
+   "from": "Sant Feliu de Guíxols",
+   "to": "Sant Feliu de Guíxols",
+   "km": 164.6,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Primož Roglič"
+  },
+  {
+   "label": "2",
+   "date": "2023-03-21",
+   "from": "Mataró",
+   "to": "Vallter",
+   "km": 165.4,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Giulio Ciccone"
+  },
+  {
+   "label": "3",
+   "date": "2023-03-22",
+   "from": "Olost",
+   "to": "La Molina",
+   "km": 180.6,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Remco Evenepoel"
+  },
+  {
+   "label": "4",
+   "date": "2023-03-23",
+   "from": "Llívia",
+   "to": "Sabadell",
+   "km": 188.2,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Kaden Groves"
+  },
+  {
+   "label": "5",
+   "date": "2023-03-24",
+   "from": "Tortosa",
+   "to": "Lo Port",
+   "km": 176.6,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Primož Roglič"
+  },
+  {
+   "label": "6",
+   "date": "2023-03-25",
+   "from": "Martorell",
+   "to": "Molins de Rei",
+   "km": 174.1,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Kaden Groves"
+  },
+  {
+   "label": "7",
+   "date": "2023-03-26",
+   "from": "Barcelona",
+   "to": "Barcelona",
+   "km": 135.8,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Remco Evenepoel"
+  }
+ ],
+ "infobox": {
+  "first": "Primož Roglič",
+  "first_colour": "green lines volta",
+  "points": "Primož Roglič",
+  "points_colour": "blue lines volta",
+  "mountains": "Remco Evenepoel",
+  "mountains_colour": "red lines volta",
+  "youth": "Remco Evenepoel",
+  "youth_colour": "orange lines volta",
+  "distance_km": 1185.3
+ }
+}

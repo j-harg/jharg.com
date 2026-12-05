@@ -1,0 +1,82 @@
+{
+ "title": "2022 Tour of the Basque Country",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2022-04-04",
+   "from": "Hondarribia",
+   "to": "Hondarribia",
+   "km": 7.51,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Primož Roglič"
+  },
+  {
+   "label": "2",
+   "date": "2022-04-05",
+   "from": "Leitza",
+   "to": "Viana",
+   "km": 207.92,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Julian Alaphilippe"
+  },
+  {
+   "label": "3",
+   "date": "2022-04-06",
+   "from": "Laudio",
+   "to": "Amurrio",
+   "km": 181.72,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Pello Bilbao"
+  },
+  {
+   "label": "4",
+   "date": "2022-04-07",
+   "from": "Vitoria-Gasteiz",
+   "to": "Ingeteam Parke Zamudio",
+   "km": 185.6,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Daniel Martínez"
+  },
+  {
+   "label": "5",
+   "date": "2022-04-08",
+   "from": "Ingeteam Parke Zamudio",
+   "to": "Mallabia",
+   "km": 163.76,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Carlos Rodríguez"
+  },
+  {
+   "label": "6",
+   "date": "2022-04-09",
+   "from": "Eibar",
+   "to": "Arrate",
+   "km": 135.69,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Ion Izagirre"
+  }
+ ],
+ "infobox": {
+  "first": "Daniel Martínez",
+  "first_colour": "yellow",
+  "points": "Daniel Martínez",
+  "points_colour": "green",
+  "mountains": "Cristián Rodríguez",
+  "mountains_colour": "polkadot",
+  "youth": "Remco Evenepoel",
+  "youth_colour": "blue",
+  "distance_km": 882.2
+ }
+}

@@ -7,6 +7,7 @@
 #   jerseys:    stage races: the leader's jersey of each standings table, colours from the Wikipedia infobox
 #               (road.css has: yellow green white pink red blue cyan purple orange black polkadot
 #               polkadot-blue polkadot-green none)
+#   seasons, eras, a list of uci names: how a race differed in earlier seasons (road/pipeline/roadpipe/config.py)
 #   dataride:   championships: which race of the championships' DataRide competition this is
 #   tier:       monument (the five oldest one-day races: Milan–San Remo, Flanders, Roubaix, Liège, Lombardia;
 #               the women have the first four) or classic (the other major one-day races: the cobbled and
@@ -28,7 +29,7 @@ races:
   cadel-evans-great-ocean-road-race:
     name: "Cadel Evans Great Ocean Road Race"
     gender: "men"
-    uci: "Mapei Cadel Evans Great Ocean Road Race - Men"
+    uci: ["Mapei Cadel Evans Great Ocean Road Race - Men", "Cadel Evans Great Ocean Road Race", "Cadel Evans Great Ocean Road Race - Men"]
     class: "1.UWT"
     wikipedia: "{year} Cadel Evans Great Ocean Road Race"
 
@@ -47,7 +48,7 @@ races:
     name: "Omloop Het Nieuwsblad"
     tier: classic
     gender: "men"
-    uci: "Omloop Nieuwsblad"
+    uci: ["Omloop Nieuwsblad", "Omloop Het Nieuwsblad Elite"]
     class: "1.UWT"
     wikipedia: "{year} Omloop Het Nieuwsblad"
 
@@ -106,23 +107,28 @@ races:
   tour-of-bruges:
     name: "Tour of Bruges"
     gender: "men"
-    uci: "Ronde Van Brugge - Tour of Bruges"
+    uci: ["Ronde Van Brugge - Tour of Bruges", "AG Driedaagse Brugge-De Panne", "Oxyclean Classic Brugge-De Panne", "MINERVA CLASSIC BRUGGE - DE PANNE", "Classic Brugge-De Panne"]
     class: "1.UWT"
     wikipedia: "{year} Tour of Bruges"
+    eras:
+      "2020": {name: "Three Days of Bruges–De Panne", wikipedia: "{year} Three Days of Bruges–De Panne"}
+      "2021-2025": {name: "Classic Brugge–De Panne", wikipedia: "{year} Classic Brugge–De Panne"}
 
   e3-saxo-classic:
     name: "E3 Saxo Classic"
     tier: classic
     gender: "men"
-    uci: "E3 Saxo Classic"
+    uci: ["E3 Saxo Classic", "E3 Saxo Bank Classic"]
     class: "1.UWT"
     wikipedia: "{year} E3 Saxo Classic"
+    eras:
+      "-2022": {name: "E3 Saxo Bank Classic", wikipedia: "{year} E3 Saxo Bank Classic"}
 
   gent-wevelgem:
     name: "Gent–Wevelgem"
     tier: classic
     gender: "men"
-    uci: "In Flanders Fields - From Middelkerke to Wevelgem"
+    uci: ["In Flanders Fields - From Middelkerke to Wevelgem", "Gent-Wevelgem in Flanders Fields"]
     class: "1.UWT"
     wikipedia: "{year} Gent–Wevelgem"
 
@@ -138,9 +144,11 @@ races:
     name: "Tour of Flanders"
     tier: monument
     gender: "men"
-    uci: "Ronde van Vlaanderen"
+    uci: ["Ronde van Vlaanderen", "Ronde van Vlaanderen - Tour des Flandres"]
     class: "1.UWT"
     wikipedia: "{year} Tour of Flanders (men's race)"
+    eras:
+      "2020": {wikipedia: "{year} Tour of Flanders"}
 
   tour-of-the-basque-country:
     name: "Tour of the Basque Country"
@@ -158,7 +166,7 @@ races:
     name: "Paris–Roubaix"
     tier: monument
     gender: "men"
-    uci: "Paris-Roubaix Hauts-de-France"
+    uci: ["Paris-Roubaix Hauts-de-France", "Paris-Roubaix"]
     class: "1.UWT"
     wikipedia: "{year} Paris–Roubaix"
 
@@ -220,7 +228,7 @@ races:
   tour-auvergne-rhone-alpes:
     name: "Tour Auvergne-Rhône-Alpes"
     gender: "men"
-    uci: "Tour Auvergne - Rhône-Alpes"
+    uci: ["Tour Auvergne - Rhône-Alpes", "Critérium du Dauphiné"]
     class: "2.UWT"
     wikipedia: "{year} Tour Auvergne-Rhône-Alpes"
     jerseys:
@@ -228,10 +236,13 @@ races:
       points: {name: "Green jersey", colour: green}
       mountains: {name: "Blue polka-dot jersey", colour: polkadot-blue}
       youth: {name: "White jersey", colour: white}
+    eras:
+      "-2025": {name: "Critérium du Dauphiné", wikipedia: "{year} Critérium du Dauphiné"}
 
   copenhagen-sprint:
     name: "Copenhagen Sprint"
     gender: "men"
+    seasons: "2025-"
     uci: "Copenhagen Sprint"
     class: "1.UWT"
     wikipedia: "{year} Copenhagen Sprint (men's race)"
@@ -263,7 +274,7 @@ races:
   clasica-de-san-sebastian:
     name: "Clásica de San Sebastián"
     gender: "men"
-    uci: "DSSK (Donostia San Sebastian Klasikoa)"
+    uci: ["DSSK (Donostia San Sebastian Klasikoa)", "Donostia San Sebastian Klasikoa"]
     class: "1.UWT"
     wikipedia: "{year} Clásica de San Sebastián"
 
@@ -276,25 +287,28 @@ races:
     jerseys:
       gc: {name: "Yellow jersey", colour: yellow}
       points: {name: "White jersey", colour: white}
-      mountains: {name: "Polka-dot jersey", colour: polkadot}
+      mountains: {name: "Blue polka-dot jersey", colour: polkadot-blue}
 
   hamburg-cyclassics:
     name: "Hamburg Cyclassics"
     gender: "men"
-    uci: "ADAC Cyclassics"
+    uci: ["ADAC Cyclassics", "BEMER Cyclassics"]
     class: "1.UWT"
     wikipedia: "{year} Hamburg Cyclassics"
 
   renewi-tour:
     name: "Renewi Tour"
     gender: "men"
-    uci: "Renewi Tour"
+    uci: ["Renewi Tour", "BinckBank Tour", "Benelux Tour"]
     class: "2.UWT"
     wikipedia: "{year} Renewi Tour"
     jerseys:
       gc: {name: "Blue jersey", colour: blue}
       points: {name: "Cyan jersey", colour: cyan}
       youth: {name: "Red jersey", colour: red}
+    eras:
+      "2020": {name: "BinckBank Tour", wikipedia: "{year} BinckBank Tour"}
+      "2021": {name: "Benelux Tour", wikipedia: "{year} Benelux Tour"}
 
   vuelta-a-espana:
     name: "Vuelta a España"
@@ -305,16 +319,18 @@ races:
     jerseys:
       gc: {name: "Red jersey", colour: red}
       points: {name: "Green jersey", colour: green}
-      mountains: {name: "Polka-dot jersey", colour: polkadot}
+      mountains: {name: "Blue polka-dot jersey", colour: polkadot-blue}
       youth: {name: "White jersey", colour: white}
 
   bretagne-classic:
     name: "Bretagne Classic"
     tier: classic
     gender: "men"
-    uci: "Bretagne Classic - CIC"
+    uci: ["Bretagne Classic - CIC", "Bretagne Classic - Ouest-France"]
     class: "1.UWT"
     wikipedia: "{year} Bretagne Classic"
+    eras:
+      "-2025": {wikipedia: "{year} Bretagne Classic Ouest-France"}
 
   grand-prix-cycliste-de-quebec:
     name: "Grand Prix Cycliste de Québec"
@@ -343,7 +359,7 @@ races:
   tour-of-guangxi:
     name: "Tour of Guangxi"
     gender: "men"
-    uci: "Tour of Guangxi"
+    uci: ["Tour of Guangxi", "Gree-Tour of Guangxi"]
     class: "2.UWT"
     wikipedia: "{year} Tour of Guangxi"
     jerseys:
@@ -355,6 +371,7 @@ races:
   tour-down-under-women:
     name: "Women's Tour Down Under"
     gender: "women"
+    seasons: "2023-"
     uci: "Santos Tour Down Under"
     class: "2.WWT"
     wikipedia: "{year} Women's Tour Down Under"
@@ -367,14 +384,17 @@ races:
   cadel-evans-great-ocean-road-race-women:
     name: "Cadel Evans Great Ocean Road Race Women"
     gender: "women"
-    uci: "Mapei Cadel Evans Great Ocean Road Race - Women"
+    uci: ["Mapei Cadel Evans Great Ocean Road Race - Women", "Cadel Evans Great Ocean Road Race - Elite Women's Race", "Deakin University Elite Women’s Road Race", "Cadel Evans Great Ocean Road Race - Women"]
     class: "1.WWT"
     wikipedia: "{year} Cadel Evans Great Ocean Road Race (women's race)"
+    eras:
+      "2020": {wikipedia: null}
 
   uae-tour-women:
     name: "UAE Tour Women"
     gender: "women"
-    uci: "UAE Tour Women"
+    seasons: "2023-"
+    uci: ["UAE Tour Women", "UAE Tour"]
     class: "2.WWT"
     wikipedia: "{year} UAE Tour Women"
     jerseys:
@@ -386,7 +406,8 @@ races:
     name: "Omloop Het Nieuwsblad Women"
     tier: classic
     gender: "women"
-    uci: "Omloop Nieuwsblad"
+    seasons: "2023-"
+    uci: ["Omloop Nieuwsblad", "Omloop Het Nieuwsblad"]
     class: "1.WWT"
     wikipedia: "{year} Omloop Het Nieuwsblad (women's race)"
 
@@ -394,9 +415,11 @@ races:
     name: "Strade Bianche Donne"
     tier: classic
     gender: "women"
-    uci: "Strade Bianche Donne"
+    uci: ["Strade Bianche Donne", "Strade Bianche"]
     class: "1.WWT"
     wikipedia: "{year} Strade Bianche Donne"
+    eras:
+      "-2021": {wikipedia: "{year} Strade Bianche Women"}
 
   trofeo-alfredo-binda-comune-di-cittiglio:
     name: "Trofeo Alfredo Binda-Comune di Cittiglio"
@@ -410,6 +433,7 @@ races:
     name: "Milan–San Remo Women"
     tier: monument
     gender: "women"
+    seasons: "2025-"
     uci: "Milano-Sanremo Donne"
     class: "1.WWT"
     wikipedia: "{year} Milan–San Remo Women"
@@ -417,15 +441,19 @@ races:
   tour-of-bruges-women:
     name: "Tour of Bruges Women"
     gender: "women"
-    uci: "Ronde Van Brugge - Tour of Bruges"
+    uci: ["Ronde Van Brugge - Tour of Bruges", "AG Driedaagse Brugge-De Panne", "Oxyclean Classic Brugge-De Panne", "EXTERIOO CLASSIC BRUGGE - DE PANNE", "Classic Brugge-De Panne"]
     class: "1.WWT"
     wikipedia: "{year} Tour of Bruges Women"
+    eras:
+      "2020": {name: "Three Days of Bruges–De Panne Women", wikipedia: "{year} Three Days of Bruges–De Panne (women's race)"}
+      "2021-2022": {name: "Classic Brugge–De Panne Women", wikipedia: "{year} Classic Brugge–De Panne (women's race)"}
+      "2023-2025": {name: "Classic Brugge–De Panne Women", wikipedia: "{year} Classic Brugge–De Panne Women"}
 
   gent-wevelgem-women:
     name: "Gent–Wevelgem Women"
     tier: classic
     gender: "women"
-    uci: "In Flanders Fields - In Wevelgem"
+    uci: ["In Flanders Fields - In Wevelgem", "Gent-Wevelgem In Flanders Fields"]
     class: "1.WWT"
     wikipedia: "{year} Gent–Wevelgem (women's race)"
 
@@ -433,6 +461,7 @@ races:
     name: "Dwars door Vlaanderen for Women"
     tier: classic
     gender: "women"
+    seasons: "2026-"
     uci: "Dwars door Vlaanderen / A travers la Flandre"
     class: "1.WWT"
     wikipedia: "{year} Dwars door Vlaanderen for Women"
@@ -441,15 +470,18 @@ races:
     name: "Tour of Flanders Women"
     tier: monument
     gender: "women"
-    uci: "Ronde van Vlaanderen"
+    uci: ["Ronde van Vlaanderen", "Ronde van Vlaanderen - Tour des Flandres", "Ronde van Vlaanderen / Tour des Flandres"]
     class: "1.WWT"
     wikipedia: "{year} Tour of Flanders (women's race)"
+    eras:
+      "2020": {wikipedia: "{year} Tour of Flanders for Women"}
 
   paris-roubaix-femmes:
     name: "Paris–Roubaix Femmes"
     tier: monument
     gender: "women"
-    uci: "Paris-Roubaix Femmes Hauts-de-France"
+    seasons: "2021-"
+    uci: ["Paris-Roubaix Femmes Hauts-de-France", "Paris-Roubaix Femmes", "Paris-Roubaix Femmes avec Zwift"]
     class: "1.WWT"
     wikipedia: "{year} Paris–Roubaix Femmes"
 
@@ -465,7 +497,7 @@ races:
     name: "La Flèche Wallonne Femmes"
     tier: classic
     gender: "women"
-    uci: "La Flèche Wallonne Femmes"
+    uci: ["La Flèche Wallonne Femmes", "La Flèche Wallonne Féminine"]
     class: "1.WWT"
     wikipedia: "{year} La Flèche Wallonne Femmes"
 
@@ -480,18 +512,20 @@ races:
   la-vuelta-femenina:
     name: "La Vuelta Femenina"
     gender: "women"
-    uci: "Vuelta España Femenina by Carrefour.es"
+    seasons: "2023-"
+    uci: ["Vuelta España Femenina by Carrefour.es", "Vuelta España Femenina"]
     class: "2.WWT"
     wikipedia: "{year} La Vuelta Femenina"
     jerseys:
       gc: {name: "Red jersey", colour: red}
       points: {name: "Green jersey", colour: green}
-      mountains: {name: "Polka-dot jersey", colour: polkadot}
+      mountains: {name: "Blue polka-dot jersey", colour: polkadot-blue}
       youth: {name: "White jersey", colour: white}
 
   itzulia-women:
     name: "Itzulia Women"
     gender: "women"
+    seasons: "2022-"
     uci: "Itzulia Women"
     class: "2.WWT"
     wikipedia: "{year} Itzulia Women"
@@ -516,7 +550,7 @@ races:
   giro-d-italia-women:
     name: "Giro d'Italia Women"
     gender: "women"
-    uci: "Giro d'Italia Women"
+    uci: ["Giro d'Italia Women", "Giro d'Italia Internazionale Femminile", "Giro d'Italia Donne"]
     class: "2.WWT"
     wikipedia: "{year} Giro d'Italia Women"
     jerseys:
@@ -524,10 +558,14 @@ races:
       points: {name: "Red jersey", colour: red}
       mountains: {name: "Blue jersey", colour: blue}
       youth: {name: "White jersey", colour: white}
+    eras:
+      "2020": {name: "Giro Rosa", wikipedia: "{year} Giro Rosa"}
+      "2021-2023": {name: "Giro d'Italia Donne", wikipedia: "{year} Giro d'Italia Donne"}
 
   copenhagen-sprint-women:
     name: "Copenhagen Sprint Women"
     gender: "women"
+    seasons: "2025-"
     uci: "Copenhagen Sprint"
     class: "1.WWT"
     wikipedia: "{year} Copenhagen Sprint (women's race)"
@@ -535,6 +573,7 @@ races:
   tour-de-suisse-women:
     name: "Tour de Suisse Women"
     gender: "women"
+    seasons: "2023-"
     uci: "Tour de Suisse Women"
     class: "2.WWT"
     wikipedia: "{year} Tour de Suisse Women"
@@ -547,6 +586,7 @@ races:
   tour-de-france-femmes:
     name: "Tour de France Femmes"
     gender: "women"
+    seasons: "2022-"
     uci: "Tour de France Femmes avec Zwift"
     class: "2.WWT"
     wikipedia: "{year} Tour de France Femmes"
@@ -559,7 +599,7 @@ races:
   tour-of-britain-women:
     name: "Tour of Britain Women"
     gender: "women"
-    uci: "Lloyds Tour of Britain Women"
+    uci: ["Lloyds Tour of Britain Women", "Women's Tour", "Tour of Britain Women"]
     class: "2.WWT"
     wikipedia: "{year} Tour of Britain Women"
     jerseys:
@@ -567,13 +607,17 @@ races:
       points: {name: "Red jersey", colour: red}
       mountains: {name: "Blue jersey", colour: blue}
       youth: {name: "White jersey", colour: white}
+    eras:
+      "-2023": {name: "The Women's Tour", wikipedia: "{year} The Women's Tour"}
 
   classic-lorient-agglomeration:
     name: "Classic Lorient Agglomération"
     gender: "women"
-    uci: "Classic Lorient Agglomération"
+    uci: ["Classic Lorient Agglomération", "GP de Plouay - Lorient Agglomération Trophée WNT", "GP de Plouay - Lorient- Agglomération Trophée CERATIZIT", "Classic Lorient Agglomération - Trophée Ceratizit", "Classic Lorient Agglomération - CERATIZIT"]
     class: "1.WWT"
-    wikipedia: null
+    wikipedia: "{year} Classic Lorient Agglomération"
+    eras:
+      "-2021": {name: "GP de Plouay", wikipedia: "{year} GP de Plouay"}
 
   tour-of-chongming-island:
     name: "Tour of Chongming Island"
@@ -587,10 +631,106 @@ races:
       mountains: {name: "Polka-dot jersey", colour: polkadot}
       youth: {name: "White jersey", colour: white}
 
+  # Women's WorldTour races of earlier seasons only. Their jerseys come from each edition's Wikipedia infobox.
+  la-course-by-le-tour-de-france:
+    name: "La Course by Le Tour de France"
+    gender: "women"
+    seasons: "2020-2021"
+    uci: "La Course by Le Tour de France"
+    class: "1.WWT"
+    wikipedia: "{year} La Course by Le Tour de France"
+
+  challenge-by-la-vuelta:
+    name: "Challenge by La Vuelta"
+    gender: "women"
+    seasons: "2020-2022"
+    uci: ["Ceratizit Madrid Challenge by La Vuelta", "Ceratizit Challenge by La Vuelta"]
+    class: "2.WWT"
+    wikipedia: "{year} Challenge by La Vuelta"
+    eras:
+      "2020": {name: "Madrid Challenge by La Vuelta"}
+
+  ronde-van-drenthe-women:
+    name: "Ronde van Drenthe"
+    gender: "women"
+    seasons: "2021-2024"
+    uci: ["Miron Women's WorldTour Ronde van Drenthe", "Miron Ronde van Drenthe"]
+    class: "1.WWT"
+    wikipedia: "{year} Ronde van Drenthe (women's race)"
+
+  tour-of-scandinavia:
+    name: "Tour of Scandinavia"
+    gender: "women"
+    seasons: "2021-2023"
+    uci: ["Ladies Tour of Norway", "Tour of Scandinavia - Battle of the North", "Tour of Scandinavia"]
+    class: "2.WWT"
+    wikipedia: "{year} Tour of Scandinavia"
+    eras:
+      "2021": {name: "Ladies Tour of Norway", wikipedia: "{year} Ladies Tour of Norway"}
+
+  clasica-de-san-sebastian-women:
+    name: "Clásica de San Sebastián Women"
+    gender: "women"
+    seasons: "2021"
+    uci: "Donostia San Sebastián Klasikoa Women"
+    class: "1.WWT"
+    wikipedia: null
+
+  simac-ladies-tour:
+    name: "Simac Ladies Tour"
+    gender: "women"
+    seasons: "2021-2025"
+    uci: "Simac Ladies Tour"
+    class: "2.WWT"
+    wikipedia: null
+
+  ridelondon-classique:
+    name: "RideLondon Classique"
+    gender: "women"
+    seasons: "2022-2024"
+    uci: ["RideLondon Classique", "Ford RideLondon Classique"]
+    class: "2.WWT"
+    wikipedia: "{year} RideLondon Classique"
+
+  vargarda-westsweden-ttt:
+    name: "Vårgårda WestSweden TTT"
+    gender: "women"
+    seasons: "2022"
+    uci: "Vårgårda WestSweden TTT"
+    class: "1.WWT"
+    wikipedia: null
+
+  vargarda-westsweden:
+    name: "Vårgårda WestSweden"
+    tier: classic
+    gender: "women"
+    seasons: "2022"
+    uci: "Vårgårda WestSweden RR"
+    class: "1.WWT"
+    wikipedia: null
+
+  tour-de-romandie-feminin:
+    name: "Tour de Romandie Féminin"
+    gender: "women"
+    seasons: "2022-2025"
+    uci: ["Tour de Romandie Féminin", "Tour de Romandie"]
+    class: "2.WWT"
+    wikipedia: "{year} Tour de Romandie Féminin"
+
+  tour-of-guangxi-women:
+    name: "Tour of Guangxi Women"
+    gender: "women"
+    seasons: "2023-2025"
+    uci: ["Tour of Guangxi", "Tour of Guangxi Women's WorldTour"]
+    class: "1.WWT"
+    wikipedia: "{year} Tour of Guangxi (women's race)"
+    eras:
+      "2023": {wikipedia: null}
+
   worlds-road-race-men:
     name: "World Championships: Road race, men"
     gender: "men"
-    uci: "2026 UCI Road World Championships"
+    uci: ["{year} UCI Road World Championships", "Championnats du Monde Route UCI / UCI Road World Championships", "2023 UCI Cycling World Championships - Road", "UCI Road and Para-cycling Road World Championships - Road", "UCI Road World Championships"]
     class: "CM"
     wikipedia: "{year} UCI Road World Championships – Men's road race"
     dataride: {category: "Men Elite", type: IRR}
@@ -598,7 +738,7 @@ races:
   worlds-road-race-women:
     name: "World Championships: Road race, women"
     gender: "women"
-    uci: "2026 UCI Road World Championships"
+    uci: ["{year} UCI Road World Championships", "Championnats du Monde Route UCI / UCI Road World Championships", "2023 UCI Cycling World Championships - Road", "UCI Road and Para-cycling Road World Championships - Road", "UCI Road World Championships"]
     class: "CM"
     wikipedia: "{year} UCI Road World Championships – Women's road race"
     dataride: {category: "Women Elite", type: IRR}
@@ -606,7 +746,7 @@ races:
   worlds-itt-men:
     name: "World Championships: Time trial, men"
     gender: "men"
-    uci: "2026 UCI Road World Championships"
+    uci: ["{year} UCI Road World Championships", "Championnats du Monde Route UCI / UCI Road World Championships", "2023 UCI Cycling World Championships - Road", "UCI Road and Para-cycling Road World Championships - Road", "UCI Road World Championships"]
     class: "CM"
     wikipedia: "{year} UCI Road World Championships – Men's time trial"
     dataride: {category: "Men Elite", type: ITT}
@@ -614,7 +754,7 @@ races:
   worlds-itt-women:
     name: "World Championships: Time trial, women"
     gender: "women"
-    uci: "2026 UCI Road World Championships"
+    uci: ["{year} UCI Road World Championships", "Championnats du Monde Route UCI / UCI Road World Championships", "2023 UCI Cycling World Championships - Road", "UCI Road and Para-cycling Road World Championships - Road", "UCI Road World Championships"]
     class: "CM"
     wikipedia: "{year} UCI Road World Championships – Women's time trial"
     dataride: {category: "Women Elite", type: ITT}
@@ -622,31 +762,43 @@ races:
   europeans-road-race-men:
     name: "European Championships: Road race, men"
     gender: "men"
-    uci: "UEC Road European Championships 2026"
+    uci: ["UEC Road European Championships {year}", "UEC Road European Championships", "UEC Road European Championships {year} - Drenthe (NED)", "UEC Road European Championships {year} - Limburg (BEL)", "UEC Road European Championships {year} - Drôme-Ardèche"]
     class: "CC"
     wikipedia: "{year} European Road Championships – Men's road race"
     dataride: {category: "Men Elite", type: IRR}
+    eras:
+      "-2021": {wikipedia: "{year} European Road Championships – Men's elite road race"}
+      "2020": {wikipedia: null}
 
   europeans-road-race-women:
     name: "European Championships: Road race, women"
     gender: "women"
-    uci: "UEC Road European Championships 2026"
+    uci: ["UEC Road European Championships {year}", "UEC Road European Championships", "UEC Road European Championships {year} - Drenthe (NED)", "UEC Road European Championships {year} - Limburg (BEL)", "UEC Road European Championships {year} - Drôme-Ardèche"]
     class: "CC"
     wikipedia: "{year} European Road Championships – Women's road race"
     dataride: {category: "Women Elite", type: IRR}
+    eras:
+      "-2021": {wikipedia: "{year} European Road Championships – Women's elite road race"}
+      "2020": {wikipedia: null}
 
   europeans-itt-men:
     name: "European Championships: Time trial, men"
     gender: "men"
-    uci: "UEC Road European Championships 2026"
+    uci: ["UEC Road European Championships {year}", "UEC Road European Championships", "UEC Road European Championships {year} - Drenthe (NED)", "UEC Road European Championships {year} - Limburg (BEL)", "UEC Road European Championships {year} - Drôme-Ardèche"]
     class: "CC"
     wikipedia: "{year} European Road Championships – Men's time trial"
     dataride: {category: "Men Elite", type: ITT}
+    eras:
+      "-2021": {wikipedia: "{year} European Road Championships – Men's elite time trial"}
+      "2020": {wikipedia: null}
 
   europeans-itt-women:
     name: "European Championships: Time trial, women"
     gender: "women"
-    uci: "UEC Road European Championships 2026"
+    uci: ["UEC Road European Championships {year}", "UEC Road European Championships", "UEC Road European Championships {year} - Drenthe (NED)", "UEC Road European Championships {year} - Limburg (BEL)", "UEC Road European Championships {year} - Drôme-Ardèche"]
     class: "CC"
     wikipedia: "{year} European Road Championships – Women's time trial"
     dataride: {category: "Women Elite", type: ITT}
+    eras:
+      "-2021": {wikipedia: "{year} European Road Championships – Women's elite time trial"}
+      "2020": {wikipedia: null}

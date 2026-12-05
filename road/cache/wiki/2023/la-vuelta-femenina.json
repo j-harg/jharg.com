@@ -1,0 +1,93 @@
+{
+ "title": "2023 La Vuelta Femenina",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2023-05-01",
+   "from": "Torrevieja",
+   "to": "Torrevieja",
+   "km": 14.5,
+   "type": "itt",
+   "type_text": "Team time trial",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "2",
+   "date": "2023-05-02",
+   "from": "Orihuela",
+   "to": "Pilar de la Horadada",
+   "km": 105.8,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Charlotte Kool"
+  },
+  {
+   "label": "3",
+   "date": "2023-05-03",
+   "from": "Elche de la Sierra",
+   "to": "La Roda",
+   "km": 158.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Marianne Vos"
+  },
+  {
+   "label": "4",
+   "date": "2023-05-04",
+   "from": "Cuenca",
+   "to": "Guadalajara",
+   "km": 133.1,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Marianne Vos"
+  },
+  {
+   "label": "5",
+   "date": "2023-05-05",
+   "from": "La Cabrera",
+   "to": "Mirador de Peñas Llanas, Riaza",
+   "km": 129.2,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Demi Vollering"
+  },
+  {
+   "label": "6",
+   "date": "2023-05-06",
+   "from": "Castro Urdiales",
+   "to": "Laredo",
+   "km": 106.7,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Gaia Realini"
+  },
+  {
+   "label": "7",
+   "date": "2023-05-07",
+   "from": "Pola de Siero",
+   "to": "Lagos de Covadonga",
+   "km": 93.7,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Demi Vollering"
+  }
+ ],
+ "infobox": {
+  "first": "Annemiek van Vleuten",
+  "first_colour": "red",
+  "points": "Marianne Vos",
+  "points_colour": "green",
+  "mountains": "Gaia Realini",
+  "mountains_colour": "blue polkadot",
+  "youth": "",
+  "youth_colour": null,
+  "distance_km": 741.0
+ }
+}

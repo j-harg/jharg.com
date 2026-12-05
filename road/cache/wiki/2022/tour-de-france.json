@@ -1,0 +1,247 @@
+{
+ "title": "2022 Tour de France",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2022-07-01",
+   "from": "Copenhagen",
+   "to": "Copenhagen",
+   "km": 13.2,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Yves Lampaert"
+  },
+  {
+   "label": "2",
+   "date": "2022-07-02",
+   "from": "Roskilde",
+   "to": "Nyborg",
+   "km": 202.5,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Fabio Jakobsen"
+  },
+  {
+   "label": "3",
+   "date": "2022-07-03",
+   "from": "Vejle",
+   "to": "Sønderborg",
+   "km": 182.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Dylan Groenewegen"
+  },
+  {
+   "label": "4",
+   "date": "2022-07-05",
+   "from": "Dunkirk",
+   "to": "Calais",
+   "km": 171.5,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Wout van Aert"
+  },
+  {
+   "label": "5",
+   "date": "2022-07-06",
+   "from": "Lille",
+   "to": "Arenberg",
+   "km": 157.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Simon Clarke"
+  },
+  {
+   "label": "6",
+   "date": "2022-07-07",
+   "from": "Binche",
+   "to": "Longwy",
+   "km": 220.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  },
+  {
+   "label": "7",
+   "date": "2022-07-08",
+   "from": "Tomblaine",
+   "to": "La Super Planche des Belles Filles",
+   "km": 176.5,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  },
+  {
+   "label": "8",
+   "date": "2022-07-09",
+   "from": "Dole",
+   "to": "Lausanne",
+   "km": 186.5,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Wout van Aert"
+  },
+  {
+   "label": "9",
+   "date": "2022-07-10",
+   "from": "Aigle",
+   "to": "Châtel",
+   "km": 193.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Bob Jungels"
+  },
+  {
+   "label": "10",
+   "date": "2022-07-12",
+   "from": "Morzine",
+   "to": "Megève",
+   "km": 148.5,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Magnus Cort"
+  },
+  {
+   "label": "11",
+   "date": "2022-07-13",
+   "from": "Albertville",
+   "to": "Col du Granon",
+   "km": 152.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Jonas Vingegaard"
+  },
+  {
+   "label": "12",
+   "date": "2022-07-14",
+   "from": "Briançon",
+   "to": "Alpe d'Huez",
+   "km": 165.5,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Tom Pidcock"
+  },
+  {
+   "label": "13",
+   "date": "2022-07-15",
+   "from": "Le Bourg-d'Oisans",
+   "to": "Saint-Étienne",
+   "km": 193.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Mads Pedersen"
+  },
+  {
+   "label": "14",
+   "date": "2022-07-16",
+   "from": "Saint-Étienne",
+   "to": "Mende",
+   "km": 192.5,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Michael Matthews"
+  },
+  {
+   "label": "15",
+   "date": "2022-07-17",
+   "from": "Rodez",
+   "to": "Carcassonne",
+   "km": 202.5,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Jasper Philipsen"
+  },
+  {
+   "label": "16",
+   "date": "2022-07-19",
+   "from": "Carcassonne",
+   "to": "Foix",
+   "km": 178.5,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Hugo Houle"
+  },
+  {
+   "label": "17",
+   "date": "2022-07-20",
+   "from": "Saint-Gaudens",
+   "to": "Peyragudes",
+   "km": 130.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  },
+  {
+   "label": "18",
+   "date": "2022-07-21",
+   "from": "Lourdes",
+   "to": "Hautacam",
+   "km": 143.5,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Jonas Vingegaard"
+  },
+  {
+   "label": "19",
+   "date": "2022-07-22",
+   "from": "Castelnau-Magnoac",
+   "to": "Cahors",
+   "km": 188.5,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Christophe Laporte"
+  },
+  {
+   "label": "20",
+   "date": "2022-07-23",
+   "from": "Lacapelle-Marival",
+   "to": "Rocamadour",
+   "km": 40.7,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Wout van Aert"
+  },
+  {
+   "label": "21",
+   "date": "2022-07-24",
+   "from": "Paris La Défense Arena",
+   "to": "Paris",
+   "km": 116.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Jasper Philipsen"
+  }
+ ],
+ "infobox": {
+  "first": "Jonas Vingegaard",
+  "first_colour": "yellow",
+  "points": "Wout van Aert",
+  "points_colour": "green",
+  "mountains": "Jonas Vingegaard",
+  "mountains_colour": "polkadot",
+  "youth": "Tadej Pogačar",
+  "youth_colour": "white",
+  "distance_km": 3349.8
+ }
+}

@@ -3,10 +3,12 @@
 One entry per rider (ids are the same in every edition: name, nation, birth year), with a result per race:
 the place (a one-day race's, or the final overall place in a stage race), how and where they left a stage
 race, the stages they won, the days they led each classification and the jerseys they took home. The site's
-season tables (wins, stage wins, days leading, by rider and by team) and rider pages are counted from it.
+season tables (wins, stage wins, days leading, by rider and by team) are counted from it, and each rider's
+page from public/road/data/rider/<id>.json (rider_files: all their seasons together).
 """
 from __future__ import annotations
 
+import json
 from collections import defaultdict
 
 KINDS = ("gc", "points", "mountains", "youth")
@@ -105,3 +107,25 @@ def check(doc: dict, notes: list[str]) -> None:
     for (name, nation), ids in by_name.items():
         if len(ids) > 1:
             notes.append(f"riders: {name} ({nation}) has {len(ids)} ids: {', '.join(sorted(ids))}")
+
+
+def rider_files(data_dir, write) -> int:
+    """public/road/data/rider/<id>.json: one rider's seasons, from every season's riders file, for the rider
+    pages (so a page loads one small file, not every season's). Races and teams are written out in full.
+    Files of riders who are no longer in any season are removed."""
+    by_id: dict[str, dict] = {}
+    for f in sorted((data_dir / "riders").glob("*.json"), reverse=True):  # newest season first
+        doc = json.loads(f.read_text())
+        for r in doc["riders"]:
+            me = by_id.setdefault(r["id"], {"id": r["id"], "name": r["name"], "nation": r["nation"],
+                                            "born": r["born"], "gender": r["gender"], "seasons": []})
+            me["seasons"].append({"year": doc["year"], "results": [
+                {**x, "race": doc["races"][x["race"]],
+                 "team": doc["teams"][x["team"]] if x.get("team") is not None else None}
+                for x in r["results"]]})
+    out = data_dir / "rider"
+    written = sum(write(out / f"{i}.json", doc) for i, doc in by_id.items())
+    for f in out.glob("*.json"):
+        if f.stem not in by_id:
+            f.unlink()
+    return written

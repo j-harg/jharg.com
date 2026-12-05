@@ -1,0 +1,49 @@
+{
+ "title": "2022 Tour de Romandie Féminin",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2022-10-07",
+   "from": "Lausanne",
+   "to": "Lausanne",
+   "km": 134.4,
+   "type": "flat",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Arlenis Sierra"
+  },
+  {
+   "label": "2",
+   "date": "2022-10-08",
+   "from": "Sion",
+   "to": "Thyon 2000",
+   "km": 104.5,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Ashleigh Moolman-Pasio"
+  },
+  {
+   "label": "3",
+   "date": "2022-10-09",
+   "from": "Fribourg",
+   "to": "Geneva",
+   "km": 147.6,
+   "type": "flat",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Marta Lach"
+  }
+ ],
+ "infobox": {
+  "first": "Ashleigh Moolman-Pasio",
+  "first_colour": "green",
+  "points": "Soraya Paladin",
+  "points_colour": "orange",
+  "mountains": "Elise Uijen",
+  "mountains_colour": "blue polkadot",
+  "youth": "Liane Lippert",
+  "youth_colour": "white",
+  "distance_km": 386.5
+ }
+}

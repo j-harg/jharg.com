@@ -1,0 +1,104 @@
+{
+ "title": "2023 Tour de France Femmes",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2023-07-23",
+   "from": "Clermont-Ferrand",
+   "to": "Clermont-Ferrand",
+   "km": 123.8,
+   "type": "flat",
+   "type_text": "link=|alt=|20x20px",
+   "note": null,
+   "winner": "Lotte Kopecky"
+  },
+  {
+   "label": "2",
+   "date": "2023-07-24",
+   "from": "Clermont-Ferrand",
+   "to": "Mauriac",
+   "km": 151.7,
+   "type": "hilly",
+   "type_text": "link=|alt=|20x20px",
+   "note": null,
+   "winner": "Liane Lippert"
+  },
+  {
+   "label": "3",
+   "date": "2023-07-25",
+   "from": "Collonges-la-Rouge",
+   "to": "Montignac-Lascaux",
+   "km": 147.2,
+   "type": "flat",
+   "type_text": "link=|alt=|20x20px",
+   "note": null,
+   "winner": "Lorena Wiebes"
+  },
+  {
+   "label": "4",
+   "date": "2023-07-26",
+   "from": "Cahors",
+   "to": "Rodez",
+   "km": 177.1,
+   "type": "hilly",
+   "type_text": "link=|alt=|20x20px",
+   "note": null,
+   "winner": "Yara Kastelijn"
+  },
+  {
+   "label": "5",
+   "date": "2023-07-27",
+   "from": "Onet-le-Château",
+   "to": "Albi",
+   "km": 126.1,
+   "type": "flat",
+   "type_text": "link=|alt=|20x20px",
+   "note": null,
+   "winner": "Ricarda Bauernfeind"
+  },
+  {
+   "label": "6",
+   "date": "2023-07-28",
+   "from": "Albi",
+   "to": "Blagnac",
+   "km": 122.1,
+   "type": "flat",
+   "type_text": "link=|alt=|20x20px",
+   "note": null,
+   "winner": "Emma Norsgaard"
+  },
+  {
+   "label": "7",
+   "date": "2023-07-29",
+   "from": "Lannemezan",
+   "to": "Tourmalet Bagnères-de-Bigorre",
+   "km": 89.9,
+   "type": "mountain",
+   "type_text": "link=|alt=|20x20px",
+   "note": null,
+   "winner": "Demi Vollering"
+  },
+  {
+   "label": "8",
+   "date": "2023-07-30",
+   "from": "Pau",
+   "to": "Pau",
+   "km": 22.6,
+   "type": "itt",
+   "type_text": "File:Time_Trial.svg",
+   "note": null,
+   "winner": "Marlen Reusser"
+  }
+ ],
+ "infobox": {
+  "first": "Demi Vollering",
+  "first_colour": "yellow",
+  "points": "Lotte Kopecky",
+  "points_colour": "dark green",
+  "mountains": "Katarzyna Niewiadoma",
+  "mountains_colour": "polkadot",
+  "youth": "Cédrine Kerbaol",
+  "youth_colour": "white",
+  "distance_km": 960.5
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "title": "2024 Tour of the Basque Country",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2024-04-01",
+   "from": "Irun",
+   "to": "Irun",
+   "km": 10.0,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Primož Roglič"
+  },
+  {
+   "label": "2",
+   "date": "2024-04-02",
+   "from": "Irun",
+   "to": "Kanbo",
+   "km": 160.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Paul Lapeira"
+  },
+  {
+   "label": "3",
+   "date": "2024-04-03",
+   "from": "Ezpeleta",
+   "to": "Altsasu",
+   "km": 190.9,
+   "type": "medium-mountain",
+   "type_text": "Medium mountain stage",
+   "note": null,
+   "winner": "Quinten Hermans"
+  },
+  {
+   "label": "4",
+   "date": "2024-04-04",
+   "from": "Etxarri-Aranatz",
+   "to": "Legutio",
+   "km": 157.5,
+   "type": "medium-mountain",
+   "type_text": "Medium mountain stage",
+   "note": null,
+   "winner": "Louis Meintjes"
+  },
+  {
+   "label": "5",
+   "date": "2024-04-05",
+   "from": "Vitoria-Gasteiz",
+   "to": "Amorebieta-Etxano",
+   "km": 175.9,
+   "type": "medium-mountain",
+   "type_text": "Medium mountain stage",
+   "note": null,
+   "winner": "Romain Grégoire"
+  },
+  {
+   "label": "6",
+   "date": "2024-04-06",
+   "from": "Eibar",
+   "to": "Eibar",
+   "km": 137.8,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Carlos Rodríguez"
+  }
+ ],
+ "infobox": {
+  "first": "Juan Ayuso",
+  "first_colour": "yellow",
+  "points": "Alex Aranburu",
+  "points_colour": "green",
+  "mountains": "Sepp Kuss",
+  "mountains_colour": "polkadot",
+  "youth": "Juan Ayuso",
+  "youth_colour": "blue",
+  "distance_km": 832.1
+ }
+}

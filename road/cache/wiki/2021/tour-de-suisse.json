@@ -1,0 +1,104 @@
+{
+ "title": "2021 Tour de Suisse",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2021-06-06",
+   "from": "Frauenfeld",
+   "to": "Frauenfeld",
+   "km": 10.9,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Stefan Küng"
+  },
+  {
+   "label": "2",
+   "date": "2021-06-07",
+   "from": "Neuhausen",
+   "to": "Lachen",
+   "km": 173.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Mathieu van der Poel"
+  },
+  {
+   "label": "3",
+   "date": "2021-06-08",
+   "from": "Lachen",
+   "to": "Pfaffnau",
+   "km": 185.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Mathieu van der Poel"
+  },
+  {
+   "label": "4",
+   "date": "2021-06-09",
+   "from": "St. Urban",
+   "to": "Gstaad",
+   "km": 171.0,
+   "type": "medium-mountain",
+   "type_text": "Medium mountain stage",
+   "note": null,
+   "winner": "Stefan Bissegger"
+  },
+  {
+   "label": "5",
+   "date": "2021-06-10",
+   "from": "Gstaad",
+   "to": "Leukerbad",
+   "km": 172.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Richard Carapaz"
+  },
+  {
+   "label": "6",
+   "date": "2021-06-11",
+   "from": "Fiesch",
+   "to": "Disentis-Sedrun",
+   "km": 162.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Andreas Kron"
+  },
+  {
+   "label": "7",
+   "date": "2021-06-12",
+   "from": "Disentis-Sedrun",
+   "to": "Andermatt",
+   "km": 23.2,
+   "type": null,
+   "type_text": "Mountain time trial",
+   "note": null,
+   "winner": "Rigoberto Urán"
+  },
+  {
+   "label": "8",
+   "date": "2021-06-13",
+   "from": "Andermatt",
+   "to": "Andermatt",
+   "km": 159.5,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": "The stage was originally 118 km long, but race organisers rerouted the stage due to weather conditions atop some of the originally included mountains, thereby increasing its distance by 41.5 km.|group=\"alpha\"|name=\"stage-8\"",
+   "winner": "Gino Mäder"
+  }
+ ],
+ "infobox": {
+  "first": "Richard Carapaz",
+  "first_colour": "yellow",
+  "points": "Stefan Bissegger",
+  "points_colour": "black",
+  "mountains": "Michael Woods",
+  "mountains_colour": "red",
+  "youth": "Eddie Dunbar",
+  "youth_colour": "white",
+  "distance_km": 1056.6
+ }
+}

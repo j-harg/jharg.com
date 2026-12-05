@@ -1,0 +1,93 @@
+{
+ "title": "2023 Tour de Pologne",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2023-07-29",
+   "from": "Poznań",
+   "to": "Poznań",
+   "km": 183.7,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Tim Merlier"
+  },
+  {
+   "label": "2",
+   "date": "2023-07-30",
+   "from": "Leszno",
+   "to": "Karpacz",
+   "km": 202.9,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Matej Mohorič"
+  },
+  {
+   "label": "3",
+   "date": "2023-07-31",
+   "from": "Wałbrzych",
+   "to": "Duszniki-Zdrój",
+   "km": 163.3,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Rafał Majka"
+  },
+  {
+   "label": "4",
+   "date": "2023-08-01",
+   "from": "Strzelin",
+   "to": "Opole",
+   "km": 198.6,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Olav Kooij"
+  },
+  {
+   "label": "5",
+   "date": "2023-08-02",
+   "from": "Pszczyna",
+   "to": "Bielsko-Biała",
+   "km": 198.8,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Marijn van den Berg"
+  },
+  {
+   "label": "6",
+   "date": "2023-08-03",
+   "from": "Katowice",
+   "to": "Katowice",
+   "km": 16.6,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Mattia Cattaneo"
+  },
+  {
+   "label": "7",
+   "date": "2023-08-04",
+   "from": "Zabrze",
+   "to": "Kraków",
+   "km": 166.6,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Tim Merlier"
+  }
+ ],
+ "infobox": {
+  "first": "Matej Mohorič",
+  "first_colour": "yellow",
+  "points": "Matej Mohorič",
+  "points_colour": "white",
+  "mountains": "Markus Hoelgaard",
+  "mountains_colour": "blue polkadot",
+  "youth": null,
+  "youth_colour": null,
+  "distance_km": 1130.5
+ }
+}

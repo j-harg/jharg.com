@@ -187,7 +187,8 @@ Race ids are stable across years and say the gender when two races share a name:
 4. **Look at it together** before going further: layout, how much the files weigh, and anything the model got wrong.
 5. **The rest:** all 61 WorldTour races plus the Worlds and Europeans, then the season index, the season page, the section entry and the home page card. *Done 5 Dec 2026.*
 6. **Season tables and rider pages:** wins, stage wins, days in the lead, per rider and team, from `public/road/data/riders/<year>.json`; a page per rider at `/road/riders/<id>/`. *Done 5 Dec 2026.*
-7. **Later:** rider pages shared with /cx/, team classification from Wikipedia, videos, calendar feeds, and earlier seasons (DataRide goes back to 2009).
+7. **Earlier seasons, 2020–2025:** per-season race config (UCI name aliases, `seasons`, `eras`), jersey colours from each edition's infobox, the Women's WorldTour races of those years; race pages (`/road/races/`, `/road/races/<race>/`), a year picker on edition pages, a file per rider. *Done 5 Dec 2026.*
+8. **Later:** rider pages shared with /cx/, team classification from Wikipedia, videos, calendar feeds, and seasons before 2020 (DataRide goes back to 2009).
 
 ## Open questions
 
@@ -215,3 +216,10 @@ Race ids are stable across years and say the gender when two races share a name:
 - DataRide's stage type is wrong at least once (Itzulia stage 1), so Wikipedia decides the type.
 - Wikipedia pages are edited by anyone. The checks against DataRide (stage count, stage winners) catch the obvious slips, but towns and distances aren't checked against anything.
 - DataRide dates are midnight on the UCI's Swiss clock, as for /cx/: read them there.
+
+Earlier seasons (2020–2025):
+- DataRide calls the overall tables' race "Final Result" (or "Final result") before 2026; both are read.
+- Some races aren't in every season: cancelled (2020–2022: the Australian, Chinese and Canadian races, Paris–Roubaix 2020…), or not in the WorldTour that year (the Giro Donne in 2021). The run notes each one missing from the calendar inside its `seasons`.
+- No Wikipedia page: Simac Ladies Tour, the Vårgårda races, the 2021 women's San Sebastián, the 2020 Europeans' events and a few early women's editions. They have results but no stage routes or terrain.
+- Wikipedia's stage table couldn't be read for the 2023 Tour of Chongming Island and RideLondon Classique (unusual layouts): no routes or terrain there.
+- A one-day team time trial (Vårgårda 2022) is won by a team: the pages show the team, not its first rider.

@@ -65,11 +65,16 @@ for (const f of readdirSync(resultsDir).filter((f) => f.endsWith(".json"))) {
 let roadPages = 0;
 if (existsSync("public/road/data/seasons.json")) {
   const road = JSON.parse(readFileSync("public/road/data/seasons.json", "utf8"));
+  const first = road.seasons[road.seasons.length - 1]?.year;
   page("road/index.html", `Road ${road.seasons[0]?.year ?? ""} | jharg`,
-    "The road season: every WorldTour stage, every standings table after every stage, and who wore which jersey.");
+    `Every WorldTour season since ${first}: every stage, every standings table after every stage, and who wore which jersey.`);
+  page("road/races/index.html", "Every road race | jharg",
+    `Every men's and women's WorldTour race and championship since ${first}, with each year's winner.`);
+  const races = new Map(); // race -> its latest name (seasons are newest first)
   for (const {year} of road.seasons) {
     page(`road/${year}/index.html`, `Road ${year} | jharg`, `The ${year} road season, men's and women's WorldTour.`);
     for (const e of JSON.parse(readFileSync(`public/road/data/seasons/${year}.json`, "utf8")).editions) {
+      if (!races.has(e.race)) races.set(e.race, e.name);
       page(`road/races/${e.race}/${year}/index.html`, `${e.name} ${year} | jharg`,
         e.stages > 1 ? `Every stage of the ${year} ${e.name}: results, the standings after each stage and who wore which jersey.`
           : `Full results of the ${year} ${e.name}.`);
@@ -81,11 +86,15 @@ if (existsSync("public/road/data/seasons.json")) {
       }
     }
   }
+  for (const [race, name] of races) {
+    page(`road/races/${race}/index.html`, `${name} | jharg`, `Every edition of the ${name} since ${first}, with its winners.`);
+    roadPages++;
+  }
   // a page per rider, from every season's riders file
   const riders = new Map();
   for (const {year} of road.seasons) {
     const f = `public/road/data/riders/${year}.json`;
-    if (existsSync(f)) for (const r of JSON.parse(readFileSync(f, "utf8")).riders) riders.set(r.id, r.name);
+    if (existsSync(f)) for (const r of JSON.parse(readFileSync(f, "utf8")).riders) if (!riders.has(r.id)) riders.set(r.id, r.name);
   }
   for (const [id, name] of riders) {
     page(`road/riders/${id}/index.html`, `${name} | jharg`, `${name}'s road races: results, stage wins and days in the lead.`);

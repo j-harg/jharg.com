@@ -10,7 +10,8 @@ Run from the repo root:
     uv run road/pipeline/backfill.py 2026 --offline              # rebuild from road/cache only
 
 Writes public/road/data/editions/<year>/<race>.json, public/road/data/seasons/<year>.json,
-public/road/data/riders/<year>.json (every rider's season) and public/road/data/seasons.json; each only if its content changed. DataRide responses are kept raw in
+public/road/data/riders/<year>.json (every rider's season), public/road/data/rider/<id>.json (each rider's
+seasons together) and public/road/data/seasons.json; each only if its content changed. DataRide responses are kept raw in
 road/cache/raw/ (gitignored), so a rerun asks DataRide nothing it already has. A stage race takes 1–2
 minutes the first time (one request per table, with a pause between).
 """
@@ -20,9 +21,7 @@ import argparse
 import json
 from datetime import datetime, timezone
 
-import yaml
-
-from roadpipe import DATA, ROOT, calendar, checks, editions, results, season as season_mod, stages, wikinames
+from roadpipe import DATA, calendar, checks, config, editions, results, season as season_mod, stages, wikinames
 from cxpipe import dataride
 
 
@@ -69,7 +68,8 @@ def main() -> None:
     args = ap.parse_args()
     year, notes = args.year, []
 
-    cfg = yaml.safe_load((ROOT / "road" / "config" / "races.yaml").read_text())["races"]
+    # each race as it was that season; races that weren't ours that season are left out
+    cfg = {k: rc for k, v in config.load().items() if (rc := config.for_year(v, year))}
     chosen = {k: v for k, v in cfg.items() if not args.race or k in args.race}
     cal = calendar.load(year, {v["class"] for v in cfg.values()}, offline=args.offline)
     comps = results.competitions(year, offline=args.offline)
@@ -81,7 +81,7 @@ def main() -> None:
     for race_id, rc in chosen.items():
         uci = calendar.find(cal, rc["uci"], rc["class"])
         if not uci:
-            notes.append(f"{race_id}: '{rc['uci']}' ({rc['class']}) not in the UCI calendar for {year}")
+            notes.append(f"{race_id}: {' / '.join(rc['uci'])} ({rc['class']}) not in the UCI calendar for {year}")
             continue
         comp = results.match(uci, comps)
         if not comp:
@@ -128,6 +128,7 @@ def main() -> None:
     riders = season_mod.build(year, eds, notes)
     season_mod.check(riders, notes)
     written += write(DATA / "riders" / f"{year}.json", {"generated_at": season["generated_at"], **riders})
+    written += season_mod.rider_files(DATA, write)
     years = sorted((int(f.stem) for f in (DATA / "seasons").glob("*.json")), reverse=True)
     index = {"seasons": [{"year": y, "editions": len(json.loads((DATA / "seasons" / f"{y}.json").read_text())["editions"])}
                          for y in years]}

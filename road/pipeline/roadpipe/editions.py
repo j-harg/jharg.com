@@ -7,7 +7,8 @@ Tables used, by DataRide's names:
   Stage Classification            -> stage result (a one-day race: "General Classification")
   Stage General Classification    -> standings.gc
   Overall Points / Mountain / Youth Classification -> standings.points / mountains / youth
-On a stage race's last stage the overall tables are under the "Final Classification" race instead
+On a stage race's last stage the overall tables are under the "Final Classification" race ("Final Result"
+before 2026) instead
 ("General Classification", "Points Classification", ...). The daily tables ("Stage Points Classification"
 etc.) aren't stored: the points won on a day are the difference between two standings.
 
@@ -23,7 +24,7 @@ from functools import cache
 import yaml
 from cxpipe import dataride, derived, names
 
-from . import ROOT, wikinames
+from . import ROOT, config, wikinames
 
 STANDINGS = {"Stage General Classification": "gc", "Overall Points Classification": "points",
              "Overall Mountain Classification": "mountains", "Overall Youth Classification": "youth"}
@@ -170,14 +171,15 @@ def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, 
           wikidata: dict | None = None) -> dict:
     where = f"{race_id}/{year}"
     riders = Riders(notes, wikidata, national=bool(cfg.get("dataride")))
-    final = next((x for x in raw["races"] if x["race"]["RaceName"] == "Final Classification"), None)
+    # the overall tables' race: "Final Classification" (2026), "Final Result" (2025 and before)
+    final = next((x for x in raw["races"] if x["race"]["RaceName"].lower() in ("final classification", "final result")), None)
     stage_races = sorted((x for x in raw["races"] if x is not final),
                          key=lambda x: (dataride._ms_date(x["race"]["StartDate"]), _stage_no(x["race"])))
     if final and not stage_races:  # a one-day race: DataRide's only race is "Final Classification"
         stage_races, final = [final], None
     one_day = len(stage_races) == 1 and final is None
     wst = wiki.get("stages") or []
-    if not one_day and len(wst) != len(stage_races):
+    if not one_day and wiki and len(wst) != len(stage_races):  # (no Wikipedia page: nothing to compare)
         notes.append(f"{where}: Wikipedia has {len(wst)} stages, DataRide {len(stage_races)}")
 
     stages = []
@@ -228,13 +230,33 @@ def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, 
         # a championship event is one race of the championships: its own day
         "start": stages[0]["date"] if cfg.get("dataride") else uci["start"],
         "end": stages[-1]["date"] if cfg.get("dataride") else uci["end"],
-        "jerseys": cfg.get("jerseys") or {}, "riders": riders.list, "teams": riders.teams,
+        "jerseys": jerseys(cfg, wiki, stages, where, notes), "riders": riders.list, "teams": riders.teams,
         "fields": {"result": ["rider", "rank", "gap_s", "status"], "standing": ["rider", "rank", "value"]},
         "stages": stages,
         "sources": {"uci": uci["url"], "dataride": raw["competition"]["CompetitionId"],
                     "wikipedia": wiki.get("title")},
     }
     return edition
+
+
+def jerseys(cfg: dict, wiki: dict, stages: list[dict], where: str, notes: list[str]) -> dict:
+    """Each standings table's leader's jersey: the colour from this edition's Wikipedia infobox when it names
+    one (jerseys change over the years), else races.yaml's. A table the race doesn't have is left out."""
+    have = {k for s in stages for k in (s.get("standings") or {})}
+    if not have:
+        return {}
+    ib, out = wiki.get("infobox") or {}, {}
+    for kind in ("gc", "points", "mountains", "youth"):
+        mine = (cfg.get("jerseys") or {}).get(kind)
+        said = ib.get(f"{'first' if kind == 'gc' else kind}_colour")
+        colour = config.jersey_colour(said)
+        if said and not colour:
+            notes.append(f"{where}: Wikipedia's {kind} jersey colour '{said}' isn't one road.css has")
+        if colour and (not mine or mine["colour"] != colour):
+            out[kind] = {"name": config.jersey_name(colour), "colour": colour}
+        elif mine:
+            out[kind] = mine
+    return {k: v for k, v in out.items() if k in have}
 
 
 def _fill_youth(stages: list[dict], where: str, notes: list[str]) -> None:

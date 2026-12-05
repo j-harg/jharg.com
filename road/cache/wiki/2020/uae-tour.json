@@ -1,0 +1,93 @@
+{
+ "title": "2020 UAE Tour",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2020-02-23",
+   "from": "The Pointe at Palm Jumeirah",
+   "to": "Dubai Silicon Oasis",
+   "km": 148.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Pascal Ackermann"
+  },
+  {
+   "label": "2",
+   "date": "2020-02-24",
+   "from": "Hatta",
+   "to": "Hatta Dam",
+   "km": 168.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Caleb Ewan"
+  },
+  {
+   "label": "3",
+   "date": "2020-02-25",
+   "from": "Al Qudrah Cycle Track",
+   "to": "Jebel Hafeet",
+   "km": 184.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Adam Yates"
+  },
+  {
+   "label": "4",
+   "date": "2020-02-26",
+   "from": "Zabeel Park",
+   "to": "Dubai City Walk",
+   "km": 173.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Dylan Groenewegen"
+  },
+  {
+   "label": "5",
+   "date": "2020-02-27",
+   "from": "Al Ain",
+   "to": "Jebel Hafeet",
+   "km": 162.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  },
+  {
+   "label": "6",
+   "date": "2020-02-28",
+   "from": "Al Ruwais",
+   "to": "Al Mirfa",
+   "km": 158.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": "group=\"nb\"|name=\"cancelled\"|The stage was cancelled by the Abu Dhabi Sports Council when two staff members tested positive for COVID-19.",
+   "winner": "Cancelled"
+  },
+  {
+   "label": "7",
+   "date": "2020-02-29",
+   "from": "Al Maryah Island",
+   "to": "Abu Dhabi",
+   "km": 127.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Cancelled"
+  }
+ ],
+ "infobox": {
+  "first": "Adam Yates",
+  "first_colour": "red",
+  "points": "Caleb Ewan",
+  "points_colour": "green",
+  "mountains": null,
+  "mountains_colour": null,
+  "youth": "Tadej Pogačar",
+  "youth_colour": "white",
+  "distance_km": 835.0
+ }
+}

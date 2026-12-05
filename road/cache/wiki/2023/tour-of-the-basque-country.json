@@ -1,0 +1,82 @@
+{
+ "title": "2023 Tour of the Basque Country",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2023-04-03",
+   "from": "Vitoria-Gasteiz",
+   "to": "Labastida",
+   "km": 165.4,
+   "type": "medium-mountain",
+   "type_text": "Medium mountain stage",
+   "note": null,
+   "winner": "Ethan Hayter"
+  },
+  {
+   "label": "2",
+   "date": "2023-04-04",
+   "from": "Viana",
+   "to": "Leitza",
+   "km": 193.8,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Ide Schelling"
+  },
+  {
+   "label": "3",
+   "date": "2023-04-05",
+   "from": "Errenteria",
+   "to": "Amasa-Villabona",
+   "km": 153.9,
+   "type": "medium-mountain",
+   "type_text": "Medium mountain stage",
+   "note": null,
+   "winner": "Jonas Vingegaard"
+  },
+  {
+   "label": "4",
+   "date": "2023-04-06",
+   "from": "Santurtzi",
+   "to": "Santurtzi",
+   "km": 175.7,
+   "type": "medium-mountain",
+   "type_text": "Medium mountain stage",
+   "note": null,
+   "winner": "Jonas Vingegaard"
+  },
+  {
+   "label": "5",
+   "date": "2023-04-07",
+   "from": "Amorebieta-Etxano",
+   "to": "Amorebieta-Etxano",
+   "km": 165.9,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Sergio Higuita"
+  },
+  {
+   "label": "6",
+   "date": "2023-04-08",
+   "from": "Eibar",
+   "to": "Eibar",
+   "km": 137.8,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Jonas Vingegaard"
+  }
+ ],
+ "infobox": {
+  "first": "Jonas Vingegaard",
+  "first_colour": "yellow",
+  "points": "Jonas Vingegaard",
+  "points_colour": "green",
+  "mountains": "Jon Barrenetxea",
+  "mountains_colour": "polkadot",
+  "youth": "Brandon McNulty",
+  "youth_colour": "blue",
+  "distance_km": 992.5
+ }
+}

@@ -81,9 +81,11 @@ def _cell(line: str) -> str:
 
 
 def _stage_table(text: str) -> str:
-    m = re.search(r"\|\+\s*Stage characteristics|Stage characteristics", text)
+    m = re.search(r"Stage characteristics|\|\+\s*(?:List of stages|Stage schedule)", text)
+    if not m:  # else the first table under a "Route" heading (older pages)
+        m = re.search(r"^==\s*Route\s*==\s*\n\{\|", text, re.M)
     if not m:
-        raise ValueError("no 'Stage characteristics' table")
+        raise ValueError("no stage table")
     return text[m.start():text.find("\n|}", m.start())]
 
 

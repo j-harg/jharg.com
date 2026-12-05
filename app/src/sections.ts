@@ -18,5 +18,5 @@ export const SECTIONS: Section[] = [
   {name: "Cyclocross", path: "/cx/",
     blurb: "The whole 2026–27 season in one place: calendar, UK start times, where to watch, results and videos. It updates itself daily."},
   {name: "Road", path: "/road/",
-    blurb: "The 2026 WorldTour, men's and women's: every stage, the standings after each one, and who wore which jersey."},
+    blurb: "Every men's and women's WorldTour season since 2020: every stage, the standings after each one, and who wore which jersey."},
 ];

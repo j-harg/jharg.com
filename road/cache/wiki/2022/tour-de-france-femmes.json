@@ -1,0 +1,104 @@
+{
+ "title": "2022 Tour de France Femmes",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2022-07-24",
+   "from": "Paris: Tour Eiffel",
+   "to": "Champs-Élysées",
+   "km": 81.6,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Lorena Wiebes"
+  },
+  {
+   "label": "2",
+   "date": "2022-07-25",
+   "from": "Meaux",
+   "to": "Provins",
+   "km": 136.4,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Marianne Vos"
+  },
+  {
+   "label": "3",
+   "date": "2022-07-26",
+   "from": "Reims",
+   "to": "Épernay",
+   "km": 133.6,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Cecilie Uttrup Ludwig"
+  },
+  {
+   "label": "4",
+   "date": "2022-07-27",
+   "from": "Troyes",
+   "to": "Bar-sur-Aube",
+   "km": 126.8,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Marlen Reusser"
+  },
+  {
+   "label": "5",
+   "date": "2022-07-28",
+   "from": "Bar-le-Duc",
+   "to": "Saint-Dié-des-Vosges",
+   "km": 175.6,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Lorena Wiebes"
+  },
+  {
+   "label": "6",
+   "date": "2022-07-29",
+   "from": "Saint-Dié-des-Vosges",
+   "to": "Rosheim",
+   "km": 129.2,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Marianne Vos"
+  },
+  {
+   "label": "7",
+   "date": "2022-07-30",
+   "from": "Sélestat",
+   "to": "Le Markstein",
+   "km": 127.1,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Annemiek van Vleuten"
+  },
+  {
+   "label": "8",
+   "date": "2022-07-31",
+   "from": "Lure",
+   "to": "La Super Planche des Belles Filles",
+   "km": 123.3,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Annemiek van Vleuten"
+  }
+ ],
+ "infobox": {
+  "first": "Annemiek van Vleuten",
+  "first_colour": "yellow",
+  "points": "Marianne Vos",
+  "points_colour": "green",
+  "mountains": "Demi Vollering",
+  "mountains_colour": "polkadot",
+  "youth": "Shirin van Anrooij",
+  "youth_colour": "white",
+  "distance_km": 1033.6
+ }
+}

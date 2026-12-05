@@ -1,0 +1,104 @@
+{
+ "title": "2024 Tour de Suisse",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2024-06-09",
+   "from": "Vaduz",
+   "to": "Vaduz",
+   "km": 4.8,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Yves Lampaert"
+  },
+  {
+   "label": "2",
+   "date": "2024-06-10",
+   "from": "Vaduz",
+   "to": "Regensdorf",
+   "km": 177.3,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Bryan Coquard"
+  },
+  {
+   "label": "3",
+   "date": "2024-06-11",
+   "from": "Steinmaur",
+   "to": "Rüschlikon",
+   "km": 161.7,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Thibau Nys"
+  },
+  {
+   "label": "4",
+   "date": "2024-06-12",
+   "from": "Rüschlikon",
+   "to": "Gotthard Pass",
+   "km": 171.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Torstein Træen"
+  },
+  {
+   "label": "5",
+   "date": "2024-06-13",
+   "from": "Ambrì",
+   "to": "Carì",
+   "km": 148.6,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Adam Yates"
+  },
+  {
+   "label": "6",
+   "date": "2024-06-14",
+   "from": "Locarno Ulrichen",
+   "to": "Blatten",
+   "km": 42.5,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": "group=N|Distance originally was 151.4 km. Before the start of the stage, the distance was shortened to 42.5 km due to bad weather conditions.",
+   "winner": "João Almeida"
+  },
+  {
+   "label": "7",
+   "date": "2024-06-15",
+   "from": "Villars-sur-Ollon",
+   "to": "Villars-sur-Ollon",
+   "km": 118.2,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Adam Yates"
+  },
+  {
+   "label": "8",
+   "date": "2024-06-16",
+   "from": "Aigle",
+   "to": "Villars-sur-Ollon",
+   "km": 15.7,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "João Almeida"
+  }
+ ],
+ "infobox": {
+  "first": "Adam Yates",
+  "first_colour": "yellow",
+  "points": "Adam Yates",
+  "points_colour": "black",
+  "mountains": "Adam Yates",
+  "mountains_colour": "red",
+  "youth": "Mattias Skjelmose",
+  "youth_colour": "white",
+  "distance_km": 839.8
+ }
+}

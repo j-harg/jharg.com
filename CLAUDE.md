@@ -9,7 +9,7 @@ Personal website for jharg.com, published via GitHub Pages. It's one site with s
 - `/` home page
 - `/energy/` UK electricity pricing pieces (DUoS, TNUoS, AAHEDC, pricing overview)
 - `/cx/` self-updating cyclocross season tracker (calendar, results, videos, ICS feed); past seasons at `/cx/<season>/`; charts across seasons at `/cx/stats/`
-- `/road/` road season: every WorldTour race (men's and women's) and the World and European Championships, stage by stage; `/road/<year>/` per season
+- `/road/` road seasons since 2020: every WorldTour race (men's and women's) and the World and European Championships, stage by stage; `/road/<year>/` per season, `/road/races/` every race with each year's winner
 
 ## Stack
 
@@ -71,16 +71,17 @@ cx/config/season.yaml + public sources  →  uv run cx/pipeline/update.py  →  
 
 ### Road (`/road/`)
 
-Being built; see `road/SPEC.md`. A finished season, built once (no daily workflow yet).
+Being built; see `road/SPEC.md`. Finished seasons, 2020–2026, each built once (no daily workflow yet).
 ```
-road/config/races.yaml + UCI calendar + Wikipedia + UCI DataRide  →  uv run road/pipeline/backfill.py 2026  →  public/road/data/editions/<year>/<race>.json, seasons/<year>.json, seasons.json
+road/config/races.yaml + UCI calendar + Wikipedia + UCI DataRide  →  uv run road/pipeline/backfill.py <year>  →  public/road/data/editions/<year>/<race>.json, seasons/<year>.json, seasons.json
 ```
 - Imports `cx/pipeline/cxpipe` (DataRide, UCI calendar, names) with the discipline as a setting (`10` / `ROA`); /cx/ output mustn't change when that code does.
+- `races.yaml` describes each race as it is now; `seasons` (the years it's one of ours), a list of `uci` names (other years' calendar names) and `eras` (per-season overrides: name, Wikipedia title, class) cover earlier seasons (`roadpipe/config.py`). Continental championships other than the Europeans share the CC class and are left out by not being listed.
 - Raw DataRide responses go to `road/cache/raw/` (gitignored), so reruns and `--offline` ask DataRide nothing; parsed Wikipedia stage tables and the UCI calendar go to `road/cache/` (committed).
 - Riders' names: DataRide gives legal names ("VINGEGAARD HANSEN Jonas"); `roadpipe/wikinames.py` swaps in the racing name from Wikidata (matched by birth date and surname; the English Wikipedia title, so "Tom Pidcock"), cached by birth date in `road/cache/wikidata_riders.json`. Fix a wrong one in `cx/config/names.yaml` (shared with /cx/, and it wins). Two riders DataRide names alike are told apart by birth date in `road/config/riders.yaml`. Teams' display names are in `road/config/teams.yaml`. The run prints a NOTE for any disagreement with Wikipedia (stage winners, final jerseys, stage counts and dates).
-- Every run also writes `public/road/data/riders/<year>.json` (`roadpipe/season.py`): every rider's season, race by race (place, abandon, stage wins, days leading each classification, jerseys). The season page's tables and the rider pages are counted from it. Stage numbers in the data count a prologue as stage 1; pages show stages as raced (`stageShort` in `format.ts`).
-- App: `app/src/domains/road/` (types in `types.ts`, in step with `road/pipeline/roadpipe/editions.py`). Pages: `/road/` and `/road/<year>/` (timeline, races and winners, the season's best by rider and team), `/road/riders/<id>/`, `/road/races/<race>/<year>/` and `.../stage-<n>`; `scripts/postbuild.mjs` writes them from the season files. In `sections.ts`, with a home page card (the Grand Tours' winners).
-- Terrain colours are the `--road-*` palette in `road.css`; jersey colours come from `races.yaml`. Monuments and other major classics are `tier: monument` / `tier: classic` in `races.yaml`, shown in `--road-classic` (filled for a Monument, a ring for a classic) on the timeline and beside race names.
+- Every run also writes `public/road/data/riders/<year>.json` (`roadpipe/season.py`): every rider's season, race by race (place, abandon, stage wins, days leading each classification, jerseys). The season page's tables are counted from it. Each run also rebuilds `public/road/data/rider/<id>.json` from all those files (a rider's seasons together, races and teams written out), which the rider page loads. Stage numbers in the data count a prologue as stage 1; pages show stages as raced (`stageShort` in `format.ts`).
+- App: `app/src/domains/road/` (types in `types.ts`, in step with `road/pipeline/roadpipe/editions.py`). Pages: `/road/` and `/road/<year>/` (season picker, timeline, races and winners, the season's best by rider and team), `/road/races/` (every race, a column per season), `/road/races/<race>/` (every edition), `/road/riders/<id>/`, `/road/races/<race>/<year>/` (with a year picker) and `.../stage-<n>`; `scripts/postbuild.mjs` writes them from the season and riders files. In `sections.ts`, with a home page card (the latest Grand Tours' winners).
+- Terrain colours are the `--road-*` palette in `road.css`; jersey colours come from each edition's Wikipedia infobox, else `races.yaml` (`roadpipe/config.py` maps Wikipedia's colour words to road.css's jersey classes). Monuments and other major classics are `tier: monument` / `tier: classic` in `races.yaml`, shown in `--road-classic` (filled for a Monument, a ring for a classic) on the timeline and beside race names.
 
 ## Ideas
 

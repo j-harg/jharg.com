@@ -1,0 +1,49 @@
+{
+ "title": "2025 Tour de Romandie Féminin",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2025-08-15",
+   "from": "Huémoz",
+   "to": "Villars-sur-Ollon",
+   "km": 4.4,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Paula Blasi"
+  },
+  {
+   "label": "2",
+   "date": "2025-08-16",
+   "from": "Conthey",
+   "to": "La Tzoumaz",
+   "km": 123.2,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Elise Chabbey"
+  },
+  {
+   "label": "3",
+   "date": "2025-08-17",
+   "from": "Aigle",
+   "to": "Aigle",
+   "km": 122.1,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Blanka Vas"
+  }
+ ],
+ "infobox": {
+  "first": "Elise Chabbey",
+  "first_colour": "yellow",
+  "points": "Paula Blasi",
+  "points_colour": "orange",
+  "mountains": "Claire Steels",
+  "mountains_colour": "blue polkadot",
+  "youth": "Paula Blasi",
+  "youth_colour": "white",
+  "distance_km": 249.7
+ }
+}

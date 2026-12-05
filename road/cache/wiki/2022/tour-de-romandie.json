@@ -1,0 +1,82 @@
+{
+ "title": "2022 Tour de Romandie",
+ "stages": [
+  {
+   "label": "P",
+   "date": "2022-04-26",
+   "from": "Lausanne",
+   "to": "Lausanne",
+   "km": 5.12,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Ethan Hayter"
+  },
+  {
+   "label": "1",
+   "date": "2022-04-27",
+   "from": "La Grande Béroche",
+   "to": "Romont",
+   "km": 178.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Dylan Teuns"
+  },
+  {
+   "label": "2",
+   "date": "2022-04-28",
+   "from": "Echallens",
+   "to": "Echallens",
+   "km": 168.2,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Ethan Hayter"
+  },
+  {
+   "label": "3",
+   "date": "2022-04-29",
+   "from": "Valbroye",
+   "to": "Valbroye",
+   "km": 165.1,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Patrick Bevin"
+  },
+  {
+   "label": "4",
+   "date": "2022-04-30",
+   "from": "Aigle",
+   "to": "Zinal/Val d'Anniviers",
+   "km": 180.1,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Sergio Higuita"
+  },
+  {
+   "label": "5",
+   "date": "2022-05-01",
+   "from": "Aigle",
+   "to": "Villars",
+   "km": 15.84,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Aleksandr Vlasov"
+  }
+ ],
+ "infobox": {
+  "first": "Aleksandr Vlasov",
+  "first_colour": "teal cape epic",
+  "points": "Ethan Hayter",
+  "points_colour": "orange",
+  "mountains": "Toms Skujiņš",
+  "mountains_colour": "light blue",
+  "youth": "Juan Ayuso",
+  "youth_colour": "white",
+  "distance_km": 712.36
+ }
+}

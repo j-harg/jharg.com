@@ -1,0 +1,82 @@
+{
+ "title": "2021 Tour de Romandie",
+ "stages": [
+  {
+   "label": "P",
+   "date": "2021-04-27",
+   "from": "Oron",
+   "to": "Oron",
+   "km": 4.05,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Rohan Dennis"
+  },
+  {
+   "label": "1",
+   "date": "2021-04-28",
+   "from": "Aigle",
+   "to": "Martigny",
+   "km": 168.1,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Peter Sagan"
+  },
+  {
+   "label": "2",
+   "date": "2021-04-29",
+   "from": "La Neuveville",
+   "to": "Saint-Imier",
+   "km": 165.7,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Sonny Colbrelli"
+  },
+  {
+   "label": "3",
+   "date": "2021-04-30",
+   "from": "Estavayer",
+   "to": "Estavayer",
+   "km": 168.7,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Marc Soler"
+  },
+  {
+   "label": "4",
+   "date": "2021-05-01",
+   "from": "Sion",
+   "to": "Thyon 2000",
+   "km": 161.3,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Michael Woods"
+  },
+  {
+   "label": "5",
+   "date": "2021-05-02",
+   "from": "Fribourg",
+   "to": "Fribourg",
+   "km": 16.19,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Rémi Cavagna"
+  }
+ ],
+ "infobox": {
+  "first": "Geraint Thomas",
+  "first_colour": "yellow",
+  "points": "Sonny Colbrelli",
+  "points_colour": "green",
+  "mountains": "Kobe Goossens",
+  "mountains_colour": "polkadot",
+  "youth": "Thymen Arensman",
+  "youth_colour": "white",
+  "distance_km": 684.04
+ }
+}

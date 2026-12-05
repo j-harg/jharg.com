@@ -1,0 +1,82 @@
+{
+ "title": "2025 Tour de Romandie",
+ "stages": [
+  {
+   "label": "P",
+   "date": "2025-04-29",
+   "from": "Saint-Imier",
+   "to": "Saint-Imier",
+   "km": 3.4,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Samuel Watson"
+  },
+  {
+   "label": "1",
+   "date": "2025-04-30",
+   "from": "Münchenstein",
+   "to": "Fribourg",
+   "km": 194.3,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Matthew Brennan"
+  },
+  {
+   "label": "2",
+   "date": "2025-05-01",
+   "from": "La Grande Béroche",
+   "to": "La Grande Béroche",
+   "km": 157.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Lorenzo Fortunato"
+  },
+  {
+   "label": "3",
+   "date": "2025-05-02",
+   "from": "Cossonay",
+   "to": "Cossonay",
+   "km": 183.1,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Jay Vine"
+  },
+  {
+   "label": "4",
+   "date": "2025-05-03",
+   "from": "Sion",
+   "to": "Thyon 2000",
+   "km": 128.4,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Lenny Martinez"
+  },
+  {
+   "label": "5",
+   "date": "2025-05-04",
+   "from": "Genève",
+   "to": "Genève",
+   "km": 17.1,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Remco Evenepoel"
+  }
+ ],
+ "infobox": {
+  "first": "João Almeida",
+  "first_colour": "yellow",
+  "points": "Jay Vine",
+  "points_colour": "orange",
+  "mountains": "Ben Zwiehoff",
+  "mountains_colour": "light blue",
+  "youth": "Lenny Martinez",
+  "youth_colour": "white",
+  "distance_km": 683.3
+ }
+}

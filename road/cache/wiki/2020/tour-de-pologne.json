@@ -1,0 +1,71 @@
+{
+ "title": "2020 Tour de Pologne",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2020-08-05",
+   "from": "Stadion Śląski, Chorzów",
+   "to": "Katowice",
+   "km": 195.8,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": "group=N|Dylan Groenewegen was originally listed as the stage winner. Groenewegen was later disqualified by the race officials.",
+   "winner": "Fabio Jakobsen"
+  },
+  {
+   "label": "2",
+   "date": "2020-08-06",
+   "from": "Opole",
+   "to": "Zabrze",
+   "km": 151.5,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Mads Pedersen"
+  },
+  {
+   "label": "3",
+   "date": "2020-08-07",
+   "from": "Wadowice",
+   "to": "Bielsko-Biała",
+   "km": 203.1,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Richard Carapaz"
+  },
+  {
+   "label": "4",
+   "date": "2020-08-08",
+   "from": "Terma Bukowina Tatrzańska",
+   "to": "Bukowina Tatrzańska",
+   "km": 173.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Remco Evenepoel"
+  },
+  {
+   "label": "5",
+   "date": "2020-08-09",
+   "from": "Zakopane",
+   "to": "Kraków",
+   "km": 188.0,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Davide Ballerini"
+  }
+ ],
+ "infobox": {
+  "first": "Remco Evenepoel",
+  "first_colour": "yellow",
+  "points": "Luka Mezgec",
+  "points_colour": "white",
+  "mountains": "Patryk Stosz",
+  "mountains_colour": "blue polkadot",
+  "youth": null,
+  "youth_colour": null,
+  "distance_km": 911.4
+ }
+}

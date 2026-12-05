@@ -1,0 +1,49 @@
+{
+ "title": "2023 Tour de Romandie Féminin",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2023-09-15",
+   "from": "Yverdon-les-Bains",
+   "to": "Yverdon-les-Bains",
+   "km": 144.1,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Sofia Bertizzolo"
+  },
+  {
+   "label": "2",
+   "date": "2023-09-16",
+   "from": "Romont",
+   "to": "Torgon",
+   "km": 110.8,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Demi Vollering"
+  },
+  {
+   "label": "3",
+   "date": "2023-09-17",
+   "from": "Vernier",
+   "to": "Nyon",
+   "km": 131.9,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Liane Lippert"
+  }
+ ],
+ "infobox": {
+  "first": "Demi Vollering",
+  "first_colour": "yellow",
+  "points": "Sofia Bertizzolo",
+  "points_colour": "orange",
+  "mountains": "Loes Adegeest",
+  "mountains_colour": "blue polkadot",
+  "youth": "Ricarda Bauernfeind",
+  "youth_colour": "white",
+  "distance_km": 386.8
+ }
+}

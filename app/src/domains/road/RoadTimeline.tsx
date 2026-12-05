@@ -41,7 +41,7 @@ interface Mark { e: EditionSummary; a: number; b: number; pill: boolean; y: numb
 
 function tip(e: EditionSummary) {
   return `${e.name}${e.tier ? ` (${e.tier === "monument" ? "Monument" : "classic"})` : ""}\n${rangeLabel(e.start, e.end)}${isStage(e) ? ` · ${e.stages} stages` : ""}` +
-    (e.winner ? `\nWon by ${e.winner.name}` : "");
+    (e.winner ? `\nWon by ${e.stages === 1 && e.types[0] === "ttt" ? e.winner.team : e.winner.name}` : "");
 }
 
 /** The season on one time axis, drawn like /cx/'s: a row per gender (races that overlap get lanes), stage races

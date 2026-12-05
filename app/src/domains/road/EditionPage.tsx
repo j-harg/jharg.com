@@ -1,11 +1,11 @@
 import {useMemo, useState} from "react";
-import {useParams} from "react-router";
+import {useNavigate, useParams} from "react-router";
 import * as Plot from "@observablehq/plot";
-import {Breadcrumbs, Callout, Card, EmptyState, SegmentedControl, Skeleton, Stat, TextField} from "../../gridline";
+import {Breadcrumbs, Callout, Card, EmptyState, SegmentedControl, Select, Skeleton, Stat, TextField} from "../../gridline";
 import {GlPlot, PLOT_BASE} from "../../lib/GlPlot";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
-import {editionPath, leaderAt, standingAt, useEdition, riderPath} from "./data";
+import {editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, riderPath} from "./data";
 import {clock, dayLabel, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL, stageShort, raceKind} from "./format";
 import type {Edition, Kind, Stage, StandingRow} from "./types";
 import "./road.css";
@@ -283,6 +283,8 @@ export function EditionPage() {
   const [tab, setTab] = useState<Tab | null>(null);
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
+  const all = useAllRoadSeasons();
+  const navigate = useNavigate();
   const badStage = e != null && picked != null && !(picked >= 1 && picked <= e.stages.length);
 
   useTitle(e ? `${e.name} ${e.year}${picked && !badStage ? `, stage ${picked}` : ""}` : "Road race");
@@ -300,15 +302,25 @@ export function EditionPage() {
   const tabs: Tab[] = oneDay ? ["stage"] : [...(picked ? ["stage" as const] : []), ...KINDS.filter((k) => e.stages.some((x) => x.standings?.[k]))];
   const current: Tab = tab && tabs.includes(tab) ? tab : tabs[0];
   const total = e.stages.reduce((n, x) => n + (x.km ?? 0), 0);
+  // the race's other years, for the year picker
+  const years = Array.isArray(all) ? editionsOf(all, e.race).map((x) => x.year) : [];
+  const pickYear = (v: string) => { track("road_edition_year_switched", {race: e.race, year: v, from: e.year}); navigate(editionPath(e.race, v)); };
 
   return <>
     <div className="page-head road-head">
       <Breadcrumbs items={[{label: "Home", href: "/"}, {label: "Road", href: "/road/"}, {label: String(e.year), href: `/road/${e.year}/`},
-        {label: e.name, ...(picked ? {href: editionPath(e.race, e.year)} : {})}, ...(picked ? [{label: `Stage ${picked}`}] : [])]} />
-      <h1 className="display-l">{e.name} {e.year}</h1>
+        {label: e.name, ...(picked ? {href: editionPath(e.race, e.year)} : {})}, ...(picked ? [{label: s?.label ?? `Stage ${picked}`}] : [])]} />
+      <div className="road-title-row">
+        <h1 className="display-l">{e.name} {e.year}</h1>
+        {years.length > 1 && <div className="road-season-pick">
+          <Select label="Year" value={String(e.year)} onChange={(ev) => pickYear(ev.target.value)}
+            options={years.map((y) => ({value: String(y), label: String(y)}))} />
+        </div>}
+      </div>
       <p className="road-meta body-s muted">
         {rangeLabel(e.start, e.end)} · {raceKind(e)}
         {!oneDay && <> · {e.stages.length} stages</>}{total > 0 && <> · {km(total)} km</>}
+        {" · "}<a href={racePath(e.race)} className="gl-link">{years.length > 1 ? `Every edition since ${years[years.length - 1]}` : "Every edition"}</a>
       </p>
     </div>
 

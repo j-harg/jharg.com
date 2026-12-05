@@ -1,0 +1,60 @@
+{
+ "title": "2023 Tour de Suisse Women",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2023-06-17",
+   "from": "Weinfelden",
+   "to": "Weinfelden",
+   "km": 56.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Blanka Vas"
+  },
+  {
+   "label": "2",
+   "date": "2023-06-18",
+   "from": "St. Gallen",
+   "to": "Abtwil",
+   "km": 25.7,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Marlen Reusser"
+  },
+  {
+   "label": "3",
+   "date": "2023-06-19",
+   "from": "St. Gallen",
+   "to": "Ebnat-Kappel",
+   "km": 120.8,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Eleonora Gasparrini"
+  },
+  {
+   "label": "4",
+   "date": "2023-06-20",
+   "from": "Ebnat-Kappel",
+   "to": "Ebnat-Kappel",
+   "km": 100.8,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Niamh Fisher-Black"
+  }
+ ],
+ "infobox": {
+  "first": "Marlen Reusser",
+  "first_colour": "yellow",
+  "points": "Marlen Reusser",
+  "points_colour": "black",
+  "mountains": "Elise Chabbey",
+  "mountains_colour": "red",
+  "youth": "Niamh Fisher-Black",
+  "youth_colour": "white",
+  "distance_km": 303.3
+ }
+}

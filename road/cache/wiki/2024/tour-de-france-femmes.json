@@ -1,0 +1,104 @@
+{
+ "title": "2024 Tour de France Femmes",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2024-08-12",
+   "from": "Rotterdam",
+   "to": "The Hague",
+   "km": 123.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Charlotte Kool"
+  },
+  {
+   "label": "2",
+   "date": "2024-08-13",
+   "from": "Dordrecht",
+   "to": "Rotterdam",
+   "km": 69.7,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Charlotte Kool"
+  },
+  {
+   "label": "3",
+   "date": "2024-08-13",
+   "from": "Rotterdam",
+   "to": "Rotterdam",
+   "km": 6.3,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Demi Vollering"
+  },
+  {
+   "label": "4",
+   "date": "2024-08-14",
+   "from": "Valkenburg",
+   "to": "Liège",
+   "km": 122.7,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Puck Pieterse"
+  },
+  {
+   "label": "5",
+   "date": "2024-08-15",
+   "from": "Bastogne",
+   "to": "Amnéville",
+   "km": 152.5,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Blanka Vas"
+  },
+  {
+   "label": "6",
+   "date": "2024-08-16",
+   "from": "Remiremont",
+   "to": "Morteau",
+   "km": 159.2,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Cédrine Kerbaol"
+  },
+  {
+   "label": "7",
+   "date": "2024-08-17",
+   "from": "Champagnole",
+   "to": "Le Grand-Bornand",
+   "km": 166.4,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Justine Ghekiere"
+  },
+  {
+   "label": "8",
+   "date": "2024-08-18",
+   "from": "Le Grand-Bornand",
+   "to": "Alpe d'Huez",
+   "km": 149.9,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Demi Vollering"
+  }
+ ],
+ "infobox": {
+  "first": "Katarzyna Niewiadoma",
+  "first_colour": "yellow",
+  "points": "Marianne Vos",
+  "points_colour": "dark green",
+  "mountains": "Justine Ghekiere",
+  "mountains_colour": "polkadot",
+  "youth": "Puck Pieterse",
+  "youth_colour": "white",
+  "distance_km": 949.7
+ }
+}

@@ -1,61 +1,20 @@
-import {useLayoutEffect, useRef, useState} from "react";
+import {useState} from "react";
 import {useNavigate, useParams} from "react-router";
 import {Breadcrumbs, EmptyState, SegmentedControl, Select, Skeleton} from "../../gridline";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
-import {editionPath, riderPath, useRoadRiders, useRoadSeason, useRoadSeasons} from "./data";
+import {editionPath, useRoadRiders, useRoadSeason, useRoadSeasons} from "./data";
 import {Leaderboards} from "./Leaderboards";
 import {RoadTimeline} from "./RoadTimeline";
-import {raceKind, rangeLabel, surname, TERRAIN_LABEL} from "./format";
-import type {EditionSummary, Gender, Kind, Tier} from "./types";
+import {raceKind, rangeLabel, TERRAIN_LABEL} from "./format";
+import {GENDERS, isStage, Jerseys, RACE_FILTERS, type Sort, SORTS, useStickyToolbar, Winner} from "./parts";
+import type {Gender} from "./types";
 import {RaceMark} from "./RoadTimeline";
 import "./road.css";
 
-type Sort = "all" | "stage" | "oneday" | "classics" | "champs";
 type Order = "oldest" | "newest" | "az";
-type Classed = {class: string; tier?: Tier};
-
-/** Publishes the sticky toolbar's height as --road-toolbar-height, so the table header can stick just below it
- * (as /cx/'s season page does). */
-function useStickyToolbar(ready: boolean) {
-  const section = useRef<HTMLElement>(null), bar = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const s = section.current, b = bar.current;
-    if (!s || !b) return;
-    const ro = new ResizeObserver(() => s.style.setProperty("--road-toolbar-height", `${b.offsetHeight}px`));
-    ro.observe(b);
-    return () => ro.disconnect();
-  }, [ready]);
-  return {section, bar};
-}
-const isChamps = (e: Classed) => e.class === "CM" || e.class === "CC";
-const isStage = (e: Classed) => e.class.startsWith("2.");
-const SORTS: Record<Sort, (e: Classed) => boolean> = {
-  all: () => true, stage: isStage, oneday: (e) => e.class.startsWith("1."), classics: (e) => !!e.tier, champs: isChamps,
-};
-const GENDERS: {value: Gender; label: string}[] = [{value: "men", label: "Men"}, {value: "women", label: "Women"}];
 
 const t = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
-
-/** The winner as a line: "Tadej Pogačar" with the team (a championship: the nation) under it. */
-function Winner({e}: {e: EditionSummary}) {
-  if (!e.winner) return null;
-  return <><a href={riderPath(e.winner.id)} className="label">{e.winner.name}</a>
-    <div className="caption muted">{isChamps(e) ? e.winner.nation : e.winner.team ?? e.winner.nation}</div></>;
-}
-
-const JERSEY_KINDS: Exclude<Kind, "gc">[] = ["points", "mountains", "youth"];
-
-function Jerseys({e}: {e: EditionSummary}) {
-  const ks = JERSEY_KINDS.filter((k) => e.leaders[k]);
-  if (!ks.length) return null;
-  return <ul className="road-season-jerseys">
-    {ks.map((k) => <li key={k} title={`${e.jerseys[k]?.name ?? k}: ${e.leaders[k]!.name}`}>
-      <span className={`road-jersey road-j-${e.jerseys[k]?.colour ?? "none"}`} role="img" aria-label={e.jerseys[k]?.name ?? k} />
-      <a href={riderPath(e.leaders[k]!.id)} className="caption">{surname(e.leaders[k]!.name)}</a>
-    </li>)}
-  </ul>;
-}
 
 /** /road/ (the latest season) and /road/<year>/: the season on a timeline, then every race with its winners. */
 export function RoadHome() {
@@ -100,6 +59,7 @@ export function RoadHome() {
       <p className="body-l lede">The {season.year} men's and women's WorldTour, with the World and European Championships:
         {" "}{season.editions.length} races and {stageDays} days of racing. Every stage race has every stage, the standings after
         each one and who wore which jersey.</p>
+      <p className="road-more"><a href="/road/races/" className="gl-link">Every race since {index?.seasons[index.seasons.length - 1]?.year ?? season.year}, with each year's winner →</a></p>
     </div>
 
     <section className="road-season" ref={toolbar.section}>
@@ -112,8 +72,7 @@ export function RoadHome() {
         <div className="road-control"><span className="caption muted">Races</span>
           <SegmentedControl label="Races" value={sort}
             onChange={(v) => { setSort(v as Sort); track("road_season_filtered", {gender, races: v}); }}
-            options={[{value: "all", label: "All"}, {value: "stage", label: "Stage races"}, {value: "oneday", label: "One-day"},
-              {value: "classics", label: "Classics"}, {value: "champs", label: "Championships"}]} />
+            options={RACE_FILTERS} />
         </div>
         <div className="road-control"><span className="caption muted">Sort</span>
           <SegmentedControl label="Sort races" value={order}

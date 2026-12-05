@@ -1,0 +1,82 @@
+{
+ "title": "2021 Tour of the Basque Country",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2021-04-05",
+   "from": "Bilbao",
+   "to": "Bilbao",
+   "km": 13.9,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Primož Roglič"
+  },
+  {
+   "label": "2",
+   "date": "2021-04-06",
+   "from": "Zalla",
+   "to": "Sestao",
+   "km": 154.8,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Alex Aranburu"
+  },
+  {
+   "label": "3",
+   "date": "2021-04-07",
+   "from": "Amurrio",
+   "to": "Ermualde",
+   "km": 167.7,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  },
+  {
+   "label": "4",
+   "date": "2021-04-08",
+   "from": "Gasteiz",
+   "to": "Hondarribia",
+   "km": 189.2,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Ion Izagirre"
+  },
+  {
+   "label": "5",
+   "date": "2021-04-09",
+   "from": "Hondarribia",
+   "to": "Ondarroa",
+   "km": 160.2,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Mikkel Frølich Honoré"
+  },
+  {
+   "label": "6",
+   "date": "2021-04-10",
+   "from": "Ondarroa",
+   "to": "Arrate",
+   "km": 111.9,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "David Gaudu"
+  }
+ ],
+ "infobox": {
+  "first": "Primož Roglič",
+  "first_colour": "yellow",
+  "points": "Primož Roglič",
+  "points_colour": "green",
+  "mountains": "Primož Roglič",
+  "mountains_colour": "white dots on red",
+  "youth": "Jonas Vingegaard",
+  "youth_colour": "blue",
+  "distance_km": 797.7
+ }
+}

@@ -165,8 +165,8 @@
 .road-season-table { min-width: 680px; }
 
 /* Rider names link to rider pages without looking like a page full of links */
-.road-leader .heading-4 a, .road-table td a, .road-abandons dd a, .road-wins-list a { color: inherit; text-decoration: none; }
-.road-leader .heading-4 a:hover, .road-table td a:hover, .road-abandons dd a:hover, .road-wins-list a:hover { text-decoration: underline; color: var(--current); }
+.road-leader .heading-4 a, .road-table td a, .road-abandons dd a, .road-wins-list a, .road-grid th a, a.road-quiet { color: inherit; text-decoration: none; }
+.road-leader .heading-4 a:hover, .road-table td a:hover, .road-abandons dd a:hover, .road-wins-list a:hover, .road-grid th a:hover, a.road-quiet:hover { text-decoration: underline; color: var(--current); }
 .road-board-note { margin: var(--space-2) 0 var(--space-4); }
 
 /* The season table's header stays under the top bar as the page scrolls. Only where the table fits: a wrapper
@@ -175,4 +175,19 @@
   .road-toolbar { position: sticky; top: var(--shell-top-height); z-index: 2; }
   .road-season-wrap { overflow: clip; }
   .road-season-wrap thead th { top: calc(var(--shell-top-height) + var(--road-toolbar-height, 0px)); z-index: 1; }
+}
+
+/* Every race (/road/races/): a row per race, a column per season; the race column stays put as it scrolls sideways */
+.road-grid-wrap { margin-top: var(--space-4); }
+.road-grid td { white-space: nowrap; }
+.road-grid tbody th { position: sticky; left: 0; top: auto; z-index: 1; color: var(--ink); font-weight: 400; white-space: normal;
+  min-width: 220px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+.road-grid thead th:first-child { left: 0; z-index: 2; border-right: 1px solid var(--line); }
+.road-grid tbody tr:hover th { background: var(--surface-sunken); }
+.road-grid tr.road-month td { background: var(--surface-sunken); padding-top: var(--space-3); }
+.road-grid tr.road-month td:first-child { position: sticky; left: 0; }
+.road-more { margin-top: var(--space-2); }
+@media (max-width: 560px) {
+  .road-grid tbody th { min-width: 140px; max-width: 160px; }
+  .road-grid tbody th .caption { display: none; }
 }

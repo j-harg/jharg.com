@@ -1,0 +1,82 @@
+{
+ "title": "2021 The Women's Tour",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2021-10-04",
+   "from": "Banbury",
+   "to": "Bicester",
+   "km": 147.7,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "2",
+   "date": "2021-10-05",
+   "from": "Walsall",
+   "to": "Walsall",
+   "km": 102.2,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "3",
+   "date": "2021-10-06",
+   "from": "Atherstone",
+   "to": "Atherstone",
+   "km": 16.6,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "4",
+   "date": "2021-10-07",
+   "from": "Shoeburyness",
+   "to": "Southend-on-Sea",
+   "km": 117.8,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Lorena Wiebes"
+  },
+  {
+   "label": "5",
+   "date": "2021-10-08",
+   "from": "Colchester",
+   "to": "Clacton",
+   "km": 95.4,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Lorena Wiebes"
+  },
+  {
+   "label": "6",
+   "date": "2021-10-09",
+   "from": "Haverhill",
+   "to": "Felixstowe",
+   "km": 155.3,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": null
+  }
+ ],
+ "infobox": {
+  "first": "Demi Vollering",
+  "first_colour": "blue",
+  "points": "Lorena Wiebes",
+  "points_colour": "cyan",
+  "mountains": "Elise Chabbey",
+  "mountains_colour": "green",
+  "youth": null,
+  "youth_colour": null,
+  "distance_km": 635.0
+ }
+}

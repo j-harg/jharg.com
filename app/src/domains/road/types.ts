@@ -103,3 +103,10 @@ export interface SeasonRider {
   id: string; name: string; nation: string; born: string | null; gender: Gender; results: RiderResult[];
 }
 export interface RoadRiders { generated_at: string; year: number; races: SeasonRace[]; teams: string[]; riders: SeasonRider[] }
+
+// public/road/data/rider/<id>.json: one rider's seasons together, newest first (roadpipe/season.py rider_files)
+export interface RiderFileResult extends Omit<RiderResult, "race" | "team"> { race: SeasonRace; team: string | null }
+export interface RiderFile {
+  id: string; name: string; nation: string; born: string | null; gender: Gender;
+  seasons: {year: number; results: RiderFileResult[]}[];
+}

@@ -1,0 +1,71 @@
+{
+ "title": "2020 BinckBank Tour",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2020-09-29",
+   "from": "Blankenberge",
+   "to": "Ardooie",
+   "km": 132.1,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Jasper Philipsen"
+  },
+  {
+   "label": "2",
+   "date": "2020-09-30",
+   "from": "Vlissingen",
+   "to": "Vlissingen",
+   "km": 11.0,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": "group=\"nb\"|name=\"cancelled\"|Due to a surge in COVID-19 cases in the Netherlands, race organizers were forced to cancel stage 2, which took place entirely in the Netherlands.",
+   "winner": "Cancelled"
+  },
+  {
+   "label": "3",
+   "date": "2020-10-01",
+   "from": "Philippine Aalter",
+   "to": "Aalter",
+   "km": 165.7,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": "group=\"nb\"|name=\"rerouted\"|Due to a surge in COVID-19 cases in the Netherlands, race organizers were forced to reroute stage 3, which would have started in Philippine (Netherlands). Stage 3 will start and finish in Aalter (Belgium), after seven local laps.",
+   "winner": "Mads Pedersen"
+  },
+  {
+   "label": "4",
+   "date": "2020-10-02",
+   "from": "Riemst",
+   "to": "Sittard-Geleen Riemst",
+   "km": 195.4,
+   "type": "itt",
+   "type_text": "Flat stage Individual time trial",
+   "note": "group=\"nb\"|name=\"rerouted2\"|Due to a surge in COVID-19 cases in the Netherlands, race organizers were forced to reroute stage 4, which would have finished in Sittard-Geleen (Netherlands). Instead, stage 4 was changed into an individual time trial to replace the cancelled stage 2 which will start and finish in Riemst (Belgium).",
+   "winner": "Søren Kragh Andersen"
+  },
+  {
+   "label": "5",
+   "date": "2020-10-03",
+   "from": "Ottignies-Louvain-la-Neuve",
+   "to": "Geraardsbergen",
+   "km": 185.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Mathieu van der Poel"
+  }
+ ],
+ "infobox": {
+  "first": "Mathieu van der Poel",
+  "first_colour": "green",
+  "points": "Mads Pedersen",
+  "points_colour": "red",
+  "mountains": null,
+  "mountains_colour": null,
+  "youth": null,
+  "youth_colour": null,
+  "distance_km": 482.24
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "title": "2021 Tour de Pologne",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2021-08-09",
+   "from": "Lublin",
+   "to": "Chełm",
+   "km": 216.4,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Phil Bauhaus"
+  },
+  {
+   "label": "2",
+   "date": "2021-08-10",
+   "from": "Zamość",
+   "to": "Przemyśl",
+   "km": 200.8,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "João Almeida"
+  },
+  {
+   "label": "3",
+   "date": "2021-08-11",
+   "from": "Sanok",
+   "to": "Rzeszów",
+   "km": 226.4,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Fernando Gaviria"
+  },
+  {
+   "label": "4",
+   "date": "2021-08-12",
+   "from": "Tarnów",
+   "to": "Bukovina Resort",
+   "km": 160.5,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "João Almeida"
+  },
+  {
+   "label": "5",
+   "date": "2021-08-13",
+   "from": "Chochołów / Gmina Czarny Dunajec",
+   "to": "Bielsko-Biała",
+   "km": 172.9,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Nikias Arndt"
+  },
+  {
+   "label": "6",
+   "date": "2021-08-14",
+   "from": "Katowice",
+   "to": "Katowice",
+   "km": 17.9,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Rémi Cavagna"
+  },
+  {
+   "label": "7",
+   "date": "2021-08-15",
+   "from": "Zabrze",
+   "to": "Kraków",
+   "km": 145.1,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Julius van den Berg"
+  }
+ ],
+ "infobox": {
+  "first": "João Almeida",
+  "first_colour": "yellow",
+  "points": "João Almeida",
+  "points_colour": "white",
+  "mountains": "Łukasz Owsian",
+  "mountains_colour": "blue polkadot",
+  "youth": null,
+  "youth_colour": null,
+  "distance_km": 1140.0
+ }
+}

@@ -9,3 +9,5 @@
 .home-snap a { text-decoration: none; }
 .home-more { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: 600; text-decoration: none; color: var(--current); }
 @media (max-width: 400px) { .home-sections { grid-template-columns: 1fr; } }
+.home-sections .overline + .home-list { margin-top: var(--space-2); }
+.home-road-more { margin: var(--space-3) 0 0; }

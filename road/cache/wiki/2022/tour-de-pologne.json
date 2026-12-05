@@ -1,0 +1,93 @@
+{
+ "title": "2022 Tour de Pologne",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2022-07-30",
+   "from": "Kielce",
+   "to": "Lublin",
+   "km": 218.8,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Olav Kooij"
+  },
+  {
+   "label": "2",
+   "date": "2022-07-31",
+   "from": "Chełm",
+   "to": "Zamość",
+   "km": 205.6,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Gerben Thijssen"
+  },
+  {
+   "label": "3",
+   "date": "2022-08-01",
+   "from": "Kraśnik",
+   "to": "Przemyśl",
+   "km": 237.9,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Sergio Higuita"
+  },
+  {
+   "label": "4",
+   "date": "2022-08-02",
+   "from": "Lesko",
+   "to": "Sanok",
+   "km": 179.4,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Pascal Ackermann"
+  },
+  {
+   "label": "5",
+   "date": "2022-08-03",
+   "from": "Łańcut",
+   "to": "Rzeszów",
+   "km": 178.1,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Phil Bauhaus"
+  },
+  {
+   "label": "6",
+   "date": "2022-08-04",
+   "from": "Nowy Targ, Gronków",
+   "to": "Bukovina Resort",
+   "km": 11.8,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Thymen Arensman"
+  },
+  {
+   "label": "7",
+   "date": "2022-08-05",
+   "from": "Skawina",
+   "to": "Kraków",
+   "km": 177.8,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Arnaud Démare"
+  }
+ ],
+ "infobox": {
+  "first": "Ethan Hayter",
+  "first_colour": "yellow",
+  "points": "Arnaud Démare",
+  "points_colour": "white",
+  "mountains": "Jarrad Drizners",
+  "mountains_colour": "blue polkadot",
+  "youth": null,
+  "youth_colour": null,
+  "distance_km": 1209.4
+ }
+}

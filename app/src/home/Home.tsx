@@ -42,12 +42,18 @@ function RoadSnapshot() {
   const res = useRoadSeason(index?.seasons[0]?.year ?? null);
   if (res.status !== "ready") return <p className="body-s muted">Loading the season…</p>;
   const eds = BIG.map((id) => res.data.editions.find((e) => e.race === id)).filter((e) => e?.winner);
-  return <ul className="home-list">
-    {eds.map((e) => <li key={e!.id}>
-      <Link to={editionPath(e!.race, res.data.year)} className="label">{e!.name}</Link>
-      <div className="caption muted">{e!.winner!.name} · {e!.winner!.team}</div>
-    </li>)}
-  </ul>;
+  const first = index!.seasons[index!.seasons.length - 1]?.year;
+  return <>
+    <div className="overline muted">The {res.data.year} Grand Tours</div>
+    <ul className="home-list">
+      {eds.map((e) => <li key={e!.id}>
+        <Link to={editionPath(e!.race, res.data.year)} className="label">{e!.name}</Link>
+        <div className="caption muted">{e!.winner!.name} · {e!.winner!.team}</div>
+      </li>)}
+    </ul>
+    {first && first !== res.data.year && <p className="body-s home-road-more">
+      <Link to="/road/races/" className="gl-link">Every race since {first}, with each year's winner</Link></p>}
+  </>;
 }
 
 export function Home() {
@@ -58,7 +64,7 @@ export function Home() {
       <h1 className="display-l">jharg</h1>
       <p className="body-l lede">
         Personal projects, built in the open. Data-driven pieces on how UK electricity prices are made, a
-        cyclocross season tracker that keeps itself up to date, and the road season stage by stage.
+        cyclocross season tracker that keeps itself up to date, and every road season since 2020, stage by stage.
       </p>
     </header>
 
@@ -80,7 +86,7 @@ export function Home() {
       </Card>
 
       <Card eyebrow="Section" title={<Link to={road.path}>{road.name}</Link>} subtitle={road.blurb}
-        footer={<Link to={road.path} className="home-more">The whole season <Icon name="arrow-right" size={16} /></Link>}>
+        footer={<Link to={road.path} className="home-more">The latest season, and every one since 2020 <Icon name="arrow-right" size={16} /></Link>}>
         <RoadSnapshot />
       </Card>
     </div>

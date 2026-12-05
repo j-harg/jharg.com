@@ -32,7 +32,7 @@ def load(year: int, classes: set[str], offline: bool = False) -> list[dict]:
                     url = "https://www.uci.org" + c["detailsLink"]["url"]
                     start, end = ucical._dates(c["dates"])
                     if start[:4] == str(year):
-                        rows.setdefault(url, {"name": c["name"].strip(), "venue": c["venue"].strip(),
+                        rows.setdefault(url, {"name": c["name"].strip(), "venue": (c.get("venue") or "").strip(),
                                               "country": c["country"], "start": start, "end": end,
                                               "cls": cls, "url": url})
     out = sorted(rows.values(), key=lambda r: (r["start"], r["name"]))
@@ -41,8 +41,8 @@ def load(year: int, classes: set[str], offline: bool = False) -> list[dict]:
     return out
 
 
-def find(cal: list[dict], uci_name: str, cls: str) -> dict | None:
-    """The calendar row for one of our races: same class, same name (ignoring case, accents, punctuation)."""
-    want = _fold(uci_name)
-    same = [r for r in cal if r["cls"] == cls and _fold(r["name"]) == want]
+def find(cal: list[dict], uci_names: list[str], cls: str) -> dict | None:
+    """The calendar row for one of our races: same class, one of its names (ignoring case, accents, punctuation)."""
+    want = {_fold(n) for n in uci_names}
+    same = [r for r in cal if r["cls"] == cls and _fold(r["name"]) in want]
     return same[0] if len(same) == 1 else None

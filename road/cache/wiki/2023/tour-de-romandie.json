@@ -1,0 +1,82 @@
+{
+ "title": "2023 Tour de Romandie",
+ "stages": [
+  {
+   "label": "P",
+   "date": "2023-04-25",
+   "from": "Port-Valais",
+   "to": "Port-Valais",
+   "km": 6.82,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Josef Černý"
+  },
+  {
+   "label": "1",
+   "date": "2023-04-26",
+   "from": "Crissier",
+   "to": "Vallée de Joux",
+   "km": 170.9,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Ethan Vernon"
+  },
+  {
+   "label": "2",
+   "date": "2023-04-27",
+   "from": "Morteau",
+   "to": "La Chaux-de-Fonds",
+   "km": 162.7,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Ethan Hayter"
+  },
+  {
+   "label": "3",
+   "date": "2023-04-28",
+   "from": "Châtel-Saint-Denis",
+   "to": "Châtel-Saint-Denis",
+   "km": 18.75,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Juan Ayuso"
+  },
+  {
+   "label": "4",
+   "date": "2023-04-29",
+   "from": "Sion",
+   "to": "Thyon 2000",
+   "km": 161.6,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Adam Yates"
+  },
+  {
+   "label": "5",
+   "date": "2023-04-30",
+   "from": "Vufflens-la-Ville",
+   "to": "Geneva",
+   "km": 170.8,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Fernando Gaviria"
+  }
+ ],
+ "infobox": {
+  "first": "Adam Yates",
+  "first_colour": "yellow",
+  "points": "Ethan Hayter",
+  "points_colour": "orange",
+  "mountains": "Julien Bernard",
+  "mountains_colour": "light blue",
+  "youth": "Matteo Jorgenson",
+  "youth_colour": "white",
+  "distance_km": 691.57
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "title": "2021 Tour de France",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2021-06-26",
+   "from": "Brest",
+   "to": "Landerneau",
+   "km": 197.8,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Julian Alaphilippe"
+  },
+  {
+   "label": "2",
+   "date": "2021-06-27",
+   "from": "Perros-Guirec",
+   "to": "Guerlédan",
+   "km": 183.5,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Mathieu van der Poel"
+  },
+  {
+   "label": "3",
+   "date": "2021-06-28",
+   "from": "Lorient",
+   "to": "Pontivy",
+   "km": 182.9,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Tim Merlier"
+  },
+  {
+   "label": "4",
+   "date": "2021-06-29",
+   "from": "Redon",
+   "to": "Fougères",
+   "km": 150.4,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Mark Cavendish"
+  },
+  {
+   "label": "5",
+   "date": "2021-06-30",
+   "from": "Changé",
+   "to": "Laval",
+   "km": 27.2,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  },
+  {
+   "label": "6",
+   "date": "2021-07-01",
+   "from": "Tours",
+   "to": "Châteauroux",
+   "km": 160.6,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Mark Cavendish"
+  },
+  {
+   "label": "7",
+   "date": "2021-07-02",
+   "from": "Vierzon",
+   "to": "Le Creusot",
+   "km": 249.1,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Matej Mohorič"
+  },
+  {
+   "label": "8",
+   "date": "2021-07-03",
+   "from": "Oyonnax",
+   "to": "Le Grand-Bornand",
+   "km": 150.8,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Dylan Teuns"
+  },
+  {
+   "label": "9",
+   "date": "2021-07-04",
+   "from": "Cluses",
+   "to": "Tignes",
+   "km": 144.9,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Ben O'Connor"
+  },
+  {
+   "label": "10",
+   "date": "2021-07-06",
+   "from": "Albertville",
+   "to": "Valence",
+   "km": 190.7,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Mark Cavendish"
+  },
+  {
+   "label": "11",
+   "date": "2021-07-07",
+   "from": "Sorgues",
+   "to": "Malaucène",
+   "km": 198.9,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Wout van Aert"
+  },
+  {
+   "label": "12",
+   "date": "2021-07-08",
+   "from": "Saint-Paul-Trois-Châteaux",
+   "to": "Nîmes",
+   "km": 159.4,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Nils Politt"
+  },
+  {
+   "label": "13",
+   "date": "2021-07-09",
+   "from": "Nîmes",
+   "to": "Carcassonne",
+   "km": 219.9,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Mark Cavendish"
+  },
+  {
+   "label": "14",
+   "date": "2021-07-10",
+   "from": "Carcassonne",
+   "to": "Quillan",
+   "km": 183.7,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Bauke Mollema"
+  },
+  {
+   "label": "15",
+   "date": "2021-07-11",
+   "from": "Céret",
+   "to": "Andorra la Vella",
+   "km": 191.3,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Sepp Kuss"
+  },
+  {
+   "label": "16",
+   "date": "2021-07-13",
+   "from": "El Pas de la Casa",
+   "to": "Saint-Gaudens",
+   "km": 169.0,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Patrick Konrad"
+  },
+  {
+   "label": "17",
+   "date": "2021-07-14",
+   "from": "Muret",
+   "to": "Saint-Lary-Soulan",
+   "km": 178.4,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  },
+  {
+   "label": "18",
+   "date": "2021-07-15",
+   "from": "Pau",
+   "to": "Luz Ardiden",
+   "km": 129.7,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  },
+  {
+   "label": "19",
+   "date": "2021-07-16",
+   "from": "Mourenx",
+   "to": "Libourne",
+   "km": 207.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Matej Mohorič"
+  },
+  {
+   "label": "20",
+   "date": "2021-07-17",
+   "from": "Libourne",
+   "to": "Saint-Émilion",
+   "km": 30.8,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Wout van Aert"
+  },
+  {
+   "label": "21",
+   "date": "2021-07-18",
+   "from": "Chatou",
+   "to": "Paris",
+   "km": 108.4,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Wout van Aert"
+  }
+ ],
+ "infobox": {
+  "first": "Tadej Pogačar",
+  "first_colour": "yellow",
+  "points": "Mark Cavendish",
+  "points_colour": "green",
+  "mountains": "Tadej Pogačar",
+  "mountains_colour": "polkadot",
+  "youth": "Tadej Pogačar",
+  "youth_colour": "white",
+  "distance_km": 3414.4
+ }
+}

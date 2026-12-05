@@ -1,0 +1,93 @@
+{
+ "title": "2022 Volta a Catalunya",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2022-03-21",
+   "from": "Sant Feliu de Guíxols",
+   "to": "Sant Feliu de Guíxols",
+   "km": 171.2,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Michael Matthews"
+  },
+  {
+   "label": "2",
+   "date": "2022-03-22",
+   "from": "L'Escala",
+   "to": "Perpignan",
+   "km": 202.4,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Kaden Groves"
+  },
+  {
+   "label": "3",
+   "date": "2022-03-23",
+   "from": "Perpignan",
+   "to": "La Molina",
+   "km": 161.1,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Ben O'Connor"
+  },
+  {
+   "label": "4",
+   "date": "2022-03-24",
+   "from": "La Seu d'Urgell",
+   "to": "Boí Taüll",
+   "km": 166.7,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "João Almeida"
+  },
+  {
+   "label": "5",
+   "date": "2022-03-25",
+   "from": "La Pobla de Segur",
+   "to": "Vilanova i la Geltrú",
+   "km": 206.3,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Ethan Vernon"
+  },
+  {
+   "label": "6",
+   "date": "2022-03-26",
+   "from": "Costa Daurada",
+   "to": "Costa Daurada",
+   "km": 167.6,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Richard Carapaz"
+  },
+  {
+   "label": "7",
+   "date": "2022-03-27",
+   "from": "Barcelona",
+   "to": "Barcelona",
+   "km": 138.6,
+   "type": "medium-mountain",
+   "type_text": "Medium-mountain stage",
+   "note": null,
+   "winner": "Andrea Bagioli"
+  }
+ ],
+ "infobox": {
+  "first": "Sergio Higuita",
+  "first_colour": "green lines volta",
+  "points": "Kaden Groves",
+  "points_colour": "blue lines volta",
+  "mountains": "Sergio Higuita",
+  "mountains_colour": "red lines volta",
+  "youth": "Sergio Higuita",
+  "youth_colour": "orange lines volta",
+  "distance_km": 1213.9
+ }
+}

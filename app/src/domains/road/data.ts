@@ -1,11 +1,14 @@
 import {useEffect, useState} from "react";
 import {fetchJson, useJson} from "../../lib/useJson";
-import type {Edition, Kind, RoadRiders, RoadSeason, RoadSeasonIndex, Stage, StandingRow} from "./types";
+import type {Edition, Kind, RiderFile, RoadRiders, RoadSeason, RoadSeasonIndex, Stage, StandingRow} from "./types";
 
 export const editionUrl = (race: string, year: string | number) =>
   `/road/data/editions/${year}/${encodeURIComponent(race)}.json`;
 export const editionPath = (race: string, year: string | number, stage?: number) =>
   `/road/races/${race}/${year}/${stage ? `stage-${stage}` : ""}`;
+
+/** /road/races/<race>/: every edition of a race */
+export const racePath = (race: string) => `/road/races/${race}/`;
 
 export function useRoadSeasons() {
   const s = useJson<RoadSeasonIndex>("/road/data/seasons.json");
@@ -41,16 +44,25 @@ export function useRoadRiders(year: string | number | null) {
   return useJson<RoadRiders>(year ? `/road/data/riders/${year}.json` : null);
 }
 
-/** Every season's riders file, newest first (a rider page shows all their seasons). */
-export function useAllRoadRiders(): RoadRiders[] | null | "error" {
+/** One rider's seasons together (public/road/data/rider/<id>.json) */
+export function useRoadRider(id?: string) {
+  return useJson<RiderFile>(id ? `/road/data/rider/${encodeURIComponent(id)}.json` : null);
+}
+
+/** Every season's file, newest first: the race pages put a race's editions side by side. */
+export function useAllRoadSeasons(): RoadSeason[] | null | "error" {
   const index = useRoadSeasons();
-  const [all, setAll] = useState<RoadRiders[] | null | "error">(null);
+  const [all, setAll] = useState<RoadSeason[] | null | "error">(null);
   useEffect(() => {
     if (!index) return;
     let live = true;
-    Promise.all(index.seasons.map((s) => fetchJson<RoadRiders>(`/road/data/riders/${s.year}.json`)))
+    Promise.all(index.seasons.map((s) => fetchJson<RoadSeason>(`/road/data/seasons/${s.year}.json`)))
       .then((d) => live && setAll(d), () => live && setAll("error"));
     return () => { live = false; };
   }, [index]);
   return all;
 }
+
+/** A race's editions across the seasons, newest first, each with its year */
+export const editionsOf = (all: RoadSeason[], race: string) =>
+  all.flatMap((s) => s.editions.filter((e) => e.race === race).map((e) => ({...e, year: s.year})));

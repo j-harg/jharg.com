@@ -1,0 +1,104 @@
+{
+ "title": "2022 Tour de Suisse",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2022-06-12",
+   "from": "Küsnacht",
+   "to": "Küsnacht",
+   "km": 178.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Stephen Williams"
+  },
+  {
+   "label": "2",
+   "date": "2022-06-13",
+   "from": "Küsnacht",
+   "to": "Aesch",
+   "km": 199.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Andreas Leknessund"
+  },
+  {
+   "label": "3",
+   "date": "2022-06-14",
+   "from": "Aesch",
+   "to": "Grenchen",
+   "km": 177.0,
+   "type": "medium-mountain",
+   "type_text": "Medium mountain stage",
+   "note": null,
+   "winner": "Peter Sagan"
+  },
+  {
+   "label": "4",
+   "date": "2022-06-15",
+   "from": "Grenchen",
+   "to": "Brunnen",
+   "km": 191.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Daryl Impey"
+  },
+  {
+   "label": "5",
+   "date": "2022-06-16",
+   "from": "Ambrì",
+   "to": "Novazzano",
+   "km": 193.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Aleksandr Vlasov"
+  },
+  {
+   "label": "6",
+   "date": "2022-06-17",
+   "from": "Locarno",
+   "to": "Moosalp",
+   "km": 180.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Nico Denz"
+  },
+  {
+   "label": "7",
+   "date": "2022-06-18",
+   "from": "Ambrì",
+   "to": "Malbun",
+   "km": 196.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Thibaut Pinot"
+  },
+  {
+   "label": "8",
+   "date": "2022-06-19",
+   "from": "Vaduz",
+   "to": "Vaduz",
+   "km": 25.6,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Remco Evenepoel"
+  }
+ ],
+ "infobox": {
+  "first": "Geraint Thomas",
+  "first_colour": "yellow",
+  "points": "Michael Matthews",
+  "points_colour": "black",
+  "mountains": "Quinn Simmons",
+  "mountains_colour": "red",
+  "youth": "Sergio Higuita",
+  "youth_colour": "white",
+  "distance_km": 1339.6
+ }
+}

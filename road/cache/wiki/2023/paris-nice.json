@@ -1,0 +1,104 @@
+{
+ "title": "2023 Paris–Nice",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2023-03-05",
+   "from": "La Verrière",
+   "to": "La Verrière",
+   "km": 169.4,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Tim Merlier"
+  },
+  {
+   "label": "2",
+   "date": "2023-03-06",
+   "from": "Bazainville",
+   "to": "Fontainebleau",
+   "km": 163.7,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Mads Pedersen"
+  },
+  {
+   "label": "3",
+   "date": "2023-03-07",
+   "from": "Dampierre-en-Burly",
+   "to": "Dampierre-en-Burly",
+   "km": 32.2,
+   "type": "ttt",
+   "type_text": "Team time trial",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "4",
+   "date": "2023-03-08",
+   "from": "Saint-Amand-Montrond to",
+   "to": "Saint-Amand-Montrond to",
+   "km": 164.7,
+   "type": "medium-mountain",
+   "type_text": "Intermediate stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  },
+  {
+   "label": "5",
+   "date": "2023-03-09",
+   "from": "Saint-Symphorien-sur-Coise",
+   "to": "Saint-Paul-Trois-Châteaux",
+   "km": 212.4,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Olav Kooij"
+  },
+  {
+   "label": "6",
+   "date": "2023-03-10",
+   "from": "Tourves",
+   "to": "La Colle-sur-Loup",
+   "km": 197.4,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": "Stage 6 was cancelled due to the strong winds blowing in the region to preserve the safety of the riders. The start was initially moved from Tourves to Fontaine d'Aragon, reducing the stage distance from 224 km to 72.25 km before later being cancelled altogether.. name=\"note-stage-6\"",
+   "winner": "Stage Cancelled"
+  },
+  {
+   "label": "7",
+   "date": "2023-03-11",
+   "from": "Nice",
+   "to": "Col de la Couillole",
+   "km": 142.9,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  },
+  {
+   "label": "8",
+   "date": "2023-03-12",
+   "from": "Nice",
+   "to": "Nice",
+   "km": 118.4,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  }
+ ],
+ "infobox": {
+  "first": "Tadej Pogačar",
+  "first_colour": "yellow-whitebar",
+  "points": "Tadej Pogačar",
+  "points_colour": "dark green",
+  "mountains": "Jonas Gregaard",
+  "mountains_colour": "polkadot",
+  "youth": "Tadej Pogačar",
+  "youth_colour": "white",
+  "distance_km": 1201.1
+ }
+}

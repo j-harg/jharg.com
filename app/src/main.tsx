@@ -15,6 +15,8 @@ const StatsPage = lazy(() => import("./domains/cx/StatsPage").then((m) => ({defa
 const ResultsPage = lazy(() => import("./domains/cx/ResultsPage").then((m) => ({default: m.ResultsPage})));
 const RoadHome = lazy(() => import("./domains/road/RoadHome").then((m) => ({default: m.RoadHome})));
 const RiderPage = lazy(() => import("./domains/road/RiderPage").then((m) => ({default: m.RiderPage})));
+const RacesPage = lazy(() => import("./domains/road/RacesPage").then((m) => ({default: m.RacesPage})));
+const RacePage = lazy(() => import("./domains/road/RacePage").then((m) => ({default: m.RacePage})));
 const EditionPage = lazy(() => import("./domains/road/EditionPage").then((m) => ({default: m.EditionPage})));
 const DuosPage = lazy(() => import("./domains/energy/duos/DuosPage").then((m) => ({default: m.DuosPage})));
 const TnuosPage = lazy(() => import("./domains/energy/tnuos/TnuosPage").then((m) => ({default: m.TnuosPage})));
@@ -39,6 +41,8 @@ createRoot(document.getElementById("root")!).render(
           <Route path="cx/stats" element={page(<StatsPage />)} />
           <Route path="cx/:season" element={page(<CalendarPage />)} />
           <Route path="road" element={page(<RoadHome />)} />
+          <Route path="road/races" element={page(<RacesPage />)} />
+          <Route path="road/races/:race" element={page(<RacePage />)} />
           <Route path="road/races/:race/:year" element={page(<EditionPage />)} />
           <Route path="road/races/:race/:year/:stage" element={page(<EditionPage />)} />
           <Route path="road/riders/:rider" element={page(<RiderPage />)} />
