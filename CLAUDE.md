@@ -57,6 +57,7 @@ Self-updating, and separate from the energy pipeline. See `cx/SPEC.md`.
 cx/config/season.yaml + public sources  →  uv run cx/pipeline/update.py  →  public/cx/data/events.json, public/cx/data/results/*.json, public/cx/races.ics
 ```
 - Runs daily via `.github/workflows/cx-update.yml`, which commits changed data and then calls `deploy.yml`.
+- The UCI's own calendar (`cxpipe/ucical.py`, uci.org's calendar JSON, cached in `cx/cache/uci_calendar.json`) fills in championships we only have as placeholders (venue "TBC" or `confirmed: false` in `extra_events`) and, every run, prints a NOTE for each disagreement with our calendar. It never changes an event's id, and a failure there is a note, not a red run.
 - Full results come from UCI DataRide, written to `public/cx/data/results/<event_id>.json`. The app renders each one at `/cx/results/<event_id>`. World Cup rounds add teams and race details from the official results PDFs (`cxpipe/wcresults.py`).
 - The pipeline decides what's worth fetching each run (a falling re-check schedule after each race, quiet off-season). `--force` (or "force" on a manual workflow run) checks everything now.
 - Don't hand-edit `public/cx/`, `cx/cache/` or `cx/state/` (the persistent YouTube video store and classifications). Change `season.yaml` (overrides, extra events, broadcasters) and re-run.

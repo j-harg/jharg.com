@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T19:20:31Z",
+ "generated_at": "2026-12-05T08:00:38Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -2331,11 +2331,11 @@
   },
   {
    "id": "2027-01-10-champs-british-national-championships",
-   "date": "2027-01-10",
+   "date": "2027-01-09",
    "end_date": "2027-01-10",
    "series": "champs",
    "name": "British National Championships",
-   "place": "TBC",
+   "place": "Clanfield",
    "country": "GBR",
    "tz": "Europe/London",
    "round": null,
@@ -2378,18 +2378,18 @@
     "confidence": "unknown"
    },
    "broadcast_be": [],
-   "confirmed": false,
-   "note": "National championships share the UCI weekend (Belgian nationals are 9–10 Jan). Venue and exact date not yet found.",
+   "confirmed": true,
+   "note": null,
    "results": null,
    "videos": []
   },
   {
    "id": "2027-01-10-champs-dutch-national-championships",
-   "date": "2027-01-10",
+   "date": "2027-01-09",
    "end_date": "2027-01-10",
    "series": "champs",
    "name": "Dutch National Championships",
-   "place": "TBC",
+   "place": "Gemert",
    "country": "NED",
    "tz": "Europe/Amsterdam",
    "round": null,
@@ -2432,8 +2432,8 @@
     "confidence": "unknown"
    },
    "broadcast_be": [],
-   "confirmed": false,
-   "note": "National championships share the UCI weekend. Venue and exact date not yet found.",
+   "confirmed": true,
+   "note": null,
    "results": null,
    "videos": []
   },
