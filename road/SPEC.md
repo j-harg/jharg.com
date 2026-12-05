@@ -1,0 +1,196 @@
+# Road season: plan
+
+A road racing section at **jharg.com/road**, built the way /cx/ is: JSON in git, a Python pipeline, pages in the React app. The first version is the **finished 2026 season** (January–October 2026), built once like the older cyclocross seasons. Making it update itself for 2027 is a separate decision, listed under "Open questions".
+
+Status: planned, not built (December 2026). Background, the source checks and earlier options are in `ideas/road-season.md` (local only).
+
+## Decisions (Dec 2026)
+
+| Question | Decision |
+|---|---|
+| Season | 2026, complete, built once by `road/pipeline/backfill.py 2026`. No daily workflow yet. |
+| Races | Men's and women's WorldTour: 61 races (21 one-day 1.UWT, 15 stage 2.UWT, 15 one-day 1.WWT, 10 stage 2.WWT). Plus the elite road races and time trials at the Worlds (Montréal, September) and the Europeans (Slovenia, October). ProSeries, nationals, U23 and juniors come later. |
+| Stage races | All 25 in full detail, not just the Grand Tours: they all come in the same shape, so it costs nothing extra. |
+| Results | UCI DataRide, discipline 10. Every stage result and every standings table after every stage. |
+| Calendar | The UCI calendar (`uci.org/api/calendar/past?discipline=ROA&year=2026`), the same source `cxpipe/ucical.py` uses for /cx/. |
+| Stage details | Wikipedia race pages: date, start and finish towns, distance, terrain (flat, hilly, medium mountain, mountain, individual or team time trial) and footnotes on shortened or changed stages. |
+| Riders | Key = name + nation + birth year (DataRide gives full birth dates; the date is stored too, to tell apart the rare two riders who share all three). It uses the same slug format as /cx/ (`derived.rider_id`), so the two can share rider pages later. |
+| Code | The road pipeline imports `cx/pipeline/cxpipe` (`dataride`, `ucical`, `names`, `net`), with the discipline as a setting. No shared package until the two actually start to differ. |
+| Not in v1 | Videos, calendar feeds, expected finish times, UK broadcasters, spoiler hiding, team classification, the mixed relay. Finish times, broadcasters and spoilers only matter for a live season. |
+
+## What the checks found (5 Dec 2026)
+
+**Wikipedia covers every stage race.** All 25 WorldTour stage races of 2026 have their own page, and every page has a stage table (usually captioned "Stage characteristics") with one row per stage:
+
+```
+! scope="row" |[[…#Stage 2|2]]
+| 5 July
+| [[Tarragona]] (Spain) to Barcelona (Spain)
+| {{convert|168.5|km|abbr=on}}
+| [[File:Hillystage.svg|link=|alt=|20x20px]]
+| Hilly stage
+| {{Flag athlete|[[Isaac del Toro]]|MEX}}
+```
+
+- **The stage count matches DataRide's exactly for all 25 races.** That includes the Tour Down Under's prologue and the Grand Tours' rest days.
+- **Terrain comes from the icon file:** `Plainstage.svg`, `Hillystage.svg`, `Mediummountainstage.svg`, `Mountainstage.svg`, `Time Trial.svg` and `Team Time Trial Stage.svg`.
+  - Spelling varies: some pages write `Time_Trial.svg`, so normalise spaces and underscores.
+  - Only read icons inside stage-table rows: the pages also have race photos.
+- **Distance is in `{{convert|…|km}}`,** written `{{Convert` on some pages, so match case-insensitively.
+- **Changes are footnotes in the row** (`{{efn…}}` or `<ref>`). The 2026 Tour and Vuelta each have two, for example Tour stage 9, shortened by 30.9 km because of a heat warning. Keep the footnote text as the stage's note.
+- **Page titles can't be found by search alone.**
+  - Searching "2026 <UCI name>" picks the wrong page for the women's Tour Down Under and the Tour de Suisse Women, because the men's page comes first.
+  - It finds nothing for "Vuelta España Femenina by Carrefour.es" (the page is "2026 La Vuelta Femenina") or "La Vuelta Ciclista a España" ("2026 Vuelta a España").
+  - So the Wikipedia title goes in config for every race.
+- **DataRide's stage type isn't reliable.** Itzulia's stage 1 was a 13.8 km time trial, but DataRide calls it a road race (`IRR`). Use Wikipedia's type and DataRide's results.
+
+**Team time trials (2026 Tour, stage 1):**
+- **Stage table:** rows come grouped by team. The first row of each team has the rank (the team's place) and the team name. The teammates that follow have a blank rank and blank team, and every rider has their own time to the hundredth (`21:47.87`). Fill the team down, and store the rank as the team's.
+- **Overall standings:** the overall table after the stage gives each rider their own time; riders on the same team differ (Ganna +0:08, Foss +0:38). Take the standings straight from that table rather than working them out.
+- **Fewer tables:** a team time trial stage has only the stage result, the overall standings and the youth standings, with no points or mountains tables.
+
+**Team classification:** none. DataRide's final tables for the Tour are general, points, youth and mountains, and each stage has only stage-level tables. Wikipedia's race pages have a "Teams classification" table, which could fill this in later.
+
+**The Worlds and Europeans are in DataRide 2026:**
+- the Worlds as class CM, the Europeans as class CC;
+- elite, U23 and junior road races and time trials, plus the mixed relay (`TTM`).
+
+v1 takes the four elite events from each.
+
+**UCI calendar:** `upcoming` ignores `year` and returns everything from today on, so 2026 asked for `upcoming` also brought 2027 races. For a past season use `past` only.
+
+## Architecture
+
+```
+(by hand) uv run road/pipeline/backfill.py 2026
+  ├─ calendar.py   UCI calendar, past, year 2026, classes 1.UWT 2.UWT 1.WWT 2.WWT CM CC
+  │                → the race list, matched to road/config/races.yaml (our race ids, names, gender,
+  │                  Wikipedia title, jersey names and colours)
+  ├─ stages.py     Wikipedia race page → per stage: date, from, to, km, terrain, note
+  ├─ results.py    DataRide (cxpipe.dataride with discipline=10): competition matched by class + dates
+  │                + name → one race per stage + "Final Classification" → each table's rows
+  │                Raw responses go to road/cache/raw/ (gitignored) so reruns work offline.
+  ├─ editions.py   one file per edition: stages + every standings table after every stage, riders
+  │                once per edition, rows pointing at them. Team time trial rows filled down by team.
+  │                Abandons: riders in the standings after stage n-1 and not after stage n.
+  │                Names tidied with cxpipe.names (and cx/config/names.yaml, shared with /cx/);
+  │                teams from capitals ("TEAM VISMA | LEASE A BIKE") via road/config/teams.yaml.
+  ├─ checks        final GC, points, mountains and youth winners against the Wikipedia infobox,
+  │                stage winners against the Wikipedia stage table, stage counts against DataRide;
+  │                each disagreement is a NOTE
+  └─ seasons       public/road/data/seasons/2026.json (the season's editions, with winners and jerseys),
+                   seasons.json (the list); writes only if the data changed
+```
+
+**Changes to /cx/ code** (cx output must not change; check with `uv run cx/pipeline/update.py --offline` and an empty `git diff`):
+- `dataride.py`: take `discipline` as an argument instead of the module constant `CX`.
+- `ucical.py`: the same for `_get` (`CRO` vs `ROA`).
+- `names.py`: expose the function that tidies one name, so road files can use it.
+
+**Requests:** about 165 stages × up to 8 tables, plus the one-day races: around 1,500 DataRide requests. At the client's 0.3 s pause that takes 15–20 minutes, once, so run it in the background. Wikipedia: one page per stage race. The UCI calendar: six requests.
+
+## Files
+
+```
+road/config/races.yaml               our id, name, gender, UCI name, Wikipedia title, jerseys (written once,
+                                     generated from the UCI calendar and then checked by hand)
+road/config/teams.yaml               display names for teams ("UAE Team Emirates XRG")
+road/cache/                          parsed Wikipedia stage tables and the UCI calendar (committed, like cx/cache)
+road/cache/raw/                      raw DataRide JSON (gitignored: about 40 fields per row, tens of MB)
+public/road/data/seasons.json        list of seasons
+public/road/data/seasons/2026.json   the season: one entry per edition
+public/road/data/editions/2026/<race>.json   one per edition
+```
+
+Race ids are stable across years and say the gender when two races share a name: `tour-de-france`, `tour-de-france-femmes`, `omloop-nieuwsblad`, `omloop-nieuwsblad-women`, `worlds-road-race-men`, `worlds-itt-women`.
+
+### Edition file
+
+```jsonc
+{
+  "id": "tour-de-france/2026", "race": "tour-de-france", "year": 2026,
+  "name": "Tour de France", "gender": "men", "class": "2.UWT", "country": "FRA",
+  "start": "2026-07-04", "end": "2026-07-26",
+  "jerseys": {"gc": {"name": "Yellow jersey", "colour": "yellow"}, "points": {...}, "mountains": {...}, "youth": {...}},
+  "riders": [{"id": "jonas-vingegaard-den-1996", "name": "Jonas Vingegaard", "nation": "DEN",
+              "born": "1996-12-10", "team": 0, "bib": 11}],
+  "teams": ["Team Visma | Lease a Bike", "..."],
+  "fields": {"result": ["rider", "rank", "time_s", "gap_s", "status"],
+             "standing": ["rider", "rank", "value"]},          // value: gap in seconds, or points
+  "stages": [{
+    "n": 1, "label": "Stage 1", "date": "2026-07-04", "type": "ttt",  // flat hilly medium-mountain mountain itt ttt
+    "from": "Barcelona", "to": "Barcelona", "km": 19.6, "note": null,
+    "result": [[0, 1, 1307.87, 0, null], "..."],               // team time trial: rank is the team's
+    "team_ranks": [[0, 1], "..."],                             // team time trial only: team, rank
+    "standings": {"gc": [[0, 1, 0], "..."], "points": [], "mountains": [], "youth": [[...]]},
+    "abandons": [57, 112]                                      // riders who left on this stage
+  }],
+  "sources": {"uci": "https://www.uci.org/competition-details/2026/ROA/76935", "dataride": 76399,
+              "wikipedia": "2026 Tour de France"}
+}
+```
+
+- A one-day race is an edition with one stage, which has a result and no standings.
+- A Grand Tour comes to roughly 21 × (175 + 175 + 100 + 80 + 40) ≈ 12,000 rows, about 40 KB gzipped. The whole season should be a few MB.
+- **What the files don't store,** because it can be worked out:
+  - the points each rider won that day: the difference between two points standings;
+  - bonus seconds and penalties: the change in a rider's overall gap minus their stage gap.
+- The app's types go in `app/src/domains/road/types.ts`. Keep them in step with the pipeline, as for /cx/.
+
+## Pages
+
+- **`/road/`**, the latest season, and **`/road/2026/`**:
+  - a timeline with men's and women's rows, stage races as bars and one-day races as dots;
+  - a table of races with their winners;
+  - a filter by gender.
+- **`/road/races/<race>/2026/`**, an edition:
+  - a header with dates, class, the winner and the jersey winners;
+  - a strip of stages coloured by terrain, each a link;
+  - tabs for stage, overall, points, mountains and youth;
+  - the overall standings with each rider's change in place;
+  - a chart of the top 10's gaps after each stage (Observable Plot via `GlPlot`);
+  - a grid of who wore each jersey after each stage;
+  - abandons by stage.
+- **`/road/races/<race>/2026/stage-<n>`:** the same page rewound to after that stage. The standings tabs show the race as it stood then.
+- **One-day races and the championships:** one result table, using the layout of /cx/ results pages.
+
+**Wiring:**
+- Routes in `app/src/main.tsx`, loaded lazily.
+- A static copy of every page from `scripts/postbuild.mjs`, read from the season index: about 65 edition pages and 165 stage pages.
+- An entry in `app/src/sections.ts`, and the paths in `appPaths.ts`.
+
+**Colours:** the terrain colours are a `--road-*` palette in `road.css`; Gridline's colours keep their energy meanings. Jersey colours come from `races.yaml`: the Giro's leader wears pink and the Vuelta's red, so "yellow" can't be built in.
+
+**Analytics:** `track()` only, for example the classification tab or the stage chosen, and nothing stored in the browser.
+
+## Build order
+
+1. **cxpipe changes** (discipline as a setting), with no change to /cx/ output.
+2. **`races.yaml`:** generated from the UCI calendar, with every Wikipedia title filled in and checked.
+3. **One race end to end:** the 2026 Tour de France and Tour de France Femmes.
+   - Fetch, parse and write both edition files.
+   - Build the edition and stage pages.
+   - Check against Wikipedia: final jerseys, every stage winner, the team time trial on stage 1, and the stage 9 note.
+4. **Look at it together** before going further: layout, how much the files weigh, and anything the model got wrong.
+5. **The rest:** all 61 WorldTour races plus the Worlds and Europeans, then the season index, the season page, the section entry and the home page card.
+6. **Later:** derived tables across the season (wins, stage wins, days in a jersey, per rider and team), rider pages shared with /cx/, team classification from Wikipedia, videos, calendar feeds, and earlier seasons (DataRide goes back to 2009).
+
+## Open questions
+
+- **A live 2027?** The men's Tour Down Under runs 19–24 January 2027 and the women's 22–24 January (UCI calendar), so a self-updating season needs the pipeline working by mid-January. It also needs:
+  - a daily workflow and a re-check schedule after each stage;
+  - expected finish times and UK broadcasters;
+  - spoiler hiding, which matters more than for cyclocross because people watch the Tour in the evening.
+
+  Decide after step 4.
+- **Rider names.** DataRide gives full legal names ("VINGEGAARD HANSEN Jonas"), not the names riders race under. `names.yaml` exact spellings will be needed for some riders. How many only shows after step 3.
+- **Status codes.** Does DataRide's `Irm` field mark DNF, DNS, outside the time limit and disqualified on stage tables? If not, abandons can only say "left on stage n".
+- **Where women's races sit:** a separate timeline row on one season page (as planned), or a men/women switch at the top.
+
+## Known gaps
+
+- No start or finish times anywhere (DataRide gives dates only). Not needed for a past season.
+- No team classification in DataRide.
+- DataRide's stage type is wrong at least once (Itzulia stage 1), so Wikipedia decides the type.
+- Wikipedia pages are edited by anyone. The checks against DataRide (stage count, stage winners) catch the obvious slips, but towns and distances aren't checked against anything.
+- DataRide dates are midnight on the UCI's Swiss clock, as for /cx/: read them there.
