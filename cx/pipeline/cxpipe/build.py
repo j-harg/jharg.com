@@ -227,9 +227,10 @@ def render_ics(events: list[dict], cfg: dict, page_url: str, stamp: str, kind: s
     series = cfg["series"]
     site = page_url.split("/cx/")[0]
     today = datetime.now(timezone.utc).date().isoformat()
-    head = {"days": (f"Cyclocross {cfg['season']}", "Every race day from jharg.com/cx, with the UK start times"),
-            "times": (f"Cyclocross start times {cfg['season']}",
-                      "The elite cyclocross races as time blocks, from jharg.com/cx")}[kind]
+    # No season in the names: Google and Apple take a calendar's name once, when someone subscribes, and the
+    # feeds carry on from one season to the next
+    head = {"days": ("Cyclocross race days", "Every cyclocross race day, with the UK start times. From jharg.com/cx"),
+            "times": ("Cyclocross start times", "The elite cyclocross races as time blocks. From jharg.com/cx")}[kind]
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//jharg.com//cyclocross//EN",
              "CALSCALE:GREGORIAN", "METHOD:PUBLISH", f"X-WR-CALNAME:{head[0]}", f"X-WR-CALDESC:{head[1]}",
              "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H"]

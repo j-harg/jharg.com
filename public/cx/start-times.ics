@@ -3,8 +3,8 @@ VERSION:2.0
 PRODID:-//jharg.com//cyclocross//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Cyclocross start times 2026-27
-X-WR-CALDESC:The elite cyclocross races as time blocks, from jharg.com/cx
+X-WR-CALNAME:Cyclocross start times
+X-WR-CALDESC:The elite cyclocross races as time blocks. From jharg.com/cx
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
