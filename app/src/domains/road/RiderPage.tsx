@@ -55,7 +55,7 @@ export function RiderPage() {
             {sr.results.map((x) => {
               const race = d.races[x.race];
               return <tr key={x.race}>
-                <td className="gl-n">{rangeLabel(race.start, race.end)}</td>
+                <td className="road-nowrap">{rangeLabel(race.start, race.end)}</td>
                 <td><a href={editionPath(race.race, d.year)} className="label">{race.name}</a>
                   {x.team != null && <div className="caption muted">{d.teams[x.team]}</div>}</td>
                 <td className="gl-n">{result(x, !!race.prologue)}</td>

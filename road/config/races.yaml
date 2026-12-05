@@ -8,6 +8,9 @@
 #               (road.css has: yellow green white pink red blue cyan purple orange black polkadot
 #               polkadot-blue polkadot-green none)
 #   dataride:   championships: which race of the championships' DataRide competition this is
+#   tier:       monument (the five oldest one-day races: Milan–San Remo, Flanders, Roubaix, Liège, Lombardia;
+#               the women have the first four) or classic (the other major one-day races: the cobbled and
+#               Ardennes classics, Strade Bianche, Binda, Bretagne, Québec, Montréal). Absent otherwise.
 
 races:
   tour-down-under:
@@ -42,6 +45,7 @@ races:
 
   omloop-het-nieuwsblad:
     name: "Omloop Het Nieuwsblad"
+    tier: classic
     gender: "men"
     uci: "Omloop Nieuwsblad"
     class: "1.UWT"
@@ -49,6 +53,7 @@ races:
 
   strade-bianche:
     name: "Strade Bianche"
+    tier: classic
     gender: "men"
     uci: "Strade Bianche"
     class: "1.UWT"
@@ -80,6 +85,7 @@ races:
 
   milan-san-remo:
     name: "Milan–San Remo"
+    tier: monument
     gender: "men"
     uci: "Milano-Sanremo"
     class: "1.UWT"
@@ -106,6 +112,7 @@ races:
 
   e3-saxo-classic:
     name: "E3 Saxo Classic"
+    tier: classic
     gender: "men"
     uci: "E3 Saxo Classic"
     class: "1.UWT"
@@ -113,6 +120,7 @@ races:
 
   gent-wevelgem:
     name: "Gent–Wevelgem"
+    tier: classic
     gender: "men"
     uci: "In Flanders Fields - From Middelkerke to Wevelgem"
     class: "1.UWT"
@@ -120,6 +128,7 @@ races:
 
   dwars-door-vlaanderen:
     name: "Dwars door Vlaanderen"
+    tier: classic
     gender: "men"
     uci: "Dwars door Vlaanderen - A travers la Flandre"
     class: "1.UWT"
@@ -127,6 +136,7 @@ races:
 
   tour-of-flanders:
     name: "Tour of Flanders"
+    tier: monument
     gender: "men"
     uci: "Ronde van Vlaanderen"
     class: "1.UWT"
@@ -146,6 +156,7 @@ races:
 
   paris-roubaix:
     name: "Paris–Roubaix"
+    tier: monument
     gender: "men"
     uci: "Paris-Roubaix Hauts-de-France"
     class: "1.UWT"
@@ -153,6 +164,7 @@ races:
 
   amstel-gold-race:
     name: "Amstel Gold Race"
+    tier: classic
     gender: "men"
     uci: "Amstel Gold Race"
     class: "1.UWT"
@@ -160,6 +172,7 @@ races:
 
   la-fleche-wallonne:
     name: "La Flèche Wallonne"
+    tier: classic
     gender: "men"
     uci: "La Flèche Wallonne"
     class: "1.UWT"
@@ -167,6 +180,7 @@ races:
 
   liege-bastogne-liege:
     name: "Liège–Bastogne–Liège"
+    tier: monument
     gender: "men"
     uci: "Liège-Bastogne-Liège"
     class: "1.UWT"
@@ -296,6 +310,7 @@ races:
 
   bretagne-classic:
     name: "Bretagne Classic"
+    tier: classic
     gender: "men"
     uci: "Bretagne Classic - CIC"
     class: "1.UWT"
@@ -303,6 +318,7 @@ races:
 
   grand-prix-cycliste-de-quebec:
     name: "Grand Prix Cycliste de Québec"
+    tier: classic
     gender: "men"
     uci: "Grand Prix Cycliste de Québec"
     class: "1.UWT"
@@ -310,6 +326,7 @@ races:
 
   grand-prix-cycliste-de-montreal:
     name: "Grand Prix Cycliste de Montréal"
+    tier: classic
     gender: "men"
     uci: "Grand Prix Cycliste de Montréal"
     class: "1.UWT"
@@ -317,6 +334,7 @@ races:
 
   il-lombardia:
     name: "Il Lombardia"
+    tier: monument
     gender: "men"
     uci: "Il Lombardia"
     class: "1.UWT"
@@ -366,6 +384,7 @@ races:
 
   omloop-het-nieuwsblad-women:
     name: "Omloop Het Nieuwsblad Women"
+    tier: classic
     gender: "women"
     uci: "Omloop Nieuwsblad"
     class: "1.WWT"
@@ -373,6 +392,7 @@ races:
 
   strade-bianche-donne:
     name: "Strade Bianche Donne"
+    tier: classic
     gender: "women"
     uci: "Strade Bianche Donne"
     class: "1.WWT"
@@ -380,6 +400,7 @@ races:
 
   trofeo-alfredo-binda-comune-di-cittiglio:
     name: "Trofeo Alfredo Binda-Comune di Cittiglio"
+    tier: classic
     gender: "women"
     uci: "Trofeo Alfredo Binda - Comune di Cittiglio"
     class: "1.WWT"
@@ -387,6 +408,7 @@ races:
 
   milan-san-remo-women:
     name: "Milan–San Remo Women"
+    tier: monument
     gender: "women"
     uci: "Milano-Sanremo Donne"
     class: "1.WWT"
@@ -401,6 +423,7 @@ races:
 
   gent-wevelgem-women:
     name: "Gent–Wevelgem Women"
+    tier: classic
     gender: "women"
     uci: "In Flanders Fields - In Wevelgem"
     class: "1.WWT"
@@ -408,6 +431,7 @@ races:
 
   dwars-door-vlaanderen-for-women:
     name: "Dwars door Vlaanderen for Women"
+    tier: classic
     gender: "women"
     uci: "Dwars door Vlaanderen / A travers la Flandre"
     class: "1.WWT"
@@ -415,6 +439,7 @@ races:
 
   tour-of-flanders-women:
     name: "Tour of Flanders Women"
+    tier: monument
     gender: "women"
     uci: "Ronde van Vlaanderen"
     class: "1.WWT"
@@ -422,6 +447,7 @@ races:
 
   paris-roubaix-femmes:
     name: "Paris–Roubaix Femmes"
+    tier: monument
     gender: "women"
     uci: "Paris-Roubaix Femmes Hauts-de-France"
     class: "1.WWT"
@@ -429,6 +455,7 @@ races:
 
   amstel-gold-race-women:
     name: "Amstel Gold Race Women"
+    tier: classic
     gender: "women"
     uci: "Amstel Gold Race Ladies Edition"
     class: "1.WWT"
@@ -436,6 +463,7 @@ races:
 
   la-fleche-wallonne-femmes:
     name: "La Flèche Wallonne Femmes"
+    tier: classic
     gender: "women"
     uci: "La Flèche Wallonne Femmes"
     class: "1.WWT"
@@ -443,6 +471,7 @@ races:
 
   liege-bastogne-liege-femmes:
     name: "Liège–Bastogne–Liège Femmes"
+    tier: monument
     gender: "women"
     uci: "Liège-Bastogne-Liège Femmes"
     class: "1.WWT"

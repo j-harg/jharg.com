@@ -33,7 +33,8 @@ def build(year: int, eds: list[dict], notes: list[str]) -> dict:
         champs = ed["class"] in ("CM", "CC")
         races.append({"race": ed["race"], "name": ed["name"], "gender": ed["gender"], "class": ed["class"],
                       "start": ed["start"], "end": ed["end"], "stages": len(ed["stages"]),
-                      **({"prologue": True} if ed["stages"][0]["label"] == "Prologue" else {})})
+                      **({"prologue": True} if ed["stages"][0]["label"] == "Prologue" else {}),
+                      **({"tier": ed["tier"]} if ed.get("tier") else {})})
         stages = ed["stages"]
         res: dict[int, dict] = {}  # edition rider index -> this race's result
 

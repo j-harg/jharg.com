@@ -58,7 +58,7 @@ def summary(ed: dict) -> dict:
     return {"id": ed["id"], "race": ed["race"], "name": ed["name"], "gender": ed["gender"], "class": ed["class"],
             "country": ed["country"], "start": ed["start"], "end": ed["end"], "stages": len(ed["stages"]),
             "types": [s["type"] for s in ed["stages"]], "winner": person(winner), "leaders": leaders,
-            "jerseys": ed["jerseys"]}
+            "jerseys": ed["jerseys"], **({"tier": ed["tier"]} if ed.get("tier") else {})}
 
 
 def main() -> None:
