@@ -3,8 +3,9 @@ VERSION:2.0
 PRODID:-//jharg.com//cyclocross//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Cyclocross 2026-27
-X-WR-CALDESC:Every race day from jharg.com/cx, with the UK start times
+X-WR-CALNAME:Cyclocross race days
+X-WR-CALDESC:Every cyclocross race day, with the UK start times. From jharg
+ .com/cx
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
