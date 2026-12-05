@@ -1,0 +1,50 @@
+# Highlights for /road/: one video per one-day race and per stage, from these YouTube channels only (read by
+# road/pipeline/roadpipe/videos.py). When more than one has a video, the first channel in this list wins:
+# TNT Sports has nearly every race and stage since 2024 (UK rights; about one in five of its videos only play in
+# Europe); GCN Racing (Eurosport) had them before that; the organisers' channels fill the gaps.
+# Find a channel's id: open the channel page, view source, search for rel="canonical" .../channel/UC...
+channels:
+  - {id: UCfDfvvMARk4TKcC62ALi6eA, name: "TNT Sports Cycling", short: "TNT Sports"}
+  - {id: UCu7phdCr-raU7OaJfEpHZww, name: "GCN Racing", short: "GCN Racing"}
+  - {id: UCSpycUnuU0IVF7gGIhGojhg, name: "Tour de France", short: "Tour de France"}   # ASO's races
+  - {id: UCe10BxbsFg9Kbmkg-ean_Dg, name: "Giro d'Italia", short: "Giro d'Italia"}     # RCS's races
+  - {id: UCf7iHZIcKEhiN34-fETtNCA, name: "La Vuelta", short: "La Vuelta"}
+  - {id: UCxtO-asmVr2O_g-fv11DHiQ, name: "Flanders Classics", short: "Flanders Classics"}
+  - {id: UCloqTh1nPpW13LCntQglS-Q, name: "UCI", short: "UCI"}                          # the Worlds
+
+# Other names a race goes by in video titles, beyond its name and UCI calendar names in races.yaml
+names:
+  worlds-road-race-men: ["Worlds Road Race", "World Championships Road Race", "Road World Championships Road Race"]
+  worlds-road-race-women: ["Worlds Road Race", "World Championships Road Race", "Road World Championships Road Race"]
+  worlds-itt-men: ["Time Trial", "Worlds ITT"]
+  worlds-itt-women: ["Time Trial", "Worlds ITT"]
+  europeans-road-race-men: ["European Championships Road Race", "Road Race UEC", "UEC Road Race"]
+  europeans-road-race-women: ["European Championships Road Race", "Road Race UEC", "UEC Road Race"]
+  europeans-itt-men: ["Time Trial"]
+  europeans-itt-women: ["Time Trial"]
+  tour-de-france: ["TDF"]
+  tour-of-flanders: ["Ronde van Vlaanderen", "Tour Of Flanders"]
+  tour-of-flanders-women: ["Ronde van Vlaanderen", "Tour Of Flanders"]
+  tour-of-the-basque-country: ["Itzulia Basque Country", "Itzulia"]
+  clasica-de-san-sebastian: ["San Sebastian", "Donostia San Sebastian Klasikoa"]
+  clasica-de-san-sebastian-women: ["San Sebastian", "Donostia San Sebastian Klasikoa"]
+  vuelta-a-espana: ["La Vuelta", "Vuelta a Espana", "Vuelta"]
+  la-vuelta-femenina: ["La Vuelta Femenina", "Vuelta Femenina"]
+  giro-d-italia: ["Giro d'Italia", "Giro"]
+  giro-d-italia-women: ["Giro d'Italia Women", "Giro Women", "Giro Donne"]
+  tour-of-bruges: ["Ronde van Brugge", "Classic Brugge De Panne", "Brugge De Panne"]
+  tour-of-bruges-women: ["Ronde van Brugge", "Classic Brugge De Panne", "Brugge De Panne"]
+  hamburg-cyclassics: ["Cyclassics Hamburg", "Cyclassics"]
+  milan-san-remo: ["Milano-Sanremo", "Milan San Remo", "Milan-Sanremo"]
+  milan-san-remo-women: ["Milano-Sanremo", "Milan San Remo", "Sanremo Women"]
+  trofeo-alfredo-binda-comune-di-cittiglio: ["Trofeo Alfredo Binda", "Alfredo Binda"]
+  il-lombardia: ["Il Lombardia", "Lombardia"]
+  gent-wevelgem: ["In Flanders Fields", "Gent-Wevelgem"]
+  gent-wevelgem-women: ["In Flanders Fields", "Gent-Wevelgem"]
+  grand-prix-cycliste-de-montreal: ["Grand Prix de Montreal", "GP Montreal", "Montreal"]
+  grand-prix-cycliste-de-quebec: ["Grand Prix de Quebec", "GP Quebec", "Quebec"]
+  la-fleche-wallonne: ["Fleche Wallonne"]
+  la-fleche-wallonne-femmes: ["Fleche Wallonne"]
+
+# Fixes: "race/year/stage" (stage 1 for a one-day race) -> a video id, or null for none
+overrides: {}

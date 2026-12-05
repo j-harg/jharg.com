@@ -5,10 +5,10 @@ import {Breadcrumbs, Callout, Card, EmptyState, SegmentedControl, Select, Skelet
 import {GlPlot, PLOT_BASE} from "../../lib/GlPlot";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
-import {daysUntil, editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, riderPath} from "./data";
+import {daysUntil, editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, useRoadVideos, riderPath, videoUrl} from "./data";
 import {clock, dayLabel, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL, stageShort, raceKind} from "./format";
-import {Winner} from "./parts";
-import type {Edition, EditionSummary, Kind, Stage, StandingRow} from "./types";
+import {Play, runtime, VideoCard, videoLabel, Winner} from "./parts";
+import type {Edition, EditionSummary, Kind, RoadVideos, Stage, StandingRow} from "./types";
 import "./road.css";
 
 const KINDS: Kind[] = ["gc", "points", "mountains", "youth"];
@@ -43,13 +43,27 @@ function Leaders({e, at}: {e: Edition; at: number}) {
   </div>;
 }
 
-/** One cell per stage, coloured by terrain; each links to the race as it stood after that stage. */
-function StageStrip({e, at, picked}: {e: Edition; at: number; picked: number | null}) {
+/** One cell per stage, coloured by terrain; each links to the race as it stood after that stage. With highlights,
+ * a play button above each cell (in the same column, so the two scroll together), dashed where there's none yet. */
+function StageStrip({e, at, picked, videos}: {e: Edition; at: number; picked: number | null; videos: RoadVideos | null}) {
+  const got = videos?.races[e.race];
+  const prologue = e.stages[0].label === "Prologue";
+  const final = <a href={editionPath(e.race, e.year)} className={`road-strip-all ${picked == null ? "is-on" : ""}`}
+    aria-current={picked == null ? "page" : undefined}>Final</a>;
   return <nav className="road-strip" aria-label="Stages">
-    <a href={editionPath(e.race, e.year)} className={`road-strip-all ${picked == null ? "is-on" : ""}`}
-      aria-current={picked == null ? "page" : undefined}>Final</a>
+    {got ? <div className="road-strip-lead"><span className="caption muted">Watch</span>{final}</div> : final}
     <ol style={{gridTemplateColumns: `repeat(${e.stages.length}, minmax(26px, 1fr))`}}>
       {e.stages.map((s) => <li key={s.n}>
+        {got && (() => {
+          const v = got[String(s.n)];
+          const name = s.label ?? `Stage ${stageShort(s.n, prologue)}`;
+          if (!v) return <span className="road-watch is-none" title={`No highlights of ${name.toLowerCase()} found`} />;
+          const channel = v.channel ? videos!.channels[v.channel] : undefined;
+          return <a className={`road-watch ${picked === s.n ? "is-on" : ""}`} href={videoUrl(v.id)} target="_blank" rel="noopener"
+            aria-label={`Watch ${videoLabel(v, name).toLowerCase()} on YouTube`}
+            title={`${videoLabel(v, name)}${v.s != null ? ` · ${runtime(v.s)}` : ""}${channel ? ` · ${channel}` : ""}`}
+            onClick={() => track("video_opened", {race: e.race, stage: s.n, channel, kind: v.kind, from: "stage_strip"})}><Play /></a>;
+        })()}
         <a href={editionPath(e.race, e.year, s.n)} aria-current={picked === s.n ? "page" : undefined}
           className={`road-cell road-t-${s.type ?? "none"} ${picked === s.n ? "is-on" : ""} ${s.n > at ? "is-after" : ""}`}
           title={`${s.label ?? `Stage ${s.n}`} · ${dayLabel(s.date)} · ${s.from ?? ""}${s.to && s.to !== s.from ? ` – ${s.to}` : ""}${s.km ? ` · ${km(s.km)} km` : ""}${s.type ? ` · ${TERRAIN_LABEL[s.type]}` : ""}`}>
@@ -150,7 +164,7 @@ const ord = (n: number) => (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st",
 
 /** The stage's (or one-day race's) head, laid out like /cx/'s results pages: where and when, the podium, then the
  * race in numbers. */
-function StageHead({e, s}: {e: Edition; s: Stage}) {
+function StageHead({e, s, videos}: {e: Edition; s: Stage; videos: RoadVideos | null}) {
   const ttt = s.type === "ttt";
   const podium: {rank: number; name: string; sub: string}[] = ttt
     ? (s.team_ranks ?? []).filter(([, rank]) => rank <= 3).map(([team, rank]) => ({rank, name: e.teams[team],
@@ -168,13 +182,22 @@ function StageHead({e, s}: {e: Edition; s: Stage}) {
       : s.type && <div className="overline muted">{TERRAIN_LABEL[s.type]}</div>}
     {s.from && <h2 className="heading-2">{s.from}{s.to && s.to !== s.from ? ` – ${s.to}` : ""}</h2>}
     {s.note && <Callout tone="info" title="Changed stage">{s.note}</Callout>}
-    {podium.length > 0 && <div className="road-podium">
-      {podium.map((p) => <Card key={p.rank} className={`road-step road-step-${p.rank}`}>
-        <div className="overline muted">{["", "1st", "2nd", "3rd"][p.rank]}</div>
-        <div className="heading-4">{p.name}</div>
-        <div className="caption muted">{p.sub}</div>
-      </Card>)}
-    </div>}
+    {(() => {
+      const pod = podium.length > 0 && <div className="road-podium">
+        {podium.map((p) => <Card key={p.rank} className={`road-step road-step-${p.rank}`}>
+          <div className="overline muted">{["", "1st", "2nd", "3rd"][p.rank]}</div>
+          <div className="heading-4">{p.name}</div>
+          <div className="caption muted">{p.sub}</div>
+        </Card>)}
+      </div>;
+      const v = videos?.races[e.race]?.[String(s.n)];
+      if (!v) return pod;
+      const stageRace = e.class.startsWith("2.");
+      return <div className="road-watch-row">{pod}
+        <VideoCard v={v} channels={videos!.channels} race={e.race} stage={stageRace ? s.n : null}
+          label={stageRace ? s.label ?? `Stage ${stageShort(s.n, e.stages[0].label === "Prologue")}` : null} />
+      </div>;
+    })()}
     <div className="road-facts">
       {s.km != null && <Stat size="sm" label="Distance" value={km(s.km)} unit="km" />}
       {s.winner_time_s != null && <Stat size="sm" label="Winner's time" value={clock(s.winner_time_s)} />}
@@ -325,6 +348,7 @@ export function EditionPage() {
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
   const all = useAllRoadSeasons();
+  const videos = useRoadVideos(e && !e.upcoming ? e.year : null);
   const navigate = useNavigate();
   // a race not yet run has no stage pages
   const badStage = e != null && picked != null && (!!e.upcoming || !(picked >= 1 && picked <= e.stages.length));
@@ -371,8 +395,8 @@ export function EditionPage() {
 
     {!e.upcoming && <>
     {!oneDay && <Leaders e={e} at={at} />}
-    {!oneDay && <StageStrip e={e} at={at} picked={picked} />}
-    {(picked || oneDay) && <StageHead e={e} s={s} />}
+    {!oneDay && <StageStrip e={e} at={at} picked={picked} videos={videos} />}
+    {(picked || oneDay) && <StageHead e={e} s={s} videos={videos} />}
 
     {!oneDay && <section className="road-section">
       <h2 className="heading-2">{picked ? `The race after ${(e.stages[picked - 1]?.label ?? `stage ${picked}`).toLowerCase()}` : "How the race unfolded"}</h2>

@@ -8,6 +8,11 @@ on:
     - cron: "23 6 * * *"
     - cron: "53 21 * * *"
   workflow_dispatch:
+    inputs:
+      videos_all:
+        description: "Also match highlights for every season (after reading the channels' uploads)"
+        type: boolean
+        default: false
 
 concurrency:
   group: road-update
@@ -27,8 +32,10 @@ jobs:
 
       - name: Run pipeline
         # The raw DataRide cache (road/cache/raw) is gitignored, so this run asks DataRide only about races
-        # just finished; finished editions are kept as committed.
-        run: uv run road/pipeline/update.py
+        # just finished; finished editions are kept as committed. Highlights need the YouTube key.
+        run: uv run road/pipeline/update.py ${{ inputs.videos_all && '&& uv run road/pipeline/videos.py' || '' }}
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
 
       - name: Commit if changed
         id: commit

@@ -4,11 +4,11 @@ import {Breadcrumbs, EmptyState, SegmentedControl, Select, Skeleton} from "../..
 import {AddToCalendarMenu, type Feed} from "../../lib/AddToCalendar";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
-import {currentSeason, daysUntil, editionPath, useRoadRiders, useRoadSeason, useRoadSeasons} from "./data";
+import {currentSeason, daysUntil, editionPath, useRoadRiders, useRoadSeason, useRoadSeasons, useRoadVideos} from "./data";
 import {Leaderboards} from "./Leaderboards";
 import {RoadTimeline} from "./RoadTimeline";
 import {dayLabel, raceKind} from "./format";
-import {Dates, GENDERS, isStage, Jerseys, RACE_FILTERS, type Sort, SORTS, Stages, useStickyToolbar, Winner} from "./parts";
+import {Dates, GENDERS, isStage, Jerseys, RACE_FILTERS, type Sort, SORTS, Stages, useStickyToolbar, WatchCell, Winner} from "./parts";
 import type {Gender} from "./types";
 import {RaceMark} from "./RoadTimeline";
 import "./road.css";
@@ -28,6 +28,7 @@ export function RoadHome() {
   const y = year ?? (index ? String(currentSeason(index) ?? "") : null);
   const res = useRoadSeason(y || null);
   const riders = useRoadRiders(y || null);
+  const videos = useRoadVideos(y || null);
   const [gender, setGender] = useState<"all" | Gender>("all");
   const [sort, setSort] = useState<Sort>("all");
   const [order, setOrder] = useState<Order>("oldest");
@@ -52,7 +53,8 @@ export function RoadHome() {
   const toCome = season.editions.length - raced;
   const next = season.editions.find((e) => e.upcoming && daysUntil(e.start) >= 0);
   const days = next ? daysUntil(next.start) : null;
-  const cols = raced ? 5 : 4;
+  const watch = raced > 0 && videos != null && Object.keys(videos.races).length > 0;
+  const cols = raced ? (watch ? 6 : 5) : 4;
   let month = "";
 
   return <>
@@ -109,7 +111,7 @@ export function RoadHome() {
       {eds.length === 0 ? <p className="body muted">No races match these filters.</p> : <div className="gl-table-wrap road-season-wrap">
         <table className="gl-table road-table road-season-table">
           <thead><tr><th scope="col">Dates</th><th scope="col">Race</th><th scope="col">Stages</th>
-            {raced ? <><th scope="col">Winner</th><th scope="col">Other jerseys</th></> : <th scope="col">Country</th>}</tr></thead>
+            {raced ? <><th scope="col">Winner</th><th scope="col">Other jerseys</th>{watch && <th scope="col">Watch</th>}</> : <th scope="col">Country</th>}</tr></thead>
           <tbody>
             {sorted.flatMap((e) => {
               const m = new Date(t(e.start)).toLocaleDateString("en-GB", {month: "long", timeZone: "UTC"});
@@ -120,7 +122,7 @@ export function RoadHome() {
                 <td><span className="road-race-name"><RaceMark e={e} /><a href={editionPath(e.race, season.year)} className="label">{e.name}</a></span>
                   <div className="caption muted">{raceKind(e)}</div></td>
                 <td><Stages e={e} /></td>
-                {raced ? <><td><Winner e={e} /></td><td><Jerseys e={e} /></td></>
+                {raced ? <><td><Winner e={e} /></td><td><Jerseys e={e} /></td>{watch && <td><WatchCell e={e} year={season.year} videos={videos!} /></td>}</>
                   : <td className="body-s">{e.country}</td>}
               </tr>];
             })}

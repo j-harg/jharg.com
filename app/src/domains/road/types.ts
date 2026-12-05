@@ -122,3 +122,20 @@ export interface RiderFile {
   id: string; name: string; nation: string; born: string | null; gender: Gender;
   seasons: {year: number; results: RiderFileResult[]}[];
 }
+
+// public/road/data/videos/<year>.json: highlights matched by road/pipeline/roadpipe/videos.py
+export interface RoadVideo {
+  /** YouTube video id */
+  id: string;
+  /** channel id, a key of RoadVideos.channels */
+  channel: string | null;
+  kind: "highlights" | "final_km";
+  /** length in seconds */
+  s: number | null;
+}
+export interface RoadVideos {
+  year: number;
+  channels: Record<string, string>;
+  /** race -> stage number as the edition counts them ("1" for a one-day race) -> its video */
+  races: Record<string, Record<string, RoadVideo>>;
+}

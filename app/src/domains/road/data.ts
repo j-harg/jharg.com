@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import {fetchJson, useJson} from "../../lib/useJson";
-import type {Edition, Kind, RiderFile, RoadRiders, RoadSeason, RoadSeasonIndex, Stage, StandingRow} from "./types";
+import type {Edition, Kind, RiderFile, RoadRiders, RoadSeason, RoadSeasonIndex, RoadVideos, Stage, StandingRow} from "./types";
 
 export const editionUrl = (race: string, year: string | number) =>
   `/road/data/editions/${year}/${encodeURIComponent(race)}.json`;
@@ -48,6 +48,14 @@ export const leaderAt = (stages: Stage[], kind: Kind, n: number) => {
 };
 
 export const riderPath = (id: string) => `/road/riders/${id}/`;
+
+/** A season's highlights (public/road/data/videos/<year>.json); a season without the file has none */
+export function useRoadVideos(year: string | number | null) {
+  const v = useJson<RoadVideos>(year ? `/road/data/videos/${year}.json` : null);
+  return v.status === "ready" ? v.data : null;
+}
+export const videoUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+export const videoThumb = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 
 export function useRoadRiders(year: string | number | null) {
   return useJson<RoadRiders>(year ? `/road/data/riders/${year}.json` : null);
