@@ -32,7 +32,7 @@ from pathlib import Path
 
 import yaml
 
-from cxpipe import build, derived, names, net, results, seasons, sporza, ucical, videos, wiki
+from cxpipe import build, derived, names, net, results, seasons, sporza, starttimes, ucical, videos, wiki
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
@@ -100,6 +100,7 @@ def main() -> int:
         cfg, events, warnings=warnings, notes=notes, cap=args.results_cap, force=args.force, backfill=args.backfill)
     names.normalize(notes)  # one spelling per rider, everywhere (cx/config/names.yaml)
     results.attach(events)
+    starttimes.apply(events)  # times seen once stay (Sporza drops them after the race)
 
     vstate = videos.load()
     new_videos = 0 if args.offline else videos.gather(

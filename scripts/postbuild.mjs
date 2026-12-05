@@ -66,7 +66,9 @@ let roadPages = 0;
 if (existsSync("public/road/data/seasons.json")) {
   const road = JSON.parse(readFileSync("public/road/data/seasons.json", "utf8"));
   const first = road.seasons[road.seasons.length - 1]?.year;
-  page("road/index.html", `Road ${road.seasons[0]?.year ?? ""} | jharg`,
+  // /road/ opens on the newest season with results (as currentSeason in app/src/domains/road/data.ts)
+  const current = (road.seasons.find((s) => s.raced > 0) ?? road.seasons[0])?.year;
+  page("road/index.html", `Road ${current ?? ""} | jharg`,
     `Every WorldTour season since ${first}: every stage, every standings table after every stage, and who wore which jersey.`);
   page("road/races/index.html", "Every road race | jharg",
     `Every men's and women's WorldTour race and championship since ${first}, with each year's winner.`);
@@ -76,10 +78,12 @@ if (existsSync("public/road/data/seasons.json")) {
     for (const e of JSON.parse(readFileSync(`public/road/data/seasons/${year}.json`, "utf8")).editions) {
       if (!races.has(e.race)) races.set(e.race, e.name);
       page(`road/races/${e.race}/${year}/index.html`, `${e.name} ${year} | jharg`,
-        e.stages > 1 ? `Every stage of the ${year} ${e.name}: results, the standings after each stage and who wore which jersey.`
+        e.upcoming ? `The ${year} ${e.name}: dates, the route once it's announced, and past winners.`
+          : e.stages > 1 ? `Every stage of the ${year} ${e.name}: results, the standings after each stage and who wore which jersey.`
           : `Full results of the ${year} ${e.name}.`);
       roadPages++;
-      if (e.stages > 1) for (let n = 1; n <= e.stages; n++) {
+      // a race not yet run has no stage pages
+      if (e.stages > 1 && !e.upcoming) for (let n = 1; n <= e.stages; n++) {
         page(`road/races/${e.race}/${year}/stage-${n}.html`, `${e.name} ${year}, stage ${n} | jharg`,
           `Stage ${n} of the ${year} ${e.name}: the result and the standings after it.`);
         roadPages++;

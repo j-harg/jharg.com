@@ -3,21 +3,26 @@ import {Breadcrumbs, EmptyState, Skeleton, Stat} from "../../gridline";
 import {useTitle} from "../../shell/useTitle";
 import {editionPath, editionsOf, useAllRoadSeasons} from "./data";
 import {raceKind, rangeLabel} from "./format";
-import {isStage, Jerseys, Stages, Winner} from "./parts";
+import {Dates, isStage, Jerseys, Stages, Winner} from "./parts";
+import type {EditionSummary} from "./types";
 import "./road.css";
 
 /** /road/races/<race>/: every edition of a race since our seasons begin, newest first, with its winners. */
 export function RacePage() {
   const {race} = useParams();
   const all = useAllRoadSeasons();
-  const eds = Array.isArray(all) && race ? editionsOf(all, race) : [];
-  const latest = eds[0];
+  const listed = Array.isArray(all) && race ? editionsOf(all, race) : [];
+  const latest = listed[0];
+  // the counts are of editions raced; one still to come is listed, and named in the lede
+  const eds = listed.filter((e) => !e.upcoming);
+  const next = listed.find((e) => e.upcoming);
   useTitle(latest?.name ?? "Race");
 
   if (all === "error" || (Array.isArray(all) && !latest)) {
     return <EmptyState title="No such race">There's no race at this address. <a href="/road/races/">Every race</a>.</EmptyState>;
   }
   if (!latest) return <Skeleton variant="chart" height={320} />;
+  if (!eds.length) return <RaceToCome e={latest} />;
 
   const stage = isStage(latest);
   // the names it has gone by, oldest last: "Critérium du Dauphiné (until 2025)"
@@ -35,6 +40,7 @@ export function RacePage() {
   }
   const most = [...wins].filter(([, w]) => w.years.length > 1).sort((a, b) => b[1].years.length - a[1].years.length);
   const first = eds[eds.length - 1].year;
+  const lastWinner = eds.find((e) => e.winner)?.winner;
 
   return <>
     <div className="page-head">
@@ -46,12 +52,13 @@ export function RacePage() {
           ? `run once in our seasons, in ${first}` : `${eds.length} editions since ${first}`}.
         {names.length > 1 && <> Called {names.slice(1).map((n, i) => <span key={n.name + n.to}>{i ? (i === names.length - 2 ? " and " : ", ") : ""}
           {/^the /i.test(n.name) ? "" : "the "}{n.name} {n.from === n.to ? `in ${n.from}` : `${n.from}–${n.to}`}</span>)}.</>}
+        {next && <> The <a href={editionPath(next.race, next.year)}>{next.year} edition</a> is {rangeLabel(next.start, next.end)}{next.day_tbc ? " (the day to be set)" : ""}.</>}
       </p>
     </div>
 
     <div className="road-leaders">
-      <Stat label="Editions" value={String(eds.length)} meta={eds.length > 1 ? `${first}–${latest.year}` : String(first)} />
-      <Stat label="Winners" value={String(wins.size)} meta={latest.winner ? `Latest: ${latest.winner.name}` : undefined} />
+      <Stat label="Editions" value={String(eds.length)} meta={eds.length > 1 ? `${first}–${eds[0].year}` : String(first)} />
+      <Stat label="Winners" value={String(wins.size)} meta={lastWinner ? `Latest: ${lastWinner.name}` : undefined} />
       {most.length > 0 && <Stat label="Most wins" value={String(most[0][1].years.length)}
         meta={most.filter(([, w]) => w.years.length === most[0][1].years.length).map(([, w]) => w.name).join(", ")} />}
     </div>
@@ -63,10 +70,10 @@ export function RacePage() {
           <thead><tr><th scope="col">Year</th><th scope="col">Dates</th>{stage && <th scope="col">Stages</th>}
             <th scope="col">Winner</th>{stage && <th scope="col">Other jerseys</th>}</tr></thead>
           <tbody>
-            {eds.map((e) => <tr key={e.id}>
+            {listed.map((e) => <tr key={e.id}>
               <td><a href={editionPath(e.race, e.year)} className="label">{e.year}</a>
                 {e.name !== latest.name && <div className="caption muted">{e.name}</div>}</td>
-              <td className="road-nowrap">{rangeLabel(e.start, e.end)}</td>
+              <td className="road-nowrap"><Dates e={e} /></td>
               {stage && <td><Stages e={e} /></td>}
               <td><Winner e={e} /></td>
               {stage && <td><Jerseys e={e} /></td>}
@@ -77,5 +84,18 @@ export function RacePage() {
     </section>
     <p className="caption muted road-sources">Seasons from 2020, when the WorldTour race had UCI DataRide results; a year
       missing from the list wasn't held, or wasn't a WorldTour race that year.</p>
+  </>;
+}
+
+/** A race new to our seasons, not yet run: its one edition to come */
+function RaceToCome({e}: {e: EditionSummary & {year: number}}) {
+  return <>
+    <div className="page-head">
+      <Breadcrumbs items={[{label: "Home", href: "/"}, {label: "Road", href: "/road/"}, {label: "Races", href: "/road/races/"},
+        {label: e.name}]} />
+      <h1 className="display-l">{e.name}</h1>
+      <p className="body-l lede">{raceKind(e)}: new to our seasons. The <a href={editionPath(e.race, e.year)}>{e.year} edition</a> is
+        {" "}{rangeLabel(e.start, e.end)}{e.day_tbc ? " (the day to be set)" : ""}.</p>
+    </div>
   </>;
 }

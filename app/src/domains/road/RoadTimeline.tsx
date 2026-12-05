@@ -41,8 +41,9 @@ export function RaceMark({e}: {e: Classed}) {
 interface Mark { e: EditionSummary; a: number; b: number; pill: boolean; y: number }
 
 function tip(e: EditionSummary) {
-  return `${e.name}${e.tier ? ` (${e.tier === "monument" ? "Monument" : "classic"})` : ""}\n${rangeLabel(e.start, e.end)}${isStage(e) ? ` · ${e.stages} stages` : ""}` +
-    (e.winner ? `\nWon by ${e.stages === 1 && e.types[0] === "ttt" ? e.winner.team : e.winner.name}` : "");
+  return `${e.name}${e.tier ? ` (${e.tier === "monument" ? "Monument" : "classic"})` : ""}\n${rangeLabel(e.start, e.end)}` +
+    (e.day_tbc ? " (day to be set)" : "") + (isStage(e) && e.stages ? ` · ${e.stages} stages` : "") +
+    (e.winner ? `\nWon by ${e.stages === 1 && e.types[0] === "ttt" ? e.winner.team : e.winner.name}` : e.upcoming ? "\nTo come" : "");
 }
 
 /** The season on one time axis, drawn like /cx/'s: a row per gender (races that overlap get lanes), stage races
@@ -135,12 +136,18 @@ export function RoadTimeline({eds, year, genders}: {eds: EditionSummary[]; year:
       return g;
     };
 
+    // today, when it falls in the season: races to its right are still to come
+    const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const todayMark = today > lo && today < hi ? [Plot.ruleX([new Date(today)], {stroke: "var(--ink-muted)", strokeDasharray: "3,3"}),
+      Plot.text([new Date(today)], {x: (d: Date) => d, frameAnchor: "top", dy: -2, text: () => "Today", fill: "var(--ink-muted)",
+        fontSize: 10, textAnchor: "start", dx: 4})] : [];
     const chart = Plot.plot({
       width, height: inner + marginTop + marginBottom, marginLeft, marginRight, marginTop, marginBottom,
       style: {background: "transparent", color: "var(--ink)", fontSize: "12px"},
       x: {type: "utc", label: null, grid: true, ticks: narrow ? 4 : 8, domain: [new Date(lo), new Date(hi)]},
       y: {type: "linear", domain: [0, inner], range: [marginTop, marginTop + inner], axis: null},
       marks: [
+        ...todayMark,
         races,
         // invisible dots that carry the tooltips (and the click)
         Plot.dot(marks, {

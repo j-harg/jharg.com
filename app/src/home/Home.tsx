@@ -4,7 +4,7 @@ import {useTitle} from "../shell/useTitle";
 import {ENERGY_PIECES} from "../domains/energy/pieces";
 import {todayIso, useSeason} from "../domains/cx/data";
 import {countdown, dayLabel, raceTime} from "../domains/cx/format";
-import {editionPath, useRoadSeason, useRoadSeasons} from "../domains/road/data";
+import {currentSeason, editionPath, useRoadSeason, useRoadSeasons} from "../domains/road/data";
 import {SECTIONS} from "../sections";
 import "./home.css";
 
@@ -39,7 +39,7 @@ const BIG = ["giro-d-italia", "tour-de-france", "vuelta-a-espana", "giro-d-itali
 
 function RoadSnapshot() {
   const index = useRoadSeasons();
-  const res = useRoadSeason(index?.seasons[0]?.year ?? null);
+  const res = useRoadSeason(index ? currentSeason(index) ?? null : null);
   if (res.status !== "ready") return <p className="body-s muted">Loading the season…</p>;
   const eds = BIG.map((id) => res.data.editions.find((e) => e.race === id)).filter((e) => e?.winner);
   const first = index!.seasons[index!.seasons.length - 1]?.year;

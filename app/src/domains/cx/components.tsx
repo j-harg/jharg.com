@@ -1,9 +1,10 @@
-import {useEffect, useRef, useState, type CSSProperties} from "react";
+import {type CSSProperties} from "react";
 import {Badge, Card, Icon} from "../../gridline";
 import {catShort, countdown, dayLabel, KIND_LABEL, raceTime, seriesVar, shortDate, thumb} from "./format";
 import type {EventView} from "./data";
 import type {Season, SeriesKey, Video} from "./types";
 import {track} from "../../lib/analytics";
+import {AddToCalendarMenu, type Feed} from "../../lib/AddToCalendar";
 
 export const seriesStyle = (s: SeriesKey) => ({"--series": seriesVar(s)}) as CSSProperties;
 
@@ -14,49 +15,15 @@ export function SeriesTag({season, series, round}: {season: Season; series: Seri
 }
 
 /** The two calendar feeds the pipeline writes to public/cx/ (cx/pipeline/cxpipe/build.py, render_ics). */
-const FEEDS = [
-  {key: "race_days", file: "races.ics", title: "Race days",
+export const CX_FEEDS: Feed[] = [
+  {key: "race_days", path: "/cx/races.ics", title: "Race days",
     blurb: "One all-day event per race, with the elite start times in its title once they're out."},
-  {key: "start_times", file: "start-times.ics", title: "Start times",
+  {key: "start_times", path: "/cx/start-times.ics", title: "Start times",
     blurb: "The elite women's and men's races as time blocks, with a reminder 30 minutes before (Apple and Outlook)."},
-] as const;
+];
 
-/** "Add to calendar" with a menu of the feeds and the ways to subscribe. Sits beside the season picker. */
-export function AddToCalendar() {
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const away = (e: MouseEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    document.addEventListener("mousedown", away);
-    document.addEventListener("keydown", esc);
-    return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", esc); };
-  }, [open]);
-  const chose = (feed: string, method: string) => { track("calendar_subscribed", {feed, method}); setOpen(false); };
-
-  return <div className="cx-addcal" ref={root}>
-    <button type="button" className="gl-btn" aria-expanded={open} aria-haspopup="true" aria-controls="cx-addcal-menu"
-      onClick={() => setOpen((o) => !o)}>
-      <Icon name="calendar" size={16} />Add to calendar<Icon name="chevron-down" size={16} />
-    </button>
-    {open && <div className="cx-addcal-menu" id="cx-addcal-menu">
-      {FEEDS.map((f) => {
-        const webcal = `webcal://jharg.com/cx/${f.file}`;
-        return <section key={f.key} className="cx-addcal-feed" aria-label={f.title}>
-          <p className="body-s cx-addcal-title">{f.title}</p>
-          <p className="caption muted">{f.blurb}</p>
-          <a href={webcal} onClick={() => chose(f.key, "webcal")}><Icon name="calendar" size={16} />Apple / Outlook</a>
-          <a href={`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}`} target="_blank"
-            rel="noopener" onClick={() => chose(f.key, "google")}><Icon name="calendar" size={16} />Google Calendar</a>
-          <a href={`/cx/${f.file}`} download onClick={() => chose(f.key, "download")}>
-            <Icon name="download" size={16} />Download .ics</a>
-        </section>;
-      })}
-      <p className="caption muted">Subscribe to either or both. They update themselves as the season changes.</p>
-    </div>}
-  </div>;
-}
+/** "Add to calendar" for the cx feeds. Sits beside the season picker. */
+export const AddToCalendar = () => <AddToCalendarMenu feeds={CX_FEEDS} />;
 
 export function EventCard({e, season, today}: {e: EventView; season: Season; today: string}) {
   const uk = e.broadcast_uk;

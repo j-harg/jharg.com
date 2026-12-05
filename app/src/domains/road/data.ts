@@ -15,6 +15,15 @@ export function useRoadSeasons() {
   return s.status === "ready" ? s.data : null;
 }
 
+/** The season /road/ opens on: the newest with any results (a season that hasn't started waits for its first race) */
+export const currentSeason = (index: RoadSeasonIndex) => (index.seasons.find((s) => s.raced > 0) ?? index.seasons[0])?.year;
+
+/** Days from today to `iso` (0 today, negative once it's past) */
+export const daysUntil = (iso: string) => {
+  const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((Date.parse(`${iso}T00:00:00Z`) - today) / 864e5);
+};
+
 export function useRoadSeason(year: string | number | null) {
   return useJson<RoadSeason>(year ? `/road/data/seasons/${year}.json` : null);
 }

@@ -98,6 +98,7 @@ Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens 
 - Gap-fill search scrapes the YouTube results page, which is unofficial and may break. It's best-effort and logs a note rather than failing the run. A YouTube Data API key would be the robust upgrade.
 
 - Start times for non-elite categories, Worlds/Euros/nationals, and the National Trophy are missing.
+- Sporza lists a race's start times only until it's run. Since 5 Dec 2026 a time seen once is kept in `cx/state/start_times.json` (`cxpipe/starttimes.py`) and put back on later runs, so past races keep their times in both feeds. World Cup results sheets fill in their rounds' times too. The 2026–27 races before that date (other than the World Cup rounds) lost theirs.
 - The National Trophy has no results page or women's winners. It isn't UCI-classed this season, so it's not in DataRide, and British Cycling's site blocks bots.
 - Teams and race details exist only for World Cup rounds (DataRide sends no teams). The PDFs leave out riders who didn't finish.
 - DataRide dates are midnight on the UCI's Swiss clock, whatever the venue (read them there, or British and Irish races land a day early). It lists a season's races only once they've been run.

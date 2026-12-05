@@ -57,7 +57,12 @@ export interface Edition {
   teams: string[];
   fields: {result: string[]; standing: string[]};
   stages: Stage[];
-  sources: {uci: string; dataride: number; wikipedia: string | null};
+  sources: {uci: string; dataride: number | null; wikipedia: string | null};
+  /** not yet run: dates from the UCI calendar, stages (no results) once Wikipedia has the route */
+  upcoming?: boolean;
+  /** a championship event whose day isn't set yet: start–end are the championships' */
+  day_tbc?: boolean;
+  venue?: string;
 }
 
 export interface Person { id: string; name: string; nation: string; team: string | null }
@@ -69,10 +74,17 @@ export interface EditionSummary {
   leaders: Partial<Record<Exclude<Kind, "gc">, Person>>;
   jerseys: Partial<Record<Kind, Jersey>>;
   tier?: Tier;
+  /** not yet run (no winner yet) */
+  upcoming?: boolean;
+  /** a championship event whose day isn't set: start–end are the championships' */
+  day_tbc?: boolean;
+  /** an upcoming race's place, as the UCI calendar gives it (often a street address; the feed's LOCATION) */
+  venue?: string;
 }
 
 export interface RoadSeason { generated_at: string; year: number; editions: EditionSummary[] }
-export interface RoadSeasonIndex { seasons: {year: number; editions: number}[] }
+/** raced: editions with results (fewer than editions while a season is under way, 0 before it starts) */
+export interface RoadSeasonIndex { seasons: {year: number; editions: number; raced: number}[] }
 
 // public/road/data/riders/<year>.json: every rider's season (road/pipeline/roadpipe/season.py)
 export interface SeasonRace {

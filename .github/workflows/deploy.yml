@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Called by cx-update.yml after it commits new data (pushes made with
+  # Called by cx-update.yml and road-update.yml after they commit new data (pushes made with
   # GITHUB_TOKEN don't trigger other workflows, so it has to call us directly).
   workflow_call:
 
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Tip of the branch, so a call from cx-update.yml picks up the commit it just pushed
+          # Tip of the branch, so a call from cx-update.yml or road-update.yml picks up the commit it just pushed
           ref: ${{ github.ref }}
 
       - uses: actions/setup-node@v4

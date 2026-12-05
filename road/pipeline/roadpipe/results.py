@@ -20,10 +20,11 @@ from . import CACHE
 ROAD = 10
 
 
-def competitions(year: int, offline: bool = False) -> list[dict]:
+def competitions(year: int, offline: bool = False, refresh: bool = False) -> list[dict]:
+    """DataRide's competitions that season; refresh (a season under way) asks again."""
     path = CACHE / "raw" / str(year) / "competitions.json"
-    if offline or path.exists():
-        return json.loads(path.read_text())
+    if offline or (path.exists() and not refresh):
+        return json.loads(path.read_text()) if path.exists() else []
     comps = dataride.competitions(dataride.season_id(str(year), ROAD), ROAD)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(comps, ensure_ascii=False))
@@ -49,10 +50,11 @@ def match(uci: dict, comps: list[dict]) -> dict | None:
     return cands[0] if cands else None
 
 
-def fetch(year: int, comp: dict, offline: bool = False) -> dict:
-    """{competition, races: [{race, events: [{event, rows}]}]}, from the raw cache when there."""
+def fetch(year: int, comp: dict, offline: bool = False, fresh: bool = False) -> dict:
+    """{competition, races: [{race, events: [{event, rows}]}]}, from the raw cache when there (fresh: ask again,
+    for a race just finished whose results may still be filling in)."""
     path = CACHE / "raw" / str(year) / f"{comp['CompetitionId']}.json"
-    if offline or path.exists():
+    if offline or (path.exists() and not fresh):
         return json.loads(path.read_text())
     races = []
     for race in dataride.races(comp["CompetitionId"], ROAD):

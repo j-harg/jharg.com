@@ -3,7 +3,7 @@ import {Breadcrumbs, EmptyState, SegmentedControl, Skeleton} from "../../gridlin
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
 import {editionPath, racePath, useAllRoadSeasons} from "./data";
-import {raceKind, surname} from "./format";
+import {raceKind, shortDate, surname} from "./format";
 import {GENDERS, isTeamRace, RACE_FILTERS, type Sort, SORTS, useStickyToolbar} from "./parts";
 import {RaceMark} from "./RoadTimeline";
 import type {EditionSummary, Gender} from "./types";
@@ -43,7 +43,7 @@ export function RacesPage() {
       <Breadcrumbs items={[{label: "Home", href: "/"}, {label: "Road", href: "/road/"}, {label: "Races"}]} />
       <h1 className="display-l">Every race</h1>
       <p className="body-l lede">Every men's and women's WorldTour race and championship from {years[years.length - 1]} to
-        {" "}{years[0]}, and who won each year. A blank year: the race wasn't held, or wasn't in the WorldTour.</p>
+        {" "}{years[0]}, and who won each year. A blank year: the race wasn't held, or wasn't in the WorldTour; a date: it's still to come.</p>
     </div>
 
     <section className="road-season" ref={toolbar.section}>
@@ -76,6 +76,7 @@ export function RacesPage() {
                   return <td key={y}>{e?.winner
                     ? <a href={editionPath(r.race, y)} title={`${e.name} ${y}: ${isTeamRace(e) ? e.winner.team : `${e.winner.name} (${e.winner.team ?? e.winner.nation})`}`}>
                       {isTeamRace(e) ? e.winner.team : surname(e.winner.name)}</a>
+                    : e?.upcoming ? <a href={editionPath(r.race, y)} className="muted" title={`${e.name} ${y}: still to come`}>{shortDate(e.start)}</a>
                     : e ? <a href={editionPath(r.race, y)} className="muted">–</a> : null}</td>;
                 })}
               </tr>];

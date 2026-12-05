@@ -188,12 +188,29 @@ Race ids are stable across years and say the gender when two races share a name:
 5. **The rest:** all 61 WorldTour races plus the Worlds and Europeans, then the season index, the season page, the section entry and the home page card. *Done 5 Dec 2026.*
 6. **Season tables and rider pages:** wins, stage wins, days in the lead, per rider and team, from `public/road/data/riders/<year>.json`; a page per rider at `/road/riders/<id>/`. *Done 5 Dec 2026.*
 7. **Earlier seasons, 2020–2025:** per-season race config (UCI name aliases, `seasons`, `eras`), jersey colours from each edition's infobox, the Women's WorldTour races of those years; race pages (`/road/races/`, `/road/races/<race>/`), a year picker on edition pages, a file per rider. *Done 5 Dec 2026.*
-8. **Later:** rider pages shared with /cx/, team classification from Wikipedia, videos, calendar feeds, and seasons before 2020 (DataRide goes back to 2009).
+8. **The 2027 season, as a calendar:** every race with its dates from the UCI calendar, and routes from Wikipedia as they're announced; the calendar feed `public/road/races.ics`; a daily workflow adding results as races finish. *Done 5 Dec 2026.* See "Upcoming seasons" below.
+9. **Later:** stage races' standings while they're under way, rider pages shared with /cx/, team classification from Wikipedia, videos, and seasons before 2020 (DataRide goes back to 2009).
+
+## Upcoming seasons
+
+`backfill.py <year>` also builds a season that hasn't happened yet. A race that ends today or later (or that DataRide has no results for) is written as a **planned edition** (`editions.planned`): `upcoming: true`, dates, class and country from the UCI calendar, `venue` (the UCI's, often a street address: the feed's location only), the race's jerseys from `races.yaml`, and stages without results once its Wikipedia page has a stage table. A championship event's day isn't in the UCI calendar (one entry for the whole championships), so it spans them with `day_tbc: true` until results give its day.
+
+- For this season and the next, the UCI calendar is read again on every run (`past` and `upcoming`, rows starting in the year), as are DataRide's competitions and each upcoming race's Wikipedia page (`stages.load(refresh=True)`; no page yet is not a note). A finished race's raw DataRide answer is still kept for good.
+- The season file marks those editions `upcoming` (no winner); `seasons.json` gives each season's `raced` count, and `/road/` opens on the newest season with any (`currentSeason` in `data.ts`), so it stays on 2026 until the first 2027 race has results.
+- The riders file leaves upcoming races out.
+- Pages: the season page lists the races with their countries, the next race and how far off it is; an edition page shows a "Starts in N days" note, the route table and the last five winners; the race and every-race pages list the edition to come with its dates. No stage pages until it's raced.
+- **Daily update:** `.github/workflows/road-update.yml` (06:23 and 21:53 UTC) runs `road/pipeline/update.py`, which runs `backfill.run(year, update=True)` for each season still under way. A race already built and finished more than `RECHECK_DAYS` (3) ago is left alone; one just finished is fetched fresh each run for those 3 days (results fill in), and its Wikipedia page asked again; one DataRide has but with no results yet stays planned. A race under way stays planned until its last day is over (no partial standings yet). CI has no raw cache, so this keeps each run to the races that changed. It commits `public/road` and `road/cache` and calls `deploy.yml`. A new season is started once by hand (`backfill.py 2028`).
+
+**2027 (5 Dec 2026):** the UCI lists all of our races already: 61 WorldTour races (36 men's, 25 women's, the same as 2026 plus the Tour de Romandie Féminin back for 2027) and the Worlds (Haute-Savoie, 24 Aug – 5 Sept) and Europeans (Denmark, 28 Sept – 3 Oct), whose events' days aren't set. Only the Tour de France and Tour de France Femmes have their routes on Wikipedia so far.
+
+## Calendar feed
+
+`public/road/races.ics` (`roadpipe/feed.py`, rewritten by every backfill run): every race of every season as an all-day event, a stage race across its days with its stages in the notes. Spoiler-free like /cx/'s feeds: no winners. Not busy. UIDs are `road-<race>-<year>@jharg.com` and the URL is linked from the season page's "Add to calendar" (`app/src/lib/AddToCalendar.tsx`, shared with /cx/): keep both stable.
 
 ## Open questions
 
-- **A live 2027?** The men's Tour Down Under runs 19–24 January 2027 and the women's 22–24 January (UCI calendar), so a self-updating season needs the pipeline working by mid-January. It also needs:
-  - a daily workflow and a re-check schedule after each stage;
+- **A live 2027?** The calendar and a daily results update are built (see "Upcoming seasons"); results appear the day after a race ends. Still open for a fully live season: the men's Tour Down Under runs 19–24 January 2027 and the women's 22–24 January (UCI calendar), so a self-updating season needs the pipeline working by mid-January. It also needs:
+  - standings after each stage while a race is under way (the daily run waits for its last day);
   - expected finish times and UK broadcasters;
   - spoiler hiding, which matters more than for cyclocross because people watch the Tour in the evening.
 
@@ -211,7 +228,7 @@ Race ids are stable across years and say the gender when two races share a name:
 - **One-day races** come from DataRide as a single "Final Classification" race; their gaps are sometimes written "00:01:00" with no "+" (a value under the winner's time is a gap).
 - **Wikipedia's Itzulia Women stage dates** are a day later than DataRide's and the UCI calendar's; left as a NOTE.
 - **Team names:** national teams at the championships are named by rule (capitals, "and" in lower case); every other team is in `road/config/teams.yaml`.
-- No start or finish times anywhere (DataRide gives dates only). Not needed for a past season.
+- No start or finish times anywhere (DataRide gives dates only), so the feed's events are all-day.
 - No team classification in DataRide.
 - DataRide's stage type is wrong at least once (Itzulia stage 1), so Wikipedia decides the type.
 - Wikipedia pages are edited by anyone. The checks against DataRide (stage count, stage winners) catch the obvious slips, but towns and distances aren't checked against anything.

@@ -5,9 +5,10 @@ import {Breadcrumbs, Callout, Card, EmptyState, SegmentedControl, Select, Skelet
 import {GlPlot, PLOT_BASE} from "../../lib/GlPlot";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
-import {editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, riderPath} from "./data";
+import {daysUntil, editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, riderPath} from "./data";
 import {clock, dayLabel, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL, stageShort, raceKind} from "./format";
-import type {Edition, Kind, Stage, StandingRow} from "./types";
+import {Winner} from "./parts";
+import type {Edition, EditionSummary, Kind, Stage, StandingRow} from "./types";
 import "./road.css";
 
 const KINDS: Kind[] = ["gc", "points", "mountains", "youth"];
@@ -275,6 +276,46 @@ function Abandons({e, at}: {e: Edition; at: number}) {
   </details>;
 }
 
+/** A race not yet run: when, the route once it's announced (stage by stage), and who won the last few. */
+function Upcoming({e, past}: {e: Edition; past: (EditionSummary & {year: number})[]}) {
+  const days = daysUntil(e.start);
+  const stageRace = e.class.startsWith("2.");
+  return <>
+    <Callout tone="info" title={days > 0 ? `Starts in ${days} day${days === 1 ? "" : "s"}` : days === 0 ? "Starts today" : "Results to come"}>
+      {e.day_tbc ? "The day of this race isn't set yet: the dates above are the championships'. " : ""}
+      {stageRace && !e.stages.length ? "The route hasn't been announced yet. " : ""}
+      Results appear here once it's been raced.
+    </Callout>
+    {stageRace && e.stages.length > 0 && <section className="road-section">
+      <h2 className="heading-2">The route</h2>
+      <div className="gl-table-wrap road-season-wrap">
+        <table className="gl-table road-table">
+          <thead><tr><th scope="col">Stage</th><th scope="col">Date</th><th scope="col">Start and finish</th>
+            <th scope="col" className="gl-num">Distance</th><th scope="col">Terrain</th></tr></thead>
+          <tbody>{e.stages.map((s) => <tr key={s.n}>
+            <td className="gl-n">{stageShort(s.n, e.stages[0].label === "Prologue")}</td>
+            <td className="road-nowrap">{dayLabel(s.date)}</td>
+            <td>{s.from}{s.to && s.to !== s.from ? ` – ${s.to}` : ""}</td>
+            <td className="gl-num">{s.km != null ? `${km(s.km)} km` : ""}</td>
+            <td>{s.type && <span className="road-terrain"><span className={`road-swatch road-t-${s.type}`} />{TERRAIN_LABEL[s.type]}</span>}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+    </section>}
+    {past.length > 0 && <section className="road-section">
+      <h2 className="heading-2">Recent winners</h2>
+      <div className="gl-table-wrap road-season-wrap">
+        <table className="gl-table road-table road-season-table">
+          <thead><tr><th scope="col">Year</th><th scope="col">Winner</th></tr></thead>
+          <tbody>{past.slice(0, 5).map((p) => <tr key={p.year}>
+            <td><a href={editionPath(p.race, p.year)} className="label">{p.year}</a></td><td><Winner e={p} /></td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+    </section>}
+  </>;
+}
+
 export function EditionPage() {
   const {race, year, stage} = useParams();
   const res = useEdition(race, year);
@@ -285,7 +326,8 @@ export function EditionPage() {
   const q = query.trim().toLowerCase();
   const all = useAllRoadSeasons();
   const navigate = useNavigate();
-  const badStage = e != null && picked != null && !(picked >= 1 && picked <= e.stages.length);
+  // a race not yet run has no stage pages
+  const badStage = e != null && picked != null && (!!e.upcoming || !(picked >= 1 && picked <= e.stages.length));
 
   useTitle(e ? `${e.name} ${e.year}${picked && !badStage ? `, stage ${picked}` : ""}` : "Road race");
 
@@ -296,7 +338,7 @@ export function EditionPage() {
   }
   if (!e) return <Skeleton variant="chart" height={420} />;
 
-  const oneDay = e.stages.length === 1 && !e.stages[0].standings;
+  const oneDay = e.class.startsWith("1.") || (e.stages.length === 1 && !e.stages[0].standings);
   const at = picked ?? e.stages.length;
   const s = e.stages[at - 1];
   const tabs: Tab[] = oneDay ? ["stage"] : [...(picked ? ["stage" as const] : []), ...KINDS.filter((k) => e.stages.some((x) => x.standings?.[k]))];
@@ -318,13 +360,16 @@ export function EditionPage() {
         </div>}
       </div>
       <p className="road-meta body-s muted">
-        {rangeLabel(e.start, e.end)} · {raceKind(e)}
-        {!oneDay && <> · {e.stages.length} stages</>}{total > 0 && <> · {km(total)} km</>}
+        {rangeLabel(e.start, e.end)}{e.day_tbc && " (day to be set)"} · {raceKind(e)}
+        {!oneDay && e.stages.length > 0 && <> · {e.stages.length} stages</>}{total > 0 && <> · {km(total)} km</>}
       </p>
       <p className="road-more"><a href={racePath(e.race)} className="gl-link">{years.length > 1
         ? `Every ${e.name} since ${years[years.length - 1]}, with its winners →` : `Every ${e.name}, with its winners →`}</a></p>
     </div>
 
+    {e.upcoming && <Upcoming e={e} past={Array.isArray(all) ? editionsOf(all, e.race).filter((x) => !x.upcoming && x.winner) : []} />}
+
+    {!e.upcoming && <>
     {!oneDay && <Leaders e={e} at={at} />}
     {!oneDay && <StageStrip e={e} at={at} picked={picked} />}
     {(picked || oneDay) && <StageHead e={e} s={s} />}
@@ -346,10 +391,12 @@ export function EditionPage() {
     </section>
 
     {!oneDay && <Abandons e={e} at={at} />}
+    </>}
 
     <p className="caption muted road-sources">
-      Results from <a href={`https://dataride.uci.ch/iframe/CompetitionResults/${e.sources.dataride}?disciplineId=10`} target="_blank" rel="noopener">UCI DataRide</a>;
-      dates and class from the <a href={e.sources.uci} target="_blank" rel="noopener">UCI calendar</a>
+      {e.sources.dataride != null && <>Results from <a href={`https://dataride.uci.ch/iframe/CompetitionResults/${e.sources.dataride}?disciplineId=10`}
+        target="_blank" rel="noopener">UCI DataRide</a>; </>}
+      {e.sources.dataride != null ? "dates" : "Dates"} and class from the <a href={e.sources.uci} target="_blank" rel="noopener">UCI calendar</a>
       {e.sources.wikipedia && <>; stage routes, distances and terrain from <a href={`https://en.wikipedia.org/wiki/${e.sources.wikipedia.replace(/ /g, "_")}`}
         target="_blank" rel="noopener">Wikipedia</a></>}.
     </p>

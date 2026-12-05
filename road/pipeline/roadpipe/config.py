@@ -2,8 +2,8 @@
 
 A race's entry describes it as it is now. Earlier seasons can differ, so an entry may also have:
   uci:      a list of names instead of one (the race's name in other years' UCI calendars); "{year}" is filled in
-  seasons:  the seasons it's a WorldTour race (or a championship we follow), e.g. "2021-2024" or "2023-";
-            outside them it isn't looked for. Absent: every season.
+  seasons:  the seasons it's a WorldTour race (or a championship we follow), e.g. "2021-2024" or "2023-", or a
+            list of them (["2022-2025", "2027-"]); outside them it isn't looked for. Absent: every season.
   eras:     overrides by season, e.g. {"2020-2025": {name: "Critérium du Dauphiné", wikipedia: "..."}}; any key
             of the entry can be overridden. Keys are a season ("2021") or a range ("2020-2022", "-2025", "2023-").
 """
@@ -35,7 +35,8 @@ def load() -> dict[str, dict]:
 
 def for_year(rc: dict, year: int) -> dict | None:
     """The race as it was in that season (None if it wasn't one of ours), with `uci` always a list."""
-    if rc.get("seasons") is not None and not _in(year, rc["seasons"]):
+    spans = rc.get("seasons")
+    if spans is not None and not any(_in(year, s) for s in (spans if isinstance(spans, list) else [spans])):
         return None
     out = {k: v for k, v in rc.items() if k not in ("eras", "seasons")}
     for span, over in (rc.get("eras") or {}).items():

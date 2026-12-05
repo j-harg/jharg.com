@@ -1,0 +1,56 @@
+name: Road data update
+
+on:
+  schedule:
+    # Daily at 06:23 UTC (overnight results) and 21:53 UTC (that day's races). Away from cx-update's minutes,
+    # so the two rarely push at once. The pipeline only fetches races just finished or still to come, and does
+    # nothing once no season is under way: see road/pipeline/update.py.
+    - cron: "23 6 * * *"
+    - cron: "53 21 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: road-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.commit.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Run pipeline
+        # The raw DataRide cache (road/cache/raw) is gitignored, so this run asks DataRide only about races
+        # just finished; finished editions are kept as committed.
+        run: uv run road/pipeline/update.py
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          git add public/road road/cache
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+          else
+            # Only published files need a deploy; cache bookkeeping doesn't
+            git diff --cached --quiet -- public/road || echo "publish=true" >> "$GITHUB_OUTPUT"
+            git config user.name "road-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "road: data update $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.publish == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

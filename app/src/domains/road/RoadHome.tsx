@@ -1,18 +1,23 @@
 import {useState} from "react";
 import {useNavigate, useParams} from "react-router";
 import {Breadcrumbs, EmptyState, SegmentedControl, Select, Skeleton} from "../../gridline";
+import {AddToCalendarMenu, type Feed} from "../../lib/AddToCalendar";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
-import {editionPath, useRoadRiders, useRoadSeason, useRoadSeasons} from "./data";
+import {currentSeason, daysUntil, editionPath, useRoadRiders, useRoadSeason, useRoadSeasons} from "./data";
 import {Leaderboards} from "./Leaderboards";
 import {RoadTimeline} from "./RoadTimeline";
-import {raceKind, rangeLabel} from "./format";
-import {GENDERS, isStage, Jerseys, RACE_FILTERS, type Sort, SORTS, Stages, useStickyToolbar, Winner} from "./parts";
+import {dayLabel, raceKind} from "./format";
+import {Dates, GENDERS, isStage, Jerseys, RACE_FILTERS, type Sort, SORTS, Stages, useStickyToolbar, Winner} from "./parts";
 import type {Gender} from "./types";
 import {RaceMark} from "./RoadTimeline";
 import "./road.css";
 
 type Order = "oldest" | "newest" | "az";
+
+/** The feed road/pipeline/roadpipe/feed.py writes to public/road/ */
+const ROAD_FEEDS: Feed[] = [{key: "road_races", path: "/road/races.ics", title: "Road races",
+  blurb: "Every race here, the season to come included: one event per race, a stage race across its days with the route in its notes. No winners, so no spoilers."}];
 
 const t = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
 
@@ -20,7 +25,7 @@ const t = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
 export function RoadHome() {
   const {year} = useParams();
   const index = useRoadSeasons();
-  const y = year ?? (index ? String(index.seasons[0]?.year ?? "") : null);
+  const y = year ?? (index ? String(currentSeason(index) ?? "") : null);
   const res = useRoadSeason(y || null);
   const riders = useRoadRiders(y || null);
   const [gender, setGender] = useState<"all" | Gender>("all");
@@ -39,9 +44,15 @@ export function RoadHome() {
   const genders = gender === "all" ? GENDERS.map((g) => g.value) : [gender];
   const sorted = order === "az" ? [...eds].sort((a, b) => a.name.localeCompare(b.name))
     : order === "newest" ? [...eds].reverse() : eds;
-  const latest = !year || index?.seasons[0]?.year === season.year;
+  const latest = !year || (index != null && currentSeason(index) === season.year);
   const pick = (v: string) => { track("road_season_switched", {season: v, from: season.year}); navigate(`/road/${v}/`); };
   const stageDays = season.editions.reduce((n, e) => n + (isStage(e) ? e.stages : 1), 0);
+  // a season not yet (or not fully) run: races still to come have dates, and routes once announced
+  const raced = season.editions.filter((e) => !e.upcoming).length;
+  const toCome = season.editions.length - raced;
+  const next = season.editions.find((e) => e.upcoming && daysUntil(e.start) >= 0);
+  const days = next ? daysUntil(next.start) : null;
+  const cols = raced ? 5 : 4;
   let month = "";
 
   return <>
@@ -51,14 +62,24 @@ export function RoadHome() {
         : [{label: "Home", href: "/"}, {label: "Road", href: "/road/"}, {label: String(season.year)}]} />
       <div className="road-title-row">
         <h1 className="display-l">Road {season.year}</h1>
+        <div className="road-title-actions">
+        {latest || season.editions.some((e) => e.upcoming) ? <AddToCalendarMenu feeds={ROAD_FEEDS} /> : null}
         {index && index.seasons.length > 1 && <div className="road-season-pick">
           <Select label="Season" value={String(season.year)} onChange={(ev) => pick(ev.target.value)}
-            options={index.seasons.map((x) => ({value: String(x.year), label: String(x.year)}))} />
+            options={index.seasons.map((x) => ({value: String(x.year), label: x.raced ? String(x.year) : `${x.year} (to come)`}))} />
         </div>}
+        </div>
       </div>
-      <p className="body-l lede">The {season.year} men's and women's WorldTour, with the World and European Championships:
-        {" "}{season.editions.length} races and {stageDays} days of racing. Every stage race has every stage, the standings after
-        each one and who wore which jersey.</p>
+      {raced === 0 ? <p className="body-l lede">The {season.year} men's and women's WorldTour, with the World and European
+        Championships: {season.editions.length} races, from {dayLabel(season.editions[0].start)} to
+        {" "}{dayLabel(season.editions.reduce((a, e) => (e.end > a ? e.end : a), season.editions[0].end))}. The dates are the UCI's;
+        a race's route is added as it's announced.</p>
+        : <p className="body-l lede">The {season.year} men's and women's WorldTour, with the World and European Championships:
+        {" "}{season.editions.length} races{toCome ? `, ${raced} raced so far` : <> and {stageDays} days of racing</>}. Every stage race
+        has every stage, the standings after each one and who wore which jersey.</p>}
+      {next && days != null && <p className="body-s road-next"><span className="overline muted">Next</span>{" "}
+        <a href={editionPath(next.race, season.year)} className="label">{next.name}</a>
+        <span className="muted"> · {dayLabel(next.start)} · {days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`}</span></p>}
       <p className="road-more"><a href="/road/races/" className="gl-link">Every race since {index?.seasons[index.seasons.length - 1]?.year ?? season.year}, with each year's winner →</a></p>
     </div>
 
@@ -84,23 +105,23 @@ export function RoadHome() {
     <RoadTimeline eds={eds} year={season.year} genders={genders} />
 
     <div className="road-section">
-      <h2 className="heading-2">Races and winners</h2>
+      <h2 className="heading-2">{raced ? "Races and winners" : "The races"}</h2>
       {eds.length === 0 ? <p className="body muted">No races match these filters.</p> : <div className="gl-table-wrap road-season-wrap">
         <table className="gl-table road-table road-season-table">
           <thead><tr><th scope="col">Dates</th><th scope="col">Race</th><th scope="col">Stages</th>
-            <th scope="col">Winner</th><th scope="col">Other jerseys</th></tr></thead>
+            {raced ? <><th scope="col">Winner</th><th scope="col">Other jerseys</th></> : <th scope="col">Country</th>}</tr></thead>
           <tbody>
             {sorted.flatMap((e) => {
               const m = new Date(t(e.start)).toLocaleDateString("en-GB", {month: "long", timeZone: "UTC"});
-              const head = order !== "az" && m !== month ? [<tr key={`m-${m}`} className="road-month"><td colSpan={5} className="overline">{m}</td></tr>] : [];
+              const head = order !== "az" && m !== month ? [<tr key={`m-${m}`} className="road-month"><td colSpan={cols} className="overline">{m}</td></tr>] : [];
               month = m;
               return [...head, <tr key={e.id}>
-                <td className="road-nowrap">{rangeLabel(e.start, e.end)}</td>
+                <td className="road-nowrap"><Dates e={e} /></td>
                 <td><span className="road-race-name"><RaceMark e={e} /><a href={editionPath(e.race, season.year)} className="label">{e.name}</a></span>
                   <div className="caption muted">{raceKind(e)}</div></td>
                 <td><Stages e={e} /></td>
-                <td><Winner e={e} /></td>
-                <td><Jerseys e={e} /></td>
+                {raced ? <><td><Winner e={e} /></td><td><Jerseys e={e} /></td></>
+                  : <td className="body-s">{e.country}</td>}
               </tr>];
             })}
           </tbody>
@@ -108,7 +129,7 @@ export function RoadHome() {
       </div>}
     </div>
 
-    {riders.status === "ready" && <Leaderboards data={riders.data} genders={genders}
+    {riders.status === "ready" && riders.data.races.length > 0 && <Leaderboards data={riders.data} genders={genders}
       keep={(r) => (gender === "all" || r.gender === gender) && SORTS[sort](r)} />}
     </section>
     <p className="caption muted road-sources">Results from UCI DataRide; dates and class from the UCI calendar; stage

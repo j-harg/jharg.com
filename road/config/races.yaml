@@ -128,7 +128,7 @@ races:
     name: "Gent–Wevelgem"
     tier: classic
     gender: "men"
-    uci: ["In Flanders Fields - From Middelkerke to Wevelgem", "Gent-Wevelgem in Flanders Fields"]
+    uci: ["In Flanders Fields Middelkerke - Wevelgem", "In Flanders Fields - From Middelkerke to Wevelgem", "Gent-Wevelgem in Flanders Fields"]
     class: "1.UWT"
     wikipedia: "{year} Gent–Wevelgem"
 
@@ -434,7 +434,7 @@ races:
     tier: monument
     gender: "women"
     seasons: "2025-"
-    uci: "Milano-Sanremo Donne"
+    uci: ["Milano Sanremo Women", "Milano-Sanremo Donne"]
     class: "1.WWT"
     wikipedia: "{year} Milan–San Remo Women"
 
@@ -712,7 +712,7 @@ races:
   tour-de-romandie-feminin:
     name: "Tour de Romandie Féminin"
     gender: "women"
-    seasons: "2022-2025"
+    seasons: ["2022-2025", "2027-"]
     uci: ["Tour de Romandie Féminin", "Tour de Romandie"]
     class: "2.WWT"
     wikipedia: "{year} Tour de Romandie Féminin"
@@ -730,7 +730,7 @@ races:
   worlds-road-race-men:
     name: "World Championships: Road race, men"
     gender: "men"
-    uci: ["{year} UCI Road World Championships", "Championnats du Monde Route UCI / UCI Road World Championships", "2023 UCI Cycling World Championships - Road", "UCI Road and Para-cycling Road World Championships - Road", "UCI Road World Championships"]
+    uci: ["{year} UCI Road World Championships", "Championnats du Monde Route UCI / UCI Road World Championships", "{year} UCI Cycling World Championships - Road", "UCI Road and Para-cycling Road World Championships - Road", "UCI Road World Championships"]
     class: "CM"
     wikipedia: "{year} UCI Road World Championships – Men's road race"
     dataride: {category: "Men Elite", type: IRR}
@@ -738,7 +738,7 @@ races:
   worlds-road-race-women:
     name: "World Championships: Road race, women"
     gender: "women"
-    uci: ["{year} UCI Road World Championships", "Championnats du Monde Route UCI / UCI Road World Championships", "2023 UCI Cycling World Championships - Road", "UCI Road and Para-cycling Road World Championships - Road", "UCI Road World Championships"]
+    uci: ["{year} UCI Road World Championships", "Championnats du Monde Route UCI / UCI Road World Championships", "{year} UCI Cycling World Championships - Road", "UCI Road and Para-cycling Road World Championships - Road", "UCI Road World Championships"]
     class: "CM"
     wikipedia: "{year} UCI Road World Championships – Women's road race"
     dataride: {category: "Women Elite", type: IRR}
@@ -746,7 +746,7 @@ races:
   worlds-itt-men:
     name: "World Championships: Time trial, men"
     gender: "men"
-    uci: ["{year} UCI Road World Championships", "Championnats du Monde Route UCI / UCI Road World Championships", "2023 UCI Cycling World Championships - Road", "UCI Road and Para-cycling Road World Championships - Road", "UCI Road World Championships"]
+    uci: ["{year} UCI Road World Championships", "Championnats du Monde Route UCI / UCI Road World Championships", "{year} UCI Cycling World Championships - Road", "UCI Road and Para-cycling Road World Championships - Road", "UCI Road World Championships"]
     class: "CM"
     wikipedia: "{year} UCI Road World Championships – Men's time trial"
     dataride: {category: "Men Elite", type: ITT}
@@ -754,7 +754,7 @@ races:
   worlds-itt-women:
     name: "World Championships: Time trial, women"
     gender: "women"
-    uci: ["{year} UCI Road World Championships", "Championnats du Monde Route UCI / UCI Road World Championships", "2023 UCI Cycling World Championships - Road", "UCI Road and Para-cycling Road World Championships - Road", "UCI Road World Championships"]
+    uci: ["{year} UCI Road World Championships", "Championnats du Monde Route UCI / UCI Road World Championships", "{year} UCI Cycling World Championships - Road", "UCI Road and Para-cycling Road World Championships - Road", "UCI Road World Championships"]
     class: "CM"
     wikipedia: "{year} UCI Road World Championships – Women's time trial"
     dataride: {category: "Women Elite", type: ITT}

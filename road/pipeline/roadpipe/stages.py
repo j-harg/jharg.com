@@ -137,11 +137,22 @@ def parse(text: str, year: int) -> dict:
     return {"stages": stages, "infobox": infobox}
 
 
-def load(race: str, title: str, year: int, offline: bool = False) -> dict:
+def load(race: str, title: str, year: int, offline: bool = False, refresh: bool = False) -> dict:
+    """The parsed page, from the cache when there. refresh (a race not yet run, or just run: its route is still
+    being announced or corrected) asks Wikipedia again, keeping the cached copy if that fails; {} if there's no
+    page yet."""
     path = CACHE / "wiki" / str(year) / f"{race}.json"
-    if offline or path.exists():
-        return json.loads(path.read_text())
-    doc = {"title": title, **parse(net.wiki_wikitext(title), year)}
+    if offline or (path.exists() and not refresh):
+        return json.loads(path.read_text()) if path.exists() else {}
+    try:
+        text = net.wiki_wikitext(title)
+    except Exception as e:  # noqa: BLE001
+        if refresh and path.exists():
+            return json.loads(path.read_text())
+        if refresh and "not found" in str(e):
+            return {}
+        raise
+    doc = {"title": title, **parse(text, year)}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     return doc

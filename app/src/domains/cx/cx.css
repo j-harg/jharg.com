@@ -17,24 +17,8 @@
 .cx-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--series); flex: none; }
 .cx-nowrap { white-space: nowrap; }
 
-/* Add to calendar: a button beside the season picker, with a menu of the ways to subscribe */
+/* The title row's actions: Add to calendar (app/src/lib/AddToCalendar.tsx) beside the season picker */
 .cx-title-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
-.cx-addcal { position: relative; }
-.cx-addcal .gl-btn { white-space: nowrap; }
-.cx-addcal-menu { position: absolute; right: 0; top: calc(100% + var(--space-1)); z-index: 5; width: 300px;
-  display: flex; flex-direction: column; padding: var(--space-2) 0; background: var(--surface-raised);
-  border: 1px solid var(--line-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-2); }
-.cx-addcal-menu a { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-4);
-  color: var(--ink); text-decoration: none; }
-.cx-addcal-menu a:hover, .cx-addcal-menu a:focus-visible { background: var(--surface-sunken); }
-.cx-addcal-feed { padding-bottom: var(--space-2); }
-.cx-addcal-feed + .cx-addcal-feed { border-top: 1px solid var(--line); padding-top: var(--space-2); }
-.cx-addcal-feed > p { margin: 0 var(--space-4); }
-.cx-addcal-feed > .cx-addcal-title { font-weight: 600; margin-top: var(--space-2); }
-.cx-addcal-feed > .caption { margin-bottom: var(--space-1); }
-.cx-addcal-menu > .caption { margin: 0 var(--space-4); padding-top: var(--space-2); border-top: 1px solid var(--line); }
-/* on phones the button goes first under the title, so its menu opens from the left */
-@media (max-width: 560px) { .cx-addcal-menu { right: auto; left: 0; } }
 
 /* Next up */
 .cx-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: var(--space-4); }

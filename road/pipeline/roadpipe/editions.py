@@ -250,6 +250,37 @@ def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, 
     return edition
 
 
+def planned(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict) -> dict:
+    """An edition not yet run: dates, class and country from the UCI calendar, the route from Wikipedia once
+    it's there (stage dates, places, distances and terrain; no results). `upcoming` marks it. A championship
+    event whose day isn't known yet spans the championships, with `day_tbc`."""
+    wst = wiki.get("stages") or []
+    one_day = uci["cls"].startswith("1.") or bool(cfg.get("dataride"))
+    stages = [{"n": n, "label": "Prologue" if w.get("label") in ("P", "Prologue") else f"Stage {w.get('label') or n}",
+               "date": w["date"], "type": w.get("type"), "from": w.get("from"), "to": w.get("to"),
+               "km": w.get("km"), "note": w.get("note"), "winner_time_s": None, "result": []}
+              for n, w in enumerate(wst, 1)] if not one_day else []
+    if one_day and not stages:
+        stages = [{"n": 1, "label": None, "date": uci["start"], "type": TYPES.get((cfg.get("dataride") or {}).get("type")),
+                   "from": None, "to": None, "km": (wiki.get("infobox") or {}).get("distance_km"), "note": None,
+                   "winner_time_s": None, "result": []}]
+    kinds = {"gc", "points", "mountains", "youth"} if not one_day else set()
+    return {
+        "id": f"{race_id}/{year}", "race": race_id, "year": year, "name": cfg["name"], "gender": cfg["gender"],
+        **({"tier": cfg["tier"]} if cfg.get("tier") else {}),
+        "class": uci["cls"], "country": uci["country"], "start": uci["start"], "end": uci["end"],
+        "upcoming": True, **({"day_tbc": True} if cfg.get("dataride") and uci["start"] != uci["end"] else {}),
+        # the UCI's placeholder for a place not yet decided is "A DEFINIR"
+        **({"venue": uci["venue"]} if uci.get("venue") and uci["venue"].upper() not in ("A DEFINIR", "À DÉFINIR", "TBC", "TBD")
+           else {}),
+        "jerseys": {k: v for k, v in (cfg.get("jerseys") or {}).items() if k in kinds},
+        "riders": [], "teams": [],
+        "fields": {"result": ["rider", "rank", "gap_s", "status"], "standing": ["rider", "rank", "value"]},
+        "stages": stages,
+        "sources": {"uci": uci["url"], "dataride": None, "wikipedia": wiki.get("title")},
+    }
+
+
 def jerseys(cfg: dict, wiki: dict, stages: list[dict], where: str, notes: list[str]) -> dict:
     """Each standings table's leader's jersey: the colour from this edition's Wikipedia infobox when it names
     one (jerseys change over the years), else races.yaml's. A table the race doesn't have is left out."""

@@ -1,0 +1,247 @@
+{
+ "title": "2027 Tour de France",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2027-07-02",
+   "from": "Edinburgh",
+   "to": "Carlisle",
+   "km": 185.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "2",
+   "date": "2027-07-03",
+   "from": "Keswick",
+   "to": "Liverpool",
+   "km": 223.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "3",
+   "date": "2027-07-04",
+   "from": "Welshpool",
+   "to": "Cardiff",
+   "km": 223.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "4",
+   "date": "2027-07-06",
+   "from": "Cherbourg-en-Cotentin",
+   "to": "Cherbourg-en-Cotentin",
+   "km": 171.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "5",
+   "date": "2027-07-07",
+   "from": "Pontorson",
+   "to": "Plumelec",
+   "km": 178.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "6",
+   "date": "2027-07-08",
+   "from": "Vannes",
+   "to": "Angers",
+   "km": 193.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "7",
+   "date": "2027-07-09",
+   "from": "Blois",
+   "to": "Chambord",
+   "km": 38.0,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "8",
+   "date": "2027-07-10",
+   "from": "Bourges",
+   "to": "Le Creusot",
+   "km": 224.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "9",
+   "date": "2027-07-11",
+   "from": "Villars-les-Dombes",
+   "to": "Grand Colombier",
+   "km": 162.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "10",
+   "date": "2027-07-13",
+   "from": "Annecy",
+   "to": "Sallanches",
+   "km": 171.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "11",
+   "date": "2027-07-14",
+   "from": "Cluses",
+   "to": "Les Saisies",
+   "km": 150.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "12",
+   "date": "2027-07-15",
+   "from": "Chambéry",
+   "to": "Valence",
+   "km": 162.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "13",
+   "date": "2027-07-16",
+   "from": "Aubenas",
+   "to": "Montpellier",
+   "km": 164.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "14",
+   "date": "2027-07-17",
+   "from": "Montpellier",
+   "to": "Mende",
+   "km": 199.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "15",
+   "date": "2027-07-18",
+   "from": "Rodez",
+   "to": "Albi",
+   "km": 169.0,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "16",
+   "date": "2027-07-20",
+   "from": "Toulouse",
+   "to": "Toulouse",
+   "km": 33.0,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "17",
+   "date": "2027-07-21",
+   "from": "Muret",
+   "to": "Pau",
+   "km": 186.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "18",
+   "date": "2027-07-22",
+   "from": "Pau",
+   "to": "Saint-Lary-Soulan",
+   "km": 174.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "19",
+   "date": "2027-07-23",
+   "from": "Hasparren",
+   "to": "Laruns",
+   "km": 160.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "20",
+   "date": "2027-07-24",
+   "from": "Maubourguet",
+   "to": "Libourne",
+   "km": 198.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": null
+  },
+  {
+   "label": "21",
+   "date": "2027-07-25",
+   "from": "Saint-Quentin-en-Yvelines",
+   "to": "Paris",
+   "km": 116.0,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": null
+  }
+ ],
+ "infobox": {
+  "first": "",
+  "first_colour": "yellow",
+  "points": "",
+  "points_colour": "dark green",
+  "mountains": "",
+  "mountains_colour": "polkadot",
+  "youth": "",
+  "youth_colour": "white",
+  "distance_km": 3479.0
+ }
+}
