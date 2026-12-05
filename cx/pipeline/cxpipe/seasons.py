@@ -29,6 +29,13 @@ def archive_previous(season: str) -> str | None:
     return old["season"]
 
 
+def past_docs(current: str) -> list[dict]:
+    """Every archived season's file (public/cx/data/seasons/), not the current one."""
+    if not SEASONS_DIR.exists():
+        return []
+    return [json.loads(f.read_text()) for f in sorted(SEASONS_DIR.glob("*.json")) if f.stem != current]
+
+
 def write_index(current: dict) -> None:
     """seasons.json: the current season first, then past ones newest first. Written only if it changed."""
     def entry(doc: dict, url: str) -> dict:

@@ -17,7 +17,7 @@ export function SeriesTag({season, series, round}: {season: Season; series: Seri
 /** The two calendar feeds the pipeline writes to public/cx/ (cx/pipeline/cxpipe/build.py, render_ics). */
 export const CX_FEEDS: Feed[] = [
   {key: "race_days", path: "/cx/races.ics", title: "Race days",
-    blurb: "One all-day event per race, with the elite start times in its title once they're out."},
+    blurb: "One all-day event per race, every season since 2018–19, with the elite start times in its title once they're out."},
   {key: "start_times", path: "/cx/start-times.ics", title: "Start times",
     blurb: "The elite women's and men's races as time blocks, with a reminder 30 minutes before (Apple and Outlook)."},
 ];

@@ -11,7 +11,7 @@ A self-updating cyclocross page at **jharg.com/cx**. The goal is near-zero upkee
 | Coverage | UCI World Cup, Superprestige, X²O Trofee, HG Cross (formerly Exact Cross), championships (Worlds, Europeans, BE/NL/GB nationals), British National Trophy. One-off races ("losse crossen") are excluded. |
 | Categories | All categories are tracked. Elite times exist now; U23 and junior times come in phase 2. |
 | Viewer | UK: times shown in Europe/London, UK broadcasters first, Belgian broadcasters marked geo-locked. |
-| Reminders | Two ICS feeds: `/cx/races.ics` (Race days: an all-day event per race, elite UK start times in the title) and `/cx/start-times.ics` (Start times: elite races as time blocks with a 30-minute alarm; Google ignores alarms in subscribed calendars). Push notifications come in phase 3. |
+| Reminders | Two ICS feeds: `/cx/races.ics` (Race days: an all-day event per race, every season since 2018–19, elite UK start times in the title) and `/cx/start-times.ics` (Start times: elite races as time blocks with a 30-minute alarm; Google ignores alarms in subscribed calendars). Push notifications come in phase 3. |
 | LLM | Claude (`claude-haiku-5-5`, low effort, structured JSON output) matches YouTube videos to races. That's the only LLM job. It picks only from races dated near each upload, and every answer is re-validated. Cost is pennies a day. |
 | Video | Official channels only (whitelist in `season.yaml`), so no re-uploads. RSS every run, plus YouTube search to fill gaps for finished races with no video. |
 

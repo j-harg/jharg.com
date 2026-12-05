@@ -134,8 +134,9 @@ def main() -> int:
     derived.build()  # the cross-season tables in public/cx/data/derived/
     # The ICS is deterministic (DTSTAMP comes from generated_at), so compare text directly;
     # this also catches feed-only changes such as the page URL or description format.
+    past = seasons.past_docs(cfg["season"])  # every archived season, for races.ics
     for kind, path in OUT_ICS.items():
-        ics = build.render_ics(events, cfg, PAGE_URL, stamp, kind).encode()
+        ics = build.render_ics(events, cfg, PAGE_URL, stamp, kind, past=past).encode()
         path.parent.mkdir(parents=True, exist_ok=True)
         if not path.exists() or path.read_bytes() != ics:
             path.write_bytes(ics)

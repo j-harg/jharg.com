@@ -185,7 +185,7 @@ def _flag(country: str) -> str:
     return "".join(chr(0x1F1E6 + ord(c) - ord("A")) for c in iso) if iso else "🚲"
 
 
-def _title(ev: dict, cfg: dict) -> tuple[str, str]:
+def _title(ev: dict, series: dict) -> tuple[str, str]:
     """(mark, title) for an event: 'Overijse · Superprestige', 'Benidorm · World Cup R7', 'Worlds · Ostend'.
     The place comes first because calendar apps cut titles short."""
     s, name, place = ev["series"], ev["name"], ev["place"]
@@ -195,7 +195,7 @@ def _title(ev: dict, cfg: dict) -> tuple[str, str]:
         if "European" in name:
             return "🇪🇺", f"Europeans · {place}"
         return _flag(ev["country"]), f"Nationals · {place}"
-    short = cfg["series"][s]["short"]
+    short = series[s]["short"]
     head = place if name.startswith(short) or name.endswith(place) else name  # X²O races go by their own names
     label = f"{short} R{ev['round']}" if s in ("wc", "nt") and ev.get("round") else short
     return ("🏆" if s == "wc" else _flag(ev["country"])), f"{head} · {label}"
@@ -219,23 +219,26 @@ def _has_video(ev: dict, category: str | None = None) -> bool:
     return any(v["kind"] in WATCH and (category is None or v["category"] == category) for v in ev.get("videos", []))
 
 
-def render_ics(events: list[dict], cfg: dict, page_url: str, stamp: str, kind: str = "days") -> str:
+def render_ics(events: list[dict], cfg: dict, page_url: str, stamp: str, kind: str = "days",
+               past: list[dict] | None = None) -> str:
     """The calendar feeds. kind="days" (races.ics): one all-day event per race, the elite start times in its
-    title once they're known. kind="times" (start-times.ics): the elite races with known start times as time
-    blocks, with a reminder. Neither shows as busy. Winners stay out of both (people watch the replay later)."""
+    title once they're known, and every past season's races too (`past`: the season files, each with its own
+    series names; an event keeps its UID when its season is archived). kind="times" (start-times.ics): this
+    season's elite races with known start times as time blocks, with a reminder. Neither shows as busy.
+    Winners stay out of both (people watch the replay later)."""
     view_tz = ZoneInfo(cfg["display_tz"])
-    series = cfg["series"]
     site = page_url.split("/cx/")[0]
     today = datetime.now(timezone.utc).date().isoformat()
     # No season in the names: Google and Apple take a calendar's name once, when someone subscribes, and the
     # feeds carry on from one season to the next
-    head = {"days": ("Cyclocross race days", "Every cyclocross race day, with the UK start times. From jharg.com/cx"),
+    head = {"days": ("Cyclocross race days", "Every cyclocross race day since 2018–19, with the UK start times. "
+                                              "From jharg.com/cx"),
             "times": ("Cyclocross start times", "The elite cyclocross races as time blocks. From jharg.com/cx")}[kind]
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//jharg.com//cyclocross//EN",
              "CALSCALE:GREGORIAN", "METHOD:PUBLISH", f"X-WR-CALNAME:{head[0]}", f"X-WR-CALDESC:{head[1]}",
              "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H"]
 
-    def desc(ev: dict, mark: str) -> str:
+    def desc(ev: dict, mark: str, series: dict, page_url: str) -> str:
         parts = [f"{mark} {series[ev['series']]['name']}" + (f" — round {ev['round']}" if ev.get("round") else "")]
         timed = _timed(ev)
         if timed:
@@ -263,13 +266,17 @@ def render_ics(events: list[dict], cfg: dict, page_url: str, stamp: str, kind: s
         parts.append(page_url)
         return "\n".join(parts)
 
-    for ev in events:
+    # (event, its season's series names, its season's page): past seasons first, oldest first, then this one
+    rows = [(ev, doc["series"], f"{site}/cx/{doc['season']}/")
+            for doc in sorted(past or [], key=lambda d: d["season"]) if kind == "days" for ev in doc["events"]]
+    rows += [(ev, cfg["series"], page_url) for ev in events]
+    for ev, series, season_url in rows:
         if not ev["confirmed"]:
             continue
-        mark, title = _title(ev, cfg)
-        url = f"{site}{ev['results']['page']}" if ev.get("results") else page_url
+        mark, title = _title(ev, series)
+        url = f"{site}{ev['results']['page']}" if ev.get("results") else season_url
         base = [f"DTSTAMP:{stamp}", f"LOCATION:{_esc(ev['place'] + ', ' + ev['country'])}",
-                f"DESCRIPTION:{_esc(desc(ev, mark))}", f"URL:{url}", "TRANSP:TRANSPARENT"]
+                f"DESCRIPTION:{_esc(desc(ev, mark, series, season_url))}", f"URL:{url}", "TRANSP:TRANSPARENT"]
         if kind == "days":
             elite = _timed(ev, elite_only=True)
             times = " ".join(f"{r['category'].split()[-1][0]} {_clock(r, view_tz, ev)}" for r in elite)
