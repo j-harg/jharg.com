@@ -53,18 +53,19 @@ def _ms_date(s: str, tz: ZoneInfo | None = None) -> date:
     return datetime.fromtimestamp(ms / 1000, tz=timezone.utc).astimezone(UCI_CLOCK).date()
 
 
-def season_id(season: str) -> int:
-    """'2026-27' -> DataRide season id (DataRide names a season by its end year)."""
-    end_year = int(season[:4]) + 1
-    seasons = json.loads(net.fetch(f"{BASE}/GetDisciplineSeasons/?disciplineId={CX}"))
-    return next(s["Id"] for s in seasons if s["Year"] == end_year)
+def season_id(season: str, discipline: int = CX) -> int:
+    """'2026-27' -> DataRide season id (DataRide names a season by its end year). For road (discipline 10)
+    pass the calendar year: '2026'."""
+    year = int(season[:4]) + (1 if "-" in season else 0)
+    seasons = json.loads(net.fetch(f"{BASE}/GetDisciplineSeasons/?disciplineId={discipline}"))
+    return next(s["Id"] for s in seasons if s["Year"] == year)
 
 
-def competitions(sid: int) -> list[dict]:
+def competitions(sid: int, discipline: int = CX) -> list[dict]:
     out, skip = [], 0
     while True:
         page = _post("Competitions", {
-            "disciplineId": CX, "take": 200, "skip": skip, "page": skip // 200 + 1, "pageSize": 200,
+            "disciplineId": discipline, "take": 200, "skip": skip, "page": skip // 200 + 1, "pageSize": 200,
             "sort[0][field]": "StartDate", "sort[0][dir]": "asc",
             "filter[filters][0][field]": "RaceTypeId", "filter[filters][0][value]": 0,
             "filter[filters][1][field]": "CategoryId", "filter[filters][1][value]": 0,
@@ -168,32 +169,48 @@ def _fmt_gap(d: int) -> str:
     return f"+{d // 60}:{d % 60:02d}" if d < 3600 else f"+{d // 3600}:{d % 3600 // 60:02d}:{d % 60:02d}"
 
 
+def races(competition_id: int, discipline: int = CX) -> list[dict]:
+    """A competition's races: one per category for cyclo-cross; one per stage plus "Final Classification" on
+    the road."""
+    return _post("Races", {"disciplineId": discipline, "competitionId": competition_id,
+                           "take": 40, "skip": 0, "page": 1, "pageSize": 40})["data"]
+
+
+def events(race_id: int, discipline: int = CX) -> list[dict]:
+    """A race's tables ("General Classification"; on the road also the standings after a stage)."""
+    return _post("Events", {"disciplineId": discipline, "raceId": race_id})
+
+
+def rows(event_id: int, discipline: int = CX) -> list[dict]:
+    """Every row of one table, all pages."""
+    out, skip = [], 0
+    while True:
+        page = _post("Results", {"disciplineId": discipline, "eventId": event_id,
+                                 "take": 200, "skip": skip, "page": skip // 200 + 1, "pageSize": 200})
+        out += page["data"]
+        skip += 200
+        if skip >= page["total"]:
+            return out
+
+
 def results_for(competition: dict, tz: ZoneInfo) -> list[dict]:
     """All categories for one competition, as [{category, date, riders: [...]}]."""
-    races = _post("Races", {"disciplineId": CX, "competitionId": competition["CompetitionId"],
-                            "take": 40, "skip": 0, "page": 1, "pageSize": 40})["data"]
+    races_ = races(competition["CompetitionId"])
     cats = []
-    for race in races:
+    for race in races_:
         cat = CATEGORY_MAP.get(race["CategoryCode"])
         if not cat:
             continue
-        evs = _post("Events", {"disciplineId": CX, "raceId": race["Id"]})
+        evs = events(race["Id"])
         if not evs:
             continue
         ev = next((e for e in evs if "General" in (e.get("EventName") or "")), evs[0])
-        rows, skip = [], 0
-        while True:
-            page = _post("Results", {"disciplineId": CX, "eventId": ev["EventId"],
-                                     "take": 200, "skip": skip, "page": skip // 200 + 1, "pageSize": 200})
-            rows += page["data"]
-            skip += 200
-            if skip >= page["total"]:
-                break
-        if not rows:
+        rows_ = rows(ev["EventId"])
+        if not rows_:
             continue
-        winner_secs = _secs(rows[0].get("ResultValue") or "")
+        winner_secs = _secs(rows_[0].get("ResultValue") or "")
         riders = []
-        for r in rows:
+        for r in rows_:
             t = (r.get("ResultValue") or "").strip()
             s = _secs(t)
             rank = int(r["Rank"]) if str(r.get("Rank") or "").strip().isdigit() else None
