@@ -13,9 +13,15 @@ export function SeriesTag({season, series, round}: {season: Season; series: Seri
   </span>;
 }
 
-export const WEBCAL = "webcal://jharg.com/cx/races.ics";
+/** The two calendar feeds the pipeline writes to public/cx/ (cx/pipeline/cxpipe/build.py, render_ics). */
+const FEEDS = [
+  {key: "race_days", file: "races.ics", title: "Race days",
+    blurb: "One all-day event per race, with the elite start times in its title once they're out."},
+  {key: "start_times", file: "start-times.ics", title: "Start times",
+    blurb: "The elite women's and men's races as time blocks, with a reminder 30 minutes before (Apple and Outlook)."},
+] as const;
 
-/** "Add to calendar" with a menu of the ways to subscribe. Sits beside the season picker. */
+/** "Add to calendar" with a menu of the feeds and the ways to subscribe. Sits beside the season picker. */
 export function AddToCalendar() {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -27,7 +33,7 @@ export function AddToCalendar() {
     document.addEventListener("keydown", esc);
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", esc); };
   }, [open]);
-  const chose = (method: string) => { track("calendar_subscribed", {method}); setOpen(false); };
+  const chose = (feed: string, method: string) => { track("calendar_subscribed", {feed, method}); setOpen(false); };
 
   return <div className="cx-addcal" ref={root}>
     <button type="button" className="gl-btn" aria-expanded={open} aria-haspopup="true" aria-controls="cx-addcal-menu"
@@ -35,12 +41,19 @@ export function AddToCalendar() {
       <Icon name="calendar" size={16} />Add to calendar<Icon name="chevron-down" size={16} />
     </button>
     {open && <div className="cx-addcal-menu" id="cx-addcal-menu">
-      <a href={WEBCAL} onClick={() => chose("webcal")}><Icon name="calendar" size={16} />Apple / Outlook</a>
-      <a href={`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(WEBCAL)}`} target="_blank" rel="noopener"
-        onClick={() => chose("google")}><Icon name="calendar" size={16} />Google Calendar</a>
-      <a href="/cx/races.ics" download onClick={() => chose("download")}><Icon name="download" size={16} />Download .ics</a>
-      <p className="caption muted">Every elite race with its UK start time and where to watch, and a reminder 30 minutes
-        before. It updates itself as the season changes.</p>
+      {FEEDS.map((f) => {
+        const webcal = `webcal://jharg.com/cx/${f.file}`;
+        return <section key={f.key} className="cx-addcal-feed" aria-label={f.title}>
+          <p className="body-s cx-addcal-title">{f.title}</p>
+          <p className="caption muted">{f.blurb}</p>
+          <a href={webcal} onClick={() => chose(f.key, "webcal")}><Icon name="calendar" size={16} />Apple / Outlook</a>
+          <a href={`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}`} target="_blank"
+            rel="noopener" onClick={() => chose(f.key, "google")}><Icon name="calendar" size={16} />Google Calendar</a>
+          <a href={`/cx/${f.file}`} download onClick={() => chose(f.key, "download")}>
+            <Icon name="download" size={16} />Download .ics</a>
+        </section>;
+      })}
+      <p className="caption muted">Subscribe to either or both. They update themselves as the season changes.</p>
     </div>}
   </div>;
 }

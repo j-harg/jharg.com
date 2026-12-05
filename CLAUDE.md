@@ -33,7 +33,7 @@ Personal website for jharg.com, published via GitHub Pages. It's one site with s
 - Use Gridline tokens (`var(--ink)`, `var(--space-4)`, type classes like `heading-2`) rather than raw values.
 - Gridline's fuel, carbon and price colours have energy meanings. Other sections define their own palettes (e.g. the `--cx-*` series colours in `cx.css`, the `--cost-*` layer colours in `energy/pricing/pricing.css`).
 
-**Static files (`public/`)** are served as-is at stable URLs: `public/cx/races.ics`, the cx data at `public/cx/data/` (fetched at runtime), and `CNAME`.
+**Static files (`public/`)** are served as-is at stable URLs: the two cx calendar feeds (`public/cx/races.ics`, `public/cx/start-times.ics`), the cx data at `public/cx/data/` (fetched at runtime), and `CNAME`.
 
 **Analytics: PostHog, cookieless** (EU cloud), in `app/src/lib/analytics.ts`. Nothing is stored in the visitor's browser, so there's no consent banner; keep it that way (no `identify()`, no session replay).
 - Call `track("snake_case_event", {props})` or `useTrackFirstChange([...values], event, props)`; never import posthog-js elsewhere. Page views on route changes are automatic.
@@ -54,8 +54,9 @@ uk-pricing-model/publish/duos/build_data.py  →  jharg.com/src/data/*
 
 Self-updating, and separate from the energy pipeline. See `cx/SPEC.md`.
 ```
-cx/config/season.yaml + public sources  →  uv run cx/pipeline/update.py  →  public/cx/data/events.json, public/cx/data/results/*.json, public/cx/races.ics
+cx/config/season.yaml + public sources  →  uv run cx/pipeline/update.py  →  public/cx/data/events.json, public/cx/data/results/*.json, public/cx/races.ics, public/cx/start-times.ics
 ```
+- Two calendar feeds, both from `build.render_ics`: `races.ics` ("Race days": one all-day event per race, elite start times in the title once known) and `start-times.ics` ("Start times": elite races as time blocks with a 30-minute reminder). Titles put the place first, with a flag (🏆 World Cup, 🌈 Worlds, 🇪🇺 Europeans) and ▶️ once highlights are up. Neither shows as busy, and winners stay out of both. Keep their URLs and event UIDs stable: people subscribe to them.
 - Runs daily via `.github/workflows/cx-update.yml`, which commits changed data and then calls `deploy.yml`.
 - The UCI's own calendar (`cxpipe/ucical.py`, uci.org's calendar JSON, cached in `cx/cache/uci_calendar.json`) fills in championships we only have as placeholders (venue "TBC" or `confirmed: false` in `extra_events`) and, every run, prints a NOTE for each disagreement with our calendar. It never changes an event's id, and a failure there is a note, not a red run.
 - Full results come from UCI DataRide, written to `public/cx/data/results/<event_id>.json`. The app renders each one at `/cx/results/<event_id>`. World Cup rounds add teams and race details from the official results PDFs (`cxpipe/wcresults.py`).

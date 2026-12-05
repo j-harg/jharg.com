@@ -173,57 +173,122 @@ def _fold(line: str) -> str:
     return "\r\n ".join(parts)
 
 
-def render_ics(events: list[dict], cfg: dict, page_url: str, stamp: str) -> str:
+ELITE = ("Elite Women", "Elite Men")
+# IOC codes (ours) -> ISO letters, for flag emoji
+ISO2 = {"BEL": "BE", "NED": "NL", "CZE": "CZ", "GBR": "GB", "FRA": "FR", "ESP": "ES", "ITA": "IT", "LUX": "LU",
+        "GER": "DE", "SUI": "CH", "IRL": "IE", "USA": "US", "DEN": "DK", "POL": "PL"}
+WATCH = ("highlights", "full_race")
+
+
+def _flag(country: str) -> str:
+    iso = ISO2.get(country)
+    return "".join(chr(0x1F1E6 + ord(c) - ord("A")) for c in iso) if iso else "🚲"
+
+
+def _title(ev: dict, cfg: dict) -> tuple[str, str]:
+    """(mark, title) for an event: 'Overijse · Superprestige', 'Benidorm · World Cup R7', 'Worlds · Ostend'.
+    The place comes first because calendar apps cut titles short."""
+    s, name, place = ev["series"], ev["name"], ev["place"]
+    if s == "champs":
+        if "World" in name:
+            return "🌈", f"Worlds · {place}"
+        if "European" in name:
+            return "🇪🇺", f"Europeans · {place}"
+        return _flag(ev["country"]), f"Nationals · {place}"
+    short = cfg["series"][s]["short"]
+    head = place if name.startswith(short) or name.endswith(place) else name  # X²O races go by their own names
+    label = f"{short} R{ev['round']}" if s in ("wc", "nt") and ev.get("round") else short
+    return ("🏆" if s == "wc" else _flag(ev["country"])), f"{head} · {label}"
+
+
+def _start(r: dict) -> datetime:
+    return datetime.fromisoformat(r["start_utc"].replace("Z", "+00:00"))
+
+
+def _timed(ev: dict, elite_only: bool = False) -> list[dict]:
+    return sorted((r for r in ev["races"] if r["start_utc"] and (r["category"] in ELITE or not elite_only)), key=_start)
+
+
+def _clock(r: dict, tz: ZoneInfo, ev: dict) -> str:
+    """'15:10', or 'Sun 15:10' for a race at an event over several days."""
+    t = _start(r).astimezone(tz)
+    return f"{t:%a %H:%M}" if ev["end_date"] != ev["date"] else f"{t:%H:%M}"
+
+
+def _has_video(ev: dict, category: str | None = None) -> bool:
+    return any(v["kind"] in WATCH and (category is None or v["category"] == category) for v in ev.get("videos", []))
+
+
+def render_ics(events: list[dict], cfg: dict, page_url: str, stamp: str, kind: str = "days") -> str:
+    """The calendar feeds. kind="days" (races.ics): one all-day event per race, the elite start times in its
+    title once they're known. kind="times" (start-times.ics): the elite races with known start times as time
+    blocks, with a reminder. Neither shows as busy. Winners stay out of both (people watch the replay later)."""
     view_tz = ZoneInfo(cfg["display_tz"])
     series = cfg["series"]
+    site = page_url.split("/cx/")[0]
+    today = datetime.now(timezone.utc).date().isoformat()
+    head = {"days": (f"Cyclocross {cfg['season']}", "Every race day from jharg.com/cx, with the UK start times"),
+            "times": (f"Cyclocross start times {cfg['season']}",
+                      "The elite cyclocross races as time blocks, from jharg.com/cx")}[kind]
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//jharg.com//cyclocross//EN",
-             "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-             f"X-WR-CALNAME:Cyclocross {cfg['season']}",
-             "X-WR-CALDESC:Cyclocross calendar from jharg.com/cx",
+             "CALSCALE:GREGORIAN", "METHOD:PUBLISH", f"X-WR-CALNAME:{head[0]}", f"X-WR-CALDESC:{head[1]}",
              "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H"]
 
-    def desc(ev: dict) -> str:
-        parts = [series[ev["series"]]["name"] + (f" — round {ev['round']}" if ev.get("round") else "")]
+    def desc(ev: dict, mark: str) -> str:
+        parts = [f"{mark} {series[ev['series']]['name']}" + (f" — round {ev['round']}" if ev.get("round") else "")]
+        timed = _timed(ev)
+        if timed:
+            parts.append("⏱ Start times (UK): " + " · ".join(f"{r['category']} {_clock(r, view_tz, ev)}" for r in timed))
+        elif ev["end_date"] >= today:
+            parts.append("⏱ Start times: not out yet")
         b = ev.get("broadcast_uk")
         if b:
-            parts.append(f"Watch (UK): {b['where']}" + ("" if b.get("confidence") == "confirmed" else " (check listings)"))
+            unsure = b.get("confidence") != "confirmed" and not b["where"].lower().startswith("check")
+            parts.append(f"📺 UK: {b['where']}" + (" (check listings)" if unsure else ""))
         if ev.get("broadcast_be"):
-            parts.append("Belgium: " + ", ".join(ev["broadcast_be"]) + " (geo-locked)")
-        timed = [r for r in ev["races"] if r["start_utc"]]
-        if timed:
-            parts.append("Start times (UK): " + "; ".join(
-                f"{r['category']} {datetime.fromisoformat(r['start_utc'].replace('Z', '+00:00')).astimezone(view_tz):%H:%M}"
-                for r in timed))
+            parts.append("🇧🇪 Belgium: " + ", ".join(ev["broadcast_be"]) + " (geo-locked)")
         if ev.get("note"):
-            parts.append(ev["note"])
-        for v in [v for v in ev.get("videos", []) if v["kind"] in ("highlights", "full_race")][:4]:
-            label = {"highlights": "Highlights", "full_race": "Full race"}[v["kind"]]
+            parts.append(f"📝 {ev['note']}")
+        seen = set()
+        for v in ev.get("videos", []):
+            key = (v["kind"], v["category"])
+            if v["kind"] not in WATCH or key in seen:
+                continue
+            seen.add(key)
             cat = "" if v["category"] in ("none", "mixed") else f" ({v['category']})"
-            parts.append(f"{label}{cat}: {v['url']}")
+            parts.append(f"🎬 {'Highlights' if v['kind'] == 'highlights' else 'Full race'}{cat}: {v['url']}")
+        if ev.get("results"):
+            parts.append(f"📊 Results: {site}{ev['results']['page']}")
         parts.append(page_url)
         return "\n".join(parts)
 
     for ev in events:
         if not ev["confirmed"]:
             continue
-        timed = [r for r in ev["races"] if r["start_utc"]]
+        mark, title = _title(ev, cfg)
+        url = f"{site}{ev['results']['page']}" if ev.get("results") else page_url
         base = [f"DTSTAMP:{stamp}", f"LOCATION:{_esc(ev['place'] + ', ' + ev['country'])}",
-                f"DESCRIPTION:{_esc(desc(ev))}", f"URL:{page_url}"]
-        if timed:
-            for r in timed:
-                start = datetime.fromisoformat(r["start_utc"].replace("Z", "+00:00"))
-                end = start + timedelta(minutes=RACE_MINUTES)
-                lines += ["BEGIN:VEVENT", f"UID:{ev['id']}-{slug(r['category'])}@jharg.com",
-                          f"DTSTART:{start:%Y%m%dT%H%M%SZ}", f"DTEND:{end:%Y%m%dT%H%M%SZ}",
-                          f"SUMMARY:{_esc(ev['name'] + ' — ' + r['category'])}", *base,
-                          "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT30M",
-                          f"DESCRIPTION:{_esc(ev['name'] + ' ' + r['category'] + ' in 30 min')}",
-                          "END:VALARM", "END:VEVENT"]
-        else:
+                f"DESCRIPTION:{_esc(desc(ev, mark))}", f"URL:{url}", "TRANSP:TRANSPARENT"]
+        if kind == "days":
+            elite = _timed(ev, elite_only=True)
+            times = " ".join(f"{r['category'].split()[-1][0]} {_clock(r, view_tz, ev)}" for r in elite)
+            summary = f"{mark} {title}" + (f" · {times}" if times else "") + (" ▶️" if _has_video(ev) else "")
             d1 = date.fromisoformat(ev["date"])
             d2 = date.fromisoformat(ev["end_date"]) + timedelta(days=1)
             lines += ["BEGIN:VEVENT", f"UID:{ev['id']}@jharg.com",
                       f"DTSTART;VALUE=DATE:{d1:%Y%m%d}", f"DTEND;VALUE=DATE:{d2:%Y%m%d}",
-                      f"SUMMARY:{_esc(ev['name'])}", *base, "TRANSP:TRANSPARENT", "END:VEVENT"]
+                      f"SUMMARY:{_esc(summary)}", *base, "END:VEVENT"]
+            continue
+        place = title.split(" · ")[0] if ev["series"] != "champs" else title
+        for r in _timed(ev, elite_only=True):
+            start = _start(r)
+            end = start + timedelta(minutes=RACE_MINUTES)
+            summary = f"{mark} {place} · {r['category']}" + (" ▶️" if _has_video(ev, r["category"]) else "")
+            lines += ["BEGIN:VEVENT", f"UID:{ev['id']}-{slug(r['category'])}@jharg.com",
+                      f"DTSTART:{start:%Y%m%dT%H%M%SZ}", f"DTEND:{end:%Y%m%dT%H%M%SZ}",
+                      f"SUMMARY:{_esc(summary)}", *base,
+                      "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT30M",
+                      f"DESCRIPTION:{_esc(place + ' ' + r['category'] + ' in 30 minutes')}",
+                      "END:VALARM", "END:VEVENT"]
     lines.append("END:VCALENDAR")
     return "\r\n".join(_fold(l) for l in lines) + "\r\n"

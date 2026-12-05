@@ -11,7 +11,7 @@ A self-updating cyclocross page at **jharg.com/cx**. The goal is near-zero upkee
 | Coverage | UCI World Cup, Superprestige, X²O Trofee, HG Cross (formerly Exact Cross), championships (Worlds, Europeans, BE/NL/GB nationals), British National Trophy. One-off races ("losse crossen") are excluded. |
 | Categories | All categories are tracked. Elite times exist now; U23 and junior times come in phase 2. |
 | Viewer | UK: times shown in Europe/London, UK broadcasters first, Belgian broadcasters marked geo-locked. |
-| Reminders | An ICS feed (`/cx/races.ics`) with a 30-minute alarm per timed race. Push notifications come in phase 3. |
+| Reminders | Two ICS feeds: `/cx/races.ics` (Race days: an all-day event per race, elite UK start times in the title) and `/cx/start-times.ics` (Start times: elite races as time blocks with a 30-minute alarm; Google ignores alarms in subscribed calendars). Push notifications come in phase 3. |
 | LLM | Claude (`claude-haiku-5-5`, low effort, structured JSON output) matches YouTube videos to races. That's the only LLM job. It picks only from races dated near each upload, and every answer is re-validated. Cost is pennies a day. |
 | Video | Official channels only (whitelist in `season.yaml`), so no re-uploads. RSS every run, plus YouTube search to fill gaps for finished races with no video. |
 
@@ -33,7 +33,7 @@ GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC; "force" on 
        │              → store in cx/state/videos.json (each video seen and classified once)
        │              classify.py: new videos → Claude → {event_id, category, kind}
        │              → attach to events (highlights / full race / replay / interviews)
-       │              → events.json, races.ics (highlight links in the event description)
+       │              → events.json, races.ics + start-times.ics (highlight and results links in the event notes)
        ├─ results.py  dataride.py: UCI DataRide (the JSON behind uci.org results) → every category,
        │              every rider → public/cx/data/results/<event_id>.json (one page each
        │              at /cx/results/<event_id>, rendered by the React app). Matched by country + dates.
