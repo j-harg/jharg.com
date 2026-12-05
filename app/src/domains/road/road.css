@@ -43,6 +43,17 @@
   --jersey-pattern: radial-gradient(circle, #23864a 28%, transparent 30%) 0 0 / 9px 9px; }
 .road-j-none { --jersey: var(--surface-sunken); --on-jersey: var(--ink); }
 
+/* Season page head and toolbar, as on /cx/ */
+.road-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3) var(--space-6); }
+.road-season-pick { min-width: 160px; }
+.road-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); align-items: center; padding: var(--space-3) 0;
+  margin-top: var(--space-2); background: var(--surface); }
+.road-control { display: flex; align-items: center; gap: var(--space-2); max-width: 100%; }
+/* a control scrolls sideways on a narrow screen rather than squashing its labels */
+.road-control .gl-seg { overflow-x: auto; min-width: 0; }
+.road-control .gl-seg-btn { white-space: nowrap; flex: none; }
+.road-season .road-timeline { margin-top: var(--space-3); }
+
 .road-head .road-meta { margin-top: var(--space-2); }
 .road-section { margin-top: var(--space-8); }
 .road-section > h2 { margin-bottom: var(--space-3); }
@@ -100,8 +111,8 @@
 @media (max-width: 560px) { .road-runs-row { grid-template-columns: 1fr; gap: var(--space-1); } }
 
 /* Tables */
-.road-controls { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; justify-content: space-between; margin-bottom: var(--space-4); }
-.road-controls .gl-field { min-width: 240px; }
+.road-controls { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; margin: var(--space-6) 0 var(--space-4); }
+.road-controls .gl-field { min-width: 260px; }
 .road-table tr.road-gb td { background: var(--info-soft); }
 .road-table tr.road-out td { color: var(--ink-muted); }
 .road-table td:first-child { width: 3.5em; }
@@ -161,6 +172,7 @@
 /* The season table's header stays under the top bar as the page scrolls. Only where the table fits: a wrapper
    that scrolls sideways traps a sticky header inside it (as on /cx/). `clip` keeps the rounded corners. */
 @media (min-width: 1024px) {
+  .road-toolbar { position: sticky; top: var(--shell-top-height); z-index: 2; }
   .road-season-wrap { overflow: clip; }
-  .road-season-wrap thead th { top: var(--shell-top-height); z-index: 1; }
+  .road-season-wrap thead th { top: calc(var(--shell-top-height) + var(--road-toolbar-height, 0px)); z-index: 1; }
 }

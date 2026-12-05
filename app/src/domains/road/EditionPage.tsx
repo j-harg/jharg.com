@@ -1,7 +1,7 @@
 import {useMemo, useState} from "react";
 import {useParams} from "react-router";
 import * as Plot from "@observablehq/plot";
-import {Breadcrumbs, Callout, Card, EmptyState, Skeleton, Stat, Tabs, TextField} from "../../gridline";
+import {Breadcrumbs, Callout, Card, EmptyState, SegmentedControl, Skeleton, Stat, TextField} from "../../gridline";
 import {GlPlot, PLOT_BASE} from "../../lib/GlPlot";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
@@ -245,7 +245,10 @@ function StandingTable({e, kind, at, q}: {e: Edition; kind: Kind; at: number; q:
   </>;
 }
 
-function Table({cols, numeric, children}: {cols: string[]; numeric: number[]; children: React.ReactNode}) {
+const NO_MATCH = <Callout tone="info" title="No riders match">Try a different name, nation (e.g. GBR) or team.</Callout>;
+
+function Table({cols, numeric, children}: {cols: string[]; numeric: number[]; children: React.ReactNode[]}) {
+  if (!children.length) return NO_MATCH;
   return <div className="gl-table-wrap">
     <table className="gl-table gl-table-dense road-table">
       <thead><tr>{cols.map((c, i) => <th key={c} scope="col" className={numeric.includes(i) ? "gl-num" : ""}>{c}</th>)}</tr></thead>
@@ -321,8 +324,8 @@ export function EditionPage() {
 
     <section className="road-section">
       <div className="road-controls">
-        {tabs.length > 1 && <Tabs label="Table" value={current}
-          tabs={tabs.map((t) => ({value: t, label: t === "stage" ? `Stage ${at}` : TAB_LABEL[t]}))}
+        {tabs.length > 1 && <SegmentedControl label="Table" value={current}
+          options={tabs.map((t) => ({value: t, label: t === "stage" ? e.stages[at - 1]?.label ?? `Stage ${at}` : TAB_LABEL[t]}))}
           onChange={(v) => { setTab(v as Tab); track("road_table_switched", {race: e.id, table: v}); }} />}
         <TextField label="Find a rider" placeholder="Name, nation or team" value={query} onChange={(ev) => setQuery(ev.target.value)} />
       </div>

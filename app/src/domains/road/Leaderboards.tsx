@@ -1,6 +1,6 @@
 import {useState} from "react";
-import {Tabs} from "../../gridline";
-import {useTrackFirstChange} from "../../lib/analytics";
+import {SegmentedControl} from "../../gridline";
+import {track} from "../../lib/analytics";
 import {riderPath} from "./data";
 import type {Gender, RoadRiders, SeasonRace} from "./types";
 
@@ -61,12 +61,11 @@ function lines(data: RoadRiders, keep: (r: SeasonRace) => boolean, board: Board,
 /** The season's tables, per gender: most race wins, stage wins, days leading a stage race, and by team. */
 export function Leaderboards({data, keep, genders}: {data: RoadRiders; keep: (r: SeasonRace) => boolean; genders: Gender[]}) {
   const [board, setBoard] = useState<Board>("wins");
-  useTrackFirstChange([board], "road_leaderboard_switched", {board});
   const cols = genders.map((g) => ({g, rows: lines(data, keep, board, g)})).filter((c) => c.rows.length);
 
   return <section className="road-section">
     <h2 className="heading-2">The season's best</h2>
-    <Tabs label="Table" value={board} onChange={(v) => setBoard(v as Board)} tabs={BOARDS} />
+    <div className="road-control"><SegmentedControl label="Table" value={board} onChange={(v) => { setBoard(v as Board); track("road_leaderboard_switched", {board: v}); }} options={BOARDS} /></div>
     <p className="caption muted road-board-note">{NOTE[board]}</p>
     {cols.length === 0 ? <p className="body muted">Nothing to count in these races.</p> : <div className="road-wins">
       {cols.map(({g, rows}) => <div key={g}>
