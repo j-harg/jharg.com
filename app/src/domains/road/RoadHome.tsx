@@ -152,7 +152,7 @@ export function RoadHome() {
 
     <section className="road-section">
       <h2 className="heading-2">Races and winners</h2>
-      {eds.length === 0 ? <p className="body muted">No races match.</p> : <div className="gl-table-wrap">
+      {eds.length === 0 ? <p className="body muted">No races match.</p> : <div className="gl-table-wrap road-season-wrap">
         <table className="gl-table road-table road-season-table">
           <thead><tr><th scope="col">Dates</th><th scope="col">Race</th><th scope="col">Stages</th>
             <th scope="col">Winner</th><th scope="col">Other jerseys</th></tr></thead>
