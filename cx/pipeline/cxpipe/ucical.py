@@ -33,8 +33,9 @@ TRACKED_NATIONALS = {"BEL", "NED", "GBR"}
 SERIES_WORDS = {"wc": ("worldcup",), "sp": ("superprestige",), "x2o": ("x2o", "trofee"), "hg": ("hgcross", "exactcross")}
 
 
-def _get(kind: str, params: dict) -> dict:
-    url = f"{API}/{kind}?" + urllib.parse.urlencode({"discipline": "CRO", **params})
+def _get(kind: str, params: dict, discipline: str = "CRO") -> dict:
+    """One listing (`past` or `upcoming`). discipline: CRO cyclo-cross, ROA road."""
+    url = f"{API}/{kind}?" + urllib.parse.urlencode({"discipline": discipline, **params})
     req = urllib.request.Request(url, headers={"User-Agent": net.USER_AGENT, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         out = json.loads(resp.read().decode("utf-8"))

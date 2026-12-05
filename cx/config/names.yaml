@@ -13,5 +13,33 @@
 particles:
   NED: [van, der, den, de, del, ter, ten, te, "'t", het, in, op]
 
-# Exact spellings: "as the pipeline would write it": "as it should be".
-riders: {}
+# Exact spellings: "as the pipeline would write it": "as it should be". Shared with /road/
+# (road/pipeline), where DataRide gives riders' full legal names: these are the names they race under.
+riders:
+  # road, men
+  Jonas Vingegaard Hansen: Jonas Vingegaard
+  Isaac Del Toro: Isaac del Toro
+  Aurélien Paret Peintre: Aurélien Paret-Peintre
+  Valentin Paret Peintre: Valentin Paret-Peintre
+  Guillaume Martin Guyonnet: Guillaume Martin
+  Lenny Sydney Martinez: Lenny Martinez
+  Xabier Mikel Azparren Irurzun: Xabier Mikel Azparren
+  Jose Felix Parra Cuerda: José Félix Parra
+  Abel Balderstone Roumens: Abel Balderstone
+  Fernando Gaviria Rendon: Fernando Gaviria
+  Joel Nicolau Beltran: Joel Nicolau
+  Ion Izaguirre Insausti: Ion Izagirre
+  Alex Aranburu Deva: Alex Aranburu
+  Raul Garcia Pierna: Raúl García Pierna
+  Javier Romo Oliver: Javier Romo
+  Einer Augusto Rubio Reyes: Einer Rubio
+  # road, women (some also race cyclocross)
+  Pauline Ferrand Prevot: Pauline Ferrand-Prévot
+  Magdeleine Vallieres Mill: Magdeleine Vallieres
+  Sophie Von Berswordt: Sophie von Berswordt
+  Arlenis Sierra Canadilla: Arlenis Sierra
+  Ana Vitoria Magalhaes: Ana Vitória Magalhães
+  Idoia Eraso Lasa: Idoia Eraso
+  Naia Amondarain Gaztañaga: Naia Amondarain
+  Alicia Gonzalez Blanco: Alicia González
+  Celia Le Mouel: Célia Le Mouël
