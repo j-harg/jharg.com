@@ -60,7 +60,30 @@ for (const f of readdirSync(resultsDir).filter((f) => f.endsWith(".json"))) {
   n++;
 }
 
+// Road: /road/, a page per season, and per edition its page and one per stage
+// (/road/races/<race>/<year>/stage-<n> is served from stage-<n>.html, like the cx results pages)
+let roadPages = 0;
+if (existsSync("public/road/data/seasons.json")) {
+  const road = JSON.parse(readFileSync("public/road/data/seasons.json", "utf8"));
+  page("road/index.html", `Road ${road.seasons[0]?.year ?? ""} | jharg`,
+    "The road season: every WorldTour stage, every standings table after every stage, and who wore which jersey.");
+  for (const {year} of road.seasons) {
+    page(`road/${year}/index.html`, `Road ${year} | jharg`, `The ${year} road season, men's and women's WorldTour.`);
+    for (const e of JSON.parse(readFileSync(`public/road/data/seasons/${year}.json`, "utf8")).editions) {
+      page(`road/races/${e.race}/${year}/index.html`, `${e.name} ${year} | jharg`,
+        e.stages > 1 ? `Every stage of the ${year} ${e.name}: results, the standings after each stage and who wore which jersey.`
+          : `Full results of the ${year} ${e.name}.`);
+      roadPages++;
+      if (e.stages > 1) for (let n = 1; n <= e.stages; n++) {
+        page(`road/races/${e.race}/${year}/stage-${n}.html`, `${e.name} ${year}, stage ${n} | jharg`,
+          `Stage ${n} of the ${year} ${e.name}: the result and the standings after it.`);
+        roadPages++;
+      }
+    }
+  }
+}
+
 // Article URLs from before the energy section existed
 for (const p of ["duos", "tnuos", "aahedc", "electricity-pricing"]) redirect(`${p}/index.html`, `/energy/${p}/`);
 
-console.log(`postbuild: ${n} results pages, ${seasons.seasons.length} season pages, 8 app pages, 4 redirects`);
+console.log(`postbuild: ${n} results pages, ${seasons.seasons.length} season pages, ${roadPages} road pages, 8 app pages, 4 redirects`);

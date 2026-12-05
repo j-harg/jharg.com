@@ -5,3 +5,6 @@ __pycache__/
 
 # Local notes and ideas, not published
 /ideas/
+
+# Raw DataRide responses for the road pipeline (tens of MB; reruns read them offline)
+/road/cache/raw/

@@ -13,6 +13,8 @@ import {startAnalytics} from "./lib/analytics";
 const CalendarPage = lazy(() => import("./domains/cx/CalendarPage").then((m) => ({default: m.CalendarPage})));
 const StatsPage = lazy(() => import("./domains/cx/StatsPage").then((m) => ({default: m.StatsPage})));
 const ResultsPage = lazy(() => import("./domains/cx/ResultsPage").then((m) => ({default: m.ResultsPage})));
+const RoadHome = lazy(() => import("./domains/road/RoadHome").then((m) => ({default: m.RoadHome})));
+const EditionPage = lazy(() => import("./domains/road/EditionPage").then((m) => ({default: m.EditionPage})));
 const DuosPage = lazy(() => import("./domains/energy/duos/DuosPage").then((m) => ({default: m.DuosPage})));
 const TnuosPage = lazy(() => import("./domains/energy/tnuos/TnuosPage").then((m) => ({default: m.TnuosPage})));
 const AahedcPage = lazy(() => import("./domains/energy/aahedc/AahedcPage").then((m) => ({default: m.AahedcPage})));
@@ -35,6 +37,10 @@ createRoot(document.getElementById("root")!).render(
           <Route path="cx/results/:race" element={page(<ResultsPage />)} />
           <Route path="cx/stats" element={page(<StatsPage />)} />
           <Route path="cx/:season" element={page(<CalendarPage />)} />
+          <Route path="road" element={page(<RoadHome />)} />
+          <Route path="road/races/:race/:year" element={page(<EditionPage />)} />
+          <Route path="road/races/:race/:year/:stage" element={page(<EditionPage />)} />
+          <Route path="road/:year" element={page(<RoadHome />)} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

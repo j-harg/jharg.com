@@ -1,0 +1,131 @@
+"""Stage details from a race's Wikipedia page: date, start and finish, distance, terrain and any note on a
+changed stage, from the "Stage characteristics" table. Also the infobox winners, for checking the results.
+
+A row looks like:
+    ! scope="row" |[[2026 Tour de France, Stage 1 to Stage 11#Stage 2|2]]
+    | 5 July
+    | [[Tarragona]] (Spain) to Barcelona (Spain)
+    | {{convert|168.5|km|abbr=on}}{{efn-ua|name=S9|The stage was shortened ...}}
+    | [[File:Hillystage.svg|link=|alt=|20x20px]]
+    | Hilly stage
+    | {{Flag athlete|[[Isaac del Toro]]|MEX}}
+
+Terrain comes from the icon's file name. Parsed pages are cached in road/cache/wiki/<year>/<race>.json
+(committed), so --offline and later runs don't need Wikipedia.
+"""
+from __future__ import annotations
+
+import json
+import re
+
+from cxpipe import net
+
+from . import CACHE
+
+MONTHS = {m: i for i, m in enumerate(
+    "January February March April May June July August September October November December".split(), 1)}
+TERRAIN = {"plainstage": "flat", "hillystage": "hilly", "mediummountainstage": "medium-mountain",
+           "mountainstage": "mountain", "timetrial": "itt", "teamtimetrialstage": "ttt"}
+JERSEYS = ("first", "points", "mountains", "youth")
+
+
+def _templates(s: str, names: tuple[str, ...]) -> tuple[str, list[str]]:
+    """Take out every {{name|...}} (nested braces allowed); return the text without them and their bodies."""
+    out, bodies, i = [], [], 0
+    pat = re.compile(r"\{\{\s*(?:" + "|".join(names) + r")\s*\|", re.I)
+    while True:
+        m = pat.search(s, i)
+        if not m:
+            out.append(s[i:])
+            return "".join(out), bodies
+        out.append(s[i:m.start()])
+        depth, j = 0, m.start()
+        while j < len(s):
+            if s.startswith("{{", j):
+                depth, j = depth + 1, j + 2
+            elif s.startswith("}}", j):
+                depth, j = depth - 1, j + 2
+                if depth == 0:
+                    break
+            else:
+                j += 1
+        bodies.append(s[m.end():j - 2])
+        i = j
+
+
+def plain(s: str) -> str:
+    """Wikitext to plain text: references dropped, links and the convert template as their text."""
+    s = re.sub(r"<ref[^>]*/>|<ref.*?</ref>", "", s, flags=re.S)
+    s = re.sub(r"\{\{nowrap\|((?:[^{}]|\{\{[^{}]*\}\})*)\}\}", r"\1", s, flags=re.I)
+    s = re.sub(r"\{\{convert\|([\d.]+)\|(\w+)[^{}]*\}\}", r"\1 \2", s, flags=re.I)
+    s = re.sub(r"\{\{flag ?athlete\|\[\[(?:[^|\]]*\|)?([^\]]+)\]\]\|\w+\}\}", r"\1", s, flags=re.I)
+    s = re.sub(r"\{\{[^{}]*\}\}", "", s)
+    s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", r"\1", s)
+    s = re.sub(r"'''?|<[^>]+>", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _cell(line: str) -> str:
+    """'| style="text-align:center;" | value' -> 'value' (the attributes before a lone '|' go)."""
+    body = line[1:]
+    depth, cut = 0, None
+    for k, ch in enumerate(body):
+        if body.startswith(("[[", "{{"), k):
+            depth += 1
+        elif body.startswith(("]]", "}}"), k):
+            depth -= 1
+        elif ch == "|" and depth == 0 and not body.startswith("||", k):
+            cut = k
+            break
+    return (body[cut + 1:] if cut is not None and "=" in body[:cut] else body).strip()
+
+
+def _stage_table(text: str) -> str:
+    m = re.search(r"\|\+\s*Stage characteristics|Stage characteristics", text)
+    if not m:
+        raise ValueError("no 'Stage characteristics' table")
+    return text[m.start():text.find("\n|}", m.start())]
+
+
+def parse(text: str, year: int) -> dict:
+    stages = []
+    for row in re.split(r"\n\|-[^\n]*", _stage_table(text))[1:]:
+        if "sortbottom" in row or "Total" in row.split("\n", 2)[1]:
+            continue
+        row, notes = _templates(row, ("efn-ua", "efn-la", "efn", "refn"))
+        lines = [l for l in row.strip().split("\n") if l.startswith(("|", "!"))]
+        if len(lines) < 6:
+            continue
+        head, cells = plain(_cell(lines[0])), [_cell(l) for l in lines[1:]]
+        icon = next((re.search(r"(?:File|Image):([^|\]]+)", c).group(1) for c in cells
+                     if re.search(r"(?:File|Image):", c)), "")
+        terrain = TERRAIN.get(re.sub(r"[^a-z]", "", icon.lower().removesuffix(".svg")))
+        day, month = plain(cells[0]).split()[:2]
+        course = re.sub(r"\s*\([^)]*\)", "", plain(cells[1]))
+        a, _, b = course.partition(" to ")
+        km = re.search(r"\{\{convert\|([\d.]+)\|km", cells[2], re.I)
+        note_texts = [plain(re.sub(r"^\s*name\s*=\s*[^|]*\|", "", n)) for n in notes]
+        winner = plain(cells[-1])
+        stages.append({
+            "label": head, "date": f"{year}-{MONTHS[month]:02d}-{int(day):02d}",
+            "from": a.strip(), "to": (b or a).strip(), "km": float(km.group(1)) if km else None,
+            "type": terrain, "type_text": plain(cells[4]) if len(cells) > 4 else None,
+            "note": " ".join(n for n in note_texts if n) or None,
+            # a team time trial's winner is a team code template, which plain() drops
+            "winner": winner or None,
+        })
+    infobox = {}
+    for j in JERSEYS:
+        m = re.search(rf"^\|\s*{j}\s*=\s*(.+)$", text, re.M)
+        infobox[j] = plain(m.group(1)) if m else None
+    return {"stages": stages, "infobox": infobox}
+
+
+def load(race: str, title: str, year: int, offline: bool = False) -> dict:
+    path = CACHE / "wiki" / str(year) / f"{race}.json"
+    if offline or path.exists():
+        return json.loads(path.read_text())
+    doc = {"title": title, **parse(net.wiki_wikitext(title), year)}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    return doc
