@@ -1,0 +1,33 @@
+# Races in the road section. One entry per race; the id is stable across years and is the URL
+# (/road/races/<id>/<year>/). Generated from the UCI calendar and then checked by hand.
+#   uci:        the race's name in the UCI calendar (uci.org/calendar), to find its dates and class
+#   class:      UCI class: 1.UWT / 2.UWT (men's WorldTour), 1.WWT / 2.WWT (women's), CM (Worlds), CC (Europeans)
+#   wikipedia:  the Wikipedia page per year, "{year}" filled in. Search can't find these reliably (the
+#               men's and women's pages share names), so they're written here.
+#   jerseys:    the leader's jersey of each standings table, as the race names it
+# Jersey colours: yellow, green, polkadot, white, pink, cyan, red, blue, purple (road.css has them).
+
+races:
+  tour-de-france:
+    name: Tour de France
+    gender: men
+    uci: Tour de France
+    class: 2.UWT
+    wikipedia: "{year} Tour de France"
+    jerseys:
+      gc: {name: Yellow jersey, colour: yellow}
+      points: {name: Green jersey, colour: green}
+      mountains: {name: Polka-dot jersey, colour: polkadot}
+      youth: {name: White jersey, colour: white}
+
+  tour-de-france-femmes:
+    name: Tour de France Femmes
+    gender: women
+    uci: Tour de France Femmes avec Zwift
+    class: 2.WWT
+    wikipedia: "{year} Tour de France Femmes"
+    jerseys:
+      gc: {name: Yellow jersey, colour: yellow}
+      points: {name: Green jersey, colour: green}
+      mountains: {name: Polka-dot jersey, colour: polkadot}
+      youth: {name: White jersey, colour: white}

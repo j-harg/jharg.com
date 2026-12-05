@@ -1,0 +1,46 @@
+# Teams' names as the site shows them. DataRide gives them in capitals ("TEAM VISMA | LEASE A BIKE"), and
+# capitals can't be turned back into "Team Visma | Lease a Bike" by rule. A team not listed here is shown
+# with each word capitalised, and the run prints a NOTE asking for it to be added.
+teams:
+  # men, 2026
+  ALPECIN-PREMIER TECH: Alpecin-Premier Tech
+  BAHRAIN VICTORIOUS: Bahrain Victorious
+  CAJA RURAL-SEGUROS RGA: Caja Rural-Seguros RGA
+  COFIDIS: Cofidis
+  DECATHLON CMA CGM TEAM: Decathlon CMA CGM
+  EF EDUCATION - EASYPOST: EF Education-EasyPost
+  GROUPAMA-FDJ UNITED: Groupama-FDJ United
+  LIDL-TREK: Lidl-Trek
+  LOTTO INTERMARCHÉ: Lotto Intermarché
+  MOVISTAR TEAM: Movistar Team
+  NETCOMPANY INEOS: Netcompany Ineos
+  NSN CYCLING TEAM: NSN Cycling Team
+  PINARELLO-Q36.5 PRO CYCLING TEAM: Pinarello-Q36.5 Pro Cycling Team
+  RED BULL - BORA - HANSGROHE: Red Bull-Bora-Hansgrohe
+  SOUDAL QUICK-STEP: Soudal Quick-Step
+  TEAM JAYCO ALULA: Team Jayco AlUla
+  TEAM PICNIC POSTNL: Team Picnic PostNL
+  TEAM VISMA | LEASE A BIKE: Team Visma | Lease a Bike
+  TOTALENERGIES: TotalEnergies
+  TUDOR PRO CYCLING TEAM: Tudor Pro Cycling Team
+  UAE TEAM EMIRATES XRG: UAE Team Emirates XRG
+  UNO-X MOBILITY: Uno-X Mobility
+  XDS ASTANA TEAM: XDS Astana Team
+  # women, 2026
+  AG INSURANCE - SOUDAL TEAM: AG Insurance-Soudal
+  CANYON//SRAM: Canyon//SRAM
+  COFIDIS WOMEN TEAM: Cofidis Women Team
+  EF EDUCATION - OATLY: EF Education-Oatly
+  FDJ UNITED - SUEZ: FDJ United-Suez
+  FENIX-PREMIER TECH: Fenix-Premier Tech
+  HUMAN POWERED HEALTH: Human Powered Health
+  LABORAL KUTXA - FUNDACION EUSKADI: Laboral Kutxa-Fundación Euskadi
+  LIDL - TREK: Lidl-Trek
+  LIV-ALULA-JAYCO: Liv AlUla Jayco
+  LOTTO INTERMARCHE LADIES: Lotto Intermarché Ladies
+  MA PETITE ENTREPRISE: Ma Petite Entreprise
+  MAYENNE MONBANA MY PIE: Mayenne Monbana My Pie
+  ST MICHEL - PREFERENCE HOME - AUBER93: St Michel-Preference Home-Auber93
+  TEAM SD WORX - PROTIME: Team SD Worx-Protime
+  UAE TEAM L'IMAD: UAE Team L'Imad
+  VOLKERWESSELS CYCLING TEAM: VolkerWessels Cycling Team

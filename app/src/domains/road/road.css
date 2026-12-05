@@ -1,0 +1,101 @@
+/* Road section. Terrain colours are this domain's own palette (Gridline's fuel, carbon and price colours
+   carry energy meanings). Jersey colours are the real jerseys': each race says which it uses (races.yaml). */
+:root, [data-theme="day"] {
+  --road-flat: #5d8f4a; --road-hilly: #c49a2c; --road-medium-mountain: #c06a2e; --road-mountain: #8c3a2b;
+  --road-itt: #3c6ea6; --road-ttt: #6a52a3;
+}
+[data-theme="night"] {
+  --road-flat: #79ad65; --road-hilly: #d6b04a; --road-medium-mountain: #d9854b; --road-mountain: #c25e4b;
+  --road-itt: #6a98cf; --road-ttt: #9481cf;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --road-flat: #79ad65; --road-hilly: #d6b04a; --road-medium-mountain: #d9854b; --road-mountain: #c25e4b;
+    --road-itt: #6a98cf; --road-ttt: #9481cf;
+  }
+}
+.road-t-flat { --terrain: var(--road-flat); }
+.road-t-hilly { --terrain: var(--road-hilly); }
+.road-t-medium-mountain { --terrain: var(--road-medium-mountain); }
+.road-t-mountain { --terrain: var(--road-mountain); }
+.road-t-itt { --terrain: var(--road-itt); }
+.road-t-ttt { --terrain: var(--road-ttt); }
+.road-t-none { --terrain: var(--ink-disabled); }
+
+/* Jerseys: the colour, and the ink that reads on it */
+.road-j-yellow { --jersey: #f3c623; --on-jersey: #1c1a14; }
+.road-j-green { --jersey: #23864a; --on-jersey: #fff; }
+.road-j-white { --jersey: #f7f7f4; --on-jersey: #1c1a14; }
+.road-j-pink { --jersey: #f29ab8; --on-jersey: #1c1a14; }
+.road-j-red { --jersey: #c8302c; --on-jersey: #fff; }
+.road-j-blue { --jersey: #2f67b1; --on-jersey: #fff; }
+.road-j-cyan { --jersey: #34b6d6; --on-jersey: #1c1a14; }
+.road-j-purple { --jersey: #6c3d9a; --on-jersey: #fff; }
+.road-j-polkadot { --jersey: #f7f7f4; --on-jersey: #1c1a14;
+  --jersey-pattern: radial-gradient(circle, #d2232a 28%, transparent 30%) 0 0 / 9px 9px; }
+.road-j-none { --jersey: var(--surface-sunken); --on-jersey: var(--ink); }
+
+.road-head .road-meta { margin-top: var(--space-2); }
+.road-section { margin-top: var(--space-8); }
+.road-section > h2 { margin-bottom: var(--space-3); }
+
+/* Leaders */
+.road-leaders { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-4); margin: var(--space-6) 0; }
+.road-leader { display: flex; gap: var(--space-3); align-items: flex-start; }
+.road-jersey { flex: none; display: inline-block; width: 22px; height: 22px; border-radius: var(--radius-sm);
+  background: var(--jersey-pattern, none), var(--jersey); border: 1px solid var(--line-strong); margin-top: 2px; }
+
+/* Stage strip */
+.road-strip { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-3); align-items: center; margin: var(--space-6) 0; }
+.road-strip ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; overflow-x: auto; }
+.road-strip-all, .road-cell { display: flex; align-items: center; justify-content: center; height: 32px; border-radius: var(--radius-sm);
+  font-family: var(--font-mono); font-size: 12px; text-decoration: none; }
+.road-strip-all { padding: 0 var(--space-3); border: 1px solid var(--line-strong); color: var(--ink); }
+.road-cell { background: var(--terrain); color: #fff; min-width: 26px; }
+.road-cell.is-after { opacity: .35; }
+.road-strip-all.is-on, .road-cell.is-on { outline: 2px solid var(--ink); outline-offset: 2px; }
+.road-cell:hover, .road-strip-all:hover { filter: brightness(1.1); }
+.road-terrain-key { grid-column: 2; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+.road-terrain-key li { display: inline-flex; align-items: center; gap: var(--space-1); }
+.road-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--terrain); }
+@media (max-width: 560px) {
+  .road-strip { grid-template-columns: 1fr; }
+  .road-strip-all { justify-self: start; }
+  .road-terrain-key { grid-column: 1; }
+}
+
+.road-stage-head { margin: var(--space-6) 0; display: grid; gap: var(--space-2); }
+.road-stage-head .gl-callout { margin-top: var(--space-2); }
+
+/* Jersey runs */
+.road-runs { display: grid; gap: var(--space-2); margin-top: var(--space-5); }
+.road-runs-row { display: grid; grid-template-columns: 150px 1fr; gap: var(--space-3); align-items: center; }
+.road-runs-label { display: flex; align-items: center; gap: var(--space-2); }
+.road-runs-label .road-jersey { width: 14px; height: 14px; margin: 0; }
+.road-runs-track { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; min-width: 0; }
+.road-run { height: 26px; border-radius: var(--radius-sm); background: var(--jersey-pattern, none), var(--jersey); color: var(--on-jersey);
+  border: 1px solid var(--line-strong); display: flex; align-items: center; padding: 0 var(--space-2); overflow: hidden; min-width: 0; }
+.road-run span { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--jersey); padding: 0 2px; border-radius: 2px; }
+.road-run.is-now { outline: 2px solid var(--ink); outline-offset: 1px; }
+@media (max-width: 560px) { .road-runs-row { grid-template-columns: 1fr; gap: var(--space-1); } }
+
+/* Tables */
+.road-controls { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; justify-content: space-between; margin-bottom: var(--space-4); }
+.road-controls .gl-field { min-width: 240px; }
+.road-table tr.road-gb td { background: var(--info-soft); }
+.road-table tr.road-out td { color: var(--ink-muted); }
+.road-table td:first-child { width: 3.5em; }
+.road-move { width: 3.5em; color: var(--ink-muted); }
+.road-move.up { color: var(--positive); }
+.road-move.down { color: var(--critical); }
+
+.road-abandons { margin-top: var(--space-8); }
+.road-abandons summary { cursor: pointer; }
+.road-abandons dl { display: grid; gap: var(--space-2); margin: var(--space-3) 0; }
+.road-abandons dl > div { display: grid; grid-template-columns: 6em 1fr; gap: var(--space-3); }
+.road-sources { margin-top: var(--space-8); }
+
+/* Season list: a stage race's terrain as a row of tiny bars */
+.road-mini { display: inline-flex; gap: 1px; vertical-align: middle; }
+.road-mini span { width: 5px; height: 14px; border-radius: 1px; background: var(--terrain); }

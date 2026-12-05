@@ -2,7 +2,7 @@
 
 A road racing section at **jharg.com/road**, built the way /cx/ is: JSON in git, a Python pipeline, pages in the React app. The first version is the **finished 2026 season** (January–October 2026), built once like the older cyclocross seasons. Making it update itself for 2027 is a separate decision, listed under "Open questions".
 
-Status: planned, not built (December 2026). Background, the source checks and earlier options are in `ideas/road-season.md` (local only).
+Status (5 Dec 2026): build steps 1–3 done. The 2026 Tour de France and Tour de France Femmes are built end to end (pipeline, edition and stage pages, a first season list at /road/). Not yet in the site's navigation. Next: step 4, looking at it together. Background, the source checks and earlier options are in `ideas/road-season.md` (local only).
 
 ## Decisions (Dec 2026)
 
@@ -115,15 +115,19 @@ Race ids are stable across years and say the gender when two races share a name:
   "riders": [{"id": "jonas-vingegaard-den-1996", "name": "Jonas Vingegaard", "nation": "DEN",
               "born": "1996-12-10", "team": 0, "bib": 11}],
   "teams": ["Team Visma | Lease a Bike", "..."],
-  "fields": {"result": ["rider", "rank", "time_s", "gap_s", "status"],
+  "fields": {"result": ["rider", "rank", "gap_s", "status"],
              "standing": ["rider", "rank", "value"]},          // value: gap in seconds, or points
   "stages": [{
     "n": 1, "label": "Stage 1", "date": "2026-07-04", "type": "ttt",  // flat hilly medium-mountain mountain itt ttt
     "from": "Barcelona", "to": "Barcelona", "km": 19.6, "note": null,
-    "result": [[0, 1, 1307.87, 0, null], "..."],               // team time trial: rank is the team's
+    "winner_time_s": 1307.87,                                  // hundredths when DataRide gives them
+    "result": [[0, 1, 0, null], [1, 1, 27.81, null], "..."],   // gap to the winner; team time trial: rank is the team's
     "team_ranks": [[0, 1], "..."],                             // team time trial only: team, rank
-    "standings": {"gc": [[0, 1, 0], "..."], "points": [], "mountains": [], "youth": [[...]]},
-    "abandons": [57, 112]                                      // riders who left on this stage
+    "standings": {"gc": [[0, 1, 0], "..."], "youth": [[...]]}, // a table is missing when the stage has none
+    "leader_time_s": {"gc": 1307, "youth": 1323},              // the leader's total, for the time tables
+    "abandons": [[57, "DNF"], [112, null]],                    // status from the stage table (DNF DNS OTL DSQ),
+                                                               // null if only missing from the standings
+    "derived": ["youth"]                                       // tables the pipeline worked out (see below)
   }],
   "sources": {"uci": "https://www.uci.org/competition-details/2026/ROA/76935", "dataride": 76399,
               "wikipedia": "2026 Tour de France"}
@@ -165,9 +169,9 @@ Race ids are stable across years and say the gender when two races share a name:
 
 ## Build order
 
-1. **cxpipe changes** (discipline as a setting), with no change to /cx/ output.
+1. **cxpipe changes** (discipline as a setting), with no change to /cx/ output. *Done.*
 2. **`races.yaml`:** generated from the UCI calendar, with every Wikipedia title filled in and checked.
-3. **One race end to end:** the 2026 Tour de France and Tour de France Femmes.
+3. **One race end to end:** the 2026 Tour de France and Tour de France Femmes. *Done 5 Dec 2026.*
    - Fetch, parse and write both edition files.
    - Build the edition and stage pages.
    - Check against Wikipedia: final jerseys, every stage winner, the team time trial on stage 1, and the stage 9 note.
@@ -183,11 +187,15 @@ Race ids are stable across years and say the gender when two races share a name:
   - spoiler hiding, which matters more than for cyclocross because people watch the Tour in the evening.
 
   Decide after step 4.
-- **Rider names.** DataRide gives full legal names ("VINGEGAARD HANSEN Jonas"), not the names riders race under. `names.yaml` exact spellings will be needed for some riders. How many only shows after step 3.
-- **Status codes.** Does DataRide's `Irm` field mark DNF, DNS, outside the time limit and disqualified on stage tables? If not, abandons can only say "left on stage n".
+- **Rider names.** DataRide gives full legal names ("VINGEGAARD HANSEN Jonas"), not the names riders race under. The two Tours needed 25 entries in `cx/config/names.yaml` (mostly Spanish double surnames and second names), so the full season may need 200 or more. Worth looking for a source of racing names (Wikipedia's start lists) before step 5.
+- **Status codes:** answered. `Irm` marks DNF, DNS and OTL on stage tables (DSQ not seen yet).
 - **Where women's races sit:** a separate timeline row on one season page (as planned), or a men/women switch at the top.
 
 ## Known gaps
+
+- **The last stage's standings** are under DataRide's "Final Classification" race, not the stage; the pipeline moves them across.
+- **The women's Tour has no youth table after stage 9.** The pipeline ranks the riders from the stage 8 youth standings by the final overall standings, marks the table `derived` and the page says so. It matches Wikipedia's winner (Niedermaier).
+- **Bad gaps:** DataRide gives two riders on the Tour's stage 21 a gap of "+-53"; they're kept with no gap and a NOTE.
 
 - No start or finish times anywhere (DataRide gives dates only). Not needed for a past season.
 - No team classification in DataRide.

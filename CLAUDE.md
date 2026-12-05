@@ -68,6 +68,18 @@ cx/config/season.yaml + public sources  →  uv run cx/pipeline/update.py  →  
 - Cross-season tables: every run (and backfill) rebuilds `public/cx/data/derived/` from the stored results (`cxpipe/derived.py`). `results.json` is every finish as columns (races, riders, then rows pointing into both), with gaps parsed to seconds; `riders.json` is per-rider totals by season and category. Only races a season file lists are included. `/cx/stats/` (`StatsPage.tsx`, loaded with `useAllResults()` in `data.ts`) charts them. Never edit them by hand.
 - The app's types for these files are in `app/src/domains/cx/types.ts`. Keep them in step with the pipeline.
 
+### Road (`/road/`)
+
+Being built; see `road/SPEC.md`. A finished season, built once (no daily workflow yet).
+```
+road/config/races.yaml + UCI calendar + Wikipedia + UCI DataRide  →  uv run road/pipeline/backfill.py 2026  →  public/road/data/editions/<year>/<race>.json, seasons/<year>.json, seasons.json
+```
+- Imports `cx/pipeline/cxpipe` (DataRide, UCI calendar, names) with the discipline as a setting (`10` / `ROA`); /cx/ output mustn't change when that code does.
+- Raw DataRide responses go to `road/cache/raw/` (gitignored), so reruns and `--offline` ask DataRide nothing; parsed Wikipedia stage tables and the UCI calendar go to `road/cache/` (committed).
+- Riders' racing names go in `cx/config/names.yaml` (shared with /cx/: DataRide gives legal names), teams' display names in `road/config/teams.yaml`. The run prints a NOTE for any disagreement with Wikipedia (stage winners, final jerseys, stage counts and dates).
+- App: `app/src/domains/road/` (types in `types.ts`, in step with `road/pipeline/roadpipe/editions.py`). Pages: `/road/`, `/road/<year>/`, `/road/races/<race>/<year>/` and `.../stage-<n>`; `scripts/postbuild.mjs` writes them from the season files. Not in `sections.ts` yet.
+- Terrain colours are the `--road-*` palette in `road.css`; jersey colours come from `races.yaml`.
+
 ## Ideas
 
 `ideas/` holds local notes on possible future work (gitignored, never committed). For example, `ideas/cx-youtube-shorts.md` is about Shorts made from the cx data. Check it before starting something similar.

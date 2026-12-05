@@ -1,0 +1,43 @@
+import type {Terrain} from "./types";
+
+export const TERRAIN_LABEL: Record<Terrain, string> = {
+  flat: "Flat", hilly: "Hilly", "medium-mountain": "Medium mountain", mountain: "Mountain",
+  itt: "Time trial", ttt: "Team time trial",
+};
+
+export const CLASS_LABEL: Record<string, string> = {
+  "1.UWT": "Men's WorldTour", "2.UWT": "Men's WorldTour", "1.WWT": "Women's WorldTour", "2.WWT": "Women's WorldTour",
+  CM: "World Championships", CC: "European Championships",
+};
+
+/** 266186 -> "73:56:26", 1307.87 -> "21:47.87", 53 -> "0:53" */
+export function clock(s: number): string {
+  const whole = Math.floor(s + 1e-6), frac = s - whole;
+  const h = Math.floor(whole / 3600), m = Math.floor((whole % 3600) / 60), sec = whole % 60;
+  const tail = frac > 0.004 ? (frac.toFixed(2)).slice(1) : "";
+  const ss = String(sec).padStart(2, "0") + tail;
+  return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+}
+
+/** A gap in a stage result: "s.t." (same time) for 0 behind the winner, "+1:24" otherwise. */
+export const stageGap = (s: number | null, rank: number | null) =>
+  s == null ? "" : s === 0 ? (rank === 1 ? "" : "s.t.") : `+${clock(s)}`;
+
+export const standGap = (s: number | null) => (s == null ? "" : `+${clock(s)}`);
+
+const D = (iso: string) => new Date(`${iso}T12:00:00Z`);
+export const dayLabel = (iso: string) =>
+  D(iso).toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short", timeZone: "UTC"});
+export const shortDate = (iso: string) => D(iso).toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"});
+export function rangeLabel(start: string, end: string): string {
+  if (start === end) return shortDate(start);
+  const a = D(start), b = D(end);
+  return a.getUTCMonth() === b.getUTCMonth()
+    ? `${a.getUTCDate()}–${shortDate(end)}`
+    : `${shortDate(start)} – ${shortDate(end)}`;
+}
+
+/** "Mathieu van der Poel" -> "van der Poel": everything after the first name */
+export const surname = (name: string) => name.split(" ").slice(1).join(" ") || name;
+
+export const km = (n: number) => n.toLocaleString("en-GB", {maximumFractionDigits: 1});
