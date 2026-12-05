@@ -70,3 +70,32 @@ export interface EditionSummary {
 
 export interface RoadSeason { generated_at: string; year: number; editions: EditionSummary[] }
 export interface RoadSeasonIndex { seasons: {year: number; editions: number}[] }
+
+// public/road/data/riders/<year>.json: every rider's season (road/pipeline/roadpipe/season.py)
+export interface SeasonRace {
+  race: string; name: string; gender: Gender; class: string; start: string; end: string; stages: number;
+  /** the first stage is a prologue: stage n is raced as "Stage n-1" */
+  prologue?: true;
+}
+export interface RiderResult {
+  /** index into RoadRiders.races */
+  race: number;
+  /** index into RoadRiders.teams; absent at the championships (national teams) */
+  team?: number;
+  /** a one-day race's place, or the final overall place in a stage race; null if they didn't finish */
+  rank: number | null;
+  status?: Status;
+  /** the stage they left a stage race in */
+  out?: number;
+  /** days raced */
+  raced: number;
+  stage_wins?: number[];
+  /** stages after which they led each classification */
+  led?: Partial<Record<Kind, number>>;
+  /** classifications they won (gc is the race itself) */
+  jerseys?: Kind[];
+}
+export interface SeasonRider {
+  id: string; name: string; nation: string; born: string | null; gender: Gender; results: RiderResult[];
+}
+export interface RoadRiders { generated_at: string; year: number; races: SeasonRace[]; teams: string[]; riders: SeasonRider[] }

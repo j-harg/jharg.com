@@ -9,8 +9,8 @@ Run from the repo root:
     uv run road/pipeline/backfill.py 2026 --race tour-de-france  # one race (repeatable)
     uv run road/pipeline/backfill.py 2026 --offline              # rebuild from road/cache only
 
-Writes public/road/data/editions/<year>/<race>.json, public/road/data/seasons/<year>.json and
-public/road/data/seasons.json; each only if its content changed. DataRide responses are kept raw in
+Writes public/road/data/editions/<year>/<race>.json, public/road/data/seasons/<year>.json,
+public/road/data/riders/<year>.json (every rider's season) and public/road/data/seasons.json; each only if its content changed. DataRide responses are kept raw in
 road/cache/raw/ (gitignored), so a rerun asks DataRide nothing it already has. A stage race takes 1–2
 minutes the first time (one request per table, with a pause between).
 """
@@ -22,7 +22,8 @@ from datetime import datetime, timezone
 
 import yaml
 
-from roadpipe import DATA, ROOT, calendar, checks, editions, results, stages
+from roadpipe import DATA, ROOT, calendar, checks, editions, results, season as season_mod, stages, wikinames
+from cxpipe import dataride
 
 
 def write(path, doc: dict) -> bool:
@@ -75,6 +76,8 @@ def main() -> None:
     out_dir = DATA / "editions" / str(year)
     written = 0
 
+    # 1. Find and fetch every race (DataRide answers are kept raw, so this is quick on a rerun)
+    todo = []
     for race_id, rc in chosen.items():
         uci = calendar.find(cal, rc["uci"], rc["class"])
         if not uci:
@@ -85,8 +88,31 @@ def main() -> None:
             notes.append(f"{race_id}: no DataRide competition for {uci['name']} {uci['start']}")
             continue
         raw = results.fetch(year, comp, offline=args.offline)
-        wiki = stages.load(race_id, rc["wikipedia"].format(year=year), year, offline=args.offline)
-        ed = editions.build(race_id, rc, year, uci, wiki, raw, notes)
+        if rc.get("dataride"):  # one event of a championships: keep just its race
+            want = rc["dataride"]
+            races = [x for x in raw["races"] if x["race"]["CategoryCode"] == want["category"]
+                     and x["race"]["RaceTypeCode"] == want["type"]]
+            if len(races) != 1:
+                notes.append(f"{race_id}: {len(races)} DataRide races match {want}")
+                continue
+            raw = {**raw, "races": races}
+        title = rc["wikipedia"].format(year=year) if rc.get("wikipedia") else None
+        try:
+            wiki = stages.load(race_id, title, year, offline=args.offline) if title else {}
+        except Exception as e:  # noqa: BLE001 - Wikipedia only adds stage details and checks
+            notes.append(f"{race_id}: Wikipedia page '{title}' failed ({e})")
+            wiki = {}
+        todo.append((race_id, rc, uci, raw, wiki))
+        print(f"fetched {race_id}")
+
+    # 2. Racing names: every rider's birth date, asked of Wikidata once
+    dobs = {dataride._ms_date(r["BirthDate"]).isoformat() for *_, raw, _ in todo for x in raw["races"]
+            for e in x["events"] for r in e["rows"] if r.get("BirthDate")}
+    wikidata = wikinames.load(dobs, notes, offline=args.offline)
+
+    # 3. Build and check the editions
+    for race_id, rc, uci, raw, wiki in todo:
+        ed = editions.build(race_id, rc, year, uci, wiki, raw, notes, wikidata)
         checks.run(ed, wiki, notes)
         ed = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **ed}
         written += write(out_dir / f"{race_id}.json", ed)
@@ -98,6 +124,10 @@ def main() -> None:
     season = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "year": year,
               "editions": sorted((summary(e) for e in eds), key=lambda s: (s["start"], s["gender"], s["name"]))}
     written += write(DATA / "seasons" / f"{year}.json", season)
+    # every rider's season, for the season tables and rider pages
+    riders = season_mod.build(year, eds, notes)
+    season_mod.check(riders, notes)
+    written += write(DATA / "riders" / f"{year}.json", {"generated_at": season["generated_at"], **riders})
     years = sorted((int(f.stem) for f in (DATA / "seasons").glob("*.json")), reverse=True)
     index = {"seasons": [{"year": y, "editions": len(json.loads((DATA / "seasons" / f"{y}.json").read_text())["editions"])}
                          for y in years]}

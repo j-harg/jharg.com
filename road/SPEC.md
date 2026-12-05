@@ -2,7 +2,7 @@
 
 A road racing section at **jharg.com/road**, built the way /cx/ is: JSON in git, a Python pipeline, pages in the React app. The first version is the **finished 2026 season** (January–October 2026), built once like the older cyclocross seasons. Making it update itself for 2027 is a separate decision, listed under "Open questions".
 
-Status (5 Dec 2026): build steps 1–3 done. The 2026 Tour de France and Tour de France Femmes are built end to end (pipeline, edition and stage pages, a first season list at /road/). Not yet in the site's navigation. Next: step 4, looking at it together. Background, the source checks and earlier options are in `ideas/road-season.md` (local only).
+Status (5 Dec 2026): build steps 1–6 done. All 69 races of 2026 are built (36 men's and 25 women's WorldTour races, and the Worlds and Europeans road races and time trials), with the season page, the section entry and the home page card. Every stage winner, final jersey and one-day winner agrees with Wikipedia. Next: step 6, or a live 2027 (see Open questions). Background, the source checks and earlier options are in `ideas/road-season.md` (local only).
 
 ## Decisions (Dec 2026)
 
@@ -73,8 +73,14 @@ v1 takes the four elite events from each.
   ├─ editions.py   one file per edition: stages + every standings table after every stage, riders
   │                once per edition, rows pointing at them. Team time trial rows filled down by team.
   │                Abandons: riders in the standings after stage n-1 and not after stage n.
-  │                Names tidied with cxpipe.names (and cx/config/names.yaml, shared with /cx/);
+  │                Names tidied with cxpipe.names (and cx/config/names.yaml, shared with /cx/),
+  │                then the racing name from Wikidata (wikinames.py, below);
   │                teams from capitals ("TEAM VISMA | LEASE A BIKE") via road/config/teams.yaml.
+  ├─ wikinames.py  racing names: Wikidata cyclists with the rider's birth date whose name shares a surname
+  │                word; the English Wikipedia title is used ("Tom Pidcock", "Jonas Vingegaard"), else the
+  │                label. Answers cached by birth date in road/cache/wikidata_riders.json (committed).
+  │                names.yaml still wins; DataRide's spelling stays when only case or accents differ
+  │                (the one with more accents wins) or when Wikidata's only adds words.
   ├─ checks        final GC, points, mountains and youth winners against the Wikipedia infobox,
   │                stage winners against the Wikipedia stage table, stage counts against DataRide;
   │                each disagreement is a NOTE
@@ -95,11 +101,14 @@ v1 takes the four elite events from each.
 road/config/races.yaml               our id, name, gender, UCI name, Wikipedia title, jerseys (written once,
                                      generated from the UCI calendar and then checked by hand)
 road/config/teams.yaml               display names for teams ("UAE Team Emirates XRG")
-road/cache/                          parsed Wikipedia stage tables and the UCI calendar (committed, like cx/cache)
+road/config/riders.yaml              riders DataRide names alike, told apart by birth date
+road/cache/                          parsed Wikipedia stage tables, the UCI calendar and the Wikidata
+                                     names by birth date (committed, like cx/cache)
 road/cache/raw/                      raw DataRide JSON (gitignored: about 40 fields per row, tens of MB)
 public/road/data/seasons.json        list of seasons
 public/road/data/seasons/2026.json   the season: one entry per edition
 public/road/data/editions/2026/<race>.json   one per edition
+public/road/data/riders/2026.json    every rider's season, race by race (roadpipe/season.py)
 ```
 
 Race ids are stable across years and say the gender when two races share a name: `tour-de-france`, `tour-de-france-femmes`, `omloop-nieuwsblad`, `omloop-nieuwsblad-women`, `worlds-road-race-men`, `worlds-itt-women`.
@@ -170,14 +179,15 @@ Race ids are stable across years and say the gender when two races share a name:
 ## Build order
 
 1. **cxpipe changes** (discipline as a setting), with no change to /cx/ output. *Done.*
-2. **`races.yaml`:** generated from the UCI calendar, with every Wikipedia title filled in and checked.
+2. **`races.yaml`:** generated from the UCI calendar, with every Wikipedia title filled in and checked. *Done.*
 3. **One race end to end:** the 2026 Tour de France and Tour de France Femmes. *Done 5 Dec 2026.*
    - Fetch, parse and write both edition files.
    - Build the edition and stage pages.
    - Check against Wikipedia: final jerseys, every stage winner, the team time trial on stage 1, and the stage 9 note.
 4. **Look at it together** before going further: layout, how much the files weigh, and anything the model got wrong.
-5. **The rest:** all 61 WorldTour races plus the Worlds and Europeans, then the season index, the season page, the section entry and the home page card.
-6. **Later:** derived tables across the season (wins, stage wins, days in a jersey, per rider and team), rider pages shared with /cx/, team classification from Wikipedia, videos, calendar feeds, and earlier seasons (DataRide goes back to 2009).
+5. **The rest:** all 61 WorldTour races plus the Worlds and Europeans, then the season index, the season page, the section entry and the home page card. *Done 5 Dec 2026.*
+6. **Season tables and rider pages:** wins, stage wins, days in the lead, per rider and team, from `public/road/data/riders/<year>.json`; a page per rider at `/road/riders/<id>/`. *Done 5 Dec 2026.*
+7. **Later:** rider pages shared with /cx/, team classification from Wikipedia, videos, calendar feeds, and earlier seasons (DataRide goes back to 2009).
 
 ## Open questions
 
@@ -187,9 +197,9 @@ Race ids are stable across years and say the gender when two races share a name:
   - spoiler hiding, which matters more than for cyclocross because people watch the Tour in the evening.
 
   Decide after step 4.
-- **Rider names.** DataRide gives full legal names ("VINGEGAARD HANSEN Jonas"), not the names riders race under. The two Tours needed 25 entries in `cx/config/names.yaml` (mostly Spanish double surnames and second names), so the full season may need 200 or more. Worth looking for a source of racing names (Wikipedia's start lists) before step 5.
+- **Rider names:** answered. DataRide gives full legal names ("VINGEGAARD HANSEN Jonas"); Wikidata gives the name a rider is known by, matched on birth date and surname (`wikinames.py`). `cx/config/names.yaml` is for the few it gets wrong. /cx/ doesn't use Wikidata yet, so a rider can be spelled differently on the two sections (DataRide's "Zoe Backstedt" on /cx/, "Zoe Bäckstedt" on /road/).
 - **Status codes:** answered. `Irm` marks DNF, DNS and OTL on stage tables (DSQ not seen yet).
-- **Where women's races sit:** a separate timeline row on one season page (as planned), or a men/women switch at the top.
+- **Where women's races sit:** answered. One season page: a timeline row each, and a Men / Women / All switch.
 
 ## Known gaps
 
@@ -197,6 +207,9 @@ Race ids are stable across years and say the gender when two races share a name:
 - **The women's Tour has no youth table after stage 9.** The pipeline ranks the riders from the stage 8 youth standings by the final overall standings, marks the table `derived` and the page says so. It matches Wikipedia's winner (Niedermaier).
 - **Bad gaps:** DataRide gives two riders on the Tour's stage 21 a gap of "+-53"; they're kept with no gap and a NOTE.
 
+- **One-day races** come from DataRide as a single "Final Classification" race; their gaps are sometimes written "00:01:00" with no "+" (a value under the winner's time is a gap).
+- **Wikipedia's Itzulia Women stage dates** are a day later than DataRide's and the UCI calendar's; left as a NOTE.
+- **Team names:** national teams at the championships are named by rule (capitals, "and" in lower case); every other team is in `road/config/teams.yaml`.
 - No start or finish times anywhere (DataRide gives dates only). Not needed for a past season.
 - No team classification in DataRide.
 - DataRide's stage type is wrong at least once (Itzulia stage 1), so Wikipedia decides the type.

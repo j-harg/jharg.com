@@ -41,3 +41,6 @@ export function rangeLabel(start: string, end: string): string {
 export const surname = (name: string) => name.split(" ").slice(1).join(" ") || name;
 
 export const km = (n: number) => n.toLocaleString("en-GB", {maximumFractionDigits: 1});
+
+/** A stage's short name: "P" for a prologue, else its number as raced ("Stage 1" after a prologue is n = 2). */
+export const stageShort = (n: number, prologue: boolean) => (prologue ? (n === 1 ? "P" : String(n - 1)) : String(n));

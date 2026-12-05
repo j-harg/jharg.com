@@ -23,7 +23,7 @@ from functools import cache
 import yaml
 from cxpipe import dataride, derived, names
 
-from . import ROOT
+from . import ROOT, wikinames
 
 STANDINGS = {"Stage General Classification": "gc", "Overall Points Classification": "points",
              "Overall Mountain Classification": "mountains", "Overall Youth Classification": "youth"}
@@ -34,15 +34,24 @@ TYPES = {"IRR": None, "ITT": "itt", "TTT": "ttt"}  # DataRide's type, only when 
 
 
 @cache
+def _same_names() -> dict[str, str]:
+    """road/config/riders.yaml: riders DataRide names alike, keyed by "<DataRide name> <birth date>"."""
+    path = ROOT / "road" / "config" / "riders.yaml"
+    return (yaml.safe_load(path.read_text()) or {}).get("riders") or {} if path.exists() else {}
+
+
+@cache
 def _teams() -> dict[str, str]:
     path = ROOT / "road" / "config" / "teams.yaml"
     return (yaml.safe_load(path.read_text()) or {}).get("teams") or {}
 
 
-def team_name(raw: str, notes: list[str]) -> str:
+def team_name(raw: str, notes: list[str], national: bool = False) -> str:
     raw = raw.strip()
     if raw in _teams():
         return _teams()[raw]
+    if national:  # a championships' national team: "GREAT BRITAIN", "TRINIDAD AND TOBAGO"
+        return re.sub(r"\b(And|Of|The)\b", lambda m: m.group(1).lower(), dataride._cap(raw))
     notes.append(f"teams: '{raw}' isn't in road/config/teams.yaml; shown as '{dataride._cap(raw)}'")
     return dataride._cap(raw)
 
@@ -73,7 +82,9 @@ def _stage_no(race: dict) -> int:
 class Riders:
     """Riders of one edition, in order of first appearance; `at(row)` gives a row's position."""
 
-    def __init__(self, notes: list[str]):
+    def __init__(self, notes: list[str], wikidata: dict | None = None, national: bool = False):
+        self.wikidata = wikidata or {}
+        self.national = national  # teams are countries (a championships)
         self.list: list[dict] = []
         self.pos: dict[tuple, int] = {}
         self.teams: list[str] = []
@@ -86,8 +97,10 @@ class Riders:
         key = (r["DisplayName"].strip(), nation, born)
         if key not in self.pos:
             # "O'connor" / "O’brien" -> "O'Connor", "O'Brien" (DataRide's capitals don't survive the case change)
-            name = re.sub(r"\b([OD])['’]([a-z])", lambda m: f"{m.group(1)}'{m.group(2).upper()}",
-                          names.fix(dataride._name(r), nation))
+            fixed = re.sub(r"\b([OD])['’]([a-z])", lambda m: f"{m.group(1)}'{m.group(2).upper()}",
+                           names.fix(dataride._name(r), nation))
+            name = _same_names().get(f"{r['DisplayName'].strip()} {born}") \
+                or wikinames.racing_name(r["DisplayName"], fixed, nation, born, self.wikidata)
             self.pos[key] = len(self.list)
             rid = derived.rider_id(name, nation) + (f"-{born[:4]}" if born else "")
             self.list.append({"id": rid, "name": name, "nation": nation, "born": born,
@@ -95,7 +108,7 @@ class Riders:
         i = self.pos[key]
         team = (r.get("TeamName") or "").strip()
         if team and self.list[i]["team"] is None:
-            name = team_name(team, self.notes)
+            name = team_name(team, self.notes, self.national)
             if name not in self.team_pos:
                 self.team_pos[name] = len(self.teams)
                 self.teams.append(name)
@@ -127,8 +140,10 @@ def _result(rows: list[dict], riders: Riders, ttt: bool, notes: list[str], where
             elif v.startswith("+"):
                 gap = seconds(v)
             elif win is not None:
+                # a time ("21:47.87" in a time trial), or a gap with no "+" ("00:01:00" in a one-day race):
+                # a gap is always less than the winner's time, a time never is
                 t = seconds(v)
-                gap = None if t is None else round(t - win, 2) if isinstance(t, float) or isinstance(win, float) else t - win
+                gap = None if t is None else t if t < win else round(t - win, 2) if isinstance(t, float) or isinstance(win, float) else t - win
         if rank == 1 and not ttt:
             gap = 0
         out.append([i, rank, gap, status])
@@ -151,12 +166,15 @@ def _standing(rows: list[dict], kind: str, riders: Riders) -> tuple[list, float 
     return out, lead
 
 
-def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, notes: list[str]) -> dict:
+def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, notes: list[str],
+          wikidata: dict | None = None) -> dict:
     where = f"{race_id}/{year}"
-    riders = Riders(notes)
+    riders = Riders(notes, wikidata, national=bool(cfg.get("dataride")))
     final = next((x for x in raw["races"] if x["race"]["RaceName"] == "Final Classification"), None)
     stage_races = sorted((x for x in raw["races"] if x is not final),
                          key=lambda x: (dataride._ms_date(x["race"]["StartDate"]), _stage_no(x["race"])))
+    if final and not stage_races:  # a one-day race: DataRide's only race is "Final Classification"
+        stage_races, final = [final], None
     one_day = len(stage_races) == 1 and final is None
     wst = wiki.get("stages") or []
     if not one_day and len(wst) != len(stage_races):
@@ -203,7 +221,10 @@ def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, 
     _fill_youth(stages, where, notes)
     edition = {
         "id": f"{race_id}/{year}", "race": race_id, "year": year, "name": cfg["name"], "gender": cfg["gender"],
-        "class": uci["cls"], "country": uci["country"], "start": uci["start"], "end": uci["end"],
+        "class": uci["cls"], "country": uci["country"],
+        # a championship event is one race of the championships: its own day
+        "start": stages[0]["date"] if cfg.get("dataride") else uci["start"],
+        "end": stages[-1]["date"] if cfg.get("dataride") else uci["end"],
         "jerseys": cfg.get("jerseys") or {}, "riders": riders.list, "teams": riders.teams,
         "fields": {"result": ["rider", "rank", "gap_s", "status"], "standing": ["rider", "rank", "value"]},
         "stages": stages,

@@ -81,6 +81,16 @@ if (existsSync("public/road/data/seasons.json")) {
       }
     }
   }
+  // a page per rider, from every season's riders file
+  const riders = new Map();
+  for (const {year} of road.seasons) {
+    const f = `public/road/data/riders/${year}.json`;
+    if (existsSync(f)) for (const r of JSON.parse(readFileSync(f, "utf8")).riders) riders.set(r.id, r.name);
+  }
+  for (const [id, name] of riders) {
+    page(`road/riders/${id}/index.html`, `${name} | jharg`, `${name}'s road races: results, stage wins and days in the lead.`);
+    roadPages++;
+  }
 }
 
 // Article URLs from before the energy section existed

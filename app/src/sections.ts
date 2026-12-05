@@ -17,4 +17,6 @@ export const SECTIONS: Section[] = [
     blurb: "How the unit rate on a UK electricity bill is built up, region by region and half hour by half hour."},
   {name: "Cyclocross", path: "/cx/",
     blurb: "The whole 2026–27 season in one place: calendar, UK start times, where to watch, results and videos. It updates itself daily."},
+  {name: "Road", path: "/road/",
+    blurb: "The 2026 WorldTour, men's and women's: every stage, the standings after each one, and who wore which jersey."},
 ];

@@ -1,0 +1,93 @@
+{
+ "title": "2026 Volta a Catalunya",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2026-03-23",
+   "from": "Sant Feliu de Guíxols",
+   "to": "Sant Feliu de Guíxols",
+   "km": 172.6,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Dorian Godon"
+  },
+  {
+   "label": "2",
+   "date": "2026-03-24",
+   "from": "Figueres",
+   "to": "Banyoles",
+   "km": 167.4,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Magnus Cort"
+  },
+  {
+   "label": "3",
+   "date": "2026-03-25",
+   "from": "Costa Daurada",
+   "to": "Costa Daurada",
+   "km": 159.5,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Dorian Godon"
+  },
+  {
+   "label": "4",
+   "date": "2026-03-26",
+   "from": "Mataró",
+   "to": "Vallter Camprodon",
+   "km": 173.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Ethan Vernon"
+  },
+  {
+   "label": "5",
+   "date": "2026-03-27",
+   "from": "La Seu d'Urgell",
+   "to": "La Molina",
+   "km": 155.3,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Jonas Vingegaard"
+  },
+  {
+   "label": "6",
+   "date": "2026-03-28",
+   "from": "Berga",
+   "to": "Queralt",
+   "km": 158.2,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Jonas Vingegaard"
+  },
+  {
+   "label": "7",
+   "date": "2026-03-29",
+   "from": "Barcelona",
+   "to": "Barcelona",
+   "km": 95.1,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Brady Gilmore"
+  }
+ ],
+ "infobox": {
+  "first": "Jonas Vingegaard",
+  "first_colour": "green lines volta",
+  "points": "Dorian Godon",
+  "points_colour": "blue lines volta",
+  "mountains": "Giulio Ciccone",
+  "mountains_colour": "red lines volta",
+  "youth": "Lenny Martinez",
+  "youth_colour": "orange lines volta",
+  "distance_km": 1059.1
+ }
+}
