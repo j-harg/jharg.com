@@ -151,3 +151,11 @@
 .road-leader .heading-4 a, .road-table td a.label, .road-abandons dd a { color: inherit; text-decoration: none; }
 .road-leader .heading-4 a:hover, .road-table td a.label:hover, .road-abandons dd a:hover { text-decoration: underline; color: var(--current); }
 .road-board-note { margin: var(--space-2) 0 var(--space-4); }
+
+/* The season table's header stays under the top bar as the page scrolls. Only where the table fits: a wrapper
+   that scrolls sideways traps a sticky header inside it (as on /cx/). `clip` keeps the rounded corners. */
+.road-season-table tr.road-month th { position: static; }
+@media (min-width: 1024px) {
+  .road-season-wrap { overflow: clip; }
+  .road-season-wrap thead th { top: var(--shell-top-height); z-index: 1; }
+}

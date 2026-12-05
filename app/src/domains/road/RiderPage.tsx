@@ -47,7 +47,7 @@ export function RiderPage() {
     </div>
     {seasons.map(({d, r: sr}) => <section key={d.year} className="road-section">
       <h2 className="heading-2">{d.year}</h2>
-      <div className="gl-table-wrap">
+      <div className="gl-table-wrap road-season-wrap">
         <table className="gl-table road-table road-season-table">
           <thead><tr><th scope="col">Dates</th><th scope="col">Race</th><th scope="col">Result</th>
             <th scope="col">Stage wins</th><th scope="col">Classifications</th></tr></thead>
