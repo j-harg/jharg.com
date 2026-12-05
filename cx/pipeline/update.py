@@ -32,7 +32,7 @@ from pathlib import Path
 
 import yaml
 
-from cxpipe import build, derived, names, net, results, seasons, sporza, videos, wiki
+from cxpipe import build, derived, names, net, results, seasons, sporza, ucical, videos, wiki
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
@@ -90,6 +90,10 @@ def main() -> int:
                                                   src["wiki_national_trophy_section"]), 3)
 
     events = build.build_events(cfg, sporza_rows, wc_rows, nt_rows)
+    # The UCI's calendar: championship venues and dates for placeholders, then a check on the rest
+    uci_cal = ucical.load(cfg["season"], notes, offline=args.offline)
+    ucical.fill_championships(events, uci_cal, notes)
+    ucical.check(events, uci_cal, notes)
 
     fetched_results = 0 if args.offline else results.update(
         cfg, events, warnings=warnings, notes=notes, cap=args.results_cap, force=args.force, backfill=args.backfill)

@@ -26,6 +26,8 @@ GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC; "force" on 
        │    └─ wiki.py    Wikipedia WC page → round numbers, categories (Elite vs All)
        │                  Wikipedia season page → National Trophy rounds + men's winners
        ├─ build.py    merge + cx/config/season.yaml (series, UK broadcasters, extra events, overrides)
+       ├─ ucical.py   the UCI's calendar (uci.org/api/calendar, discipline CRO): venue and dates for placeholder
+       │              championships; NOTEs where our calendar and the UCI's disagree (missing, moved, extra)
        ├─ videos.py   youtube.py: channel RSS (latest 15/channel) + gap-fill search (whitelisted channels;
        │              less often as a race ages: video_search.retry_after_days in season.yaml)
        │              → store in cx/state/videos.json (each video seen and classified once)
@@ -100,7 +102,7 @@ Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens 
 - Teams and race details exist only for World Cup rounds (DataRide sends no teams). The PDFs leave out riders who didn't finish.
 - DataRide dates are midnight on the UCI's Swiss clock, whatever the venue (read them there, or British and Irish races land a day early). It lists a season's races only once they've been run.
 - DataRide lists a race only after results are posted (usually the same evening). Until then, the page says "results soon".
-- The British and Dutch national championships are placeholders (`confirmed: false`) until a source lists them.
+- The British and Dutch national championships start as placeholders (`confirmed: false` in `extra_events`) until the UCI calendar lists them; ucical.py then fills in venue and dates.
 - UK broadcasters are set per series, not per round.
 - Sources sometimes disagree on times. Glasgow is overridden in config; see the `overrides` section.
 - On public repos, GitHub disables scheduled workflows after 60 days with no repo activity. The bot's data commits should keep it alive during the season, but check in the off-season (the season starts in October).
@@ -123,6 +125,6 @@ From the original brief, these are left:
 Smaller follow-ups:
 
 - **Automate the yearly upkeep.** An LLM job would find next season's Sporza article and Wikipedia pages, then open a PR against `season.yaml`.
-- **Fill data gaps.** Start times for non-elite categories, the Worlds, Euros, nationals and the National Trophy; National Trophy results; the venues of the British and Dutch nationals.
+- **Fill data gaps.** Start times for non-elite categories, the Worlds, Euros, nationals and the National Trophy; National Trophy results. (The UCI calendar's race pages also give each race's categories by day, which could set `categories_confirmed`.)
 - **Per-round UK broadcasters.** At the moment they're set per series.
 - **Swap search scraping for the YouTube Data API.** The current scraping is fragile; the API is the robust option.
