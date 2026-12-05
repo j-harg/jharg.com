@@ -37,7 +37,7 @@ export function RiderPage() {
     <div className="page-head">
       <Breadcrumbs items={[{label: "Home", href: "/"}, {label: "Road", href: "/road/"}, {label: r.name}]} />
       <h1 className="display-l">{r.name}</h1>
-      <p className="body-l muted">{r.nation}{r.born ? ` · born ${r.born.slice(0, 4)}` : ""}</p>
+      <p className="body-l lede">{r.nation}{r.born ? ` · born ${r.born.slice(0, 4)}` : ""}</p>
     </div>
     <div className="road-leaders">
       <Stat label="Race wins" value={String(sum((x) => (x.rank === 1 ? 1 : 0)))} />
