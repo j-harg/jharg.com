@@ -1,0 +1,82 @@
+{
+ "title": "2026 Tour of Guangxi",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2026-10-13",
+   "from": "Chongzuo",
+   "to": "Chongzuo",
+   "km": 149.4,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Paul Magnier"
+  },
+  {
+   "label": "2",
+   "date": "2026-10-14",
+   "from": "Chongzuo",
+   "to": "Jingxi",
+   "km": 179.7,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Frits Biesterbos"
+  },
+  {
+   "label": "3",
+   "date": "2026-10-15",
+   "from": "Jingxi",
+   "to": "Bama",
+   "km": 212.3,
+   "type": "medium-mountain",
+   "type_text": "Medium mountain stage",
+   "note": null,
+   "winner": "Milan Fretin"
+  },
+  {
+   "label": "4",
+   "date": "2026-10-16",
+   "from": "Bama",
+   "to": "Xian de Tian'e",
+   "km": 165.7,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Paul Magnier"
+  },
+  {
+   "label": "5",
+   "date": "2026-10-17",
+   "from": "Jinchengjiang",
+   "to": "Jinchengjiang",
+   "km": 170.1,
+   "type": "medium-mountain",
+   "type_text": "Medium mountain stage",
+   "note": null,
+   "winner": "Milan Fretin"
+  },
+  {
+   "label": "6",
+   "date": "2026-10-18",
+   "from": "Yizhou",
+   "to": "NongLa",
+   "km": 165.8,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Jarno Widar"
+  }
+ ],
+ "infobox": {
+  "first": "Jarno Widar",
+  "first_colour": "red",
+  "points": "Paul Magnier",
+  "points_colour": "blue",
+  "mountains": "Baptiste Veistroffer",
+  "mountains_colour": "bluedot",
+  "youth": "Jarno Widar",
+  "youth_colour": "white",
+  "distance_km": 1036.3
+ }
+}

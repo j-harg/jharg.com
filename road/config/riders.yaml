@@ -1,0 +1,6 @@
+# Riders DataRide names alike, told apart by birth date: "<DataRide name> <birth date>": name to show.
+# For everyone else, names come from Wikidata, with fixes in cx/config/names.yaml (see roadpipe/wikinames.py).
+# The run prints a NOTE when two riders end up with the same name.
+riders:
+  CEPEDA Jefferson 1996-03-02: Jefferson Alveiro Cepeda
+  CEPEDA Jefferson 1998-06-16: Jefferson Alexander Cepeda

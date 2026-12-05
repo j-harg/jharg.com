@@ -1,0 +1,82 @@
+{
+ "title": "2026 Tour de Romandie",
+ "stages": [
+  {
+   "label": "P",
+   "date": "2026-04-28",
+   "from": "Villars-sur-Glâne",
+   "to": "Villars-sur-Glâne",
+   "km": 3.2,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Dorian Godon"
+  },
+  {
+   "label": "1",
+   "date": "2026-04-29",
+   "from": "Martigny",
+   "to": "Martigny",
+   "km": 171.2,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  },
+  {
+   "label": "2",
+   "date": "2026-04-30",
+   "from": "Rue",
+   "to": "Vucherens",
+   "km": 173.1,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  },
+  {
+   "label": "3",
+   "date": "2026-05-01",
+   "from": "Orbe",
+   "to": "Orbe",
+   "km": 176.6,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Dorian Godon"
+  },
+  {
+   "label": "4",
+   "date": "2026-05-02",
+   "from": "Broc",
+   "to": "Charmey",
+   "km": 149.6,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  },
+  {
+   "label": "5",
+   "date": "2026-05-03",
+   "from": "Lucens",
+   "to": "Leysin",
+   "km": 178.2,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Tadej Pogačar"
+  }
+ ],
+ "infobox": {
+  "first": "Tadej Pogačar",
+  "first_colour": "yellow",
+  "points": "Tadej Pogačar",
+  "points_colour": "orange",
+  "mountains": "Roland Thalmann",
+  "mountains_colour": "light blue",
+  "youth": "Lenny Martinez",
+  "youth_colour": "white",
+  "distance_km": 851.9
+ }
+}

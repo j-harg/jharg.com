@@ -5,8 +5,8 @@ import {Breadcrumbs, Callout, EmptyState, Skeleton, Tabs, TextField} from "../..
 import {GlPlot, PLOT_BASE} from "../../lib/GlPlot";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
-import {editionPath, leaderAt, standingAt, useEdition} from "./data";
-import {CLASS_LABEL, clock, dayLabel, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL} from "./format";
+import {editionPath, leaderAt, standingAt, useEdition, riderPath} from "./data";
+import {CLASS_LABEL, clock, dayLabel, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL, stageShort} from "./format";
 import type {Edition, Kind, Stage, StandingRow} from "./types";
 import "./road.css";
 
@@ -32,8 +32,8 @@ function Leaders({e, at}: {e: Edition; at: number}) {
       return <div key={k} className="road-leader">
         <span className={jerseyClass(e, k)} aria-hidden="true" />
         <div>
-          <div className="overline muted">{e.jerseys[k]?.name ?? TAB_LABEL[k]}{last ? "" : ` · after stage ${s.stage.n}`}</div>
-          <div className="heading-4">{r.name}</div>
+          <div className="overline muted">{e.jerseys[k]?.name ?? TAB_LABEL[k]}{last ? "" : ` · after ${(s.stage.label ?? `stage ${s.stage.n}`).toLowerCase()}`}</div>
+          <div className="heading-4"><a href={riderPath(r.id)}>{r.name}</a></div>
           <div className="caption muted">{r.team != null ? e.teams[r.team] : r.nation} · <span className="gl-n">{value}</span>
             {margin && <> · {margin}</>}</div>
         </div>
@@ -52,7 +52,7 @@ function StageStrip({e, at, picked}: {e: Edition; at: number; picked: number | n
         <a href={editionPath(e.race, e.year, s.n)} aria-current={picked === s.n ? "page" : undefined}
           className={`road-cell road-t-${s.type ?? "none"} ${picked === s.n ? "is-on" : ""} ${s.n > at ? "is-after" : ""}`}
           title={`${s.label ?? `Stage ${s.n}`} · ${dayLabel(s.date)} · ${s.from ?? ""}${s.to && s.to !== s.from ? ` – ${s.to}` : ""}${s.km ? ` · ${km(s.km)} km` : ""}${s.type ? ` · ${TERRAIN_LABEL[s.type]}` : ""}`}>
-          {s.label === "Prologue" ? "P" : s.n}
+          {stageShort(s.n, e.stages[0].label === "Prologue")}
         </a>
       </li>)}
     </ol>
@@ -175,7 +175,7 @@ function StageTable({e, s, q}: {e: Edition; s: Stage; q: string}) {
         const r = e.riders[i];
         return <tr key={i} className={`${r.nation === "GBR" ? "road-gb" : ""} ${rank == null ? "road-out" : ""}`}>
           <td className="gl-n">{rank ?? status ?? ""}</td>
-          <td className="label">{r.name}</td><td>{r.nation}</td>
+          <td><a href={riderPath(r.id)} className="label">{r.name}</a></td><td>{r.nation}</td>
           <td className="body-s">{r.team != null ? e.teams[r.team] : ""}</td>
           <td className="gl-num">{ttt && gap != null && s.winner_time_s ? clock(s.winner_time_s + gap) : stageGap(gap, rank)}</td>
         </tr>;
@@ -208,7 +208,7 @@ function StandingTable({e, kind, at, q}: {e: Edition; kind: Kind; at: number; q:
           <td className="gl-n">{rank ?? ""}</td>
           <td className={`gl-n road-move ${move ? (move > 0 ? "up" : "down") : ""}`}>
             {move === undefined ? "" : move === null ? "new" : move === 0 ? "–" : `${move > 0 ? "▲" : "▼"}${Math.abs(move)}`}</td>
-          <td className="label">{r.name}</td><td>{r.nation}</td>
+          <td><a href={riderPath(r.id)} className="label">{r.name}</a></td><td>{r.nation}</td>
           <td className="body-s">{r.team != null ? e.teams[r.team] : ""}</td>
           <td className="gl-num">{pts ? value ?? "" : rank === 1 ? clock(now.stage.leader_time_s?.[kind as "gc" | "youth"] ?? 0) : standGap(value)}</td>
           {pts && prev && <td className="gl-num muted">{gained ? `${gained > 0 ? "+" : ""}${gained}` : ""}</td>}
@@ -235,8 +235,8 @@ function Abandons({e, at}: {e: Edition; at: number}) {
     <summary className="heading-4">Abandons <span className="muted body-s">{total} riders{at < e.stages.length ? ` by stage ${at}` : ""}</span></summary>
     <dl>
       {list.map((s) => <div key={s.n}>
-        <dt className="overline muted">Stage {s.n}</dt>
-        <dd className="body-s">{s.abandons!.map(([i, st], k) => <span key={i}>{k ? ", " : ""}{e.riders[i].name}
+        <dt className="overline muted">{s.label ?? `Stage ${s.n}`}</dt>
+        <dd className="body-s">{s.abandons!.map(([i, st], k) => <span key={i}>{k ? ", " : ""}<a href={riderPath(e.riders[i].id)}>{e.riders[i].name}</a>
           {st && <span className="muted"> ({st})</span>}</span>)}</dd>
       </div>)}
     </dl>

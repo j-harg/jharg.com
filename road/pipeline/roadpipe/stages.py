@@ -58,7 +58,7 @@ def plain(s: str) -> str:
     s = re.sub(r"<ref[^>]*/>|<ref.*?</ref>", "", s, flags=re.S)
     s = re.sub(r"\{\{nowrap\|((?:[^{}]|\{\{[^{}]*\}\})*)\}\}", r"\1", s, flags=re.I)
     s = re.sub(r"\{\{convert\|([\d.]+)\|(\w+)[^{}]*\}\}", r"\1 \2", s, flags=re.I)
-    s = re.sub(r"\{\{flag ?athlete\|\[\[(?:[^|\]]*\|)?([^\]]+)\]\]\|\w+\}\}", r"\1", s, flags=re.I)
+    s = re.sub(r"\{\{flag\w*? ?athlete\|\[\[(?:[^|\]]*\|)?([^\]]+)\]\]\|\w+\}\}", r"\1", s, flags=re.I)
     s = re.sub(r"\{\{[^{}]*\}\}", "", s)
     s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", r"\1", s)
     s = re.sub(r"'''?|<[^>]+>", "", s)
@@ -88,10 +88,16 @@ def _stage_table(text: str) -> str:
 
 
 def parse(text: str, year: int) -> dict:
+    """{stages, infobox}. A one-day race's page has no stage table: stages is then empty."""
     stages = []
-    for row in re.split(r"\n\|-[^\n]*", _stage_table(text))[1:]:
-        if "sortbottom" in row or "Total" in row.split("\n", 2)[1]:
-            continue
+    try:
+        table = _stage_table(text)
+    except ValueError:
+        table = ""
+    for row in re.split(r"\n\|-[^\n]*", table)[1:]:
+        cells = [l for l in row.strip().split("\n") if l.startswith(("|", "!")) and not l.startswith("|-")]
+        if "sortbottom" in row or all(l.startswith("!") for l in cells) or "Total" in row.split("\n", 2)[1]:
+            continue  # the header row (only ! cells; some pages start it with |-), and the total at the bottom
         row, notes = _templates(row, ("efn-ua", "efn-la", "efn", "refn"))
         lines = [l for l in row.strip().split("\n") if l.startswith(("|", "!"))]
         if len(lines) < 6:
@@ -100,7 +106,10 @@ def parse(text: str, year: int) -> dict:
         icon = next((re.search(r"(?:File|Image):([^|\]]+)", c).group(1) for c in cells
                      if re.search(r"(?:File|Image):", c)), "")
         terrain = TERRAIN.get(re.sub(r"[^a-z]", "", icon.lower().removesuffix(".svg")))
-        day, month = plain(cells[0]).split()[:2]
+        when = re.match(r"(\d{1,2}) ([A-Z][a-z]+)", plain(cells[0]))
+        if not when or when.group(2) not in MONTHS:
+            continue
+        day, month = when.groups()
         course = re.sub(r"\s*\([^)]*\)", "", plain(cells[1]))
         a, _, b = course.partition(" to ")
         km = re.search(r"\{\{convert\|([\d.]+)\|km", cells[2], re.I)
@@ -116,8 +125,13 @@ def parse(text: str, year: int) -> dict:
         })
     infobox = {}
     for j in JERSEYS:
-        m = re.search(rf"^\|\s*{j}\s*=\s*(.+)$", text, re.M)
+        f = "points|sprints" if j == "points" else j  # the Tour Down Under calls its points jersey "sprints"
+        m = re.search(rf"^\|[ \t]*(?:{f})[ \t]*=[ \t]*(.+)$", text, re.M)
         infobox[j] = plain(m.group(1)) if m else None
+        c = re.search(rf"^\|[ \t]*(?:{f})_colou?r[ \t]*=[ \t]*(.+)$", text, re.M)
+        infobox[f"{j}_colour"] = plain(c.group(1)).lower() or None if c else None
+    d = re.search(r"^\|[ \t]*distance[ \t]*=[ \t]*([\d.,]+)", text, re.M)
+    infobox["distance_km"] = float(d.group(1).replace(",", "")) if d else None
     return {"stages": stages, "infobox": infobox}
 
 

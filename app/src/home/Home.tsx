@@ -4,6 +4,7 @@ import {useTitle} from "../shell/useTitle";
 import {ENERGY_PIECES} from "../domains/energy/pieces";
 import {todayIso, useSeason} from "../domains/cx/data";
 import {countdown, dayLabel, raceTime} from "../domains/cx/format";
+import {editionPath, useRoadSeason, useRoadSeasons} from "../domains/road/data";
 import {SECTIONS} from "../sections";
 import "./home.css";
 
@@ -33,15 +34,31 @@ function CxSnapshot() {
   </div>;
 }
 
+/** The season's Grand Tours (and their women's counterparts) with their winners. */
+const BIG = ["giro-d-italia", "tour-de-france", "vuelta-a-espana", "giro-d-italia-women", "tour-de-france-femmes", "la-vuelta-femenina"];
+
+function RoadSnapshot() {
+  const index = useRoadSeasons();
+  const res = useRoadSeason(index?.seasons[0]?.year ?? null);
+  if (res.status !== "ready") return <p className="body-s muted">Loading the season…</p>;
+  const eds = BIG.map((id) => res.data.editions.find((e) => e.race === id)).filter((e) => e?.winner);
+  return <ul className="home-list">
+    {eds.map((e) => <li key={e!.id}>
+      <Link to={editionPath(e!.race, res.data.year)} className="label">{e!.name}</Link>
+      <div className="caption muted">{e!.winner!.name} · {e!.winner!.team}</div>
+    </li>)}
+  </ul>;
+}
+
 export function Home() {
   useTitle("jharg");
-  const [energy, cx] = SECTIONS;
+  const [energy, cx, road] = SECTIONS;
   return <>
     <header className="home-hero">
       <h1 className="display-l">jharg</h1>
       <p className="body-l lede">
-        Personal projects, built in the open. Data-driven pieces on how UK electricity prices are made, and a
-        cyclocross season tracker that keeps itself up to date.
+        Personal projects, built in the open. Data-driven pieces on how UK electricity prices are made, a
+        cyclocross season tracker that keeps itself up to date, and the road season stage by stage.
       </p>
     </header>
 
@@ -60,6 +77,11 @@ export function Home() {
         actions={<Badge tone="live">Live season</Badge>}
         footer={<Link to={cx.path} className="home-more">Season calendar, results and videos <Icon name="arrow-right" size={16} /></Link>}>
         <CxSnapshot />
+      </Card>
+
+      <Card eyebrow="Section" title={<Link to={road.path}>{road.name}</Link>} subtitle={road.blurb}
+        footer={<Link to={road.path} className="home-more">The whole season <Icon name="arrow-right" size={16} /></Link>}>
+        <RoadSnapshot />
       </Card>
     </div>
   </>;

@@ -1,0 +1,82 @@
+{
+ "title": "2026 Tour of the Basque Country",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2026-04-06",
+   "from": "Bilbao",
+   "to": "Bilbao",
+   "km": 13.8,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Paul Seixas"
+  },
+  {
+   "label": "2",
+   "date": "2026-04-07",
+   "from": "Pamplona-Iruña",
+   "to": "Cuevas de Mendukilo",
+   "km": 164.1,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Paul Seixas"
+  },
+  {
+   "label": "3",
+   "date": "2026-04-08",
+   "from": "Basauri",
+   "to": "Basauri",
+   "km": 152.8,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Axel Laurance"
+  },
+  {
+   "label": "4",
+   "date": "2026-04-09",
+   "from": "Galdakao",
+   "to": "Galdakao",
+   "km": 167.2,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Alex Aranburu"
+  },
+  {
+   "label": "5",
+   "date": "2026-04-10",
+   "from": "Eibar",
+   "to": "Eibar",
+   "km": 176.2,
+   "type": "medium-mountain",
+   "type_text": "Medium mountain stage",
+   "note": null,
+   "winner": "Paul Seixas"
+  },
+  {
+   "label": "6",
+   "date": "2026-04-11",
+   "from": "Goizper-Antzuola",
+   "to": "Bergara",
+   "km": 135.4,
+   "type": "medium-mountain",
+   "type_text": "Medium mountain stage",
+   "note": null,
+   "winner": "Andrew August"
+  }
+ ],
+ "infobox": {
+  "first": "Paul Seixas",
+  "first_colour": "yellow",
+  "points": "Paul Seixas",
+  "points_colour": "green",
+  "mountains": "Paul Seixas",
+  "mountains_colour": "polkadot",
+  "youth": "Paul Seixas",
+  "youth_colour": "blue",
+  "distance_km": 810.1
+ }
+}

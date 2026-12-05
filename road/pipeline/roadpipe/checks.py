@@ -33,6 +33,12 @@ def run(ed: dict, wiki: dict, notes: list[str]) -> None:
         if not same_rider(riders[win]["name"], w["winner"]):
             notes.append(f"{where} stage {st['n']}: winner is {riders[win]['name']} here, {w['winner']} on Wikipedia")
     last = ed["stages"][-1]
+    if len(ed["stages"]) == 1 and "standings" not in last:  # a one-day race: its winner against the infobox
+        win = next((r[0] for r in last["result"] if r[1] == 1), None)
+        theirs = (wiki.get("infobox") or {}).get("first")
+        if win is not None and theirs and not same_rider(riders[win]["name"], theirs):
+            notes.append(f"{where}: winner is {riders[win]['name']} here, {theirs} on Wikipedia")
+        return
     for kind, key in JERSEY_KEYS.items():
         theirs = (wiki.get("infobox") or {}).get(key)
         ours = leader(last, kind)

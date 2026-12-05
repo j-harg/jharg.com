@@ -1,33 +1,623 @@
 # Races in the road section. One entry per race; the id is stable across years and is the URL
-# (/road/races/<id>/<year>/). Generated from the UCI calendar and then checked by hand.
+# (/road/races/<id>/<year>/). Generated from the UCI calendar (2026) and checked by hand.
 #   uci:        the race's name in the UCI calendar (uci.org/calendar), to find its dates and class
 #   class:      UCI class: 1.UWT / 2.UWT (men's WorldTour), 1.WWT / 2.WWT (women's), CM (Worlds), CC (Europeans)
-#   wikipedia:  the Wikipedia page per year, "{year}" filled in. Search can't find these reliably (the
-#               men's and women's pages share names), so they're written here.
-#   jerseys:    the leader's jersey of each standings table, as the race names it
-# Jersey colours: yellow, green, polkadot, white, pink, cyan, red, blue, purple (road.css has them).
+#   wikipedia:  the race's Wikipedia page, "{year}" filled in; null if it has none. Search can't find these
+#               reliably (men's and women's pages share names), so they're written here.
+#   jerseys:    stage races: the leader's jersey of each standings table, colours from the Wikipedia infobox
+#               (road.css has: yellow green white pink red blue cyan purple orange black polkadot
+#               polkadot-blue polkadot-green none)
+#   dataride:   championships: which race of the championships' DataRide competition this is
 
 races:
+  tour-down-under:
+    name: "Tour Down Under"
+    gender: "men"
+    uci: "Santos Tour Down Under"
+    class: "2.UWT"
+    wikipedia: "{year} Tour Down Under"
+    jerseys:
+      gc: {name: "Orange jersey", colour: orange}
+      points: {name: "Sprints jersey", colour: blue}
+      mountains: {name: "Green polka-dot jersey", colour: polkadot-green}
+      youth: {name: "White jersey", colour: white}
+
+  cadel-evans-great-ocean-road-race:
+    name: "Cadel Evans Great Ocean Road Race"
+    gender: "men"
+    uci: "Mapei Cadel Evans Great Ocean Road Race - Men"
+    class: "1.UWT"
+    wikipedia: "{year} Cadel Evans Great Ocean Road Race"
+
+  uae-tour:
+    name: "UAE Tour"
+    gender: "men"
+    uci: "UAE Tour"
+    class: "2.UWT"
+    wikipedia: "{year} UAE Tour"
+    jerseys:
+      gc: {name: "Red jersey", colour: red}
+      points: {name: "Green jersey", colour: green}
+      youth: {name: "White jersey", colour: white}
+
+  omloop-het-nieuwsblad:
+    name: "Omloop Het Nieuwsblad"
+    gender: "men"
+    uci: "Omloop Nieuwsblad"
+    class: "1.UWT"
+    wikipedia: "{year} Omloop Het Nieuwsblad"
+
+  strade-bianche:
+    name: "Strade Bianche"
+    gender: "men"
+    uci: "Strade Bianche"
+    class: "1.UWT"
+    wikipedia: "{year} Strade Bianche"
+
+  paris-nice:
+    name: "Paris–Nice"
+    gender: "men"
+    uci: "Paris-Nice"
+    class: "2.UWT"
+    wikipedia: "{year} Paris–Nice"
+    jerseys:
+      gc: {name: "Yellow jersey", colour: yellow}
+      points: {name: "Green jersey", colour: green}
+      mountains: {name: "Polka-dot jersey", colour: polkadot}
+      youth: {name: "White jersey", colour: white}
+
+  tirreno-adriatico:
+    name: "Tirreno–Adriatico"
+    gender: "men"
+    uci: "Tirreno-Adriatico"
+    class: "2.UWT"
+    wikipedia: "{year} Tirreno–Adriatico"
+    jerseys:
+      gc: {name: "Blue jersey", colour: blue}
+      points: {name: "Purple jersey", colour: purple}
+      mountains: {name: "Green jersey", colour: green}
+      youth: {name: "White jersey", colour: white}
+
+  milan-san-remo:
+    name: "Milan–San Remo"
+    gender: "men"
+    uci: "Milano-Sanremo"
+    class: "1.UWT"
+    wikipedia: "{year} Milan–San Remo"
+
+  volta-a-catalunya:
+    name: "Volta a Catalunya"
+    gender: "men"
+    uci: "Volta Ciclista a Catalunya"
+    class: "2.UWT"
+    wikipedia: "{year} Volta a Catalunya"
+    jerseys:
+      gc: {name: "Green jersey", colour: green}
+      points: {name: "Blue jersey", colour: blue}
+      mountains: {name: "Red jersey", colour: red}
+      youth: {name: "Orange jersey", colour: orange}
+
+  tour-of-bruges:
+    name: "Tour of Bruges"
+    gender: "men"
+    uci: "Ronde Van Brugge - Tour of Bruges"
+    class: "1.UWT"
+    wikipedia: "{year} Tour of Bruges"
+
+  e3-saxo-classic:
+    name: "E3 Saxo Classic"
+    gender: "men"
+    uci: "E3 Saxo Classic"
+    class: "1.UWT"
+    wikipedia: "{year} E3 Saxo Classic"
+
+  gent-wevelgem:
+    name: "Gent–Wevelgem"
+    gender: "men"
+    uci: "In Flanders Fields - From Middelkerke to Wevelgem"
+    class: "1.UWT"
+    wikipedia: "{year} Gent–Wevelgem"
+
+  dwars-door-vlaanderen:
+    name: "Dwars door Vlaanderen"
+    gender: "men"
+    uci: "Dwars door Vlaanderen - A travers la Flandre"
+    class: "1.UWT"
+    wikipedia: "{year} Dwars door Vlaanderen"
+
+  tour-of-flanders:
+    name: "Tour of Flanders"
+    gender: "men"
+    uci: "Ronde van Vlaanderen"
+    class: "1.UWT"
+    wikipedia: "{year} Tour of Flanders (men's race)"
+
+  tour-of-the-basque-country:
+    name: "Tour of the Basque Country"
+    gender: "men"
+    uci: "Itzulia Basque Country"
+    class: "2.UWT"
+    wikipedia: "{year} Tour of the Basque Country"
+    jerseys:
+      gc: {name: "Yellow jersey", colour: yellow}
+      points: {name: "Green jersey", colour: green}
+      mountains: {name: "Polka-dot jersey", colour: polkadot}
+      youth: {name: "Blue jersey", colour: blue}
+
+  paris-roubaix:
+    name: "Paris–Roubaix"
+    gender: "men"
+    uci: "Paris-Roubaix Hauts-de-France"
+    class: "1.UWT"
+    wikipedia: "{year} Paris–Roubaix"
+
+  amstel-gold-race:
+    name: "Amstel Gold Race"
+    gender: "men"
+    uci: "Amstel Gold Race"
+    class: "1.UWT"
+    wikipedia: "{year} Amstel Gold Race"
+
+  la-fleche-wallonne:
+    name: "La Flèche Wallonne"
+    gender: "men"
+    uci: "La Flèche Wallonne"
+    class: "1.UWT"
+    wikipedia: "{year} La Flèche Wallonne"
+
+  liege-bastogne-liege:
+    name: "Liège–Bastogne–Liège"
+    gender: "men"
+    uci: "Liège-Bastogne-Liège"
+    class: "1.UWT"
+    wikipedia: "{year} Liège–Bastogne–Liège"
+
+  tour-de-romandie:
+    name: "Tour de Romandie"
+    gender: "men"
+    uci: "Tour de Romandie"
+    class: "2.UWT"
+    wikipedia: "{year} Tour de Romandie"
+    jerseys:
+      gc: {name: "Yellow jersey", colour: yellow}
+      points: {name: "Orange jersey", colour: orange}
+      mountains: {name: "Cyan jersey", colour: cyan}
+      youth: {name: "White jersey", colour: white}
+
+  eschborn-frankfurt:
+    name: "Eschborn–Frankfurt"
+    gender: "men"
+    uci: "Eschborn-Frankfurt"
+    class: "1.UWT"
+    wikipedia: "{year} Eschborn–Frankfurt"
+
+  giro-d-italia:
+    name: "Giro d'Italia"
+    gender: "men"
+    uci: "Giro d'Italia"
+    class: "2.UWT"
+    wikipedia: "{year} Giro d'Italia"
+    jerseys:
+      gc: {name: "Maglia rosa", colour: pink}
+      points: {name: "Maglia ciclamino", colour: purple}
+      mountains: {name: "Maglia azzurra", colour: cyan}
+      youth: {name: "Maglia bianca", colour: white}
+
+  tour-auvergne-rhone-alpes:
+    name: "Tour Auvergne-Rhône-Alpes"
+    gender: "men"
+    uci: "Tour Auvergne - Rhône-Alpes"
+    class: "2.UWT"
+    wikipedia: "{year} Tour Auvergne-Rhône-Alpes"
+    jerseys:
+      gc: {name: "Yellow jersey", colour: yellow}
+      points: {name: "Green jersey", colour: green}
+      mountains: {name: "Blue polka-dot jersey", colour: polkadot-blue}
+      youth: {name: "White jersey", colour: white}
+
+  copenhagen-sprint:
+    name: "Copenhagen Sprint"
+    gender: "men"
+    uci: "Copenhagen Sprint"
+    class: "1.UWT"
+    wikipedia: "{year} Copenhagen Sprint (men's race)"
+
+  tour-de-suisse:
+    name: "Tour de Suisse"
+    gender: "men"
+    uci: "Tour de Suisse"
+    class: "2.UWT"
+    wikipedia: "{year} Tour de Suisse"
+    jerseys:
+      gc: {name: "Yellow jersey", colour: yellow}
+      points: {name: "Blue jersey", colour: blue}
+      mountains: {name: "Green jersey", colour: green}
+      youth: {name: "White jersey", colour: white}
+
   tour-de-france:
-    name: Tour de France
-    gender: men
-    uci: Tour de France
-    class: 2.UWT
+    name: "Tour de France"
+    gender: "men"
+    uci: "Tour de France"
+    class: "2.UWT"
     wikipedia: "{year} Tour de France"
     jerseys:
-      gc: {name: Yellow jersey, colour: yellow}
-      points: {name: Green jersey, colour: green}
-      mountains: {name: Polka-dot jersey, colour: polkadot}
-      youth: {name: White jersey, colour: white}
+      gc: {name: "Yellow jersey", colour: yellow}
+      points: {name: "Green jersey", colour: green}
+      mountains: {name: "Polka-dot jersey", colour: polkadot}
+      youth: {name: "White jersey", colour: white}
+
+  clasica-de-san-sebastian:
+    name: "Clásica de San Sebastián"
+    gender: "men"
+    uci: "DSSK (Donostia San Sebastian Klasikoa)"
+    class: "1.UWT"
+    wikipedia: "{year} Clásica de San Sebastián"
+
+  tour-de-pologne:
+    name: "Tour de Pologne"
+    gender: "men"
+    uci: "Tour de Pologne"
+    class: "2.UWT"
+    wikipedia: "{year} Tour de Pologne"
+    jerseys:
+      gc: {name: "Yellow jersey", colour: yellow}
+      points: {name: "White jersey", colour: white}
+      mountains: {name: "Polka-dot jersey", colour: polkadot}
+
+  hamburg-cyclassics:
+    name: "Hamburg Cyclassics"
+    gender: "men"
+    uci: "ADAC Cyclassics"
+    class: "1.UWT"
+    wikipedia: "{year} Hamburg Cyclassics"
+
+  renewi-tour:
+    name: "Renewi Tour"
+    gender: "men"
+    uci: "Renewi Tour"
+    class: "2.UWT"
+    wikipedia: "{year} Renewi Tour"
+    jerseys:
+      gc: {name: "Blue jersey", colour: blue}
+      points: {name: "Cyan jersey", colour: cyan}
+      youth: {name: "Red jersey", colour: red}
+
+  vuelta-a-espana:
+    name: "Vuelta a España"
+    gender: "men"
+    uci: "La Vuelta Ciclista a España"
+    class: "2.UWT"
+    wikipedia: "{year} Vuelta a España"
+    jerseys:
+      gc: {name: "Red jersey", colour: red}
+      points: {name: "Green jersey", colour: green}
+      mountains: {name: "Polka-dot jersey", colour: polkadot}
+      youth: {name: "White jersey", colour: white}
+
+  bretagne-classic:
+    name: "Bretagne Classic"
+    gender: "men"
+    uci: "Bretagne Classic - CIC"
+    class: "1.UWT"
+    wikipedia: "{year} Bretagne Classic"
+
+  grand-prix-cycliste-de-quebec:
+    name: "Grand Prix Cycliste de Québec"
+    gender: "men"
+    uci: "Grand Prix Cycliste de Québec"
+    class: "1.UWT"
+    wikipedia: "{year} Grand Prix Cycliste de Québec"
+
+  grand-prix-cycliste-de-montreal:
+    name: "Grand Prix Cycliste de Montréal"
+    gender: "men"
+    uci: "Grand Prix Cycliste de Montréal"
+    class: "1.UWT"
+    wikipedia: "{year} Grand Prix Cycliste de Montréal"
+
+  il-lombardia:
+    name: "Il Lombardia"
+    gender: "men"
+    uci: "Il Lombardia"
+    class: "1.UWT"
+    wikipedia: "{year} Il Lombardia"
+
+  tour-of-guangxi:
+    name: "Tour of Guangxi"
+    gender: "men"
+    uci: "Tour of Guangxi"
+    class: "2.UWT"
+    wikipedia: "{year} Tour of Guangxi"
+    jerseys:
+      gc: {name: "Red jersey", colour: red}
+      points: {name: "Blue jersey", colour: blue}
+      mountains: {name: "Blue polka-dot jersey", colour: polkadot-blue}
+      youth: {name: "White jersey", colour: white}
+
+  tour-down-under-women:
+    name: "Women's Tour Down Under"
+    gender: "women"
+    uci: "Santos Tour Down Under"
+    class: "2.WWT"
+    wikipedia: "{year} Women's Tour Down Under"
+    jerseys:
+      gc: {name: "Orange jersey", colour: orange}
+      points: {name: "Sprints jersey", colour: blue}
+      mountains: {name: "Green polka-dot jersey", colour: polkadot-green}
+      youth: {name: "White jersey", colour: white}
+
+  cadel-evans-great-ocean-road-race-women:
+    name: "Cadel Evans Great Ocean Road Race Women"
+    gender: "women"
+    uci: "Mapei Cadel Evans Great Ocean Road Race - Women"
+    class: "1.WWT"
+    wikipedia: "{year} Cadel Evans Great Ocean Road Race (women's race)"
+
+  uae-tour-women:
+    name: "UAE Tour Women"
+    gender: "women"
+    uci: "UAE Tour Women"
+    class: "2.WWT"
+    wikipedia: "{year} UAE Tour Women"
+    jerseys:
+      gc: {name: "Red jersey", colour: red}
+      points: {name: "Green jersey", colour: green}
+      youth: {name: "White jersey", colour: white}
+
+  omloop-het-nieuwsblad-women:
+    name: "Omloop Het Nieuwsblad Women"
+    gender: "women"
+    uci: "Omloop Nieuwsblad"
+    class: "1.WWT"
+    wikipedia: "{year} Omloop Het Nieuwsblad (women's race)"
+
+  strade-bianche-donne:
+    name: "Strade Bianche Donne"
+    gender: "women"
+    uci: "Strade Bianche Donne"
+    class: "1.WWT"
+    wikipedia: "{year} Strade Bianche Donne"
+
+  trofeo-alfredo-binda-comune-di-cittiglio:
+    name: "Trofeo Alfredo Binda-Comune di Cittiglio"
+    gender: "women"
+    uci: "Trofeo Alfredo Binda - Comune di Cittiglio"
+    class: "1.WWT"
+    wikipedia: "{year} Trofeo Alfredo Binda-Comune di Cittiglio"
+
+  milan-san-remo-women:
+    name: "Milan–San Remo Women"
+    gender: "women"
+    uci: "Milano-Sanremo Donne"
+    class: "1.WWT"
+    wikipedia: "{year} Milan–San Remo Women"
+
+  tour-of-bruges-women:
+    name: "Tour of Bruges Women"
+    gender: "women"
+    uci: "Ronde Van Brugge - Tour of Bruges"
+    class: "1.WWT"
+    wikipedia: "{year} Tour of Bruges Women"
+
+  gent-wevelgem-women:
+    name: "Gent–Wevelgem Women"
+    gender: "women"
+    uci: "In Flanders Fields - In Wevelgem"
+    class: "1.WWT"
+    wikipedia: "{year} Gent–Wevelgem (women's race)"
+
+  dwars-door-vlaanderen-for-women:
+    name: "Dwars door Vlaanderen for Women"
+    gender: "women"
+    uci: "Dwars door Vlaanderen / A travers la Flandre"
+    class: "1.WWT"
+    wikipedia: "{year} Dwars door Vlaanderen for Women"
+
+  tour-of-flanders-women:
+    name: "Tour of Flanders Women"
+    gender: "women"
+    uci: "Ronde van Vlaanderen"
+    class: "1.WWT"
+    wikipedia: "{year} Tour of Flanders (women's race)"
+
+  paris-roubaix-femmes:
+    name: "Paris–Roubaix Femmes"
+    gender: "women"
+    uci: "Paris-Roubaix Femmes Hauts-de-France"
+    class: "1.WWT"
+    wikipedia: "{year} Paris–Roubaix Femmes"
+
+  amstel-gold-race-women:
+    name: "Amstel Gold Race Women"
+    gender: "women"
+    uci: "Amstel Gold Race Ladies Edition"
+    class: "1.WWT"
+    wikipedia: "{year} Amstel Gold Race (women's race)"
+
+  la-fleche-wallonne-femmes:
+    name: "La Flèche Wallonne Femmes"
+    gender: "women"
+    uci: "La Flèche Wallonne Femmes"
+    class: "1.WWT"
+    wikipedia: "{year} La Flèche Wallonne Femmes"
+
+  liege-bastogne-liege-femmes:
+    name: "Liège–Bastogne–Liège Femmes"
+    gender: "women"
+    uci: "Liège-Bastogne-Liège Femmes"
+    class: "1.WWT"
+    wikipedia: "{year} Liège–Bastogne–Liège Femmes"
+
+  la-vuelta-femenina:
+    name: "La Vuelta Femenina"
+    gender: "women"
+    uci: "Vuelta España Femenina by Carrefour.es"
+    class: "2.WWT"
+    wikipedia: "{year} La Vuelta Femenina"
+    jerseys:
+      gc: {name: "Red jersey", colour: red}
+      points: {name: "Green jersey", colour: green}
+      mountains: {name: "Polka-dot jersey", colour: polkadot}
+      youth: {name: "White jersey", colour: white}
+
+  itzulia-women:
+    name: "Itzulia Women"
+    gender: "women"
+    uci: "Itzulia Women"
+    class: "2.WWT"
+    wikipedia: "{year} Itzulia Women"
+    jerseys:
+      gc: {name: "Yellow jersey", colour: yellow}
+      points: {name: "Green jersey", colour: green}
+      mountains: {name: "Polka-dot jersey", colour: polkadot}
+      youth: {name: "Blue jersey", colour: blue}
+
+  vuelta-a-burgos-feminas:
+    name: "Vuelta a Burgos Feminas"
+    gender: "women"
+    uci: "Vuelta a Burgos Feminas"
+    class: "2.WWT"
+    wikipedia: "{year} Vuelta a Burgos Feminas"
+    jerseys:
+      gc: {name: "Purple jersey", colour: purple}
+      points: {name: "Green jersey", colour: green}
+      mountains: {name: "Red jersey", colour: red}
+      youth: {name: "White jersey", colour: white}
+
+  giro-d-italia-women:
+    name: "Giro d'Italia Women"
+    gender: "women"
+    uci: "Giro d'Italia Women"
+    class: "2.WWT"
+    wikipedia: "{year} Giro d'Italia Women"
+    jerseys:
+      gc: {name: "Maglia rosa", colour: pink}
+      points: {name: "Red jersey", colour: red}
+      mountains: {name: "Blue jersey", colour: blue}
+      youth: {name: "White jersey", colour: white}
+
+  copenhagen-sprint-women:
+    name: "Copenhagen Sprint Women"
+    gender: "women"
+    uci: "Copenhagen Sprint"
+    class: "1.WWT"
+    wikipedia: "{year} Copenhagen Sprint (women's race)"
+
+  tour-de-suisse-women:
+    name: "Tour de Suisse Women"
+    gender: "women"
+    uci: "Tour de Suisse Women"
+    class: "2.WWT"
+    wikipedia: "{year} Tour de Suisse Women"
+    jerseys:
+      gc: {name: "Leader's jersey", colour: none}
+      points: {name: "Points jersey", colour: none}
+      mountains: {name: "Mountains jersey", colour: none}
+      youth: {name: "Young rider's jersey", colour: none}
 
   tour-de-france-femmes:
-    name: Tour de France Femmes
-    gender: women
-    uci: Tour de France Femmes avec Zwift
-    class: 2.WWT
+    name: "Tour de France Femmes"
+    gender: "women"
+    uci: "Tour de France Femmes avec Zwift"
+    class: "2.WWT"
     wikipedia: "{year} Tour de France Femmes"
     jerseys:
-      gc: {name: Yellow jersey, colour: yellow}
-      points: {name: Green jersey, colour: green}
-      mountains: {name: Polka-dot jersey, colour: polkadot}
-      youth: {name: White jersey, colour: white}
+      gc: {name: "Yellow jersey", colour: yellow}
+      points: {name: "Green jersey", colour: green}
+      mountains: {name: "Polka-dot jersey", colour: polkadot}
+      youth: {name: "White jersey", colour: white}
+
+  tour-of-britain-women:
+    name: "Tour of Britain Women"
+    gender: "women"
+    uci: "Lloyds Tour of Britain Women"
+    class: "2.WWT"
+    wikipedia: "{year} Tour of Britain Women"
+    jerseys:
+      gc: {name: "Green jersey", colour: green}
+      points: {name: "Red jersey", colour: red}
+      mountains: {name: "Blue jersey", colour: blue}
+      youth: {name: "White jersey", colour: white}
+
+  classic-lorient-agglomeration:
+    name: "Classic Lorient Agglomération"
+    gender: "women"
+    uci: "Classic Lorient Agglomération"
+    class: "1.WWT"
+    wikipedia: null
+
+  tour-of-chongming-island:
+    name: "Tour of Chongming Island"
+    gender: "women"
+    uci: "Tour of Chongming Island"
+    class: "2.WWT"
+    wikipedia: "{year} Tour of Chongming Island"
+    jerseys:
+      gc: {name: "Yellow jersey", colour: yellow}
+      points: {name: "Green jersey", colour: green}
+      mountains: {name: "Polka-dot jersey", colour: polkadot}
+      youth: {name: "White jersey", colour: white}
+
+  worlds-road-race-men:
+    name: "World Championships: Road race, men"
+    gender: "men"
+    uci: "2026 UCI Road World Championships"
+    class: "CM"
+    wikipedia: "{year} UCI Road World Championships – Men's road race"
+    dataride: {category: "Men Elite", type: IRR}
+
+  worlds-road-race-women:
+    name: "World Championships: Road race, women"
+    gender: "women"
+    uci: "2026 UCI Road World Championships"
+    class: "CM"
+    wikipedia: "{year} UCI Road World Championships – Women's road race"
+    dataride: {category: "Women Elite", type: IRR}
+
+  worlds-itt-men:
+    name: "World Championships: Time trial, men"
+    gender: "men"
+    uci: "2026 UCI Road World Championships"
+    class: "CM"
+    wikipedia: "{year} UCI Road World Championships – Men's time trial"
+    dataride: {category: "Men Elite", type: ITT}
+
+  worlds-itt-women:
+    name: "World Championships: Time trial, women"
+    gender: "women"
+    uci: "2026 UCI Road World Championships"
+    class: "CM"
+    wikipedia: "{year} UCI Road World Championships – Women's time trial"
+    dataride: {category: "Women Elite", type: ITT}
+
+  europeans-road-race-men:
+    name: "European Championships: Road race, men"
+    gender: "men"
+    uci: "UEC Road European Championships 2026"
+    class: "CC"
+    wikipedia: "{year} European Road Championships – Men's road race"
+    dataride: {category: "Men Elite", type: IRR}
+
+  europeans-road-race-women:
+    name: "European Championships: Road race, women"
+    gender: "women"
+    uci: "UEC Road European Championships 2026"
+    class: "CC"
+    wikipedia: "{year} European Road Championships – Women's road race"
+    dataride: {category: "Women Elite", type: IRR}
+
+  europeans-itt-men:
+    name: "European Championships: Time trial, men"
+    gender: "men"
+    uci: "UEC Road European Championships 2026"
+    class: "CC"
+    wikipedia: "{year} European Road Championships – Men's time trial"
+    dataride: {category: "Men Elite", type: ITT}
+
+  europeans-itt-women:
+    name: "European Championships: Time trial, women"
+    gender: "women"
+    uci: "UEC Road European Championships 2026"
+    class: "CC"
+    wikipedia: "{year} European Road Championships – Women's time trial"
+    dataride: {category: "Women Elite", type: ITT}

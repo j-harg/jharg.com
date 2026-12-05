@@ -1,5 +1,6 @@
-import {useJson} from "../../lib/useJson";
-import type {Edition, Kind, RoadSeason, RoadSeasonIndex, Stage, StandingRow} from "./types";
+import {useEffect, useState} from "react";
+import {fetchJson, useJson} from "../../lib/useJson";
+import type {Edition, Kind, RoadRiders, RoadSeason, RoadSeasonIndex, Stage, StandingRow} from "./types";
 
 export const editionUrl = (race: string, year: string | number) =>
   `/road/data/editions/${year}/${encodeURIComponent(race)}.json`;
@@ -33,3 +34,23 @@ export const leaderAt = (stages: Stage[], kind: Kind, n: number) => {
   const s = standingAt(stages, kind, n);
   return s && s.rows[0]?.[1] === 1 ? s.rows[0][0] : null;
 };
+
+export const riderPath = (id: string) => `/road/riders/${id}/`;
+
+export function useRoadRiders(year: string | number | null) {
+  return useJson<RoadRiders>(year ? `/road/data/riders/${year}.json` : null);
+}
+
+/** Every season's riders file, newest first (a rider page shows all their seasons). */
+export function useAllRoadRiders(): RoadRiders[] | null | "error" {
+  const index = useRoadSeasons();
+  const [all, setAll] = useState<RoadRiders[] | null | "error">(null);
+  useEffect(() => {
+    if (!index) return;
+    let live = true;
+    Promise.all(index.seasons.map((s) => fetchJson<RoadRiders>(`/road/data/riders/${s.year}.json`)))
+      .then((d) => live && setAll(d), () => live && setAll("error"));
+    return () => { live = false; };
+  }, [index]);
+  return all;
+}

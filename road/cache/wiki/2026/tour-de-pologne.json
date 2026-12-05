@@ -1,0 +1,93 @@
+{
+ "title": "2026 Tour de Pologne",
+ "stages": [
+  {
+   "label": "1",
+   "date": "2026-08-03",
+   "from": "Gdynia",
+   "to": "Koszalin",
+   "km": 234.2,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Jonathan Milan"
+  },
+  {
+   "label": "2",
+   "date": "2026-08-04",
+   "from": "Międzyzdroje",
+   "to": "Szczecin",
+   "km": 150.1,
+   "type": "flat",
+   "type_text": "Flat stage",
+   "note": null,
+   "winner": "Jonathan Milan"
+  },
+  {
+   "label": "3",
+   "date": "2026-08-05",
+   "from": "Gorzów Wielkopolski",
+   "to": "Zielona Góra",
+   "km": 193.5,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Jonathan Milan"
+  },
+  {
+   "label": "4",
+   "date": "2026-08-06",
+   "from": "Żagań",
+   "to": "Karpacz",
+   "km": 176.0,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Bart Lemmen"
+  },
+  {
+   "label": "5",
+   "date": "2026-08-07",
+   "from": "Opole",
+   "to": "Kocierz Resort",
+   "km": 218.9,
+   "type": "hilly",
+   "type_text": "Hilly stage",
+   "note": null,
+   "winner": "Jan Christen"
+  },
+  {
+   "label": "6",
+   "date": "2026-08-08",
+   "from": "Bukowina Resort",
+   "to": "Bukowina Tatrzańska",
+   "km": 125.5,
+   "type": "mountain",
+   "type_text": "Mountain stage",
+   "note": null,
+   "winner": "Louis Barré"
+  },
+  {
+   "label": "7",
+   "date": "2026-08-09",
+   "from": "Wieliczka",
+   "to": "Wieliczka",
+   "km": 12.5,
+   "type": "itt",
+   "type_text": "Individual time trial",
+   "note": null,
+   "winner": "Stefan Küng"
+  }
+ ],
+ "infobox": {
+  "first": "Marco Brenner",
+  "first_colour": "yellow",
+  "points": "Marco Brenner",
+  "points_colour": "white",
+  "mountains": "Walter Calzoni",
+  "mountains_colour": "blue polkadot",
+  "youth": null,
+  "youth_colour": null,
+  "distance_km": 1110.7
+ }
+}
