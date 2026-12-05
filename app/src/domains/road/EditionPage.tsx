@@ -1,12 +1,12 @@
 import {useMemo, useState} from "react";
 import {useParams} from "react-router";
 import * as Plot from "@observablehq/plot";
-import {Breadcrumbs, Callout, EmptyState, Skeleton, Tabs, TextField} from "../../gridline";
+import {Breadcrumbs, Callout, Card, EmptyState, Skeleton, Stat, Tabs, TextField} from "../../gridline";
 import {GlPlot, PLOT_BASE} from "../../lib/GlPlot";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
 import {editionPath, leaderAt, standingAt, useEdition, riderPath} from "./data";
-import {CLASS_LABEL, clock, dayLabel, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL, stageShort} from "./format";
+import {clock, dayLabel, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL, stageShort, raceKind} from "./format";
 import type {Edition, Kind, Stage, StandingRow} from "./types";
 import "./road.css";
 
@@ -147,14 +147,39 @@ function GapChart({e, at}: {e: Edition; at: number}) {
 
 const ord = (n: number) => (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th");
 
+/** The stage's (or one-day race's) head, laid out like /cx/'s results pages: where and when, the podium, then the
+ * race in numbers. */
 function StageHead({e, s}: {e: Edition; s: Stage}) {
-  const win = s.result.find((r) => r[1] === 1);
-  const winner = s.type === "ttt" && s.team_ranks?.length ? e.teams[s.team_ranks[0][0]] : win ? e.riders[win[0]].name : null;
+  const ttt = s.type === "ttt";
+  const podium: {rank: number; name: string; sub: string}[] = ttt
+    ? (s.team_ranks ?? []).filter(([, rank]) => rank <= 3).map(([team, rank]) => ({rank, name: e.teams[team],
+      sub: rank === 1 && s.winner_time_s ? clock(s.winner_time_s) : ""}))
+    : s.result.filter(([, rank, , st]) => rank != null && rank <= 3 && !st).map(([i, rank, gap]) => {
+      const r = e.riders[i];
+      const t = rank === 1 && s.winner_time_s ? clock(s.winner_time_s) : stageGap(gap, rank);
+      return {rank: rank!, name: r.name, sub: [r.team != null ? e.teams[r.team] : r.nation, t].filter(Boolean).join(" · ")};
+    });
+  const starters = s.result.length, finished = s.result.filter((r) => r[1] != null).length;
+  const kmh = s.km && s.winner_time_s ? s.km / (s.winner_time_s / 3600) : null;
   return <div className="road-stage-head">
-    <div className="overline muted">{s.label ?? "Result"} · {dayLabel(s.date)}{s.type ? ` · ${TERRAIN_LABEL[s.type]}` : ""}</div>
-    <h2 className="heading-2">{s.from}{s.to && s.to !== s.from ? ` – ${s.to}` : ""}{s.km ? <span className="muted"> · {km(s.km)} km</span> : null}</h2>
-    {winner && <p className="body-s">Won by <strong>{winner}</strong>{s.winner_time_s ? <> in <span className="gl-n">{clock(s.winner_time_s)}</span></> : null}</p>}
+    {/* a one-day race's date is in the page head already */}
+    {s.label ? <div className="overline muted">{s.label} · {dayLabel(s.date)}{s.type ? ` · ${TERRAIN_LABEL[s.type]}` : ""}</div>
+      : s.type && <div className="overline muted">{TERRAIN_LABEL[s.type]}</div>}
+    {s.from && <h2 className="heading-2">{s.from}{s.to && s.to !== s.from ? ` – ${s.to}` : ""}</h2>}
     {s.note && <Callout tone="info" title="Changed stage">{s.note}</Callout>}
+    {podium.length > 0 && <div className="road-podium">
+      {podium.map((p) => <Card key={p.rank} className={`road-step road-step-${p.rank}`}>
+        <div className="overline muted">{["", "1st", "2nd", "3rd"][p.rank]}</div>
+        <div className="heading-4">{p.name}</div>
+        <div className="caption muted">{p.sub}</div>
+      </Card>)}
+    </div>}
+    <div className="road-facts">
+      {s.km != null && <Stat size="sm" label="Distance" value={km(s.km)} unit="km" />}
+      {s.winner_time_s != null && <Stat size="sm" label="Winner's time" value={clock(s.winner_time_s)} />}
+      {kmh != null && <Stat size="sm" label="Winner's average" value={km(Math.round(kmh * 10) / 10)} unit="km/h" />}
+      <Stat size="sm" label="Starters" value={String(starters)} meta={`${finished} finished`} />
+    </div>
   </div>;
 }
 
@@ -167,7 +192,9 @@ const matches = (e: Edition, rider: number, q: string) => {
 function StageTable({e, s, q}: {e: Edition; s: Stage; q: string}) {
   const rows = s.result.filter((r) => matches(e, r[0], q));
   const ttt = s.type === "ttt";
+  const finished = s.result.filter((r) => r[1] != null).length, out = s.result.length - finished;
   return <>
+    <p className="caption muted">{finished} classified{out ? `, ${out} DNF/DNS` : ""} · British riders highlighted</p>
     {ttt && <p className="caption muted">A team time trial: riders are listed by team, each with their own time, and the place is the
       team's. The overall standings use each rider's own time.</p>}
     <Table cols={["Pos", "Rider", "Nat", "Team", ttt ? "Time" : "Gap"]} numeric={[4]}>
@@ -194,7 +221,7 @@ function StandingTable({e, kind, at, q}: {e: Edition; kind: Kind; at: number; q:
   const pts = POINTS.has(kind);
   const rows = now.rows.filter((r) => matches(e, r[0], q));
   return <>
-    {now.stage.n !== at && <p className="caption muted">As they stood after stage {now.stage.n}: stage {at} didn't change them.</p>}
+    {now.stage.n !== at && <p className="caption muted">As they stood after {(now.stage.label ?? `stage ${now.stage.n}`).toLowerCase()}: {(e.stages[at - 1]?.label ?? `stage ${at}`).toLowerCase()} didn't change them.</p>}
     {now.stage.derived?.includes(kind) && <p className="caption muted">DataRide has no table for this after the last stage, so it's worked out
       from the overall standings: the riders in the previous youth standings, in their overall order.</p>}
     <Table cols={["Pos", "±", "Rider", "Nat", "Team", pts ? "Points" : "Time", ...(pts && prev ? ["Stage"] : [])]} numeric={pts ? [5, 6] : [5]}>
@@ -232,7 +259,7 @@ function Abandons({e, at}: {e: Edition; at: number}) {
   if (!list.length) return null;
   const total = list.reduce((n, s) => n + s.abandons!.length, 0);
   return <details className="road-abandons">
-    <summary className="heading-4">Abandons <span className="muted body-s">{total} riders{at < e.stages.length ? ` by stage ${at}` : ""}</span></summary>
+    <summary className="heading-4">Abandons <span className="muted body-s">{total} riders{at < e.stages.length ? ` by ${(e.stages[at - 1]?.label ?? `stage ${at}`).toLowerCase()}` : ""}</span></summary>
     <dl>
       {list.map((s) => <div key={s.n}>
         <dt className="overline muted">{s.label ?? `Stage ${s.n}`}</dt>
@@ -277,7 +304,7 @@ export function EditionPage() {
         {label: e.name, ...(picked ? {href: editionPath(e.race, e.year)} : {})}, ...(picked ? [{label: `Stage ${picked}`}] : [])]} />
       <h1 className="display-l">{e.name} {e.year}</h1>
       <p className="road-meta body-s muted">
-        {rangeLabel(e.start, e.end)} · {CLASS_LABEL[e.class] ?? e.class}
+        {rangeLabel(e.start, e.end)} · {raceKind(e)}
         {!oneDay && <> · {e.stages.length} stages</>}{total > 0 && <> · {km(total)} km</>}
       </p>
     </div>
@@ -287,8 +314,8 @@ export function EditionPage() {
     {(picked || oneDay) && <StageHead e={e} s={s} />}
 
     {!oneDay && <section className="road-section">
-      <h2 className="heading-3">{picked ? `The race after stage ${picked}` : "How the race unfolded"}</h2>
-      <GapChart e={e} at={at} />
+      <h2 className="heading-2">{picked ? `The race after ${(e.stages[picked - 1]?.label ?? `stage ${picked}`).toLowerCase()}` : "How the race unfolded"}</h2>
+      {at >= 2 && <GapChart e={e} at={at} />}
       <JerseyRuns e={e} at={at} />
     </section>}
 
@@ -308,7 +335,7 @@ export function EditionPage() {
       Results from <a href={`https://dataride.uci.ch/iframe/CompetitionResults/${e.sources.dataride}?disciplineId=10`} target="_blank" rel="noopener">UCI DataRide</a>;
       dates and class from the <a href={e.sources.uci} target="_blank" rel="noopener">UCI calendar</a>
       {e.sources.wikipedia && <>; stage routes, distances and terrain from <a href={`https://en.wikipedia.org/wiki/${e.sources.wikipedia.replace(/ /g, "_")}`}
-        target="_blank" rel="noopener">Wikipedia</a></>}. British riders highlighted.
+        target="_blank" rel="noopener">Wikipedia</a></>}.
     </p>
   </>;
 }

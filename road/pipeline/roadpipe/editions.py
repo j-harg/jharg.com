@@ -198,7 +198,9 @@ def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, 
         res_rows = tables.get("Stage Classification") or tables.get("General Classification") or []
         result, win, team_ranks = _result(res_rows, riders, stype == "ttt", notes, f"{where} stage {n}")
         st = {"n": n, "label": "Prologue" if _stage_no(race) == 0 else (race["RaceName"] if not one_day else None),
-              "date": date, "type": stype, "from": w.get("from"), "to": w.get("to"), "km": w.get("km"),
+              "date": date, "type": stype, "from": w.get("from"), "to": w.get("to"),
+              # a one-day race has no stage table: its distance is the infobox's
+              "km": w.get("km") or ((wiki.get("infobox") or {}).get("distance_km") if one_day else None),
               "note": w.get("note"), "winner_time_s": win, "result": result}
         if team_ranks:
             st["team_ranks"] = team_ranks
@@ -221,6 +223,7 @@ def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, 
     _fill_youth(stages, where, notes)
     edition = {
         "id": f"{race_id}/{year}", "race": race_id, "year": year, "name": cfg["name"], "gender": cfg["gender"],
+        **({"tier": cfg["tier"]} if cfg.get("tier") else {}),
         "class": uci["cls"], "country": uci["country"],
         # a championship event is one race of the championships: its own day
         "start": stages[0]["date"] if cfg.get("dataride") else uci["start"],

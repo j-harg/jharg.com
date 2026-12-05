@@ -7,6 +7,8 @@ export type Terrain = "flat" | "hilly" | "medium-mountain" | "mountain" | "itt" 
 export type Kind = "gc" | "points" | "mountains" | "youth";
 /** DNF did not finish, DNS did not start, OTL outside the time limit, DSQ disqualified. */
 export type Status = "DNF" | "DNS" | "OTL" | "DSQ";
+/** A one-day race's standing: the five Monuments (four for women), or another major classic */
+export type Tier = "monument" | "classic";
 
 export interface Jersey { name: string; colour: string }
 
@@ -48,7 +50,7 @@ export interface Stage {
 export interface Edition {
   generated_at: string;
   id: string; race: string; year: number;
-  name: string; gender: Gender; class: string; country: string;
+  name: string; gender: Gender; class: string; country: string; tier?: Tier;
   start: string; end: string;
   jerseys: Partial<Record<Kind, Jersey>>;
   riders: RoadRider[];
@@ -66,6 +68,7 @@ export interface EditionSummary {
   winner: Person | null;
   leaders: Partial<Record<Exclude<Kind, "gc">, Person>>;
   jerseys: Partial<Record<Kind, Jersey>>;
+  tier?: Tier;
 }
 
 export interface RoadSeason { generated_at: string; year: number; editions: EditionSummary[] }
@@ -76,6 +79,7 @@ export interface SeasonRace {
   race: string; name: string; gender: Gender; class: string; start: string; end: string; stages: number;
   /** the first stage is a prologue: stage n is raced as "Stage n-1" */
   prologue?: true;
+  tier?: Tier;
 }
 export interface RiderResult {
   /** index into RoadRiders.races */

@@ -10,6 +10,12 @@ export const CLASS_LABEL: Record<string, string> = {
   CM: "World Championships", CC: "European Championships",
 };
 
+export const TIER_LABEL = {monument: "Monument", classic: "Classic"} as const;
+
+/** "Monument · Men's WorldTour" */
+export const raceKind = (e: {class: string; tier?: "monument" | "classic"}) =>
+  [e.tier && TIER_LABEL[e.tier], CLASS_LABEL[e.class] ?? e.class].filter(Boolean).join(" · ");
+
 /** 266186 -> "73:56:26", 1307.87 -> "21:47.87", 53 -> "0:53" */
 export function clock(s: number): string {
   const whole = Math.floor(s + 1e-6), frac = s - whole;
@@ -30,7 +36,7 @@ export const dayLabel = (iso: string) =>
   D(iso).toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short", timeZone: "UTC"});
 export const shortDate = (iso: string) => D(iso).toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"});
 export function rangeLabel(start: string, end: string): string {
-  if (start === end) return shortDate(start);
+  if (start === end) return dayLabel(start); // "Sat 7 Mar", as /cx/ dates a race
   const a = D(start), b = D(end);
   return a.getUTCMonth() === b.getUTCMonth()
     ? `${a.getUTCDate()}–${shortDate(end)}`
