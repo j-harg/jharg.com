@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml>=6", "anthropic>=1", "pypdf>=5"]
 # ///
-"""Rebuild the cyclocross calendar: fetch sources -> merge -> videos -> write events.json + races.ics.
+"""Rebuild the cyclocross calendar: fetch sources -> merge -> videos -> write events.json + the calendar feeds.
 
 Run:  uv run cx/pipeline/update.py            (from the repo root)
       uv run cx/pipeline/update.py --offline  (reuse cx/cache/ + video store only; no network)
@@ -37,7 +37,8 @@ from cxpipe import build, derived, names, net, results, seasons, sporza, ucical,
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
 OUT_JSON = ROOT / "public" / "cx" / "data" / "events.json"
-OUT_ICS = ROOT / "public" / "cx" / "races.ics"  # public/ is copied verbatim into dist/ by `npm run build`
+# public/ is copied verbatim into dist/ by `npm run build`
+OUT_ICS = {"days": ROOT / "public" / "cx" / "races.ics", "times": ROOT / "public" / "cx" / "start-times.ics"}
 PAGE_URL = "https://jharg.com/cx/"
 QUIET_DAYS = 21
 
@@ -125,7 +126,6 @@ def main() -> int:
                                      f"https://en.wikipedia.org/wiki/{src['wiki_season'].replace(' ', '_')}"]}}
 
     stamp = generated_at.replace("-", "").replace(":", "")
-    ics = build.render_ics(events, cfg, PAGE_URL, stamp)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     if changed or not OUT_JSON.exists():
         OUT_JSON.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
@@ -133,9 +133,11 @@ def main() -> int:
     derived.build()  # the cross-season tables in public/cx/data/derived/
     # The ICS is deterministic (DTSTAMP comes from generated_at), so compare text directly;
     # this also catches feed-only changes such as the page URL or description format.
-    OUT_ICS.parent.mkdir(parents=True, exist_ok=True)
-    if not OUT_ICS.exists() or OUT_ICS.read_bytes() != ics.encode():
-        OUT_ICS.write_bytes(ics.encode())
+    for kind, path in OUT_ICS.items():
+        ics = build.render_ics(events, cfg, PAGE_URL, stamp, kind).encode()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists() or path.read_bytes() != ics:
+            path.write_bytes(ics)
 
     timed = sum(1 for e in events for r in e["races"] if r["start_utc"])
     linked = sum(len(e["videos"]) for e in events)

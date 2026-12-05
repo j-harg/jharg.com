@@ -4,44 +4,46 @@ PRODID:-//jharg.com//cyclocross//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Cyclocross 2026-27
-X-WR-CALDESC:Cyclocross calendar from jharg.com/cx
+X-WR-CALDESC:Every race day from jharg.com/cx, with the UK start times
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:2026-10-11-hg-dendermonde@jharg.com
 DTSTART;VALUE=DATE:20261011
 DTEND;VALUE=DATE:20261012
-SUMMARY:HG Cross Dendermonde
+SUMMARY:🇧🇪 Dendermonde · HG Cross
 DTSTAMP:20261205T080038Z
 LOCATION:Dendermonde\, BEL
-DESCRIPTION:HG Cross (formerly Exact Cross) — round 1\nWatch (UK): HBO Ma
- x (TNT Sports) (check listings)\nBelgium: Sporza (geo-locked)\nhttps://jha
- rg.com/cx/
-URL:https://jharg.com/cx/
+DESCRIPTION:🇧🇪 HG Cross (formerly Exact Cross) — round 1\n📺 UK: 
+ HBO Max (TNT Sports) (check listings)\n🇧🇪 Belgium: Sporza (geo-locke
+ d)\n📊 Results: https://jharg.com/cx/results/2026-10-11-hg-dendermonde\n
+ https://jharg.com/cx/
+URL:https://jharg.com/cx/results/2026-10-11-hg-dendermonde
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-17-hg-meulebeke@jharg.com
 DTSTART;VALUE=DATE:20261017
 DTEND;VALUE=DATE:20261018
-SUMMARY:HG Cross Meulebeke
+SUMMARY:🇧🇪 Meulebeke · HG Cross
 DTSTAMP:20261205T080038Z
 LOCATION:Meulebeke\, BEL
-DESCRIPTION:HG Cross (formerly Exact Cross) — round 2\nWatch (UK): HBO Ma
- x (TNT Sports) (check listings)\nBelgium: Sporza (geo-locked)\nhttps://jha
- rg.com/cx/
-URL:https://jharg.com/cx/
+DESCRIPTION:🇧🇪 HG Cross (formerly Exact Cross) — round 2\n📺 UK: 
+ HBO Max (TNT Sports) (check listings)\n🇧🇪 Belgium: Sporza (geo-locke
+ d)\n📊 Results: https://jharg.com/cx/results/2026-10-17-hg-meulebeke\nht
+ tps://jharg.com/cx/
+URL:https://jharg.com/cx/results/2026-10-17-hg-meulebeke
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-17-nt-derby@jharg.com
 DTSTART;VALUE=DATE:20261017
 DTEND;VALUE=DATE:20261019
-SUMMARY:National Trophy Derby
+SUMMARY:🇬🇧 Derby · National Trophy R1
 DTSTAMP:20261205T080038Z
 LOCATION:Derby\, GBR
-DESCRIPTION:British National Trophy — round 1\nWatch (UK): Check British 
- Cycling channels (check listings)\nhttps://jharg.com/cx/
+DESCRIPTION:🇬🇧 British National Trophy — round 1\n📺 UK: Check Br
+ itish Cycling channels\nhttps://jharg.com/cx/
 URL:https://jharg.com/cx/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -49,86 +51,90 @@ BEGIN:VEVENT
 UID:2026-10-24-hg-heerde@jharg.com
 DTSTART;VALUE=DATE:20261024
 DTEND;VALUE=DATE:20261025
-SUMMARY:HG Cross Heerde
+SUMMARY:🇳🇱 Heerde · HG Cross ▶️
 DTSTAMP:20261205T080038Z
 LOCATION:Heerde\, NED
-DESCRIPTION:HG Cross (formerly Exact Cross) — round 3\nWatch (UK): HBO Ma
- x (TNT Sports) (check listings)\nBelgium: Sporza (geo-locked)\nHighlights 
- (Elite Women): https://www.youtube.com/watch?v=bA0r-1LS12s\nHighlights (El
- ite Men): https://www.youtube.com/watch?v=-Iq5TGuAkmA\nhttps://jharg.com/c
- x/
-URL:https://jharg.com/cx/
+DESCRIPTION:🇳🇱 HG Cross (formerly Exact Cross) — round 3\n📺 UK: 
+ HBO Max (TNT Sports) (check listings)\n🇧🇪 Belgium: Sporza (geo-locke
+ d)\n🎬 Highlights (Elite Women): https://www.youtube.com/watch?v=bA0r-1L
+ S12s\n🎬 Highlights (Elite Men): https://www.youtube.com/watch?v=-Iq5TGu
+ AkmA\n📊 Results: https://jharg.com/cx/results/2026-10-24-hg-heerde\nhtt
+ ps://jharg.com/cx/
+URL:https://jharg.com/cx/results/2026-10-24-hg-heerde
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-25-sp-overijse@jharg.com
 DTSTART;VALUE=DATE:20261025
 DTEND;VALUE=DATE:20261026
-SUMMARY:Superprestige Overijse
+SUMMARY:🇧🇪 Overijse · Superprestige ▶️
 DTSTAMP:20261205T080038Z
 LOCATION:Overijse\, BEL
-DESCRIPTION:Superprestige — round 1\nWatch (UK): HBO Max (TNT Sports) (ch
- eck listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locked)\nHighligh
- ts (Elite Women): https://www.youtube.com/watch?v=8Tm4Z0yL-Xg\nHighlights 
- (Elite Women): https://www.youtube.com/watch?v=Piaah23FZ_w\nHighlights (El
- ite Men): https://www.youtube.com/watch?v=jvW_nQMG91I\nHighlights (Elite M
- en): https://www.youtube.com/watch?v=VN2Hghk8g6U\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
+DESCRIPTION:🇧🇪 Superprestige — round 1\n📺 UK: HBO Max (TNT Sport
+ s) (check listings)\n🇧🇪 Belgium: Play Sports\, Pickx+ Sports (geo-lo
+ cked)\n🎬 Highlights (Elite Women): https://www.youtube.com/watch?v=8Tm4
+ Z0yL-Xg\n🎬 Highlights (Elite Men): https://www.youtube.com/watch?v=jvW_
+ nQMG91I\n📊 Results: https://jharg.com/cx/results/2026-10-25-sp-overijse
+ \nhttps://jharg.com/cx/
+URL:https://jharg.com/cx/results/2026-10-25-sp-overijse
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-01-x2o-oudenaarde@jharg.com
 DTSTART;VALUE=DATE:20261101
 DTEND;VALUE=DATE:20261102
-SUMMARY:Koppenbergcross
+SUMMARY:🇧🇪 Koppenbergcross · X²O Trofee ▶️
 DTSTAMP:20261205T080038Z
 LOCATION:Oudenaarde\, BEL
-DESCRIPTION:X²O Badkamers Trofee — round 1\nWatch (UK): HBO Max (TNT Spo
- rts) (check listings)\nBelgium: Sporza (geo-locked)\nHighlights (Elite Wom
- en): https://www.youtube.com/watch?v=MV4vqr_J360\nHighlights (Elite Men): 
- https://www.youtube.com/watch?v=9baxdF1GH5I\nHighlights (Elite Men): https
- ://www.youtube.com/watch?v=8__MkgYkrGA\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
+DESCRIPTION:🇧🇪 X²O Badkamers Trofee — round 1\n📺 UK: HBO Max (T
+ NT Sports) (check listings)\n🇧🇪 Belgium: Sporza (geo-locked)\n🎬 H
+ ighlights (Elite Women): https://www.youtube.com/watch?v=MV4vqr_J360\n🎬
+  Highlights (Elite Men): https://www.youtube.com/watch?v=9baxdF1GH5I\n📊
+  Results: https://jharg.com/cx/results/2026-11-01-x2o-oudenaarde\nhttps://
+ jharg.com/cx/
+URL:https://jharg.com/cx/results/2026-11-01-x2o-oudenaarde
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-05-sp-middelkerke@jharg.com
 DTSTART;VALUE=DATE:20261105
 DTEND;VALUE=DATE:20261106
-SUMMARY:Superprestige Middelkerke
+SUMMARY:🇧🇪 Middelkerke · Superprestige ▶️
 DTSTAMP:20261205T080038Z
 LOCATION:Middelkerke\, BEL
-DESCRIPTION:Superprestige — round 2\nWatch (UK): HBO Max (TNT Sports) (ch
- eck listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locked)\nHighligh
- ts (Elite Women): https://www.youtube.com/watch?v=dUWk3tHLIHo\nHighlights 
- (Elite Men): https://www.youtube.com/watch?v=16E2SFrXhUA\nhttps://jharg.co
- m/cx/
-URL:https://jharg.com/cx/
+DESCRIPTION:🇧🇪 Superprestige — round 2\n📺 UK: HBO Max (TNT Sport
+ s) (check listings)\n🇧🇪 Belgium: Play Sports\, Pickx+ Sports (geo-lo
+ cked)\n🎬 Highlights (Elite Women): https://www.youtube.com/watch?v=dUWk
+ 3tHLIHo\n🎬 Highlights (Elite Men): https://www.youtube.com/watch?v=16E2
+ SFrXhUA\n📊 Results: https://jharg.com/cx/results/2026-11-05-sp-middelke
+ rke\nhttps://jharg.com/cx/
+URL:https://jharg.com/cx/results/2026-11-05-sp-middelkerke
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-07-champs-zeddam@jharg.com
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20261109
-SUMMARY:UEC European Championships
+SUMMARY:🇪🇺 Europeans · Zeddam ▶️
 DTSTAMP:20261205T080038Z
 LOCATION:Zeddam\, NED
-DESCRIPTION:Championships\nWatch (UK): Check listings (check listings)\nBel
- gium: Sporza (geo-locked)\nHighlights (Elite Women): https://www.youtube.c
- om/watch?v=R3AjTChrWjw\nHighlights (Elite Men): https://www.youtube.com/wa
- tch?v=2baS-lH2dPU\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
+DESCRIPTION:🇪🇺 Championships\n📺 UK: Check listings\n🇧🇪 Belgi
+ um: Sporza (geo-locked)\n🎬 Highlights (Elite Women): https://www.youtub
+ e.com/watch?v=R3AjTChrWjw\n🎬 Highlights (Elite Men): https://www.youtub
+ e.com/watch?v=2baS-lH2dPU\n📊 Results: https://jharg.com/cx/results/2026
+ -11-07-champs-zeddam\nhttps://jharg.com/cx/
+URL:https://jharg.com/cx/results/2026-11-07-champs-zeddam
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-07-nt-pontypool@jharg.com
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20261109
-SUMMARY:National Trophy Pontypool
+SUMMARY:🇬🇧 Pontypool · National Trophy R2
 DTSTAMP:20261205T080038Z
 LOCATION:Pontypool\, GBR
-DESCRIPTION:British National Trophy — round 2\nWatch (UK): Check British 
- Cycling channels (check listings)\nhttps://jharg.com/cx/
+DESCRIPTION:🇬🇧 British National Trophy — round 2\n📺 UK: Check Br
+ itish Cycling channels\nhttps://jharg.com/cx/
 URL:https://jharg.com/cx/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -136,105 +142,106 @@ BEGIN:VEVENT
 UID:2026-11-11-sp-niel@jharg.com
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
-SUMMARY:Superprestige Niel
+SUMMARY:🇧🇪 Niel · Superprestige ▶️
 DTSTAMP:20261205T080038Z
 LOCATION:Niel\, BEL
-DESCRIPTION:Superprestige — round 3\nWatch (UK): HBO Max (TNT Sports) (ch
- eck listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locked)\nHighligh
- ts (Elite Women): https://www.youtube.com/watch?v=hyrQpPXyp9k\nHighlights 
- (Elite Women): https://www.youtube.com/watch?v=DVa5kDfrMuQ\nHighlights (El
- ite Men): https://www.youtube.com/watch?v=qGj8zYM5r1M\nHighlights (Elite M
- en): https://www.youtube.com/watch?v=kEJAmMjFf-U\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
+DESCRIPTION:🇧🇪 Superprestige — round 3\n📺 UK: HBO Max (TNT Sport
+ s) (check listings)\n🇧🇪 Belgium: Play Sports\, Pickx+ Sports (geo-lo
+ cked)\n🎬 Highlights (Elite Women): https://www.youtube.com/watch?v=hyrQ
+ pPXyp9k\n🎬 Highlights (Elite Men): https://www.youtube.com/watch?v=qGj8
+ zYM5r1M\n📊 Results: https://jharg.com/cx/results/2026-11-11-sp-niel\nht
+ tps://jharg.com/cx/
+URL:https://jharg.com/cx/results/2026-11-11-sp-niel
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-14-sp-merksplas@jharg.com
 DTSTART;VALUE=DATE:20261114
 DTEND;VALUE=DATE:20261115
-SUMMARY:Superprestige Merksplas
+SUMMARY:🇧🇪 Merksplas · Superprestige ▶️
 DTSTAMP:20261205T080038Z
 LOCATION:Merksplas\, BEL
-DESCRIPTION:Superprestige — round 4\nWatch (UK): HBO Max (TNT Sports) (ch
- eck listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locked)\nHighligh
- ts (Elite Women): https://www.youtube.com/watch?v=nIjmiPyfMBk\nHighlights 
- (Elite Women): https://www.youtube.com/watch?v=X3O6hr2oxts\nHighlights (El
- ite Men): https://www.youtube.com/watch?v=1pLmo2lQMQA\nHighlights (Elite M
- en): https://www.youtube.com/watch?v=TPe8lz5LqzE\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
+DESCRIPTION:🇧🇪 Superprestige — round 4\n📺 UK: HBO Max (TNT Sport
+ s) (check listings)\n🇧🇪 Belgium: Play Sports\, Pickx+ Sports (geo-lo
+ cked)\n🎬 Highlights (Elite Women): https://www.youtube.com/watch?v=nIjm
+ iPyfMBk\n🎬 Highlights (Elite Men): https://www.youtube.com/watch?v=1pLm
+ o2lQMQA\n📊 Results: https://jharg.com/cx/results/2026-11-14-sp-merkspla
+ s\nhttps://jharg.com/cx/
+URL:https://jharg.com/cx/results/2026-11-14-sp-merksplas
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-15-x2o-hamme-zogge@jharg.com
 DTSTART;VALUE=DATE:20261115
 DTEND;VALUE=DATE:20261116
-SUMMARY:Bollekescross
+SUMMARY:🇧🇪 Bollekescross · X²O Trofee ▶️
 DTSTAMP:20261205T080038Z
 LOCATION:Hamme-Zogge\, BEL
-DESCRIPTION:X²O Badkamers Trofee — round 2\nWatch (UK): HBO Max (TNT Spo
- rts) (check listings)\nBelgium: Sporza (geo-locked)\nHighlights (Elite Wom
- en): https://www.youtube.com/watch?v=dP2mLUDBpyg\nHighlights (Elite Men): 
- https://www.youtube.com/watch?v=gaogR88at0Y\nHighlights (Elite Men): https
- ://www.youtube.com/watch?v=YzRtBpbDqe0\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
+DESCRIPTION:🇧🇪 X²O Badkamers Trofee — round 2\n📺 UK: HBO Max (T
+ NT Sports) (check listings)\n🇧🇪 Belgium: Sporza (geo-locked)\n🎬 H
+ ighlights (Elite Women): https://www.youtube.com/watch?v=dP2mLUDBpyg\n🎬
+  Highlights (Elite Men): https://www.youtube.com/watch?v=gaogR88at0Y\n📊
+  Results: https://jharg.com/cx/results/2026-11-15-x2o-hamme-zogge\nhttps:/
+ /jharg.com/cx/
+URL:https://jharg.com/cx/results/2026-11-15-x2o-hamme-zogge
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-21-hg-lokeren@jharg.com
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
-SUMMARY:HG Cross Lokeren
+SUMMARY:🇧🇪 Lokeren · HG Cross ▶️
 DTSTAMP:20261205T080038Z
 LOCATION:Lokeren\, BEL
-DESCRIPTION:HG Cross (formerly Exact Cross) — round 4\nWatch (UK): HBO Ma
- x (TNT Sports) (check listings)\nBelgium: Sporza (geo-locked)\nHighlights 
- (Elite Men): https://www.youtube.com/watch?v=IirJE_MtKW8\nhttps://jharg.co
- m/cx/
-URL:https://jharg.com/cx/
+DESCRIPTION:🇧🇪 HG Cross (formerly Exact Cross) — round 4\n📺 UK: 
+ HBO Max (TNT Sports) (check listings)\n🇧🇪 Belgium: Sporza (geo-locke
+ d)\n🎬 Highlights (Elite Men): https://www.youtube.com/watch?v=IirJE_MtK
+ W8\n📊 Results: https://jharg.com/cx/results/2026-11-21-hg-lokeren\nhttp
+ s://jharg.com/cx/
+URL:https://jharg.com/cx/results/2026-11-21-hg-lokeren
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-22-x2o-beringen@jharg.com
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
-SUMMARY:BE-Mine Cross
+SUMMARY:🇧🇪 BE-Mine Cross · X²O Trofee ▶️
 DTSTAMP:20261205T080038Z
 LOCATION:Beringen\, BEL
-DESCRIPTION:X²O Badkamers Trofee — round 3\nWatch (UK): HBO Max (TNT Spo
- rts) (check listings)\nBelgium: Sporza (geo-locked)\nHighlights (Elite Wom
- en): https://www.youtube.com/watch?v=XRjluhl3dzU\nHighlights (Elite Women)
- : https://www.youtube.com/watch?v=Q8H7nNaj_UE\nHighlights (Elite Men): htt
- ps://www.youtube.com/watch?v=yn7pM-e7rAE\nHighlights (Elite Men): https://
- www.youtube.com/watch?v=sRCxPpiC4-c\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
+DESCRIPTION:🇧🇪 X²O Badkamers Trofee — round 3\n📺 UK: HBO Max (T
+ NT Sports) (check listings)\n🇧🇪 Belgium: Sporza (geo-locked)\n🎬 H
+ ighlights (Elite Women): https://www.youtube.com/watch?v=XRjluhl3dzU\n🎬
+  Highlights (Elite Men): https://www.youtube.com/watch?v=yn7pM-e7rAE\n📊
+  Results: https://jharg.com/cx/results/2026-11-22-x2o-beringen\nhttps://jh
+ arg.com/cx/
+URL:https://jharg.com/cx/results/2026-11-22-x2o-beringen
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-27-wc-ostrava@jharg.com
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
-SUMMARY:World Cup Ostrava
+SUMMARY:🏆 Ostrava · World Cup R1 ▶️
 DTSTAMP:20261205T080038Z
 LOCATION:Ostrava\, CZE
-DESCRIPTION:UCI Cyclo-cross World Cup — round 1\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locke
- d)\nHighlights (Elite Women): https://www.youtube.com/watch?v=O-gWqX9jOxs\
- nHighlights (Elite Women): https://www.youtube.com/watch?v=BmRs3DaZ2mc\nHi
- ghlights (Elite Men): https://www.youtube.com/watch?v=dJ-vSB3QDZw\nHighlig
- hts (Elite Men): https://www.youtube.com/watch?v=V_QC9QOiHA8\nhttps://jhar
- g.com/cx/
-URL:https://jharg.com/cx/
+DESCRIPTION:🏆 UCI Cyclo-cross World Cup — round 1\n📺 UK: TNT Sports
+  / HBO Max (check listings)\n🇧🇪 Belgium: Play Sports\, Pickx+ Sports
+  (geo-locked)\n🎬 Highlights (Elite Women): https://www.youtube.com/watc
+ h?v=O-gWqX9jOxs\n🎬 Highlights (Elite Men): https://www.youtube.com/watc
+ h?v=dJ-vSB3QDZw\n📊 Results: https://jharg.com/cx/results/2026-11-27-wc-
+ ostrava\nhttps://jharg.com/cx/
+URL:https://jharg.com/cx/results/2026-11-27-wc-ostrava
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-28-nt-gravesend@jharg.com
 DTSTART;VALUE=DATE:20261128
 DTEND;VALUE=DATE:20261130
-SUMMARY:National Trophy Gravesend
+SUMMARY:🇬🇧 Gravesend · National Trophy R3
 DTSTAMP:20261205T080038Z
 LOCATION:Gravesend\, GBR
-DESCRIPTION:British National Trophy — round 3\nWatch (UK): Check British 
- Cycling channels (check listings)\nhttps://jharg.com/cx/
+DESCRIPTION:🇬🇧 British National Trophy — round 3\n📺 UK: Check Br
+ itish Cycling channels\nhttps://jharg.com/cx/
 URL:https://jharg.com/cx/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -242,557 +249,250 @@ BEGIN:VEVENT
 UID:2026-11-29-wc-tabor@jharg.com
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
-SUMMARY:World Cup Tábor
+SUMMARY:🏆 Tábor · World Cup R2 ▶️
 DTSTAMP:20261205T080038Z
 LOCATION:Tábor\, CZE
-DESCRIPTION:UCI Cyclo-cross World Cup — round 2\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Sporza (geo-locked)\nHighlights (Elite
-  Women): https://www.youtube.com/watch?v=ceRr5lM7tmc\nHighlights (Elite Wo
- men): https://www.youtube.com/watch?v=kAzzkBZouVc\nHighlights (Elite Men):
-  https://www.youtube.com/watch?v=XwXqtbOOGMk\nHighlights (Elite Men): http
- s://www.youtube.com/watch?v=UBSLyaq5dQE\nhttps://jharg.com/cx/
+DESCRIPTION:🏆 UCI Cyclo-cross World Cup — round 2\n📺 UK: TNT Sports
+  / HBO Max (check listings)\n🇧🇪 Belgium: Sporza (geo-locked)\n🎬 H
+ ighlights (Elite Women): https://www.youtube.com/watch?v=ceRr5lM7tmc\n🎬
+  Highlights (Elite Men): https://www.youtube.com/watch?v=XwXqtbOOGMk\n📊
+  Results: https://jharg.com/cx/results/2026-11-29-wc-tabor\nhttps://jharg.
+ com/cx/
+URL:https://jharg.com/cx/results/2026-11-29-wc-tabor
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-06-sp-ruddervoorde@jharg.com
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:🇧🇪 Ruddervoorde · Superprestige · W 12:40 M 14:10
+DTSTAMP:20261205T080038Z
+LOCATION:Ruddervoorde\, BEL
+DESCRIPTION:🇧🇪 Superprestige — round 5\n⏱ Start times (UK): Elite
+  Women 12:40 · Elite Men 14:10\n📺 UK: HBO Max (TNT Sports) (check list
+ ings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jharg.com/cx/
 URL:https://jharg.com/cx/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-06-sp-ruddervoorde-elite-women@jharg.com
-DTSTART:20261206T124000Z
-DTEND:20261206T135500Z
-SUMMARY:Superprestige Ruddervoorde — Elite Women
-DTSTAMP:20261205T080038Z
-LOCATION:Ruddervoorde\, BEL
-DESCRIPTION:Superprestige — round 5\nWatch (UK): HBO Max (TNT Sports) (ch
- eck listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Elite Women
-  12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Superprestige Ruddervoorde Elite Women in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-06-sp-ruddervoorde-elite-men@jharg.com
-DTSTART:20261206T141000Z
-DTEND:20261206T152500Z
-SUMMARY:Superprestige Ruddervoorde — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Ruddervoorde\, BEL
-DESCRIPTION:Superprestige — round 5\nWatch (UK): HBO Max (TNT Sports) (ch
- eck listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Elite Women
-  12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Superprestige Ruddervoorde Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-13-wc-glasgow-elite-women@jharg.com
-DTSTART:20261213T124000Z
-DTEND:20261213T135500Z
-SUMMARY:World Cup Glasgow — Elite Women
+UID:2026-12-13-wc-glasgow@jharg.com
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:🏆 Glasgow · World Cup R3 · W 12:40 M 14:10
 DTSTAMP:20261205T080038Z
 LOCATION:Glasgow\, GBR
-DESCRIPTION:UCI Cyclo-cross World Cup — round 3\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locke
- d)\nStart times (UK): Elite Women 12:40\; Elite Men 14:10\nOfficial progra
- mme (local time). Sporza lists 13:00 / 14:30 Belgian time.\nhttps://jharg.
- com/cx/
+DESCRIPTION:🏆 UCI Cyclo-cross World Cup — round 3\n⏱ Start times (UK
+ ): Elite Women 12:40 · Elite Men 14:10\n📺 UK: TNT Sports / HBO Max (ch
+ eck listings)\n🇧🇪 Belgium: Play Sports\, Pickx+ Sports (geo-locked)\
+ n📝 Official programme (local time). Sporza lists 13:00 / 14:30 Belgian 
+ time.\nhttps://jharg.com/cx/
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Glasgow Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-13-wc-glasgow-elite-men@jharg.com
-DTSTART:20261213T141000Z
-DTEND:20261213T152500Z
-SUMMARY:World Cup Glasgow — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Glasgow\, GBR
-DESCRIPTION:UCI Cyclo-cross World Cup — round 3\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locke
- d)\nStart times (UK): Elite Women 12:40\; Elite Men 14:10\nOfficial progra
- mme (local time). Sporza lists 13:00 / 14:30 Belgian time.\nhttps://jharg.
- com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Glasgow Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-hg-mol-elite-women@jharg.com
-DTSTART:20261217T124500Z
-DTEND:20261217T140000Z
-SUMMARY:HG Cross Mol — Elite Women
+UID:2026-12-17-hg-mol@jharg.com
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:🇧🇪 Mol · HG Cross · W 12:45 M 14:00
 DTSTAMP:20261205T080038Z
 LOCATION:Mol\, BEL
-DESCRIPTION:HG Cross (formerly Exact Cross) — round 5\nWatch (UK): HBO Ma
- x (TNT Sports) (check listings)\nBelgium: Sporza (geo-locked)\nStart times
-  (UK): Elite Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
+DESCRIPTION:🇧🇪 HG Cross (formerly Exact Cross) — round 5\n⏱ Start
+  times (UK): Elite Women 12:45 · Elite Men 14:00\n📺 UK: HBO Max (TNT S
+ ports) (check listings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jh
+ arg.com/cx/
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:HG Cross Mol Elite Women in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-hg-mol-elite-men@jharg.com
-DTSTART:20261217T140000Z
-DTEND:20261217T151500Z
-SUMMARY:HG Cross Mol — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Mol\, BEL
-DESCRIPTION:HG Cross (formerly Exact Cross) — round 5\nWatch (UK): HBO Ma
- x (TNT Sports) (check listings)\nBelgium: Sporza (geo-locked)\nStart times
-  (UK): Elite Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:HG Cross Mol Elite Men in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-19-nt-shrewsbury@jharg.com
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261221
-SUMMARY:National Trophy Shrewsbury
+SUMMARY:🇬🇧 Shrewsbury · National Trophy R4
 DTSTAMP:20261205T080038Z
 LOCATION:Shrewsbury\, GBR
-DESCRIPTION:British National Trophy — round 4\nWatch (UK): Check British 
- Cycling channels (check listings)\nhttps://jharg.com/cx/
+DESCRIPTION:🇬🇧 British National Trophy — round 4\n⏱ Start times: 
+ not out yet\n📺 UK: Check British Cycling channels\nhttps://jharg.com/cx
+ /
 URL:https://jharg.com/cx/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-19-wc-antwerp-elite-women@jharg.com
-DTSTART:20261219T124000Z
-DTEND:20261219T135500Z
-SUMMARY:World Cup Antwerp — Elite Women
+UID:2026-12-19-wc-antwerp@jharg.com
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:🏆 Antwerp · World Cup R4 · W 12:40 M 14:10
 DTSTAMP:20261205T080038Z
 LOCATION:Antwerp\, BEL
-DESCRIPTION:UCI Cyclo-cross World Cup — round 4\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locke
- d)\nStart times (UK): Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.c
- om/cx/
+DESCRIPTION:🏆 UCI Cyclo-cross World Cup — round 4\n⏱ Start times (UK
+ ): Elite Women 12:40 · Elite Men 14:10\n📺 UK: TNT Sports / HBO Max (ch
+ eck listings)\n🇧🇪 Belgium: Play Sports\, Pickx+ Sports (geo-locked)\
+ nhttps://jharg.com/cx/
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Antwerp Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-19-wc-antwerp-elite-men@jharg.com
-DTSTART:20261219T141000Z
-DTEND:20261219T152500Z
-SUMMARY:World Cup Antwerp — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Antwerp\, BEL
-DESCRIPTION:UCI Cyclo-cross World Cup — round 4\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locke
- d)\nStart times (UK): Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.c
- om/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Antwerp Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-20-wc-koksijde-elite-women@jharg.com
-DTSTART:20261220T124000Z
-DTEND:20261220T135500Z
-SUMMARY:World Cup Koksijde — Elite Women
+UID:2026-12-20-wc-koksijde@jharg.com
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:🏆 Koksijde · World Cup R5 · W 12:40 M 14:10
 DTSTAMP:20261205T080038Z
 LOCATION:Koksijde\, BEL
-DESCRIPTION:UCI Cyclo-cross World Cup — round 5\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK):
-  Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
+DESCRIPTION:🏆 UCI Cyclo-cross World Cup — round 5\n⏱ Start times (UK
+ ): Elite Women 12:40 · Elite Men 14:10\n📺 UK: TNT Sports / HBO Max (ch
+ eck listings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jharg.com/cx
+ /
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Koksijde Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-20-wc-koksijde-elite-men@jharg.com
-DTSTART:20261220T141000Z
-DTEND:20261220T152500Z
-SUMMARY:World Cup Koksijde — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Koksijde\, BEL
-DESCRIPTION:UCI Cyclo-cross World Cup — round 5\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK):
-  Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Koksijde Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-22-x2o-hofstade-elite-women@jharg.com
-DTSTART:20261222T124500Z
-DTEND:20261222T140000Z
-SUMMARY:Plage Cross — Elite Women
+UID:2026-12-22-x2o-hofstade@jharg.com
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:🇧🇪 Plage Cross · X²O Trofee · W 12:45 M 14:00
 DTSTAMP:20261205T080038Z
 LOCATION:Hofstade\, BEL
-DESCRIPTION:X²O Badkamers Trofee — round 4\nWatch (UK): HBO Max (TNT Spo
- rts) (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Eli
- te Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
+DESCRIPTION:🇧🇪 X²O Badkamers Trofee — round 4\n⏱ Start times (UK
+ ): Elite Women 12:45 · Elite Men 14:00\n📺 UK: HBO Max (TNT Sports) (ch
+ eck listings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jharg.com/cx
+ /
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Plage Cross Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-22-x2o-hofstade-elite-men@jharg.com
-DTSTART:20261222T140000Z
-DTEND:20261222T151500Z
-SUMMARY:Plage Cross — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Hofstade\, BEL
-DESCRIPTION:X²O Badkamers Trofee — round 4\nWatch (UK): HBO Max (TNT Spo
- rts) (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Eli
- te Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Plage Cross Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-23-x2o-loenhout-elite-women@jharg.com
-DTSTART:20261223T124500Z
-DTEND:20261223T140000Z
-SUMMARY:Azencross — Elite Women
+UID:2026-12-23-x2o-loenhout@jharg.com
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:🇧🇪 Azencross · X²O Trofee · W 12:45 M 14:00
 DTSTAMP:20261205T080038Z
 LOCATION:Loenhout\, BEL
-DESCRIPTION:X²O Badkamers Trofee — round 5\nWatch (UK): HBO Max (TNT Spo
- rts) (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Eli
- te Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
+DESCRIPTION:🇧🇪 X²O Badkamers Trofee — round 5\n⏱ Start times (UK
+ ): Elite Women 12:45 · Elite Men 14:00\n📺 UK: HBO Max (TNT Sports) (ch
+ eck listings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jharg.com/cx
+ /
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Azencross Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-23-x2o-loenhout-elite-men@jharg.com
-DTSTART:20261223T140000Z
-DTEND:20261223T151500Z
-SUMMARY:Azencross — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Loenhout\, BEL
-DESCRIPTION:X²O Badkamers Trofee — round 5\nWatch (UK): HBO Max (TNT Spo
- rts) (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Eli
- te Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Azencross Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-25-sp-heusden-zolder-elite-women@jharg.com
-DTSTART:20261225T124000Z
-DTEND:20261225T135500Z
-SUMMARY:Superprestige Heusden-Zolder — Elite Women
+UID:2026-12-25-sp-heusden-zolder@jharg.com
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:🇧🇪 Heusden-Zolder · Superprestige · W 12:40 M 14:10
 DTSTAMP:20261205T080038Z
 LOCATION:Heusden-Zolder\, BEL
-DESCRIPTION:Superprestige — round 6\nWatch (UK): HBO Max (TNT Sports) (ch
- eck listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locked)\nStart ti
- mes (UK): Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
+DESCRIPTION:🇧🇪 Superprestige — round 6\n⏱ Start times (UK): Elite
+  Women 12:40 · Elite Men 14:10\n📺 UK: HBO Max (TNT Sports) (check list
+ ings)\n🇧🇪 Belgium: Play Sports\, Pickx+ Sports (geo-locked)\nhttps:/
+ /jharg.com/cx/
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Superprestige Heusden-Zolder Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-25-sp-heusden-zolder-elite-men@jharg.com
-DTSTART:20261225T141000Z
-DTEND:20261225T152500Z
-SUMMARY:Superprestige Heusden-Zolder — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Heusden-Zolder\, BEL
-DESCRIPTION:Superprestige — round 6\nWatch (UK): HBO Max (TNT Sports) (ch
- eck listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locked)\nStart ti
- mes (UK): Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Superprestige Heusden-Zolder Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-26-wc-gavere-elite-women@jharg.com
-DTSTART:20261226T124000Z
-DTEND:20261226T135500Z
-SUMMARY:World Cup Gavere — Elite Women
+UID:2026-12-26-wc-gavere@jharg.com
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:🏆 Gavere · World Cup R6 · W 12:40 M 14:10
 DTSTAMP:20261205T080038Z
 LOCATION:Gavere\, BEL
-DESCRIPTION:UCI Cyclo-cross World Cup — round 6\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK):
-  Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
+DESCRIPTION:🏆 UCI Cyclo-cross World Cup — round 6\n⏱ Start times (UK
+ ): Elite Women 12:40 · Elite Men 14:10\n📺 UK: TNT Sports / HBO Max (ch
+ eck listings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jharg.com/cx
+ /
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Gavere Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-26-wc-gavere-elite-men@jharg.com
-DTSTART:20261226T141000Z
-DTEND:20261226T152500Z
-SUMMARY:World Cup Gavere — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Gavere\, BEL
-DESCRIPTION:UCI Cyclo-cross World Cup — round 6\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK):
-  Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Gavere Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-27-wc-namur-elite-women@jharg.com
-DTSTART:20261227T124000Z
-DTEND:20261227T135500Z
-SUMMARY:World Cup Namur — Elite Women
+UID:2026-12-27-wc-namur@jharg.com
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:🏆 Namur · World Cup R7 · W 12:40 M 14:10
 DTSTAMP:20261205T080038Z
 LOCATION:Namur\, BEL
-DESCRIPTION:UCI Cyclo-cross World Cup — round 7\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locke
- d)\nStart times (UK): Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.c
- om/cx/
+DESCRIPTION:🏆 UCI Cyclo-cross World Cup — round 7\n⏱ Start times (UK
+ ): Elite Women 12:40 · Elite Men 14:10\n📺 UK: TNT Sports / HBO Max (ch
+ eck listings)\n🇧🇪 Belgium: Play Sports\, Pickx+ Sports (geo-locked)\
+ nhttps://jharg.com/cx/
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Namur Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-27-wc-namur-elite-men@jharg.com
-DTSTART:20261227T141000Z
-DTEND:20261227T152500Z
-SUMMARY:World Cup Namur — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Namur\, BEL
-DESCRIPTION:UCI Cyclo-cross World Cup — round 7\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locke
- d)\nStart times (UK): Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.c
- om/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Namur Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-29-wc-besancon-elite-women@jharg.com
-DTSTART:20261229T124000Z
-DTEND:20261229T135500Z
-SUMMARY:World Cup Besançon — Elite Women
+UID:2026-12-29-wc-besancon@jharg.com
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:🏆 Besançon · World Cup R8 · W 12:40 M 14:10
 DTSTAMP:20261205T080038Z
 LOCATION:Besançon\, FRA
-DESCRIPTION:UCI Cyclo-cross World Cup — round 8\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK):
-  Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
+DESCRIPTION:🏆 UCI Cyclo-cross World Cup — round 8\n⏱ Start times (UK
+ ): Elite Women 12:40 · Elite Men 14:10\n📺 UK: TNT Sports / HBO Max (ch
+ eck listings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jharg.com/cx
+ /
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Besançon Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-29-wc-besancon-elite-men@jharg.com
-DTSTART:20261229T141000Z
-DTEND:20261229T152500Z
-SUMMARY:World Cup Besançon — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Besançon\, FRA
-DESCRIPTION:UCI Cyclo-cross World Cup — round 8\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK):
-  Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Besançon Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-30-sp-diegem-elite-women@jharg.com
-DTSTART:20261230T173000Z
-DTEND:20261230T184500Z
-SUMMARY:Superprestige Diegem — Elite Women
+UID:2026-12-30-sp-diegem@jharg.com
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:🇧🇪 Diegem · Superprestige · W 17:30 M 19:00
 DTSTAMP:20261205T080038Z
 LOCATION:Diegem\, BEL
-DESCRIPTION:Superprestige — round 7\nWatch (UK): HBO Max (TNT Sports) (ch
- eck listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Elite Women
-  17:30\; Elite Men 19:00\nhttps://jharg.com/cx/
+DESCRIPTION:🇧🇪 Superprestige — round 7\n⏱ Start times (UK): Elite
+  Women 17:30 · Elite Men 19:00\n📺 UK: HBO Max (TNT Sports) (check list
+ ings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jharg.com/cx/
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Superprestige Diegem Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-30-sp-diegem-elite-men@jharg.com
-DTSTART:20261230T190000Z
-DTEND:20261230T201500Z
-SUMMARY:Superprestige Diegem — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Diegem\, BEL
-DESCRIPTION:Superprestige — round 7\nWatch (UK): HBO Max (TNT Sports) (ch
- eck listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Elite Women
-  17:30\; Elite Men 19:00\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Superprestige Diegem Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-01-x2o-baal-elite-women@jharg.com
-DTSTART:20270101T124500Z
-DTEND:20270101T140000Z
-SUMMARY:GP Sven Nys — Elite Women
+UID:2027-01-01-x2o-baal@jharg.com
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:🇧🇪 GP Sven Nys · X²O Trofee · W 12:45 M 14:00
 DTSTAMP:20261205T080038Z
 LOCATION:Baal\, BEL
-DESCRIPTION:X²O Badkamers Trofee — round 6\nWatch (UK): HBO Max (TNT Spo
- rts) (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Eli
- te Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
+DESCRIPTION:🇧🇪 X²O Badkamers Trofee — round 6\n⏱ Start times (UK
+ ): Elite Women 12:45 · Elite Men 14:00\n📺 UK: HBO Max (TNT Sports) (ch
+ eck listings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jharg.com/cx
+ /
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:GP Sven Nys Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-01-x2o-baal-elite-men@jharg.com
-DTSTART:20270101T140000Z
-DTEND:20270101T151500Z
-SUMMARY:GP Sven Nys — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Baal\, BEL
-DESCRIPTION:X²O Badkamers Trofee — round 6\nWatch (UK): HBO Max (TNT Spo
- rts) (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Eli
- te Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:GP Sven Nys Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-02-sp-gullegem-elite-women@jharg.com
-DTSTART:20270102T124000Z
-DTEND:20270102T135500Z
-SUMMARY:Superprestige Gullegem — Elite Women
+UID:2027-01-02-sp-gullegem@jharg.com
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:🇧🇪 Gullegem · Superprestige · W 12:40 M 14:10
 DTSTAMP:20261205T080038Z
 LOCATION:Gullegem\, BEL
-DESCRIPTION:Superprestige — round 8\nWatch (UK): HBO Max (TNT Sports) (ch
- eck listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locked)\nStart ti
- mes (UK): Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
+DESCRIPTION:🇧🇪 Superprestige — round 8\n⏱ Start times (UK): Elite
+  Women 12:40 · Elite Men 14:10\n📺 UK: HBO Max (TNT Sports) (check list
+ ings)\n🇧🇪 Belgium: Play Sports\, Pickx+ Sports (geo-locked)\nhttps:/
+ /jharg.com/cx/
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Superprestige Gullegem Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-02-sp-gullegem-elite-men@jharg.com
-DTSTART:20270102T141000Z
-DTEND:20270102T152500Z
-SUMMARY:Superprestige Gullegem — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Gullegem\, BEL
-DESCRIPTION:Superprestige — round 8\nWatch (UK): HBO Max (TNT Sports) (ch
- eck listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-locked)\nStart ti
- mes (UK): Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Superprestige Gullegem Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-03-wc-zonhoven-elite-women@jharg.com
-DTSTART:20270103T124000Z
-DTEND:20270103T135500Z
-SUMMARY:World Cup Zonhoven — Elite Women
+UID:2027-01-03-wc-zonhoven@jharg.com
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:🏆 Zonhoven · World Cup R9 · W 12:40 M 14:10
 DTSTAMP:20261205T080038Z
 LOCATION:Zonhoven\, BEL
-DESCRIPTION:UCI Cyclo-cross World Cup — round 9\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK):
-  Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
+DESCRIPTION:🏆 UCI Cyclo-cross World Cup — round 9\n⏱ Start times (UK
+ ): Elite Women 12:40 · Elite Men 14:10\n📺 UK: TNT Sports / HBO Max (ch
+ eck listings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jharg.com/cx
+ /
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Zonhoven Elite Women in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-03-wc-zonhoven-elite-men@jharg.com
-DTSTART:20270103T141000Z
-DTEND:20270103T152500Z
-SUMMARY:World Cup Zonhoven — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Zonhoven\, BEL
-DESCRIPTION:UCI Cyclo-cross World Cup — round 9\nWatch (UK): TNT Sports /
-  HBO Max (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK):
-  Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Zonhoven Elite Men in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-09-champs-bilzen@jharg.com
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270111
-SUMMARY:Belgian National Championships
+SUMMARY:🇧🇪 Nationals · Bilzen
 DTSTAMP:20261205T080038Z
 LOCATION:Bilzen\, BEL
-DESCRIPTION:Championships\nWatch (UK): Check listings (check listings)\nBel
- gium: Sporza (geo-locked)\nhttps://jharg.com/cx/
+DESCRIPTION:🇧🇪 Championships\n⏱ Start times: not out yet\n📺 UK: 
+ Check listings\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jharg.com/c
+ x/
 URL:https://jharg.com/cx/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -800,11 +500,11 @@ BEGIN:VEVENT
 UID:2027-01-10-champs-british-national-championships@jharg.com
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270111
-SUMMARY:British National Championships
+SUMMARY:🇬🇧 Nationals · Clanfield
 DTSTAMP:20261205T080038Z
 LOCATION:Clanfield\, GBR
-DESCRIPTION:Championships\nWatch (UK): Check listings (check listings)\nhtt
- ps://jharg.com/cx/
+DESCRIPTION:🇬🇧 Championships\n⏱ Start times: not out yet\n📺 UK: 
+ Check listings\nhttps://jharg.com/cx/
 URL:https://jharg.com/cx/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -812,290 +512,149 @@ BEGIN:VEVENT
 UID:2027-01-10-champs-dutch-national-championships@jharg.com
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270111
-SUMMARY:Dutch National Championships
+SUMMARY:🇳🇱 Nationals · Gemert
 DTSTAMP:20261205T080038Z
 LOCATION:Gemert\, NED
-DESCRIPTION:Championships\nWatch (UK): Check listings (check listings)\nhtt
- ps://jharg.com/cx/
+DESCRIPTION:🇳🇱 Championships\n⏱ Start times: not out yet\n📺 UK: 
+ Check listings\nhttps://jharg.com/cx/
 URL:https://jharg.com/cx/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-17-wc-benidorm-elite-women@jharg.com
-DTSTART:20270117T124000Z
-DTEND:20270117T135500Z
-SUMMARY:World Cup Benidorm — Elite Women
+UID:2027-01-17-wc-benidorm@jharg.com
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:🏆 Benidorm · World Cup R10 · W 12:40 M 14:10
 DTSTAMP:20261205T080038Z
 LOCATION:Benidorm\, ESP
-DESCRIPTION:UCI Cyclo-cross World Cup — round 10\nWatch (UK): TNT Sports 
- / HBO Max (check listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-lock
- ed)\nStart times (UK): Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.
- com/cx/
+DESCRIPTION:🏆 UCI Cyclo-cross World Cup — round 10\n⏱ Start times (U
+ K): Elite Women 12:40 · Elite Men 14:10\n📺 UK: TNT Sports / HBO Max (c
+ heck listings)\n🇧🇪 Belgium: Play Sports\, Pickx+ Sports (geo-locked)
+ \nhttps://jharg.com/cx/
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Benidorm Elite Women in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-17-wc-benidorm-elite-men@jharg.com
-DTSTART:20270117T141000Z
-DTEND:20270117T152500Z
-SUMMARY:World Cup Benidorm — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Benidorm\, ESP
-DESCRIPTION:UCI Cyclo-cross World Cup — round 10\nWatch (UK): TNT Sports 
- / HBO Max (check listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-lock
- ed)\nStart times (UK): Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.
- com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Benidorm Elite Men in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-23-nt-north-ayrshire@jharg.com
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
-SUMMARY:National Trophy North Ayrshire
+SUMMARY:🇬🇧 North Ayrshire · National Trophy R5
 DTSTAMP:20261205T080038Z
 LOCATION:North Ayrshire\, GBR
-DESCRIPTION:British National Trophy — round 5\nWatch (UK): Check British 
- Cycling channels (check listings)\nhttps://jharg.com/cx/
+DESCRIPTION:🇬🇧 British National Trophy — round 5\n⏱ Start times: 
+ not out yet\n📺 UK: Check British Cycling channels\nhttps://jharg.com/cx
+ /
 URL:https://jharg.com/cx/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-23-wc-hamme-elite-women@jharg.com
-DTSTART:20270123T124000Z
-DTEND:20270123T135500Z
-SUMMARY:World Cup Hamme — Elite Women
+UID:2027-01-23-wc-hamme@jharg.com
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:🏆 Hamme · World Cup R11 · W 12:40 M 14:10
 DTSTAMP:20261205T080038Z
 LOCATION:Hamme\, BEL
-DESCRIPTION:UCI Cyclo-cross World Cup — round 11\nWatch (UK): TNT Sports 
- / HBO Max (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK)
- : Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
+DESCRIPTION:🏆 UCI Cyclo-cross World Cup — round 11\n⏱ Start times (U
+ K): Elite Women 12:40 · Elite Men 14:10\n📺 UK: TNT Sports / HBO Max (c
+ heck listings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jharg.com/c
+ x/
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Hamme Elite Women in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-23-wc-hamme-elite-men@jharg.com
-DTSTART:20270123T141000Z
-DTEND:20270123T152500Z
-SUMMARY:World Cup Hamme — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Hamme\, BEL
-DESCRIPTION:UCI Cyclo-cross World Cup — round 11\nWatch (UK): TNT Sports 
- / HBO Max (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK)
- : Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Hamme Elite Men in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-24-nt-north-ayrshire@jharg.com
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
-SUMMARY:National Trophy North Ayrshire
+SUMMARY:🇬🇧 North Ayrshire · National Trophy R6
 DTSTAMP:20261205T080038Z
 LOCATION:North Ayrshire\, GBR
-DESCRIPTION:British National Trophy — round 6\nWatch (UK): Check British 
- Cycling channels (check listings)\nhttps://jharg.com/cx/
+DESCRIPTION:🇬🇧 British National Trophy — round 6\n⏱ Start times: 
+ not out yet\n📺 UK: Check British Cycling channels\nhttps://jharg.com/cx
+ /
 URL:https://jharg.com/cx/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-24-wc-hoogerheide-elite-women@jharg.com
-DTSTART:20270124T124000Z
-DTEND:20270124T135500Z
-SUMMARY:World Cup Hoogerheide — Elite Women
+UID:2027-01-24-wc-hoogerheide@jharg.com
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:🏆 Hoogerheide · World Cup R12 · W 12:40 M 14:10
 DTSTAMP:20261205T080038Z
 LOCATION:Hoogerheide\, NED
-DESCRIPTION:UCI Cyclo-cross World Cup — round 12\nWatch (UK): TNT Sports 
- / HBO Max (check listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-lock
- ed)\nStart times (UK): Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.
- com/cx/
+DESCRIPTION:🏆 UCI Cyclo-cross World Cup — round 12\n⏱ Start times (U
+ K): Elite Women 12:40 · Elite Men 14:10\n📺 UK: TNT Sports / HBO Max (c
+ heck listings)\n🇧🇪 Belgium: Play Sports\, Pickx+ Sports (geo-locked)
+ \nhttps://jharg.com/cx/
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Hoogerheide Elite Women in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-24-wc-hoogerheide-elite-men@jharg.com
-DTSTART:20270124T141000Z
-DTEND:20270124T152500Z
-SUMMARY:World Cup Hoogerheide — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Hoogerheide\, NED
-DESCRIPTION:UCI Cyclo-cross World Cup — round 12\nWatch (UK): TNT Sports 
- / HBO Max (check listings)\nBelgium: Play Sports\, Pickx+ Sports (geo-lock
- ed)\nStart times (UK): Elite Women 12:40\; Elite Men 14:10\nhttps://jharg.
- com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:World Cup Hoogerheide Elite Men in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-29-champs-ostend@jharg.com
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270201
-SUMMARY:UCI Cyclo-cross World Championships
+SUMMARY:🌈 Worlds · Ostend
 DTSTAMP:20261205T080038Z
 LOCATION:Ostend\, BEL
-DESCRIPTION:Championships\nWatch (UK): TNT Sports / HBO Max (check listings
- )\nBelgium: Sporza (geo-locked)\nhttps://jharg.com/cx/
+DESCRIPTION:🌈 Championships\n⏱ Start times: not out yet\n📺 UK: TNT 
+ Sports / HBO Max (check listings)\n🇧🇪 Belgium: Sporza (geo-locked)\n
+ https://jharg.com/cx/
 URL:https://jharg.com/cx/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-03-hg-maldegem-elite-women@jharg.com
-DTSTART:20270203T124500Z
-DTEND:20270203T140000Z
-SUMMARY:HG Cross Maldegem — Elite Women
+UID:2027-02-03-hg-maldegem@jharg.com
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:🇧🇪 Maldegem · HG Cross · W 12:45 M 14:00
 DTSTAMP:20261205T080038Z
 LOCATION:Maldegem\, BEL
-DESCRIPTION:HG Cross (formerly Exact Cross) — round 6\nWatch (UK): HBO Ma
- x (TNT Sports) (check listings)\nBelgium: Sporza (geo-locked)\nStart times
-  (UK): Elite Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
+DESCRIPTION:🇧🇪 HG Cross (formerly Exact Cross) — round 6\n⏱ Start
+  times (UK): Elite Women 12:45 · Elite Men 14:00\n📺 UK: HBO Max (TNT S
+ ports) (check listings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jh
+ arg.com/cx/
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:HG Cross Maldegem Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-03-hg-maldegem-elite-men@jharg.com
-DTSTART:20270203T140000Z
-DTEND:20270203T151500Z
-SUMMARY:HG Cross Maldegem — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Maldegem\, BEL
-DESCRIPTION:HG Cross (formerly Exact Cross) — round 6\nWatch (UK): HBO Ma
- x (TNT Sports) (check listings)\nBelgium: Sporza (geo-locked)\nStart times
-  (UK): Elite Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:HG Cross Maldegem Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-02-07-x2o-lille-elite-women@jharg.com
-DTSTART:20270207T124500Z
-DTEND:20270207T140000Z
-SUMMARY:Krawatencross — Elite Women
+UID:2027-02-07-x2o-lille@jharg.com
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:🇧🇪 Krawatencross · X²O Trofee · W 12:45 M 14:00
 DTSTAMP:20261205T080038Z
 LOCATION:Lille\, BEL
-DESCRIPTION:X²O Badkamers Trofee — round 7\nWatch (UK): HBO Max (TNT Spo
- rts) (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Eli
- te Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
+DESCRIPTION:🇧🇪 X²O Badkamers Trofee — round 7\n⏱ Start times (UK
+ ): Elite Women 12:45 · Elite Men 14:00\n📺 UK: HBO Max (TNT Sports) (ch
+ eck listings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jharg.com/cx
+ /
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Krawatencross Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-07-x2o-lille-elite-men@jharg.com
-DTSTART:20270207T140000Z
-DTEND:20270207T151500Z
-SUMMARY:Krawatencross — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Lille\, BEL
-DESCRIPTION:X²O Badkamers Trofee — round 7\nWatch (UK): HBO Max (TNT Spo
- rts) (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Eli
- te Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Krawatencross Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-02-13-hg-sint-niklaas-elite-women@jharg.com
-DTSTART:20270213T124500Z
-DTEND:20270213T140000Z
-SUMMARY:HG Cross Sint-Niklaas — Elite Women
+UID:2027-02-13-hg-sint-niklaas@jharg.com
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:🇧🇪 Sint-Niklaas · HG Cross · W 12:45 M 14:00
 DTSTAMP:20261205T080038Z
 LOCATION:Sint-Niklaas\, BEL
-DESCRIPTION:HG Cross (formerly Exact Cross) — round 7\nWatch (UK): HBO Ma
- x (TNT Sports) (check listings)\nBelgium: Sporza (geo-locked)\nStart times
-  (UK): Elite Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
+DESCRIPTION:🇧🇪 HG Cross (formerly Exact Cross) — round 7\n⏱ Start
+  times (UK): Elite Women 12:45 · Elite Men 14:00\n📺 UK: HBO Max (TNT S
+ ports) (check listings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jh
+ arg.com/cx/
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:HG Cross Sint-Niklaas Elite Women in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-13-hg-sint-niklaas-elite-men@jharg.com
-DTSTART:20270213T140000Z
-DTEND:20270213T151500Z
-SUMMARY:HG Cross Sint-Niklaas — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Sint-Niklaas\, BEL
-DESCRIPTION:HG Cross (formerly Exact Cross) — round 7\nWatch (UK): HBO Ma
- x (TNT Sports) (check listings)\nBelgium: Sporza (geo-locked)\nStart times
-  (UK): Elite Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:HG Cross Sint-Niklaas Elite Men in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-02-14-x2o-brussels-elite-women@jharg.com
-DTSTART:20270214T124500Z
-DTEND:20270214T140000Z
-SUMMARY:Brussels Universities CX — Elite Women
+UID:2027-02-14-x2o-brussels@jharg.com
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:🇧🇪 Brussels Universities CX · X²O Trofee · W 12:45 M 14:00
 DTSTAMP:20261205T080038Z
 LOCATION:Brussels\, BEL
-DESCRIPTION:X²O Badkamers Trofee — round 8\nWatch (UK): HBO Max (TNT Spo
- rts) (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Eli
- te Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
+DESCRIPTION:🇧🇪 X²O Badkamers Trofee — round 8\n⏱ Start times (UK
+ ): Elite Women 12:45 · Elite Men 14:00\n📺 UK: HBO Max (TNT Sports) (ch
+ eck listings)\n🇧🇪 Belgium: Sporza (geo-locked)\nhttps://jharg.com/cx
+ /
 URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Brussels Universities CX Elite Women in 30 min
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-02-14-x2o-brussels-elite-men@jharg.com
-DTSTART:20270214T140000Z
-DTEND:20270214T151500Z
-SUMMARY:Brussels Universities CX — Elite Men
-DTSTAMP:20261205T080038Z
-LOCATION:Brussels\, BEL
-DESCRIPTION:X²O Badkamers Trofee — round 8\nWatch (UK): HBO Max (TNT Spo
- rts) (check listings)\nBelgium: Sporza (geo-locked)\nStart times (UK): Eli
- te Women 12:45\; Elite Men 14:00\nhttps://jharg.com/cx/
-URL:https://jharg.com/cx/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:Brussels Universities CX Elite Men in 30 min
-END:VALARM
+TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
