@@ -48,9 +48,11 @@ copy, and update this ledger.
 2. Gridline repo: TypeScript source and a build emitting ES modules per entry point (`gridline`, `gridline/energy`,
    `gridline/sport`) plus the `window` bundle its docs site uses. Done 6 Dec 2026 (j-harg/gridline#2), synced here.
    jharg.com still loads the `window` bundle; `vendor/gridline/dist/esm` is there for when imports switch to it.
-3. Split tokens into core, energy and sport files; core gains the categorical palette. Done 6 Dec 2026 on the gridline
-   branch `token-layers` (j-harg/gridline#3), synced here from it. `tokens.css` still has every layer; `core.css`, `energy.css`
-   and `sport.css` have one each. One-declaration theming wasn't needed: the token files already give each colour once
+3. Split tokens into core, energy and sport files; core gains the categorical palette. Done 6 Dec 2026
+   (j-harg/gridline#3), synced here. Moved: sport's terrain, medal and race tier tokens (`--tier-classic` was road's
+   `--road-classic`) into `sport.json`; fuel, carbon and price into `energy.json` (hex tokens stay core); new
+   `--category-1` … `6` in core. `tokens.css` still has every layer; `core.css`, `energy.css` and `sport.css` have one
+   each. One-declaration theming wasn't needed: the token files already give each colour once
    (Day and Night side by side) and the build writes the theme blocks, so sections now only assign meanings
    (`--cx-wc: var(--category-1)`) and write no palettes of their own.
 4. Energy components and icons move behind `gridline/energy`; Gridline 3.0.0; docs get a section per domain.
@@ -61,12 +63,12 @@ copy, and update this ledger.
 ## Ledger
 
 Status: **staged** (built here, ready to move), **to stage** (still inside a section), **to move** (in vendored
-core, belongs in a domain), **in gridline** (moved to the gridline repo and synced; listed until its PR is merged).
+core, belongs in a domain).
+A piece leaves the ledger once it's merged in the gridline repo and synced here; the route says what each step moved.
 
 ### Sport → `gridline/sport`
 | Piece | Status | Where now | Notes |
 |---|---|---|---|
-| Terrain, medal and race tier tokens (`--terrain-*`, `--medal-*`, `--tier-classic`) | in gridline | `tokens/sport.json` | route step 3; `--tier-classic` was road's `--road-classic` |
 | Terrain classes (`gs-t-*`), `TERRAIN_LABEL`, `stageShort` | staged | `sport/` | |
 | Jersey colours and swatch (`gs-j-*`, `gs-jersey`) | staged | `sport/sport.css` | |
 | StageRibbon (`gs-ribbon*`) | staged | `sport/StageRibbon.tsx` | road Stages list, stage page and Story, 16px under the tabs on each; links, buttons or plain |
@@ -81,7 +83,6 @@ core, belongs in a domain), **in gridline** (moved to the gridline repo and sync
 | Piece | Status | Where now | Notes |
 |---|---|---|---|
 | HexMap entry point | staged | `energy/index.ts` | re-exports vendored core for now |
-| Fuel, carbon and price tokens | in gridline | `tokens/energy.json` | route step 3; the hex tokens stay core |
 | Fuel icons | to move | vendored core | gridline repo work |
 | HexTile, HexMap, GenerationMix, MeritOrder, FrequencyGauge, YieldStrip, Pathway | to move | vendored core | |
 | ScaleLegend's carbon and price presets | to move | vendored core | ScaleLegend itself stays core |
@@ -90,7 +91,6 @@ core, belongs in a domain), **in gridline** (moved to the gridline repo and sync
 ### Core, to add
 | Piece | Status | Where now | Notes |
 |---|---|---|---|
-| Categorical palette (`--category-1` … `6`) | in gridline | `tokens/tokens.json` | route step 3; cx's series and pricing's cost layers assign their meanings over it |
 | Rich tooltip (picture, edge nudge) | to stage | `road/parts.tsx` RichTip | |
 | Tabs as links (`aria-current`) | to stage | `road.css .road-tabs` | restyles `gl-tab` |
 | Sticky table header above positioned cells | to fix | `road.css .road-season-wrap thead th` | restyles a `gl-table` |
