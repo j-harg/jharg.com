@@ -157,14 +157,12 @@ Race ids are stable across years and say the gender when two races share a name:
   - a table of races with their winners;
   - a filter by gender.
 - **`/road/races/<race>/2026/`**, an edition:
-  - a header with dates, class, the winner and the jersey winners;
-  - a strip of stages coloured by terrain, each a link;
-  - tabs for stage, overall, points, mountains and youth;
-  - the overall standings with each rider's change in place;
-  - a chart of the top 10's gaps after each stage (Observable Plot via `GlPlot`);
-  - a grid of who wore each jersey after each stage;
-  - abandons by stage.
-- **`/road/races/<race>/2026/stage-<n>`:** the same page rewound to after that stage. The standings tabs show the race as it stood then.
+  - a header with dates, class and distance, then three tabs, each its own address, built around what a visitor wants in each phase of the race:
+  - **Overall** (`.../<year>/`): after the race, the final podium (medals) and the other jerseys' winners; during it, the latest stage (who won, the highlights) and the next one, then who leads after stage N of M; before it, when it starts, the opening stage, the route's terrain in a line and recent winners. Then the standings, with each rider's change in place, and abandons.
+  - **Stages** (`.../stages/`; "Route" before the start): one row per stage. Raced: who won, who led after it (bold with the jersey when it changed hands), the highlights. To come: date, terrain and distance, the next one marked.
+  - **Story** (`.../story/`, once a stage is raced): how it unfolded, the top 10's gaps (Observable Plot via `GlPlot`) and who held each jersey, up to the latest stage; pick a stage to see the race as it stood after it. The only place the page goes back in time.
+- **`/road/races/<race>/<year>/stage-<n>`** (under Stages): a step to the stages either side; who won (no medals: it's one day of many), what it did to each jersey, the highlights, the stage result and the standings after it. A stage to come says when.
+- **A race under way** shows as "before" until the pipeline holds partial results (it keeps a race planned until it's over); the during view is ready for when it does. In `npm run dev`, `?asof=<n>` previews a finished race as if only n stages had been raced.
 - **One-day races and the championships:** one result table, using the layout of /cx/ results pages.
 
 **Wiring:**
@@ -218,7 +216,7 @@ One video per one-day race and per stage, linked, never embedded (the Tour and V
 - **Output:** `public/road/data/videos/<year>.json` (types `RoadVideos` in `types.ts`): `{year, channels: {id: short name}, races: {race: {"<stage n>": {id, channel, kind, s}}}}`, stage numbers as the edition counts them (a one-day race is "1").
 - **Coverage (first full run, 5 Dec 2026):** 2020 117 of 144 races and stages, 2021 125 of 195, 2022 202 of 221, 2023 217 of 248, 2024 208 of 247, 2025 238 of 246, 2026 234 of 237. No channel has the Europeans (any year) or the Tour de Pologne; 2021 is thinnest (GCN Racing posted few highlights that year, so most men's week-long races and some classics have none).
 - **Runs:** `uv run road/pipeline/videos.py [years] [--offline]`. The daily update runs it for seasons with a race in the last 21 days; the workflow's `videos_all` input (manual run) does every season.
-- **Pages:** on a stage race, a play button above each stage cell in the strip (filled for the stage you're on, dashed where there's none); on a stage page or one-day race, a card beside the podium (thumbnail, length, "Stage 5 highlights", "TNT Sports · YouTube ↗"); the season table's Watch column (a one-day race's length, straight to the video; a stage race's "N stages" or "N of M", to its page). Clicks are `video_opened` events (`race`, `stage`, `channel`, `kind`, `from`).
+- **Pages:** on a stage race, a play pill in each raced row of the Stages tab and on Overall's latest-stage card; on a stage page or one-day race, a card beside the result (thumbnail, length, "Stage 5 highlights", "TNT Sports · YouTube ↗"); the season table's Watch column (a one-day race's length, straight to the video; a stage race's "N stages" or "N of M", to its page). Clicks are `video_opened` events (`race`, `stage`, `channel`, `kind`, `from`).
 
 ## Open questions
 

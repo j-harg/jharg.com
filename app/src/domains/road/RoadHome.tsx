@@ -8,7 +8,7 @@ import {currentSeason, daysUntil, editionPath, useRoadRiders, useRoadSeason, use
 import {Leaderboards} from "./Leaderboards";
 import {RoadTimeline} from "./RoadTimeline";
 import {dayLabel, raceKind} from "./format";
-import {Dates, GENDERS, isStage, Jerseys, RACE_FILTERS, type Sort, SORTS, Stages, useStickyToolbar, WatchCell, Winner} from "./parts";
+import {Dates, GENDERS, isStage, Jerseys, RACE_FILTERS, type Sort, SORTS, Stages, StagesKey, useStickyToolbar, WatchCell, Winner} from "./parts";
 import type {Gender} from "./types";
 import {RaceMark} from "./RoadTimeline";
 import "./road.css";
@@ -53,6 +53,10 @@ export function RoadHome() {
   const toCome = season.editions.length - raced;
   const next = season.editions.find((e) => e.upcoming && daysUntil(e.start) >= 0);
   const days = next ? daysUntil(next.start) : null;
+  // the Stages key's example: a week-long race with every stage's terrain known, no prologue (so bar n is stage n)
+  const stageRaces = season.editions.filter((e) => isStage(e) && e.stages > 0 && e.types.every(Boolean));
+  const example = stageRaces.find((e) => e.stages >= 7 && e.stages <= 8 && e.types[0] !== "itt")
+    ?? stageRaces.find((e) => e.stages >= 5 && e.types[0] !== "itt") ?? stageRaces[0];
   const watch = raced > 0 && videos != null && Object.keys(videos.races).length > 0;
   const cols = raced ? (watch ? 6 : 5) : 4;
   let month = "";
@@ -110,7 +114,7 @@ export function RoadHome() {
       <h2 className="heading-2">{raced ? "Races and winners" : "The races"}</h2>
       {eds.length === 0 ? <p className="body muted">No races match these filters.</p> : <div className="gl-table-wrap road-season-wrap">
         <table className="gl-table road-table road-season-table">
-          <thead><tr><th scope="col">Dates</th><th scope="col">Race</th><th scope="col">Stages</th>
+          <thead><tr><th scope="col">Dates</th><th scope="col">Race</th><th scope="col" aria-label="Stages"><span className="road-th-key">Stages<StagesKey example={example} /></span></th>
             {raced ? <><th scope="col">Winner</th><th scope="col">Other jerseys</th>{watch && <th scope="col">Watch</th>}</> : <th scope="col">Country</th>}</tr></thead>
           <tbody>
             {sorted.flatMap((e) => {
@@ -121,7 +125,7 @@ export function RoadHome() {
                 <td className="road-nowrap"><Dates e={e} /></td>
                 <td><span className="road-race-name"><RaceMark e={e} /><a href={editionPath(e.race, season.year)} className="label">{e.name}</a></span>
                   <div className="caption muted">{raceKind(e)}</div></td>
-                <td><Stages e={e} /></td>
+                <td><Stages e={e} mix /></td>
                 {raced ? <><td><Winner e={e} /></td><td><Jerseys e={e} /></td>{watch && <td><WatchCell e={e} year={season.year} videos={videos!} /></td>}</>
                   : <td className="body-s">{e.country}</td>}
               </tr>];

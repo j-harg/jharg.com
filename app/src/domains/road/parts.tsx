@@ -1,8 +1,9 @@
-import {useLayoutEffect, useRef} from "react";
+import {Fragment, useLayoutEffect, useRef} from "react";
+import {Icon, Tooltip} from "../../gridline";
 import {track} from "../../lib/analytics";
 import {editionPath, riderPath, videoThumb, videoUrl} from "./data";
 import {rangeLabel, surname, TERRAIN_LABEL} from "./format";
-import type {EditionSummary, Gender, Kind, RoadVideo, RoadVideos, Tier} from "./types";
+import type {EditionSummary, Gender, Kind, RoadVideo, RoadVideos, Terrain, Tier} from "./types";
 
 type Classed = {class: string; tier?: Tier};
 export const isChamps = (e: Classed) => e.class === "CM" || e.class === "CC";
@@ -20,14 +21,70 @@ export function Winner({e}: {e: EditionSummary}) {
 }
 
 /** A stage race's stages as a row of terrain bars and the count; a one-day race's kind */
-export function Stages({e}: {e: EditionSummary}) {
+/** A stage race's stages as a strip of bars coloured by terrain, then how many. mix: hovering it counts them by
+ * terrain (the season table). */
+export function Stages({e, mix}: {e: EditionSummary; mix?: boolean}) {
   if (isStage(e) && !e.stages) return <span className="caption muted">Route to come</span>;
   if (!isStage(e)) return <span className="caption muted">{isTeamRace(e) ? "Team time trial" : e.types[0] === "itt" ? "Time trial" : "One day"}</span>;
-  return <>
+  const strip = <span className="road-stages">
     <span className="road-mini" aria-label={e.types.map((x) => (x ? TERRAIN_LABEL[x] : "Stage")).join(", ")}>
       {e.types.map((x, i) => <span key={i} className={`road-t-${x ?? "none"}`} />)}
     </span>
-    <span className="caption muted"> {e.stages}</span></>;
+    <span className="caption muted">{e.stages}</span></span>;
+  return mix ? <RichTip content={<StageMix e={e} />}>{strip}</RichTip> : strip;
+}
+
+/** Gridline's Tooltip with a small picture in it, nudged sideways as it opens if it would run off the screen (on a
+ * phone the Stages column is near the right edge). below: open under the trigger, from its left. */
+function RichTip({content, below, children}: {content: React.ReactNode; below?: boolean; children: React.ReactElement}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const fit = () => {
+    const body = ref.current?.querySelector<HTMLElement>(".gl-tip-body");
+    if (!body) return;
+    body.style.translate = "";
+    const r = body.getBoundingClientRect(), margin = 20; // clear of the table's own scroll box too
+    const shift = r.right > innerWidth - margin ? innerWidth - margin - r.right : r.left < margin ? margin - r.left : 0;
+    if (shift) body.style.translate = `${Math.round(shift)}px 0`;
+  };
+  return <span ref={ref} className={`road-tip-rich${below ? " road-tip-below" : ""}`} onPointerEnter={fit} onFocus={fit}>
+    <Tooltip content={content}>{children}</Tooltip>
+  </span>;
+}
+
+const TERRAINS = Object.keys(TERRAIN_LABEL) as Terrain[];
+
+/** A race's stages counted by terrain: the season table's tooltip on each strip */
+function StageMix({e}: {e: EditionSummary}) {
+  const n = (t: Terrain | null) => e.types.filter((x) => x === t).length;
+  const rows = [...TERRAINS.map((t) => [t, TERRAIN_LABEL[t], n(t)] as const), [null, "Terrain not known", n(null)] as const]
+    .filter(([, , c]) => c > 0);
+  return <span className="road-key">
+    <span className="road-key-title">{e.name} · {e.stages} stages</span>
+    <span className="road-mix">{rows.map(([t, label, c]) => <Fragment key={label}>
+      <span className={`road-swatch road-t-${t ?? "none"}`} /><span>{label}</span><span className="road-mix-n">{c}</span>
+    </Fragment>)}</span>
+  </span>;
+}
+
+/** The Stages header's key: one of the season's races drawn larger and labelled (stage 1 to stage n, left to right,
+ * and the count), then every terrain colour. The bracket's ends sit on the first and last bars' centres. */
+export function StagesKey({example}: {example?: EditionSummary}) {
+  const body = <span className="road-key">
+    {example && <>
+      <span className="road-key-title muted">{example.name}, for example</span>
+      <span className="road-key-eg">
+        <span className="road-key-strip">{example.types.map((x, i) => <span key={i} className={`road-t-${x ?? "none"}`} />)}</span>
+        <span className="road-key-n">{example.stages}</span>
+        <span className="road-key-bracket" />
+        <span className="road-key-ends"><span>Stage 1</span><span>Stage {example.stages}</span></span>
+        <span className="road-key-unit">stages</span>
+      </span>
+    </>}
+    <span className="road-key-terrain">{TERRAINS.map((t) => <span key={t}><span className={`road-swatch road-t-${t}`} />{TERRAIN_LABEL[t]}</span>)}</span>
+  </span>;
+  return <RichTip content={body} below>
+    <button type="button" className="road-info" aria-label="How to read the Stages column"><Icon name="info" size={14} /></button>
+  </RichTip>;
 }
 
 /** A race's dates: "2–25 Jul"; a championship event whose day isn't set yet says so */

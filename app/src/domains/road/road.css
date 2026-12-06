@@ -173,7 +173,10 @@
 .road-board-note { margin: var(--space-2) 0 var(--space-4); }
 
 /* The season table's header stays under the top bar as the page scrolls. Only where the table fits: a wrapper
-   that scrolls sideways traps a sticky header inside it (as on /cx/). `clip` keeps the rounded corners. */
+   that scrolls sideways traps a sticky header inside it (as on /cx/). `clip` keeps the rounded corners.
+   Gridline's header cells are sticky at every width: without a z-index they'd paint under the rows' positioned
+   strips, and so would the Stages key that opens from them. */
+.road-season-wrap thead th { z-index: 1; }
 @media (min-width: 1024px) {
   .road-toolbar { position: sticky; top: var(--shell-top-height); z-index: 2; }
   .road-season-wrap { overflow: clip; }
@@ -203,7 +206,7 @@
   .road-grid tbody th { position: static; min-width: 200px; }
 }
 
-/* Highlights (parts.tsx: VideoCard, WatchCell; EditionPage: the play row on the stage strip) */
+/* Highlights (parts.tsx: VideoCard, WatchCell; EditionPage: WatchPill) */
 .road-play { width: 0.7em; height: 0.7em; fill: currentColor; flex: none; }
 .road-pill { display: inline-flex; align-items: center; gap: var(--space-1); padding: 1px var(--space-2); white-space: nowrap;
   border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 12px; }
@@ -221,17 +224,110 @@
 .road-video-len { position: absolute; right: 6px; bottom: 6px; padding: 0 5px; border-radius: var(--radius-sm); background: rgb(0 0 0 / .75);
   color: #fff; font-size: 11px; font-family: var(--font-mono); }
 .road-video-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.road-watch-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: var(--space-3) var(--space-4); align-items: start;
-  margin-top: var(--space-3); }
-.road-watch-row .road-podium { margin-top: 0; }
-@media (max-width: 760px) { .road-watch-row { grid-template-columns: minmax(0, 1fr); } }
-/* the stage strip's play row: a button above each stage cell, in the same column so they scroll together */
-.road-strip li { display: flex; flex-direction: column; gap: 3px; }
-.road-strip-lead { display: flex; flex-direction: column; gap: 3px; }
-.road-strip-lead .caption { height: 22px; display: flex; align-items: center; justify-content: center; }
-.road-watch { display: flex; align-items: center; justify-content: center; height: 22px; border-radius: var(--radius-sm); font-size: 11px;
-  border: 1px solid var(--line-strong); color: var(--ink); background: var(--surface-raised); text-decoration: none; }
-.road-watch:hover { background: var(--surface-sunken); }
-.road-watch.is-on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-.road-watch.is-none { border-style: dashed; background: transparent; border-color: var(--line); }
-@media (max-width: 560px) { .road-strip-lead .caption { display: none; } }
+
+/* The Stages column's tooltips (parts.tsx: StagesKey on the header, StageMix on each race's strip), in Gridline's
+   Tooltip with richer content. The header's opens below it: above, the sticky toolbar would cover it. */
+.road-stages { display: inline-flex; align-items: center; gap: var(--space-1); }
+.road-th-key { display: inline-flex; align-items: center; gap: var(--space-1); }
+.road-info { display: inline-flex; padding: 2px; margin: -2px 0; border: 0; border-radius: 50%; background: none; color: var(--ink-muted);
+  cursor: help; }
+.road-info:hover, .road-info:focus-visible { color: var(--ink); }
+.road-info:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.road-tip-rich .gl-tip-body { white-space: normal; width: max-content; max-width: 280px; padding: var(--space-3); text-align: left;
+  font-weight: 400; text-transform: none; letter-spacing: normal; }
+.road-tip-below .gl-tip-body { top: calc(100% + 18px); bottom: auto; left: -8px; transform: none; }
+.road-key { display: flex; flex-direction: column; gap: var(--space-2); }
+.road-key-title { font-weight: 500; }
+.road-key-title.muted { font-weight: 400; color: inherit; opacity: 1; }
+/* the example: strip | count, then the bracket under the strip, then "Stage 1 … Stage n" | "stages" */
+.road-key-eg { --bar: 12px; --gap: 2px; display: grid; grid-template-columns: max-content max-content; column-gap: var(--space-2);
+  align-items: center; justify-content: start; }
+.road-key-strip { display: flex; gap: var(--gap); }
+.road-key-strip span { width: var(--bar); height: 22px; border-radius: 2px; background: var(--terrain); }
+.road-key-n { font-size: 16px; font-weight: 500; font-family: var(--font-mono); }
+.road-key-bracket { grid-column: 1; height: 5px; margin: 3px calc(var(--bar) / 2) 0; border: 1px solid currentColor; border-top: 0; opacity: .6; }
+.road-key-ends { grid-column: 1; display: flex; justify-content: space-between; gap: var(--space-3); white-space: nowrap; }
+.road-key-unit { grid-column: 2; }
+.road-key-ends, .road-key-unit { font-size: 11px; line-height: 14px; margin-top: 2px; opacity: .75; }
+.road-key-terrain { display: grid; grid-template-columns: max-content max-content; gap: 4px var(--space-4); padding-top: var(--space-2);
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+.road-key-terrain > span, .road-mix > span { display: inline-flex; align-items: center; gap: 6px; }
+.road-mix { display: grid; grid-template-columns: max-content 1fr max-content; gap: 4px 8px; align-items: center; }
+.road-mix-n { justify-content: end; font-family: var(--font-mono); }
+.gl-tip-body .road-swatch { width: 10px; height: 10px; border-radius: 2px; background: var(--terrain); flex: none; }
+
+/* ===== A stage race's page (EditionPage: RaceTabs, OverallTab, StageList, StageView, StoryTab) ===== */
+/* Gridline's tabs, as links: the page's address is the tab */
+.road-tabs { margin: var(--space-5) 0 var(--space-2); }
+.road-tabs .gl-tab { text-decoration: none; font-size: 14px; }
+.road-tabs .gl-tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--current); }
+.road-tab-body { margin-top: var(--space-4); }
+/* local preview only: show a finished race as before or during */
+.road-flow-switch { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: var(--space-4) 0 0;
+  padding: var(--space-2) var(--space-3); border: 1px dashed var(--line-strong); border-radius: var(--radius-md); }
+.road-pill.is-on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+/* Overall, before: when it starts and the route in a line */
+.road-next { margin: var(--space-6) 0; display: grid; gap: var(--space-1); }
+.road-next p { margin: 0; }
+.road-terrain-counts { display: inline-flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+.road-terrain-counts > span { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+/* Overall, during: the latest stage and the next */
+.road-now { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-6) 0 var(--space-5); }
+@media (max-width: 640px) { .road-now { grid-template-columns: minmax(0, 1fr); } }
+/* the whole card opens the stage (its heading's link covers it); the highlights pill sits above that */
+.road-now-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); padding: var(--space-4);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-raised); }
+.road-now-card:hover { border-color: var(--line-strong); }
+.road-now-link { color: inherit; text-decoration: none; }
+.road-now-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.road-now-card:hover .road-now-link { text-decoration: underline; }
+.road-now-watch { position: relative; z-index: 1; }
+.road-now-next { background: transparent; border-style: dashed; }
+.road-now-card .road-swatch { vertical-align: baseline; }
+.road-now-watch { margin-top: var(--space-1); }
+.road-after { margin: 0; }
+/* Overall, after: the final podium */
+.road-final { margin: var(--space-6) 0; display: grid; gap: var(--space-3); }
+.road-final > .overline { display: flex; align-items: center; gap: var(--space-2); }
+.road-final .road-podium { margin-top: 0; }
+.road-final .road-leaders { margin: var(--space-2) 0 0; }
+.road-final .road-step a { color: inherit; text-decoration: none; }
+.road-final .road-step a:hover { text-decoration: underline; }
+.road-table-caption { margin: 0 0 var(--space-2); }
+/* Stages: the list, raced then to come */
+.road-stagelist td { vertical-align: middle; }
+.road-lead-new { display: inline-flex; align-items: center; gap: var(--space-2); }
+.road-lead-new .road-jersey { width: 12px; height: 12px; }
+.road-tocome-head td { padding-top: var(--space-5); background: transparent; }
+.road-tocome td { color: var(--ink-muted); }
+.road-tocome .label, .road-tocome a { color: var(--ink); }
+.road-tocome.is-next td { background: var(--surface-sunken); }
+/* a stage's page */
+.road-stagehead { margin: var(--space-4) 0 0; display: grid; gap: var(--space-1); }
+.road-stagehead .overline { display: flex; align-items: center; gap: var(--space-1); }
+.road-stagehead .heading-1 { margin: 0; }
+.road-stagehead p { margin: 0; }
+.road-stepper { display: flex; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--line); }
+.road-step-link { color: var(--ink-muted); text-decoration: none; font-size: 14px; }
+.road-step-link:hover { color: var(--ink); text-decoration: underline; }
+.road-day { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: var(--space-4) var(--space-6); align-items: start;
+  margin: var(--space-4) 0 var(--space-6); }
+.road-day-text { display: grid; gap: var(--space-5); }
+@media (max-width: 760px) { .road-day { grid-template-columns: minmax(0, 1fr); } }
+.road-win { display: grid; gap: 2px; }
+.road-win .heading-2 a, .road-win-rest a { color: inherit; text-decoration: none; }
+.road-win .heading-2 a:hover, .road-win-rest a:hover { text-decoration: underline; }
+.road-win-rest { margin: var(--space-1) 0 0; }
+.road-change ul { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+.road-change li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; }
+.road-change li.is-new .label { font-weight: 600; }
+.road-change a { color: inherit; text-decoration: none; }
+.road-change a:hover { text-decoration: underline; }
+/* Story: pick a stage; the ones to come can't be picked */
+.road-scrub { margin: var(--space-5) 0 var(--space-1); }
+.road-scrub button { border: 0; cursor: pointer; }
+.road-scrub .road-strip-all { background: none; }
+.road-cell.is-tocome, .road-cell.is-tocome.is-after { opacity: 1; background: transparent; color: var(--ink-muted);
+  box-shadow: inset 0 0 0 1px var(--line); cursor: default; filter: none; }
+.road-scrub-note { margin: 0 0 var(--space-4); }

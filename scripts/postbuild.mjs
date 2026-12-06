@@ -60,7 +60,7 @@ for (const f of readdirSync(resultsDir).filter((f) => f.endsWith(".json"))) {
   n++;
 }
 
-// Road: /road/, a page per season, and per edition its page and one per stage
+// Road: /road/, a page per season, and per edition its page, a stage race's tab pages and one per stage
 // (/road/races/<race>/<year>/stage-<n> is served from stage-<n>.html, like the cx results pages)
 let roadPages = 0;
 if (existsSync("public/road/data/seasons.json")) {
@@ -82,6 +82,17 @@ if (existsSync("public/road/data/seasons.json")) {
           : e.stages > 1 ? `Every stage of the ${year} ${e.name}: results, the standings after each stage and who wore which jersey.`
           : `Full results of the ${year} ${e.name}.`);
       roadPages++;
+      // a stage race's tabs: Stages (Route before it starts) and, once a stage is raced, Story
+      if (e.class.startsWith("2.")) {
+        page(`road/races/${e.race}/${year}/stages/index.html`, `${e.name} ${year}: ${e.upcoming ? "route" : "stages"} | jharg`,
+          e.upcoming ? `The route of the ${year} ${e.name}, stage by stage.` : `Every stage of the ${year} ${e.name}: who won, who led after it, and the highlights.`);
+        roadPages++;
+        if (!e.upcoming) {
+          page(`road/races/${e.race}/${year}/story/index.html`, `${e.name} ${year}: story | jharg`,
+            `How the ${year} ${e.name} unfolded: the gaps and who held each jersey, stage by stage.`);
+          roadPages++;
+        }
+      }
       // a race not yet run has no stage pages
       if (e.stages > 1 && !e.upcoming) for (let n = 1; n <= e.stages; n++) {
         page(`road/races/${e.race}/${year}/stage-${n}.html`, `${e.name} ${year}, stage ${n} | jharg`,
