@@ -1,6 +1,6 @@
 import {Fragment, useCallback, useMemo, useState} from "react";
 import {useNavigate, useParams, useSearchParams} from "react-router";
-import {Breadcrumbs, Callout, EmptyState, SegmentedControl, Select, Skeleton, Stat, TextField} from "../../gridline";
+import {Breadcrumbs, Callout, EmptyState, Icon, SegmentedControl, Select, Skeleton, Stat, TextField} from "../../gridline";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
 import {daysUntil, editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, useRoadVideos, riderPath} from "./data";
@@ -525,6 +525,9 @@ function StageNav({e, s, raced}: {e: Edition; s: Stage | null; raced: number}) {
     <StageRibbon stages={e.stages} label={`${e.name} ${e.year}: stages`} current={s?.n ?? null} raced={raced}
       href={e.upcoming ? undefined : (n) => editionPath(e.race, e.year, n)}
       title={(x) => stageTip(e, x.n, raced)} />
+    {/* on a stage's page, the way back to the list, just under the strip (the Stages tab does it too, less plainly) */}
+    {s && <a className="road-back" href={tabPath(e, "stages")} onClick={() => track("road_stage_back", {race: e.id, stage: s.n})}>
+      <Icon name="chevron-left" size={14} />All {e.stages.length} stages</a>}
   </nav>;
 }
 

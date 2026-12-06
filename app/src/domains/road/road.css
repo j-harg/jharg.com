@@ -223,6 +223,11 @@
 .road-tocome .label, .road-tocome a { color: var(--ink); }
 .road-tocome.is-next td { background: var(--surface-sunken); }
 /* a stage's page */
+/* a stage's page: back to the list, under the strip */
+.road-back { display: inline-flex; align-items: center; gap: 2px; margin-top: var(--space-2); font-size: 14px; color: var(--ink-muted);
+  text-decoration: none; }
+.road-back:hover { color: var(--ink); text-decoration: underline; }
+.road-back:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-sm); }
 .road-stagehead { margin: var(--space-4) 0 0; display: grid; gap: var(--space-1); }
 .road-stagehead .overline { display: flex; align-items: center; gap: var(--space-1); }
 .road-stagehead .heading-1 { margin: 0; }
