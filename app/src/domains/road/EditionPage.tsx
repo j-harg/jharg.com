@@ -448,7 +448,7 @@ function StageList({e, raced, videos}: {e: Edition; raced: number; videos: RoadV
   const got = videos?.races[e.race];
   const toCome = e.stages.slice(raced);
   const linked = !e.upcoming; // a race not yet run has no stage pages
-  return <div className="gl-table-wrap">
+  return <><StageNav e={e} s={null} raced={raced} /><div className="gl-table-wrap">
     <table className="gl-table road-table road-stagelist">
       <thead><tr><th scope="col">Stage</th><th scope="col">Date</th><th scope="col">Route</th>
         {raced > 0 ? <><th scope="col">Won by</th><th scope="col">{e.jerseys.gc?.name ?? "Leader"} after</th><th scope="col">Watch</th></>
@@ -485,7 +485,7 @@ function StageList({e, raced, videos}: {e: Edition; raced: number; videos: RoadV
         </tr>;
       })}</tbody>
     </table>
-  </div>;
+  </div></>;
 }
 
 /** A stage's page (in the Stages tab): a step to the stages either side, the route; raced: who won, what it changed,
@@ -518,11 +518,12 @@ function StageView({e, s, raced, videos}: {e: Edition; s: Stage; raced: number; 
   </>;
 }
 
-/** Every stage as the terrain strip, the one you're on ringed: where you are in the race, and a click to any other.
- * The Stages tab above is the way back to the list. */
-function StageNav({e, s, raced}: {e: Edition; s: Stage; raced: number}) {
+/** Every stage as the terrain strip, a click to any of them: the race's shape above the Stages list, and on a stage's
+ * page the one you're on ringed. The Stages tab above is the way back to the list. */
+function StageNav({e, s, raced}: {e: Edition; s: Stage | null; raced: number}) {
   return <nav className="road-stagenav" aria-label="Stages">
-    <StageRibbon stages={e.stages} label={`${e.name} ${e.year}: stages`} current={s.n} raced={raced} href={(n) => editionPath(e.race, e.year, n)}
+    <StageRibbon stages={e.stages} label={`${e.name} ${e.year}: stages`} current={s?.n ?? null} raced={raced}
+      href={e.upcoming ? undefined : (n) => editionPath(e.race, e.year, n)}
       title={(x) => stageTip(e, x.n, raced)} />
   </nav>;
 }

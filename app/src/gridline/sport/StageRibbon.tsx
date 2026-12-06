@@ -10,8 +10,10 @@ export interface RibbonStage { n: number; label: string | null; type: Terrain | 
  *   - current: ringed (the stage you're on, or the playhead's)
  *   - after: faded (later than the stage picked, in Story)
  *   - tocome: outlined, no colour (not raced yet)
- * Cells are links (href) or buttons (onPick). The ribbon always has the full width, so its cells are the same size
- * everywhere; controls that go with it (Story's Play and Final) sit in their own row.
+ * Before anything is raced every cell keeps its terrain colour (the route is the news); after, stages to come are
+ * outlined. Cells are links (href), buttons (onPick), or with neither just the strip (a race not yet run has no
+ * pages). The ribbon always has the full width, so its cells are the same size everywhere; controls that go with
+ * it (Story's Play and Final) sit in their own row.
  * On a narrow screen the cells scroll sideways and the current one is kept in view.
  * The road season table's small strip and its key are the same picture at a smaller size, with no states.
  * title: each cell's tooltip (the section adds what it knows, such as the date); by default the stage, route and terrain. */
@@ -44,10 +46,11 @@ export function StageRibbon({stages, label, current, raced, after, href, onPick,
   return <div className="gs-ribbon">
     <ol ref={track} className="gs-ribbon-track" aria-label={label} style={{gridTemplateColumns: `repeat(${stages.length}, minmax(28px, 1fr))`}}>
       {stages.map((s) => {
-        const cls = `gs-ribbon-cell gs-t-${s.type ?? "none"}${s.n === current ? " is-current" : ""}${after != null && s.n > after && s.n <= raced ? " is-after" : ""}${s.n > raced ? " is-tocome" : ""}`;
+        const cls = `gs-ribbon-cell gs-t-${s.type ?? "none"}${s.n === current ? " is-current" : ""}${after != null && s.n > after && s.n <= raced ? " is-after" : ""}${raced > 0 && s.n > raced ? " is-tocome" : ""}`;
         const text = stageShort(s.n, prologue);
         return <li key={s.n}>{href
           ? <a href={href(s.n)} className={cls} aria-current={s.n === current ? "page" : undefined} title={tip(s)}>{text}</a>
+          : !onPick ? <span className={cls} title={tip(s)}>{text}</span>
           : <button type="button" className={cls} aria-pressed={s.n === current} title={tip(s)}
             disabled={!pickToCome && s.n > raced} onClick={() => onPick?.(s.n)}>{text}</button>}</li>;
       })}

@@ -256,8 +256,8 @@
 .road-change a { color: inherit; text-decoration: none; }
 .road-change a:hover { text-decoration: underline; }
 /* Story: the playable chart (StoryPlayer.tsx), drawn as plain SVG in Gridline's chart style */
-.road-story { margin-top: var(--space-5); }
-.road-story .gs-ribbon { margin: var(--space-3) 0 0; }
+/* the ribbon first, where it sits on the Stages tab and a stage's page (.road-tab-body sets the gap to the tabs) */
+.road-story .gs-ribbon { margin: var(--space-4) 0 0; }
 .road-player { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: var(--space-3) 0 var(--space-4); }
 .road-play-btn { display: inline-flex; align-items: center; gap: var(--space-2); height: 32px; padding: 0 var(--space-3); flex: none;
   border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--ink); color: var(--surface); font: inherit; font-size: 13px;

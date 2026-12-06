@@ -62,7 +62,7 @@ core, belongs in a domain).
 | Terrain tokens and classes (`--terrain-*`, `gs-t-*`), `TERRAIN_LABEL`, `stageShort` | staged | `sport/` | |
 | Medal tokens (`--medal-*`) | staged | `sport/sport.css` | were in both cx.css and road.css |
 | Jersey colours and swatch (`gs-j-*`, `gs-jersey`) | staged | `sport/sport.css` | |
-| StageRibbon (`gs-ribbon*`) | staged | `sport/StageRibbon.tsx` | road stage page, road Story |
+| StageRibbon (`gs-ribbon*`) | staged | `sport/StageRibbon.tsx` | road Stages list, stage page and Story, 16px under the tabs on each; links, buttons or plain |
 | Podium (`gs-podium*`, `gs-medal-*`) | staged | `sport/Podium.tsx` | merged from cx results and road (one-day head, final GC) |
 | SeasonTimeline (`gs-timeline*`) | staged | `sport/SeasonTimeline.tsx` | merged; cx and road map their races onto it (road with lanes and click-through) |
 | HighlightLink (row, stack, chip), `PlayIcon`, `runtime`, YouTube URLs | staged | `sport/Highlight.tsx` | merged from road VideoCard and cx VideoGrid/VideoChips. Maybe core later (a media link card) |
@@ -91,6 +91,7 @@ core, belongs in a domain).
 | Sticky table header above positioned cells | to fix | `road.css .road-season-wrap thead th` | restyles a `gl-table` |
 | Observable Plot styling | to stage | `lib/GlPlot.tsx`, `lib/glplot.css` | |
 | SVG chart anatomy (axes, grid, end labels) | to stage | `road.css .road-anim-*` | |
+| Visually hidden text (`.sr-only`) | to stage | `shell/shell.css` | core has none; YieldStrip inlines its own |
 | Pill link | to stage | `road.css .road-pill` | road's Watch pills (with sport's PlayIcon) |
 | Calendar subscribe menu | maybe | `lib/AddToCalendar.tsx` | cx and road |
 | Article layout | maybe | `energy/article.css en-*` | if other sections get long-form pages |

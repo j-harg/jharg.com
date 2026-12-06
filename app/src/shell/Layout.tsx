@@ -53,10 +53,14 @@ export function Layout() {
   // Gridline components (Breadcrumbs, etc.) render plain <a href>. Route the in-app ones
   // through the router instead of reloading the page.
   const onClick = (e: MouseEvent) => {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = (e.target as HTMLElement).closest("a");
     if (!a || a.target || a.hasAttribute("download") || a.origin !== location.origin) return;
     if (!isAppPath(a.pathname)) return;
+    // The page isn't reloaded, so a clicked link keeps focus, and any key pressed later (Space to scroll) would show
+    // its focus ring. Let go of it, as a page load would. A keyboard Enter (detail 0) keeps focus where it is.
+    if (e.detail > 0) a.blur();
+    if (e.defaultPrevented) return;
     // a #link within this page: the browser scrolls to it
     if (a.hash && a.pathname === location.pathname && a.search === location.search) return;
     e.preventDefault();

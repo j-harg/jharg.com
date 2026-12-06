@@ -206,8 +206,9 @@ export function StoryPlayer({e, raced, between, after}: {e: Edition; raced: numb
     setHover({x: x(st), y: y(g), text: `${best.s.name} · after stage ${stageShort(st, prologue)}: ${r === 1 ? "leader" : `${r}${["th", "st", "nd", "rd"][r % 10 > 3 || (r % 100 > 10 && r % 100 < 14) ? 0 : r % 10]}, +${clock(g * 60)}`}`});
   };
 
-  return <section className="road-section road-story">
-    <h2 className="heading-2">{raced === n ? "How the race unfolded" : "How the race has unfolded so far"}</h2>
+  return <section className="road-section road-tab-body road-story">
+    {/* hidden: the tab says Story, and the ribbon comes first on every tab that has one, so it doesn't move */}
+    <h2 className="sr-only">{raced === n ? "How the race unfolded" : "How the race has unfolded so far"}</h2>
     <StageRibbon stages={e.stages} label="Show the race as it stood after a stage" raced={raced} pickToCome={false} title={(x) => stageTip(e, x.n, raced)}
       current={at < raced || playing ? at : null} after={at}
       onPick={(n) => { seek(n); track("road_story_stage", {race: e.id, stage: n}); }} />
@@ -218,7 +219,7 @@ export function StoryPlayer({e, raced, between, after}: {e: Edition; raced: numb
       </button>
       <button type="button" className={`gs-ribbon-btn ${at === raced && !playing ? "is-on" : ""}`} aria-pressed={at === raced && !playing}
         onClick={() => seek(raced)}>{raced === n ? "Final" : "Now"}</button>
-      <p className="road-player-now body-s" aria-live="polite">
+      <p className="road-player-now" aria-live="polite">
         <b>After {cur.label?.toLowerCase() ?? `stage ${stageShort(at, prologue)}`}</b>
         <span className="muted"> · {dayLabel(cur.date)}{cur.from ? ` · ${cur.from}${cur.to && cur.to !== cur.from ? ` – ${cur.to}` : ""}` : ""}</span>
         {event && <span className="road-player-event"> · {event}</span>}
