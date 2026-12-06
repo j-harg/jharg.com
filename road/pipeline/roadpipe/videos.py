@@ -1,4 +1,4 @@
-"""Highlights: one video per one-day race and per stage, matched from the cached uploads (youtube.py) of the
+"""Highlights: one video per one-day race and per stage, matched from the recent uploads (youtube.py) of the
 channels in road/config/videos.yaml. Writes public/road/data/videos/<year>.json:
 
     {"year": 2026, "channels": {"<id>": "TNT Sports", ...},
@@ -13,6 +13,9 @@ keyed by stage number as the edition counts them (a one-day race is "1"). A vide
 Of several, the first channel in videos.yaml wins, then highlights over final kilometres, then English over a
 channel's other languages, then the earliest.
 `overrides` in videos.yaml fix the rest.
+
+A race from before the uploads we have (the daily update reads a few weeks) keeps the video it has. Every video in
+these files is looked up again weekly (`refresh`), as YouTube's API policies ask: see cxpipe/ytapi.py.
 """
 from __future__ import annotations
 
@@ -23,7 +26,10 @@ from datetime import date, datetime, timedelta, timezone
 
 import yaml
 
-from . import DATA, ROOT, config, youtube
+from . import CACHE, DATA, ROOT, config, youtube
+from cxpipe import ytapi
+
+CHECKED = CACHE / "youtube_checked.json"  # when the published videos were last looked up again
 
 WINDOW_DAYS = 4
 MIN_S, MAX_S = 45, 1800  # the organisers' highlights can be 90 seconds, their last kilometre 58
@@ -92,10 +98,10 @@ def _kind(title: str) -> str | None:
 
 
 def candidates(cfg: dict) -> list[dict]:
-    """Every cached upload that could be race highlights, with its channel's rank."""
+    """Every upload we have that could be race highlights, with its channel's rank."""
     out = []
     for rank, ch in enumerate(cfg["channels"]):
-        for vid, published, title, secs in youtube.load(ch["id"]):
+        for vid, published, title, secs in (youtube.load(ch["id"]) or {"videos": []})["videos"]:
             kind = _kind(title)
             if not kind or (secs is not None and not MIN_S <= secs <= MAX_S):
                 continue
@@ -152,16 +158,21 @@ def match_edition(ed: dict, rc: dict, aliases: list[frozenset[str]], cands: list
 
 
 def build(year: int, notes: list[str], write) -> int:
-    """public/road/data/videos/<year>.json from the cached uploads; returns files written (0 or 1)."""
+    """public/road/data/videos/<year>.json from the uploads we have; returns files written (0 or 1)."""
     cfg = load_config()
     races = config.load()
     for rid in list(cfg.get("names") or {}):
         if rid not in races:
             notes.append(f"videos.yaml: names for unknown race {rid}")
-    cands = candidates(cfg)
-    if not cands:  # no channel fetched yet (needs YOUTUBE_API_KEY once)
-        print(f"videos {year}: no cached uploads")
+    uploads = {c["id"]: youtube.load(c["id"]) for c in cfg["channels"]}
+    if absent := [c["name"] for c in cfg["channels"] if not uploads[c["id"]]]:
+        # a match depends on every channel (the first listed wins), so without one leave the file as it is
+        print(f"videos {year}: kept as they are (no uploads for {', '.join(absent)})")
         return 0
+    since = max((d["since"] for d in uploads.values() if d["since"]), default="")
+    path = DATA / "videos" / f"{year}.json"
+    old = json.loads(path.read_text())["races"] if path.exists() else {}
+    cands = candidates(cfg)
     men = [a for rid, v in races.items() if (rc := config.for_year(v, year)) and rc["gender"] == "men"
            for a in _aliases(rid, rc, cfg)]
     found, total, out = 0, 0, {}
@@ -174,6 +185,15 @@ def build(year: int, notes: list[str], write) -> int:
         if not rc:
             continue
         got = match_edition(ed, rc, _aliases(ed["race"], rc, cfg), cands, men)
+        kept = old.get(ed["race"], {})
+        for st in ed["stages"]:  # raced before our uploads start
+            n = str(st["n"])
+            if st["date"] < since:
+                got.pop(n, None)
+                if n in kept:
+                    got[n] = kept[n]
+            elif n in got and n in kept and got[n]["s"] is None and got[n]["id"] == kept[n]["id"]:
+                got[n]["s"] = kept[n]["s"]  # the weekly check knows every length
         for st in ed["stages"]:
             key = f"{ed['race']}/{year}/{st['n']}"
             if key in (cfg.get("overrides") or {}):
@@ -181,7 +201,7 @@ def build(year: int, notes: list[str], write) -> int:
                 if vid is None:
                     got.pop(str(st["n"]), None)
                 else:
-                    c = next((c for c in cands if c["id"] == vid), None)
+                    c = next((c for c in [*cands, *kept.values()] if c["id"] == vid), None)
                     got[str(st["n"])] = {"id": vid, "channel": c["channel"] if c else None,
                                          "kind": c["kind"] if c else "highlights", "s": c["s"] if c else None}
         total += len(ed["stages"])
@@ -197,14 +217,45 @@ def build(year: int, notes: list[str], write) -> int:
     print(f"videos {year}: {found} of {total} races and stages")
     if missing:
         notes.append(f"videos {year}: none for {', '.join(missing[:20])}{' …' if len(missing) > 20 else ''}")
-    return write(DATA / "videos" / f"{year}.json", doc)
+    return write(path, doc)
 
 
-def update_channels(notes: list[str]) -> None:
-    """Ask the API for each channel's new uploads (needs YOUTUBE_API_KEY)."""
+def update_channels(notes: list[str], since: str | None = None) -> None:
+    """Ask the API for each channel's uploads since a date, or all of them (needs YOUTUBE_API_KEY)."""
     for ch in load_config()["channels"]:
         try:
-            n = youtube.update(ch["id"], notes)
+            n = youtube.update(ch["id"], since)
             print(f"youtube {ch['name']}: {n} new uploads")
         except Exception as e:  # noqa: BLE001 - videos are an extra: keep the rest of the run going
             notes.append(f"youtube {ch['name']}: {e}")
+
+
+def refresh(notes: list[str], write) -> int:
+    """When it's due, look up every published video again: new lengths, and drop the ones that are gone.
+    Returns files written."""
+    if not ytapi.due(CHECKED):
+        return 0
+    docs = {p: json.loads(p.read_text()) for p in sorted((DATA / "videos").glob("*.json"))}
+    ids = [v["id"] for d in docs.values() for r in d["races"].values() for v in r.values()]
+    try:
+        if not ytapi.available():
+            raise RuntimeError("set YOUTUBE_API_KEY")
+        found = ytapi.lookup(ids)
+        lost = ytapi.gone(ids, found)
+    except Exception as e:  # noqa: BLE001 - the links we have still work: try again next run
+        notes.append(f"published videos not re-checked: {e}")
+        if late := ytapi.overdue(CHECKED):
+            notes.append(late)
+        return 0
+    written = 0
+    for path, doc in docs.items():
+        races = {rid: {n: {**v, "s": found[v["id"]]["s"] or v["s"]} for n, v in r.items() if v["id"] not in lost}
+                 for rid, r in doc["races"].items()}
+        races = {rid: r for rid, r in races.items() if r}
+        used = {v["channel"] for r in races.values() for v in r.values()}
+        written += write(path, {**doc, "channels": {c: n for c, n in doc["channels"].items() if c in used}, "races": races})
+    ytapi.mark(CHECKED)
+    print(f"videos: {len(set(ids))} checked, {len(lost)} gone from YouTube")
+    if lost:
+        notes.append(f"videos gone from YouTube, dropped: {', '.join(sorted(lost)[:10])}")
+    return written

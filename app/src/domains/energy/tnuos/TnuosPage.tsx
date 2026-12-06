@@ -1,5 +1,6 @@
 import {Link} from "react-router";
 import {Badge, Breadcrumbs} from "../../../gridline";
+import {NesoCredit} from "../NesoCredit";
 import {useTitle} from "../../../shell/useTitle";
 import {RegionPicker} from "../shared";
 import {useRegion} from "../useRegion";
@@ -109,6 +110,7 @@ export function TnuosPage() {
         There was no TDR standing charge before April {TCR_FY - 1}, so for those years the whole charge is on peak use.
         Forecasts and drafts are subject to revision, and they aren't what Ofgem's price cap allows for.
       </p>
+      <NesoCredit />
       <p className="en-links">
         <Link to={`/energy/duos/${zone === DEFAULT_ZONE ? "" : `?region=${zone}`}`}>DUoS: distribution charges in {z.area} →</Link>
         <a href="/energy/electricity-pricing/">How electricity is priced →</a>

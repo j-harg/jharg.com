@@ -9,16 +9,18 @@ needed: the UCI names its uploads to a fixed pattern, and the title carries ever
     "LIVE - Men Elite Race | 2025 UCI Cyclo-cross World Championships"
     "2018-2019 Telenet UCI Cyclocross World Cup – Koksijde (BEL) / Men Elite"   (older: no kind in the
         title, so a video of 30 minutes or more is the full race and one of 2-15 minutes the highlights)
-Season (from the title, not the upload date: search only gives "1 year ago"), competition, place,
+Season (from the title, not the upload date: old races are uploaded again), competition, place,
 category and kind must all be readable and point at exactly one race, or the video is skipped.
 Only World Cup rounds and the Worlds: the UCI channel doesn't carry the other series.
+Searches the channel with the YouTube Data API (YOUTUBE_API_KEY): about 5,000 of the day's 10,000 quota units a
+season, so two seasons a day at most.
 """
 from __future__ import annotations
 
 import re
 import unicodedata
 
-from . import youtube
+from . import youtube, ytapi
 
 UCI = {"id": "UCloqTh1nPpW13LCntQglS-Q", "name": "UCI"}
 GENDERS = (("women", "Women"), ("men", "Men"))
@@ -111,6 +113,9 @@ def queries(season: str, ev: dict) -> list[str]:
 def gather(season: str, events: list[dict], warnings: list[str]) -> dict[str, dict]:
     """Search the UCI channel for every World Cup round and the Worlds: {video_id: video}."""
     seen: dict[str, dict] = {}
+    if not ytapi.available():
+        warnings.append("no YouTube searches: set YOUTUBE_API_KEY")
+        return seen
     for ev in events:
         for q in queries(season, ev):
             try:

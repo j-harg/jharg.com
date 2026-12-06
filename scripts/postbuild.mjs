@@ -1,7 +1,7 @@
 // After `vite build`, write one HTML file per
 // app route, so GitHub Pages serves a real page at every URL (deep links, refreshes, link
 // previews), plus redirects from the pre-/energy/ article URLs.
-import {mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync} from "node:fs";
+import {copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync} from "node:fs";
 import {dirname, join} from "node:path";
 
 const DIST = "dist";
@@ -48,6 +48,8 @@ page("energy/aahedc/index.html", "AAHEDC: High-cost distribution levy | jharg",
   "The flat national levy on GB electricity bills that spreads the cost of the north of Scotland's distribution network, year by year.");
 page("energy/electricity-pricing/index.html", "How electricity is priced | jharg",
   "The cost stack behind a GB domestic unit rate: wholesale, network charges, policy levies, supplier costs, and how losses scale each one.");
+page("privacy/index.html", "Privacy and credits | jharg",
+  "What jharg.com collects (no cookies, no accounts), how it uses YouTube, and whose data it shows.");
 page("404.html", "Not found | jharg");
 
 const resultsDir = "public/cx/data/results";
@@ -117,7 +119,12 @@ if (existsSync("public/road/data/seasons.json")) {
   }
 }
 
+// The fonts' licence has to travel with them
+const FONTS = "vendor/gridline/assets/fonts";
+mkdirSync(join(DIST, "licences"), {recursive: true});
+for (const f of readdirSync(FONTS).filter((f) => f.startsWith("OFL"))) copyFileSync(join(FONTS, f), join(DIST, "licences", f));
+
 // Article URLs from before the energy section existed
 for (const p of ["duos", "tnuos", "aahedc", "electricity-pricing"]) redirect(`${p}/index.html`, `/energy/${p}/`);
 
-console.log(`postbuild: ${n} results pages, ${seasons.seasons.length} season pages, ${roadPages} road pages, 8 app pages, 4 redirects`);
+console.log(`postbuild: ${n} results pages, ${seasons.seasons.length} season pages, ${roadPages} road pages, 9 app pages, 4 redirects`);

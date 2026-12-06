@@ -4,7 +4,8 @@
 # ///
 """The daily road update (.github/workflows/road-update.yml): `backfill.run(year, update=True)` for each season
 still under way, which fetches only races just finished or still to come and rebuilds the season, riders and
-calendar feed files; then highlights (videos.py) for seasons with a race in the last VIDEO_DAYS.
+calendar feed files; then highlights (videos.py) for seasons with a race in the last VIDEO_DAYS, and the weekly check
+that every published video is still there.
 
 A season is under way while any of its races is upcoming or ended in the last RECHECK_DAYS. A new season
 (2028) is started once by hand: `uv run road/pipeline/backfill.py 2028`; after that this keeps it up to date.
@@ -15,7 +16,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date
+from datetime import date, timedelta
 
 import backfill
 import videos
@@ -47,10 +48,9 @@ def main() -> int:
         backfill.run(y, update=True)
     # then highlights for races of the last few weeks (needs YOUTUBE_API_KEY to see new uploads)
     vyears = [s["year"] for s in index["seasons"] if recent(s["year"], VIDEO_DAYS)]
-    if vyears:
-        videos.run(sorted(vyears))
+    videos.run(sorted(vyears), since=(date.today() - timedelta(days=VIDEO_DAYS)).isoformat())
     if not years and not vyears:
-        print("no season under way: nothing to do")
+        print("no season under way")
     return 0
 
 

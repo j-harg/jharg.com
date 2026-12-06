@@ -4,6 +4,7 @@ import * as Plot from "@observablehq/plot";
 import {Breadcrumbs, Card, Legend, Slider, Stat} from "../../../gridline";
 import {useTrackFirstChange} from "../../../lib/analytics";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
+import {NesoCredit} from "../NesoCredit";
 import {useTitle} from "../../../shell/useTitle";
 import {annualCost, LLF, PART, STATUS_LABEL, TYPICAL_KWH, YEARS, type AahedcYear} from "./data";
 import {cssVar, pctChange} from "../shared";
@@ -121,6 +122,7 @@ export function AahedcPage() {
         Annual costs apply a flat line loss factor of {LLF}. In practice it varies by region and time of year, typically 1.07
         to 1.10 for a household connection.
       </p>
+      <NesoCredit />
       <p className="en-links">
         <a href="/energy/electricity-pricing/">How electricity is priced →</a>
         <Link to="/energy/tnuos/">TNUoS: transmission charges →</Link>

@@ -4,6 +4,7 @@ import {createRoot} from "react-dom/client";
 import {BrowserRouter, Route, Routes} from "react-router";
 import {Layout} from "./shell/Layout";
 import {NotFound} from "./shell/NotFound";
+import {PrivacyPage} from "./shell/PrivacyPage";
 import {Home} from "./home/Home";
 import {EnergyHome} from "./domains/energy/EnergyHome";
 import {Skeleton} from "./gridline";
@@ -47,6 +48,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="road/races/:race/:year/:stage" element={page(<EditionPage />)} />
           <Route path="road/riders/:rider" element={page(<RiderPage />)} />
           <Route path="road/:year" element={page(<RoadHome />)} />
+          <Route path="privacy" element={<PrivacyPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

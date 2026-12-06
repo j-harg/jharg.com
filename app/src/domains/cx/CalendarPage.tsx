@@ -3,6 +3,7 @@ import {Link, useNavigate, useParams} from "react-router";
 import {Breadcrumbs, Callout, Checkbox, EmptyState, SegmentedControl, Select, Skeleton, Stat} from "../../gridline";
 import {NotFound} from "../../shell/NotFound";
 import {track} from "../../lib/analytics";
+import {YouTubeCredit} from "../../lib/YouTubeCredit";
 import {useTitle} from "../../shell/useTitle";
 import {AddToCalendar, EventCard, VideoGrid, type VideoWithEvent} from "./components";
 import {SEASON_KEY, seasonLabel, seasonPath, todayIso, useSeason, type EventView} from "./data";
@@ -212,13 +213,16 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
               from {season.sources.sporza ? <><a href={season.sources.sporza}>Sporza's season calendar</a> and </> : null}
               <a href={season.sources.wikipedia[0]}>Wikipedia</a>, and the championships and full results from UCI
               DataRide.</>} World Cup race details come from the official results sheets. Videos are linked only from
-          official channels.
+          official channels. <YouTubeCredit />
         </p> : <p>
-          <strong>How this page works.</strong> A scheduled job rebuilds it every day from public sources. The calendar,
-          elite start times (converted from Belgian time) and winners come from <a href={season.sources.sporza ?? undefined}>Sporza's season calendar</a>.
+          <strong>How this page works.</strong> A scheduled job rebuilds it every day from public sources. The calendar
+          and elite start times (converted from Belgian time) come
+          from <a href={season.sources.sporza ?? undefined}>Sporza's season calendar (sporza.be)</a>{season.sources.sporza_paused
+            ? <>, as it stood on {new Date(season.sources.sporza_paused).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"})}.
+              They aren't updated from there any more, so check the organiser's site for late changes.</> : "."}{" "}
           World Cup rounds and categories come from <a href={season.sources.wikipedia[0]}>Wikipedia</a>, and the National
-          Trophy from <a href={season.sources.wikipedia[1]}>Wikipedia's season page</a>. Full
-          results come from UCI DataRide. Videos are linked only from official channels. UK broadcasters are set once per
+          Trophy from <a href={season.sources.wikipedia[1]}>Wikipedia's season page</a>. Winners and
+          full results come from UCI DataRide. Videos are linked only from official channels. <YouTubeCredit /> UK broadcasters are set once per
           season and can change round to round, so check listings. "BE" lists Belgian broadcasters, which are geo-locked.
           A "?" after the support categories means they haven't been confirmed for that event.
         </p>}

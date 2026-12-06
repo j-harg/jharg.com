@@ -8,3 +8,9 @@ __pycache__/
 
 # Raw DataRide responses for the road pipeline (tens of MB; reruns read them offline)
 /road/cache/raw/
+
+# YouTube uploads for matching road highlights: its API policies don't allow passing them on or keeping them long
+/road/cache/youtube/
+
+# Written by uk-pricing-model with the rest of src/data, but unused here (and it would need NESO's credit)
+/src/data/dno_boundaries.geojson

@@ -33,10 +33,11 @@ export interface Season {
   display_tz: string;
   series: Record<SeriesKey, {name: string; short: string}>;
   events: CxEvent[];
-  /** sporza is null for past seasons built from Wikipedia and DataRide (cx/pipeline/backfill.py) */
+  /** sporza is null for past seasons built from Wikipedia and DataRide (cx/pipeline/backfill.py); sporza_paused is
+   * the date it stopped being read */
   /** `calendar: "dataride"`: an older past season whose calendar came from UCI DataRide (wikipedia[0] is then
    * the article for the third Belgian series). */
-  sources: {sporza: string | null; wikipedia: string[]; calendar?: "wikipedia" | "dataride"};
+  sources: {sporza: string | null; sporza_paused?: string | null; wikipedia: string[]; calendar?: "wikipedia" | "dataride"};
 }
 
 /** public/cx/data/seasons.json: the current season first, then past ones, newest first */

@@ -7,6 +7,11 @@ display_tz: Europe/London   # viewer timezone (times shown and ICS descriptions)
 sources:
   # Sporza's season calendar article: full Belgian calendar + World Cup + championships,
   # with elite start times (Belgian clock) and winners, updated through the season.
+  # Paused: VRT's terms (vrt.be/nl/info/gebruiksvoorwaarden, 4.1) don't allow scripts to read its sites without
+  # written permission. While sporza_paused is set nothing is fetched and the last copy (cx/cache/sporza.json)
+  # stands: winners come from DataRide, and a changed start time goes in `overrides` by hand (from the
+  # organiser's site). ucical.py's NOTEs show dates that have moved. Remove the line only with permission.
+  sporza_paused: "2026-12-06"
   sporza_calendar: "https://sporza.be/nl/2026/09/29/wanneer-is-welke-cross-en-welke-wedstrijden-zijn-live-bij-sporza-dit-is-de-complete-veldritkalender-2026-2027~1790685673220/"
   # Wikipedia pages (fetched via the MediaWiki API as wikitext)
   wiki_world_cup: "2026–27 UCI Cyclo-cross World Cup"
@@ -76,7 +81,7 @@ youtube_channels:
   - {id: UCZEjYsUV_YtYkTZ4NMICsYw, name: "Golazo Group"}         # X²O organiser
   - {id: UC7QMT1odZ6QeJPg5GwClUlw, name: "British Cycling"}      # National Trophy / nationals
 
-# Gap-filling: for finished races with no video yet, search YouTube (whitelisted channels only)
+# Gap-filling: for finished races with no video yet, search YouTube (its API, YOUTUBE_API_KEY; whitelisted channels only)
 video_search:
   max_searches_per_run: 6
   # Search again for a race that still has no video, less often as it gets older.

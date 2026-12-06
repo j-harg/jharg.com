@@ -39,6 +39,8 @@ jobs:
         env:
           # Video classification. Without it, videos are collected and wait unclassified.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Video search for races the RSS feeds missed, and the weekly check of stored videos
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
 
       - name: Commit if changed
         id: commit

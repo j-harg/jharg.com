@@ -2,6 +2,7 @@ import {Fragment, useCallback, useMemo, useState} from "react";
 import {useNavigate, useParams, useSearchParams} from "react-router";
 import {Breadcrumbs, Callout, EmptyState, Icon, SegmentedControl, Select, Skeleton, Stat, TextField} from "../../gridline";
 import {track} from "../../lib/analytics";
+import {YouTubeCredit} from "../../lib/YouTubeCredit";
 import {useTitle} from "../../shell/useTitle";
 import {daysUntil, editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, useRoadVideos, riderPath} from "./data";
 import {clock, dayLabel, stageTip, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL, stageShort, raceKind} from "./format";
@@ -628,6 +629,7 @@ export function EditionPage() {
       {e.sources.dataride != null ? "dates" : "Dates"} and class from the <a href={e.sources.uci} target="_blank" rel="noopener">UCI calendar</a>
       {e.sources.wikipedia && <>; stage routes, distances and terrain from <a href={`https://en.wikipedia.org/wiki/${e.sources.wikipedia.replace(/ /g, "_")}`}
         target="_blank" rel="noopener">Wikipedia</a></>}.
+      {videos && Object.keys(videos.races[e.race] ?? {}).length > 0 && <> <YouTubeCredit /></>}
     </p>
   </>;
 }

@@ -88,7 +88,8 @@ export function Layout() {
     </main>
     <footer className="shell-foot caption">
       <span>jharg.com · This site uses anonymous, cookieless analytics.</span>
-      <a className="gl-link" href="https://github.com/j-harg/jharg.com">Source on GitHub</a>
+      <span className="shell-foot-links"><a className="gl-link" href="/privacy/">Privacy and credits</a>
+        <a className="gl-link" href="https://github.com/j-harg/jharg.com">Source on GitHub</a></span>
     </footer>
   </div>;
 }

@@ -1,6 +1,7 @@
 import {useState} from "react";
 import {useNavigate, useParams} from "react-router";
 import {Breadcrumbs, EmptyState, SegmentedControl, Select, Skeleton} from "../../gridline";
+import {YouTubeCredit} from "../../lib/YouTubeCredit";
 import {AddToCalendarMenu, type Feed} from "../../lib/AddToCalendar";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
@@ -139,6 +140,7 @@ export function RoadHome() {
       keep={(r) => (gender === "all" || r.gender === gender) && SORTS[sort](r)} />}
     </section>
     <p className="caption muted road-sources">Results from UCI DataRide; dates and class from the UCI calendar; stage
-      routes and terrain from Wikipedia. Each race's page links to its sources.</p>
+      routes and terrain from Wikipedia. Each race's page links to its sources.
+      {watch && <> <YouTubeCredit /></>}</p>
   </>;
 }

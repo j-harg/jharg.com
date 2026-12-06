@@ -72,10 +72,9 @@ SCHEMA = {
 
 
 def candidates(video: dict, events: list[dict]) -> list[dict]:
-    """Events from 10 days before to 2 days after the upload date (widened for search's fuzzy dates)."""
+    """Events from 10 days before to 2 days after the upload date."""
     pub = datetime.fromisoformat(video["published"].replace("Z", "+00:00")).date()
-    fuzz = video.get("published_uncertainty_days", 0)
-    lo, hi = pub - timedelta(days=10 + fuzz), pub + timedelta(days=2 + fuzz)
+    lo, hi = pub - timedelta(days=10), pub + timedelta(days=2)
     return [e for e in events if e["confirmed"]
             and date.fromisoformat(e["end_date"]) >= lo and date.fromisoformat(e["date"]) <= hi]
 

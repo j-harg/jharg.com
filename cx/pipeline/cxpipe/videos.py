@@ -3,6 +3,8 @@
 State lives in cx/state/videos.json (committed):
   {"videos": {video_id: {...metadata, "first_seen", "match": {...} | absent}},
    "searched": {event_id: last_search_iso}}
+cx/state/youtube_checked.json is when the stored videos, here and in the past seasons' files, were last looked
+up again: YouTube's API policies want that at least every 30 days (ytapi.py).
 """
 from __future__ import annotations
 
@@ -10,9 +12,11 @@ import json
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import classify, youtube
+from . import classify, seasons, youtube, ytapi
 
 STATE = Path(__file__).resolve().parents[2] / "state" / "videos.json"
+CHECKED = STATE.with_name("youtube_checked.json")
+SEARCH_DAYS = 11  # a gap-fill search looks at uploads this long after a race (classify.candidates goes back 10 days)
 SHOW_KINDS = ("highlights", "full_race", "live_stream", "interview")
 KIND_ORDER = {k: i for i, k in enumerate(SHOW_KINDS)}
 CAT_ORDER = {c: i for i, c in enumerate(classify.CATEGORIES)}
@@ -41,10 +45,6 @@ def _add(state: dict, v: dict, now: str) -> bool:
         cur["is_short"], cur["url"] = v["is_short"], v["url"]
         if v["is_short"] and cur.get("match", {}).get("kind") in classify.LONG_FORM:
             cur["match"]["kind"] = "clip"
-    if cur.get("source") == "search" and v["source"] == "rss":
-        # RSS has the exact publish time; search only had "2 weeks ago"
-        cur.update(published=v["published"], description=v["description"], source="rss")
-        cur.pop("published_uncertainty_days", None)
     return False
 
 
@@ -95,15 +95,64 @@ def gather(state: dict, cfg: dict, events: list[dict], *, warnings: list[str], n
         if last and (now_dt - datetime.fromisoformat(last.replace("Z", "+00:00"))) < timedelta(days=every, hours=-3):
             continue
         due.append(ev)
+    if due and not ytapi.available():
+        notes.append(f"{len(due)} races with no video not searched for: set YOUTUBE_API_KEY")
+        due = []
     for ev in sorted(due, key=lambda e: e["end_date"], reverse=True)[:cap]:
         q = f"{ev['name']} {ev['date'][:4]} cyclocross"
         try:
-            for v in youtube.search(q, channels):
+            before = (date.fromisoformat(ev["end_date"]) + timedelta(days=SEARCH_DAYS)).isoformat()
+            for v in youtube.search(q, channels, after=ev["date"], before=before):
                 added += _add(state, v, now)
             state["searched"][ev["id"]] = now
         except Exception as e:  # noqa: BLE001 - search is best-effort; don't fail the run for it
             notes.append(f"youtube search '{q}': {e}")
     return added
+
+
+def refresh(state: dict, *, warnings: list[str], notes: list[str], force: bool = False) -> int:
+    """Look up every stored video again when it's due: new titles, dates and lengths, and drop the ones that are
+    gone. Covers this season's store and the past seasons' files. Returns how many were dropped."""
+    if not (force or ytapi.due(CHECKED)):
+        return 0
+    if not ytapi.available():
+        notes.append("stored videos not re-checked: set YOUTUBE_API_KEY")
+        if late := ytapi.overdue(CHECKED):
+            warnings.append(late)
+        return 0
+    docs = {p: json.loads(p.read_text()) for p in sorted(seasons.SEASONS_DIR.glob("*.json"))}
+    past = [v for d in docs.values() for ev in d["events"] for v in ev.get("videos", [])]
+    ids = [*state["videos"], *(v["video_id"] for v in past)]
+    try:
+        found = ytapi.lookup(ids)
+        lost = ytapi.gone(ids, found)
+    except Exception as e:  # noqa: BLE001 - the links we have still work: try again next run
+        notes.append(f"stored videos not re-checked: {e}")
+        if late := ytapi.overdue(CHECKED):
+            warnings.append(late)
+        return 0
+    for vid in lost & set(state["videos"]):
+        del state["videos"][vid]
+    for vid, v in state["videos"].items():
+        new = found[vid]
+        # the description only helps classify a video: no need to keep it after that
+        v.update(title=new["title"], published=new["published"],
+                 description="" if "match" in v else new["description"].strip()[:400])
+        v.pop("published_uncertainty_days", None)
+        if new["s"]:
+            v["duration_s"] = new["s"]
+    for path, doc in docs.items():
+        before = json.dumps(doc, ensure_ascii=False)
+        for ev in doc["events"]:
+            ev["videos"] = [{**v, "title": found[v["video_id"]]["title"].replace("\u200b", ""),
+                             "published": found[v["video_id"]]["published"]}
+                            for v in ev.get("videos", []) if v["video_id"] not in lost]
+        if json.dumps(doc, ensure_ascii=False) != before:
+            seasons.write_season(doc)
+    ytapi.mark(CHECKED)
+    if lost:
+        notes.append(f"{len(lost)} stored videos are gone from YouTube and were dropped: {', '.join(sorted(lost)[:10])}")
+    return len(lost)
 
 
 def classify_new(state: dict, events: list[dict], *, notes: list[str], cap: int = 160) -> int:

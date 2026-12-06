@@ -9,6 +9,7 @@ import type {Category, RaceDetails, Rider} from "./types";
 import {Podium} from "../../gridline/sport";
 import "./cx.css";
 import {track} from "../../lib/analytics";
+import {YouTubeCredit} from "../../lib/YouTubeCredit";
 
 const CAT_LABEL: Record<Category, string> = {
   "Elite Women": "Elite W", "Elite Men": "Elite M", "U23 Women": "U23 W", "U23 Men": "U23 M",
@@ -147,6 +148,7 @@ export function ResultsPage() {
       {details && <> Teams, years of birth and the race facts come from the official{" "}
         {cat.race ? <a href={cat.race.source} target="_blank" rel="noopener">results sheet</a> : "results sheets"}{" "}
         (timing by {cat.race?.timing ?? "ChronoRace"}); riders who didn't finish aren't on it.</>}
+      {videos.length > 0 && <> <YouTubeCredit /></>}
     </p>
   </>;
 }

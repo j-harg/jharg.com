@@ -14,9 +14,11 @@ How often things are looked at (to save fetches and model calls):
 - Results: see results.py (re-checked on a falling schedule for 14 days after a race).
 - Video search: see video_search in season.yaml (less often as a race gets older).
 - YouTube RSS: every run in season; the feeds only hold a channel's last 15 uploads.
+- Stored videos: looked up again weekly, as YouTube's API policies ask (videos.refresh).
 - The model only sees videos it hasn't classified before, so its cost follows new uploads.
 
 Video classification needs ANTHROPIC_API_KEY. Without it, videos are collected and wait.
+Video search and the weekly check need YOUTUBE_API_KEY. Without it, only the RSS feeds are read.
 
 Writes only when the event data changed, so scheduled runs don't create empty commits.
 Exits non-zero if any source failed (the last good cached copy is still used), so the
@@ -84,7 +86,13 @@ def main() -> int:
             return json.loads((net.CACHE_DIR / f"{name}.json").read_text())
         return net.with_cache(name, produce, min_rows=min_rows, warnings=warnings)
 
-    sporza_rows = source("sporza", lambda: sporza.parse(net.fetch(src["sporza_calendar"]), start_year), 20)
+    if src.get("sporza_paused"):  # not fetched: the last copy in cx/cache/ stands (see season.yaml)
+        sporza_rows = json.loads((net.CACHE_DIR / "sporza.json").read_text())
+        if not any(r["date"].startswith(str(start_year)) for r in sporza_rows):
+            raise SystemExit(f"Sporza is paused and cx/cache/sporza.json has no {cfg['season']} races: "
+                             "the new season needs another calendar source")
+    else:
+        sporza_rows = source("sporza", lambda: sporza.parse(net.fetch(src["sporza_calendar"]), start_year), 20)
     wc_rows = source("wiki_world_cup", lambda: wiki.world_cup(net.wiki_wikitext(src["wiki_world_cup"])), 6)
     nt_rows = source("wiki_national_trophy",
                      lambda: wiki.national_trophy(net.wiki_wikitext(src["wiki_season"]),
@@ -106,6 +114,8 @@ def main() -> int:
     new_videos = 0 if args.offline else videos.gather(
         vstate, cfg, events, warnings=warnings, notes=notes, search_cap=args.search_cap, backfill=args.backfill,
         force=args.force)
+    if not args.offline:
+        videos.refresh(vstate, warnings=warnings, notes=notes)
     try:
         classified = videos.classify_new(vstate, events, notes=notes)
     except Exception as e:  # noqa: BLE001 - keep the calendar publishing even if the model call fails
@@ -117,14 +127,14 @@ def main() -> int:
     previous = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() else {}
     content = {"season": cfg["season"], "display_tz": cfg["display_tz"],
                "series": {k: {"name": v["name"], "short": v["short"]} for k, v in cfg["series"].items()},
-               "events": events}
+               "events": events,
+               "sources": {"sporza": src["sporza_calendar"], "sporza_paused": src.get("sporza_paused"),
+                           "wikipedia": [f"https://en.wikipedia.org/wiki/{src['wiki_world_cup'].replace(' ', '_')}",
+                                         f"https://en.wikipedia.org/wiki/{src['wiki_season'].replace(' ', '_')}"]}}
     changed = {k: previous.get(k) for k in content} != content
     generated_at = (datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if changed
                     else previous.get("generated_at"))
-    doc = {"generated_at": generated_at, **content,
-           "sources": {"sporza": src["sporza_calendar"],
-                       "wikipedia": [f"https://en.wikipedia.org/wiki/{src['wiki_world_cup'].replace(' ', '_')}",
-                                     f"https://en.wikipedia.org/wiki/{src['wiki_season'].replace(' ', '_')}"]}}
+    doc = {"generated_at": generated_at, **content}
 
     stamp = generated_at.replace("-", "").replace(":", "")
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
