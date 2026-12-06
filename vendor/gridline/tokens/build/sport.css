@@ -1,11 +1,13 @@
 /* Gridline sport tokens (load after core.css) — generated from the token files by scripts/build-tokens.mjs */
 :root, [data-theme="day"] {
-  --terrain-flat: #5d8f4a;
+  --terrain-flat: #538042;
   --terrain-hilly: #c49a2c;
-  --terrain-medium-mountain: #c06a2e;
+  --terrain-medium-mountain: #af602a;
   --terrain-mountain: #8c3a2b;
   --terrain-itt: #3c6ea6;
   --terrain-ttt: #6a52a3;
+  --on-terrain: var(--on-data-strong);
+  --on-terrain-hilly: #14201c;
   --medal-gold: #c9a227;
   --medal-silver: #9aa3ad;
   --medal-bronze: #b07a4f;
@@ -15,9 +17,11 @@
   --terrain-flat: #79ad65;
   --terrain-hilly: #d6b04a;
   --terrain-medium-mountain: #d9854b;
-  --terrain-mountain: #c25e4b;
+  --terrain-mountain: #c46250;
   --terrain-itt: #6a98cf;
   --terrain-ttt: #9481cf;
+  --on-terrain: var(--on-data-strong);
+  --on-terrain-hilly: #0c1315;
   --tier-classic: #45c2c9;
 }
 @media (prefers-color-scheme: dark) {
@@ -25,9 +29,11 @@
     --terrain-flat: #79ad65;
     --terrain-hilly: #d6b04a;
     --terrain-medium-mountain: #d9854b;
-    --terrain-mountain: #c25e4b;
+    --terrain-mountain: #c46250;
     --terrain-itt: #6a98cf;
     --terrain-ttt: #9481cf;
+    --on-terrain: var(--on-data-strong);
+    --on-terrain-hilly: #0c1315;
     --tier-classic: #45c2c9;
   }
 }

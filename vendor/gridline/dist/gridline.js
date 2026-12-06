@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Gridline","components":[{"name":"Icon"},{"name":"Button"},{"name":"IconButton"},{"name":"TextField"},{"name":"Select"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"SegmentedControl"},{"name":"Slider"},{"name":"Num"},{"name":"Badge"},{"name":"Card"},{"name":"Stat"},{"name":"DataTable"},{"name":"Tooltip"},{"name":"Callout"},{"name":"ProgressBar"},{"name":"Tabs"},{"name":"TopBar"},{"name":"SideNav"},{"name":"Breadcrumbs"},{"name":"Dialog"},{"name":"Toast"},{"name":"Spinner"},{"name":"Skeleton"},{"name":"EmptyState"},{"name":"HexTile"},{"name":"HexMap"},{"name":"Legend"},{"name":"ScaleLegend"},{"name":"GenerationMix"},{"name":"MeritOrder"},{"name":"TimeSeries"},{"name":"Sparkline"},{"name":"FrequencyGauge"},{"name":"YieldStrip"},{"name":"Pathway"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Gridline","components":[{"name":"Icon"},{"name":"Button"},{"name":"IconButton"},{"name":"TextField"},{"name":"Select"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"SegmentedControl"},{"name":"Slider"},{"name":"Num"},{"name":"Badge"},{"name":"Card"},{"name":"Stat"},{"name":"DataTable"},{"name":"Tooltip"},{"name":"Callout"},{"name":"ProgressBar"},{"name":"Tabs"},{"name":"TopBar"},{"name":"SideNav"},{"name":"Breadcrumbs"},{"name":"Dialog"},{"name":"Toast"},{"name":"Spinner"},{"name":"Skeleton"},{"name":"EmptyState"},{"name":"HexTile"},{"name":"HexMap"},{"name":"Legend"},{"name":"ScaleLegend"},{"name":"GenerationMix"},{"name":"MeritOrder"},{"name":"TimeSeries"},{"name":"Sparkline"},{"name":"FrequencyGauge"},{"name":"YieldStrip"},{"name":"Pathway"},{"name":"StageRibbon"},{"name":"Podium"},{"name":"SeasonTimeline"},{"name":"HighlightLink"}]} */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -12,6 +12,10 @@
     } catch (e) {
       throw mod = 0, e;
     }
+  };
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
   };
   var __copyProps = (to, from, except, desc) => {
     if (from && typeof from === "object" || typeof from === "function") {
@@ -37,6 +41,59 @@
     }
   });
 
+  // src/index.ts
+  var index_exports = {};
+  __export(index_exports, {
+    Badge: () => Badge,
+    Breadcrumbs: () => Breadcrumbs,
+    Button: () => Button,
+    Callout: () => Callout,
+    Card: () => Card,
+    Checkbox: () => Checkbox,
+    DataTable: () => DataTable,
+    Delta: () => Delta,
+    Dialog: () => Dialog,
+    EmptyState: () => EmptyState,
+    IC: () => IC,
+    Icon: () => Icon,
+    IconButton: () => IconButton,
+    Legend: () => Legend,
+    Num: () => Num,
+    ProgressBar: () => ProgressBar,
+    RadioGroup: () => RadioGroup,
+    ScaleLegend: () => ScaleLegend,
+    SegmentedControl: () => SegmentedControl,
+    Select: () => Select,
+    SideNav: () => SideNav,
+    Skeleton: () => Skeleton,
+    Slider: () => Slider,
+    Sparkline: () => Sparkline,
+    Spinner: () => Spinner,
+    Stat: () => Stat,
+    Switch: () => Switch,
+    TONE_ICON: () => TONE_ICON,
+    Tabs: () => Tabs,
+    TextField: () => TextField,
+    TimeSeries: () => TimeSeries,
+    Toast: () => Toast,
+    Tooltip: () => Tooltip,
+    TopBar: () => TopBar,
+    Wordmark: () => Wordmark,
+    addIcons: () => addIcons,
+    col: () => col,
+    cx: () => cx,
+    fmt: () => fmt,
+    hexPath: () => hexPath,
+    hexPoints: () => hexPoints,
+    iconEls: () => iconEls,
+    niceMax: () => niceMax,
+    niceStep: () => niceStep,
+    niceTicks: () => niceTicks,
+    offsetToPixel: () => offsetToPixel,
+    spTime: () => spTime,
+    useId: () => useId
+  });
+
   // src/core/util.ts
   var React = __toESM(require_react());
   var h = React.createElement;
@@ -46,7 +103,7 @@
     return names.filter(Boolean).join(" ");
   }
   function col(c) {
-    if (!c) return "var(--fuel-other)";
+    if (!c) return "var(--ink-muted)";
     return c[0] === "#" || c.indexOf("var(") === 0 || c.indexOf("rgb") === 0 ? c : "var(--" + c + ")";
   }
   var uid = 0;
@@ -95,27 +152,13 @@
     for (let v = a; v <= b + st / 2; v += st) out.push(Math.round(v * 1e6) / 1e6);
     return out;
   }
-
-  // src/energy/fuels.ts
-  var FUEL_ICONS = {
-    wind: [["path", "M12 11v10M9 21h6"], ["path", "M12 11l-.6-7.6c0-.6.9-.9 1.2-.3L13 4z"], ["path", "M12 11l6.6 3.9c.5.3.3 1.2-.3 1.2L17.5 16z"], ["path", "M12 11l-6.9 3.4c-.5.3-.2 1.1.3 1.1L6.6 16z"], ["circle", 12, 11, 1.2]],
-    solar: [["circle", 12, 12, 4], ["path", "M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"]],
-    hydro: [["path", "M12 3c3.5 4.4 6 7.6 6 10.6a6 6 0 0 1-12 0C6 10.6 8.5 7.4 12 3z"], ["path", "M9 14.5c.4 1.4 1.5 2.4 3 2.5"]],
-    nuclear: [["circle", 12, 12, 1.4], ["ellipse", 12, 12, 9, 3.6, 0], ["ellipse", 12, 12, 9, 3.6, 60], ["ellipse", 12, 12, 9, 3.6, -60]],
-    gas: [["path", "M12 3c.8 3.4 5.5 5.6 5.5 10.3a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.2 2.6-5.3.2 1.8 1.1 2.8 2.4 3.1-.3-2.8-.6-5.1.5-8.1z"]],
-    coal: [["path", "M4 16.5l2.5-7 5.5-3.5 6 3 2 7.5-4 3.5H8z"], ["path", "M9 12l3-1.5 3 2"]],
-    oil: [["rect", 6, 3, 12, 18, 1.5], ["path", "M6 8h12M6 16h12"]],
-    biomass: [["path", "M5 19C5 11 11 5 19 5c0 8-6 14-14 14z"], ["path", "M5 19l8-8"]],
-    storage: [["rect", 3, 7, 16, 10, 1.5], ["path", "M21 10.5v3"], ["path", "M12 8.5l-3 4h3l-1 3"]],
-    interconnector: [["path", "M4 8.5h15M15.5 5l3.5 3.5-3.5 3.5"], ["path", "M20 15.5H5M8.5 12L5 15.5 8.5 19"]],
-    demand: [["path", "M4 11l8-7 8 7"], ["path", "M6 9.5V20h12V9.5"], ["path", "M12.5 11.5l-2 3h3l-2 3"]],
-    other: [["path", "M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"], ["path", "M9.5 10a2.5 2.5 0 1 1 3.2 2.4c-.5.2-.7.6-.7 1.1M12 16.5h.01"]]
-  };
-  var FUELS = ["wind", "solar", "hydro", "nuclear", "gas", "coal", "oil", "biomass", "storage", "interconnector", "other"];
-  var FUEL_LABEL = { wind: "Wind", solar: "Solar", hydro: "Hydro", nuclear: "Nuclear", gas: "Gas", coal: "Coal", oil: "Oil", biomass: "Biomass", storage: "Storage", interconnector: "Imports", other: "Other" };
+  function niceMax(v) {
+    const e = Math.pow(10, Math.floor(Math.log10(v || 1))), m = v / e;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e;
+  }
 
   // src/core/icons.ts
-  var UI_ICONS = {
+  var IC = {
     bolt: [["path", "M13 2.5L5 14h6l-1 7.5L18 10h-6z"]],
     "chevron-down": [["path", "M6 9l6 6 6-6"]],
     "chevron-right": [["path", "M9 6l6 6-6 6"]],
@@ -145,11 +188,15 @@
     external: [["path", "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"]],
     user: [["circle", 12, 8, 4], ["path", "M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"]],
     bell: [["path", "M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"], ["path", "M10 20.5h4"]],
-    hex: [["path", "M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"]]
+    hex: [["path", "M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"]],
+    // drawn for a name nobody has registered
+    unknown: [["path", "M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"], ["path", "M9.5 10a2.5 2.5 0 1 1 3.2 2.4c-.5.2-.7.6-.7 1.1M12 16.5h.01"]]
   };
-  var IC = Object.assign({}, FUEL_ICONS, UI_ICONS);
+  function addIcons(icons) {
+    Object.assign(IC, icons);
+  }
   function iconEls(name) {
-    return (IC[name] || IC.other).map(function(e, i) {
+    return (IC[name] || IC.unknown).map(function(e, i) {
       if (e[0] === "path") return h("path", { key: i, d: e[1] });
       if (e[0] === "circle") return h("circle", { key: i, cx: e[1], cy: e[2], r: e[3] });
       if (e[0] === "rect") return h("rect", { key: i, x: e[1], y: e[2], width: e[3], height: e[4], rx: e[5] });
@@ -260,8 +307,8 @@
         s[1](n);
         p.onChange && p.onChange(n);
       } }),
-      p.ticks && h("div", { className: "gl-slider-ticks", "aria-hidden": true }, p.ticks.map(function(t, i) {
-        return h("span", { key: i }, t);
+      p.ticks && h("div", { className: "gl-slider-ticks", "aria-hidden": true }, p.ticks.map(function(t2, i) {
+        return h("span", { key: i }, t2);
       }))
     );
   }
@@ -269,51 +316,22 @@
   // src/core/display.ts
   var React2 = __toESM(require_react());
 
-  // src/energy/scales.ts
-  var CARBON_BANDS = [50, 130, 210, 310];
-  function carbonStep(v) {
-    for (var i = 0; i < CARBON_BANDS.length; i++) if (v < CARBON_BANDS[i]) return i + 1;
-    return 5;
-  }
-  function priceToken(v, avg) {
-    avg = avg || 75;
-    if (v < -20) return "price-neg-2";
-    if (v < 0) return "price-neg-1";
-    if (v < avg * 1.15) return "price-mid";
-    if (v < avg * 1.6) return "price-pos-1";
-    if (v < 300) return "price-pos-2";
-    return "price-spike";
-  }
-  var STRONG = { "carbon-4": 1, "carbon-5": 1, "price-neg-2": 1, "price-pos-2": 1, "price-spike": 1 };
-  var scales = {
-    carbon: { token: function(v) {
-      return "carbon-" + carbonStep(v);
-    }, label: "gCO\u2082/kWh", steps: [{ token: "carbon-1", label: "<50" }, { token: "carbon-2", label: "50" }, { token: "carbon-3", label: "130" }, { token: "carbon-4", label: "210" }, { token: "carbon-5", label: "310+" }] },
-    price: { token: function(v, o) {
-      return priceToken(v, o && o.avg);
-    }, label: "\xA3/MWh", steps: [{ token: "price-neg-2", label: "<\u221220" }, { token: "price-neg-1", label: "<0" }, { token: "price-mid", label: "avg" }, { token: "price-pos-1", label: "+15%" }, { token: "price-pos-2", label: "+60%" }, { token: "price-spike", label: "\xA3300+" }] }
-  };
-  function labelInk(token) {
-    return STRONG[token] || String(token).indexOf("fuel-") === 0 ? "var(--on-data-strong)" : "var(--ink)";
-  }
-
   // src/core/charts.ts
   function Legend(p) {
     return h("ul", { className: "gl-legend", "aria-label": p.label || "Legend" }, p.items.map(function(it) {
-      var c = col(it.color || it.fuel && "fuel-" + it.fuel);
+      var c = col(it.color);
       var sw = it.shape === "line" ? h("svg", { width: 16, height: 8, "aria-hidden": true }, h("path", { d: "M0 4H16", stroke: c, strokeWidth: 2.5, strokeDasharray: it.dashed ? "3 2" : void 0 })) : h("svg", { width: 12, height: 14, viewBox: "0 0 12 14", "aria-hidden": true }, h("path", { d: hexPath(6, 7, 12), fill: c }));
-      return h("li", { key: it.label || it.fuel }, sw, h("span", null, it.label || FUEL_LABEL[it.fuel]), it.value != null && h("span", { className: "gl-legend-val" }, it.value));
+      return h("li", { key: it.label }, sw, h("span", null, it.label), it.value != null && h("span", { className: "gl-legend-val" }, it.value));
     }));
   }
   function ScaleLegend(p) {
-    var sc = scales[p.scale || "carbon"];
     return h(
       "div",
       null,
-      h("div", { className: "gl-help", style: { marginBottom: 6 } }, p.label || sc.label),
-      h("div", { className: "gl-ramp", role: "img", "aria-label": (p.label || sc.label) + " scale: " + sc.steps.map(function(s) {
+      h("div", { className: "gl-help", style: { marginBottom: 6 } }, p.label),
+      h("div", { className: "gl-ramp", role: "img", "aria-label": p.label + " scale: " + p.steps.map(function(s) {
         return s.label;
-      }).join(", ") }, sc.steps.map(function(s) {
+      }).join(", ") }, p.steps.map(function(s) {
         return h("div", { className: "gl-ramp-step", key: s.token }, h("span", { style: { background: col(s.token) } }), h("span", null, s.label));
       }))
     );
@@ -376,15 +394,15 @@
           }
         },
         h("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "var(--surface-sunken)" }),
-        yt.map(function(t, i) {
-          return h("g", { key: i }, h("line", { className: "gl-grid", x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }), h("text", { x: m.l - 6, y: y(t) + 4, textAnchor: "end" }, fmt(t, 0)));
+        yt.map(function(t2, i) {
+          return h("g", { key: i }, h("line", { className: "gl-grid", x1: m.l, x2: W - m.r, y1: y(t2), y2: y(t2) }), h("text", { x: m.l - 6, y: y(t2) + 4, textAnchor: "end" }, fmt(t2, 0)));
         }),
         lo < 0 && h("line", { className: "gl-axis", x1: m.l, x2: W - m.r, y1: y(0), y2: y(0) }),
         p.band && h("rect", { x: m.l, width: iw, y: y(p.band[1]), height: y(p.band[0]) - y(p.band[1]), fill: "var(--positive-soft)", opacity: 0.8 }),
         kind === "stacked" ? series.map(function(s, i) {
-          return h("path", { key: s.name, d: area(stacks[i][1], stacks[i][0]), fill: col(s.color || "fuel-" + s.fuel), stroke: "var(--surface-sunken)", strokeWidth: 0.75 });
+          return h("path", { key: s.name, d: area(stacks[i][1], stacks[i][0]), fill: col(s.color), stroke: "var(--surface-sunken)", strokeWidth: 0.75 });
         }) : series.map(function(s, si) {
-          var c = col(s.color || s.fuel && "fuel-" + s.fuel || "current"), fa = s.forecastFrom;
+          var c = col(s.color || "current"), fa = s.forecastFrom;
           var actual = fa != null ? s.values.slice(0, fa + 1) : s.values, fc = fa != null ? s.values.map(function(v, i) {
             return i >= fa ? v : null;
           }) : null;
@@ -417,7 +435,7 @@
         })
       ),
       p.legend !== false && series.length > 1 && h(Legend, { items: series.map(function(s) {
-        return { label: s.name, color: s.color || s.fuel && "fuel-" + s.fuel, shape: kind === "stacked" ? "hex" : "line" };
+        return { label: s.name, color: s.color || (kind === "stacked" ? void 0 : "current"), shape: kind === "stacked" ? "hex" : "line" };
       }) })
     );
   }
@@ -457,7 +475,7 @@
   function Card(p) {
     return h(
       "section",
-      { className: cx("gl-card", p.floating && "gl-card-floating", p.className), style: p.style },
+      { className: cx("gl-card", p.floating && "gl-card-floating", p.dense && "gl-card-dense", p.className), style: p.style },
       (p.title || p.actions) && h("header", { className: "gl-card-head" }, h("div", null, p.eyebrow && h("div", { className: "gl-overline" }, p.eyebrow), p.title && h("h3", { className: "gl-card-title" }, p.title), p.subtitle && h("p", { className: "gl-card-sub" }, p.subtitle)), p.actions && h("div", { style: { display: "flex", gap: 8 } }, p.actions)),
       h("div", { className: "gl-card-body" }, p.children),
       p.footer && h("footer", { className: "gl-card-foot" }, p.footer)
@@ -544,8 +562,8 @@
   function Tabs(p) {
     var s = useState(p.defaultValue || p.tabs[0] && p.tabs[0].value), v = p.value !== void 0 ? p.value : s[0];
     function onKeyDown(e) {
-      var n = p.tabs.length, i = Math.max(0, p.tabs.map(function(t) {
-        return t.value;
+      var n = p.tabs.length, i = Math.max(0, p.tabs.map(function(t2) {
+        return t2.value;
       }).indexOf(v)), to;
       if (e.key === "ArrowRight") to = (i + 1) % n;
       else if (e.key === "ArrowLeft") to = (i - 1 + n) % n;
@@ -558,11 +576,11 @@
       var btn = e.currentTarget.querySelectorAll("[role=tab]")[to];
       if (btn) btn.focus();
     }
-    return h("div", { className: "gl-tabs", role: "tablist", "aria-label": p.label, onKeyDown }, p.tabs.map(function(t) {
-      return h("button", { key: t.value, role: "tab", type: "button", className: "gl-tab", "aria-selected": v === t.value ? "true" : "false", tabIndex: v === t.value ? 0 : -1, onClick: function() {
-        s[1](t.value);
-        p.onChange && p.onChange(t.value);
-      } }, t.icon && h(Icon, { name: t.icon, size: 16 }), t.label, t.count != null && h("span", { className: "gl-tab-count" }, t.count));
+    return h("div", { className: "gl-tabs", role: "tablist", "aria-label": p.label, onKeyDown }, p.tabs.map(function(t2) {
+      return h("button", { key: t2.value, role: "tab", type: "button", className: "gl-tab", "aria-selected": v === t2.value ? "true" : "false", tabIndex: v === t2.value ? 0 : -1, onClick: function() {
+        s[1](t2.value);
+        p.onChange && p.onChange(t2.value);
+      } }, t2.icon && h(Icon, { name: t2.icon, size: 16 }), t2.label, t2.count != null && h("span", { className: "gl-tab-count" }, t2.count));
     }));
   }
 
@@ -687,6 +705,80 @@
     );
   }
 
+  // src/energy/index.ts
+  var energy_exports = {};
+  __export(energy_exports, {
+    CARBON_BANDS: () => CARBON_BANDS,
+    DEMO_CARBON: () => DEMO_CARBON,
+    DNO: () => DNO,
+    FUELS: () => FUELS,
+    FUEL_ICONS: () => FUEL_ICONS,
+    FUEL_LABEL: () => FUEL_LABEL,
+    FrequencyGauge: () => FrequencyGauge,
+    GenerationMix: () => GenerationMix,
+    HexMap: () => HexMap,
+    HexTile: () => HexTile,
+    MeritOrder: () => MeritOrder,
+    Pathway: () => Pathway,
+    YieldStrip: () => YieldStrip,
+    carbonStep: () => carbonStep,
+    dnoCells: () => dnoCells,
+    fuelItem: () => fuelItem,
+    labelInk: () => labelInk,
+    priceToken: () => priceToken,
+    scales: () => scales
+  });
+
+  // src/energy/fuels.ts
+  var FUEL_ICONS = {
+    wind: [["path", "M12 11v10M9 21h6"], ["path", "M12 11l-.6-7.6c0-.6.9-.9 1.2-.3L13 4z"], ["path", "M12 11l6.6 3.9c.5.3.3 1.2-.3 1.2L17.5 16z"], ["path", "M12 11l-6.9 3.4c-.5.3-.2 1.1.3 1.1L6.6 16z"], ["circle", 12, 11, 1.2]],
+    solar: [["circle", 12, 12, 4], ["path", "M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"]],
+    hydro: [["path", "M12 3c3.5 4.4 6 7.6 6 10.6a6 6 0 0 1-12 0C6 10.6 8.5 7.4 12 3z"], ["path", "M9 14.5c.4 1.4 1.5 2.4 3 2.5"]],
+    nuclear: [["circle", 12, 12, 1.4], ["ellipse", 12, 12, 9, 3.6, 0], ["ellipse", 12, 12, 9, 3.6, 60], ["ellipse", 12, 12, 9, 3.6, -60]],
+    gas: [["path", "M12 3c.8 3.4 5.5 5.6 5.5 10.3a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.2 2.6-5.3.2 1.8 1.1 2.8 2.4 3.1-.3-2.8-.6-5.1.5-8.1z"]],
+    coal: [["path", "M4 16.5l2.5-7 5.5-3.5 6 3 2 7.5-4 3.5H8z"], ["path", "M9 12l3-1.5 3 2"]],
+    oil: [["rect", 6, 3, 12, 18, 1.5], ["path", "M6 8h12M6 16h12"]],
+    biomass: [["path", "M5 19C5 11 11 5 19 5c0 8-6 14-14 14z"], ["path", "M5 19l8-8"]],
+    storage: [["rect", 3, 7, 16, 10, 1.5], ["path", "M21 10.5v3"], ["path", "M12 8.5l-3 4h3l-1 3"]],
+    interconnector: [["path", "M4 8.5h15M15.5 5l3.5 3.5-3.5 3.5"], ["path", "M20 15.5H5M8.5 12L5 15.5 8.5 19"]],
+    demand: [["path", "M4 11l8-7 8 7"], ["path", "M6 9.5V20h12V9.5"], ["path", "M12.5 11.5l-2 3h3l-2 3"]],
+    other: [["path", "M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"], ["path", "M9.5 10a2.5 2.5 0 1 1 3.2 2.4c-.5.2-.7.6-.7 1.1M12 16.5h.01"]]
+  };
+  addIcons(FUEL_ICONS);
+  var FUELS = ["wind", "solar", "hydro", "nuclear", "gas", "coal", "oil", "biomass", "storage", "interconnector", "other"];
+  var FUEL_LABEL = { wind: "Wind", solar: "Solar", hydro: "Hydro", nuclear: "Nuclear", gas: "Gas", coal: "Coal", oil: "Oil", biomass: "Biomass", storage: "Storage", interconnector: "Imports", other: "Other" };
+  function fuelItem(fuel, item) {
+    return Object.assign({ label: FUEL_LABEL[fuel], color: "fuel-" + fuel }, item);
+  }
+
+  // src/energy/scales.ts
+  var CARBON_BANDS = [50, 130, 210, 310];
+  function carbonStep(v) {
+    for (var i = 0; i < CARBON_BANDS.length; i++) if (v < CARBON_BANDS[i]) return i + 1;
+    return 5;
+  }
+  function priceToken(v, avg) {
+    avg = avg || 75;
+    if (v < -20) return "price-neg-2";
+    if (v < 0) return "price-neg-1";
+    if (v < avg * 1.15) return "price-mid";
+    if (v < avg * 1.6) return "price-pos-1";
+    if (v < 300) return "price-pos-2";
+    return "price-spike";
+  }
+  var STRONG = { "carbon-4": 1, "carbon-5": 1, "price-neg-2": 1, "price-pos-2": 1, "price-spike": 1 };
+  var scales = {
+    carbon: { token: function(v) {
+      return "carbon-" + carbonStep(v);
+    }, label: "gCO\u2082/kWh", steps: [{ token: "carbon-1", label: "<50" }, { token: "carbon-2", label: "50" }, { token: "carbon-3", label: "130" }, { token: "carbon-4", label: "210" }, { token: "carbon-5", label: "310+" }] },
+    price: { token: function(v, o) {
+      return priceToken(v, o && o.avg);
+    }, label: "\xA3/MWh", steps: [{ token: "price-neg-2", label: "<\u221220" }, { token: "price-neg-1", label: "<0" }, { token: "price-mid", label: "avg" }, { token: "price-pos-1", label: "+15%" }, { token: "price-pos-2", label: "+60%" }, { token: "price-spike", label: "\xA3300+" }] }
+  };
+  function labelInk(token) {
+    return STRONG[token] || String(token).indexOf("fuel-") === 0 ? "var(--on-data-strong)" : "var(--ink)";
+  }
+
   // src/energy/hex.ts
   function HexTile(p) {
     var w2 = p.size || 72, hgt = w2 * 2 / Math.sqrt(3), token = p.fill || (p.scale && p.value != null ? scales[p.scale].token(p.value) : "hex-ground");
@@ -745,7 +837,7 @@
       { style: { position: "relative", display: "inline-block" } },
       h(
         "svg",
-        { className: "gl-chart gl-hexmap", width: W, height: H, viewBox: [-2, -2, W, H].join(" "), role: "group", "aria-label": p.label || "Regional map" },
+        { className: "gl-chart ge-hexmap", width: W, height: H, viewBox: [-2, -2, W, H].join(" "), role: "group", "aria-label": p.label || "Regional map" },
         cells.slice().sort(function(a, b) {
           return Number(a.id === sel) - Number(b.id === sel);
         }).map(function(c) {
@@ -757,7 +849,7 @@
             }, onMouseLeave: function() {
               hov[1](null);
             } },
-            h("path", { className: cx("gl-hexcell", isSel && "gl-hexcell-sel"), d: hexPath(pt[0], pt[1], w2 - 1), fill: col(token), tabIndex: 0, role: "button", "aria-pressed": isSel ? "true" : "false", "aria-label": (c.name || c.label) + (c.value != null ? ", " + fmt(c.value, 0) + " " + (p.unit || sc && sc.label || "") : ""), opacity: hov[0] && hov[0] !== c.id ? 0.7 : 1, onClick: function() {
+            h("path", { className: cx("ge-hexcell", isSel && "ge-hexcell-sel"), d: hexPath(pt[0], pt[1], w2 - 1), fill: col(token), tabIndex: 0, role: "button", "aria-pressed": isSel ? "true" : "false", "aria-label": (c.name || c.label) + (c.value != null ? ", " + fmt(c.value, 0) + " " + (p.unit || sc && sc.label || "") : ""), opacity: hov[0] && hov[0] !== c.id ? 0.7 : 1, onClick: function() {
               pick(c);
             }, onKeyDown: function(e) {
               if (e.key === "Enter" || e.key === " ") {
@@ -769,9 +861,9 @@
             }, onBlur: function() {
               hov[1](null);
             } }),
-            isSel && h("path", { className: "gl-hexcell-flare", d: hexPath(pt[0], pt[1], w2 - 1) }),
-            w2 >= 44 && h("text", { className: "gl-hexlabel", x: pt[0], y: pt[1] - (p.showValues !== false ? 2 : -4), textAnchor: "middle", style: { fill: labelInk(token), fontSize: Math.max(8, w2 * 0.17) } }, c.label),
-            w2 >= 44 && p.showValues !== false && c.value != null && h("text", { className: "gl-hexval", x: pt[0], y: pt[1] + w2 * 0.22, textAnchor: "middle", style: { fill: labelInk(token), fontSize: Math.max(8, w2 * 0.18) } }, fmt(c.value, 0))
+            isSel && h("path", { className: "ge-hexcell-flare", d: hexPath(pt[0], pt[1], w2 - 1) }),
+            w2 >= 44 && h("text", { className: "ge-hexlabel", x: pt[0], y: pt[1] - (p.showValues !== false ? 2 : -4), textAnchor: "middle", style: { fill: labelInk(token), fontSize: Math.max(8, w2 * 0.17) } }, c.label),
+            w2 >= 44 && p.showValues !== false && c.value != null && h("text", { className: "ge-hexval", x: pt[0], y: pt[1] + w2 * 0.22, textAnchor: "middle", style: { fill: labelInk(token), fontSize: Math.max(8, w2 * 0.18) } }, fmt(c.value, 0))
           );
         })
       ),
@@ -809,7 +901,7 @@
       return a + Math.max(0, d.value);
     }, 0) || 1;
     var legend = h(Legend, { items: data.map(function(d) {
-      return { fuel: d.fuel, value: fmt(d.value / tot * 100, 0) + "%" };
+      return fuelItem(d.fuel, { value: fmt(d.value / tot * 100, 0) + "%" });
     }) });
     var summary = (p.label || "Generation mix") + ": " + data.map(function(d) {
       return FUEL_LABEL[d.fuel] + " " + fmt(d.value / tot * 100, 0) + "%";
@@ -825,7 +917,7 @@
         { style: { display: "flex", flexDirection: "column", gap: 12 } },
         h(
           "svg",
-          { className: "gl-waffle", width: W, height: H, viewBox: [-1, -1, W, H].join(" "), role: "img", "aria-label": summary },
+          { className: "ge-waffle", width: W, height: H, viewBox: [-1, -1, W, H].join(" "), role: "img", "aria-label": summary },
           list.map(function(f, i) {
             var pt = offsetToPixel(i % colsN, Math.floor(i / colsN), w2);
             return h("path", { key: i, d: hexPath(pt[0], pt[1], w2 - 1.5), fill: col("fuel-" + f) });
@@ -837,7 +929,7 @@
     return h(
       "div",
       { style: { display: "flex", flexDirection: "column", gap: 12, minWidth: 280 } },
-      h("div", { className: "gl-mix-bar", role: "img", "aria-label": summary }, data.map(function(d) {
+      h("div", { className: "ge-mix-bar", role: "img", "aria-label": summary }, data.map(function(d) {
         return h("span", { key: d.fuel, title: FUEL_LABEL[d.fuel] + " " + fmt(d.value) + " " + (p.unit || "GW"), style: { flex: Math.max(0, d.value) + " 0 0", background: col("fuel-" + d.fuel) } });
       })),
       p.legend !== false && legend
@@ -852,8 +944,8 @@
       return a + x2.capacity;
     }, 0), ticks = niceTicks(0, Math.max.apply(null, d.map(function(x2) {
       return x2.price;
-    })) * 1.05), pMax = ticks[ticks.length - 1], xticks = niceTicks(0, capTot).filter(function(t) {
-      return t <= capTot * 0.92;
+    })) * 1.05), pMax = ticks[ticks.length - 1], xticks = niceTicks(0, capTot).filter(function(t2) {
+      return t2 <= capTot * 0.92;
     });
     var x = function(v) {
       return m.l + v / capTot * iw;
@@ -877,13 +969,13 @@
       h(
         "svg",
         { className: "gl-chart", width: "100%", viewBox: "0 0 " + W + " " + H, style: { maxWidth: W }, role: "img", "aria-label": "Merit order: " + d.length + " blocks, " + fmt(capTot) + " " + (p.unit || "GW") + " total" + (clearing ? "; demand " + fmt(p.demand) + " clears at \xA3" + fmt(clearing.price, 0) + "/MWh on " + FUEL_LABEL[clearing.fuel] : "") },
-        ticks.map(function(t, i) {
-          return h("g", { key: i }, h("line", { className: "gl-grid", x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }), h("text", { x: m.l - 6, y: y(t) + 4, textAnchor: "end" }, "\xA3" + fmt(t, 0)));
+        ticks.map(function(t2, i) {
+          return h("g", { key: i }, h("line", { className: "gl-grid", x1: m.l, x2: W - m.r, y1: y(t2), y2: y(t2) }), h("text", { x: m.l - 6, y: y(t2) + 4, textAnchor: "end" }, "\xA3" + fmt(t2, 0)));
         }),
         blocks,
         h("line", { className: "gl-axis", x1: m.l, x2: W - m.r, y1: y(0), y2: y(0) }),
-        xticks.map(function(t, i) {
-          return h("text", { key: i, x: x(t), y: H - 10, textAnchor: i === 0 ? "start" : "middle" }, fmt(t, 0));
+        xticks.map(function(t2, i) {
+          return h("text", { key: i, x: x(t2), y: H - 10, textAnchor: i === 0 ? "start" : "middle" }, fmt(t2, 0));
         }),
         h("text", { x: W - m.r, y: H - 10, textAnchor: "end" }, p.unit || "GW"),
         clearing && h(
@@ -901,15 +993,15 @@
         )
       ),
       h(Legend, { items: used.map(function(f) {
-        return { fuel: f };
+        return fuelItem(f);
       }) })
     );
   }
   function FrequencyGauge(p) {
     var v = p.value, min = p.min || 49.5, max = p.max || 50.5, band = p.band || [49.8, 50.2], W = 240, H = 150, cx0 = 120, cy0 = 120, R = 92;
     var ang = function(f) {
-      var t = Math.max(0, Math.min(1, (f - min) / (max - min)));
-      return Math.PI + t * Math.PI;
+      var t2 = Math.max(0, Math.min(1, (f - min) / (max - min)));
+      return Math.PI + t2 * Math.PI;
     };
     var pt = function(a, rr) {
       return [cx0 + rr * Math.cos(a), cy0 + rr * Math.sin(a)];
@@ -924,24 +1016,24 @@
       { style: { display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 4 } },
       h(
         "svg",
-        { className: "gl-chart gl-gauge", width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "System frequency " + fmt(v, 3) + " hertz, " + (ok ? "within" : "outside") + " the operational band " + band[0] + " to " + band[1] },
-        h("path", { className: "gl-g-track", d: arc(Math.PI, 2 * Math.PI, R) }),
-        h("path", { className: "gl-g-band", d: arc(ang(band[0]), ang(band[1]), R) }),
+        { className: "gl-chart ge-gauge", width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "System frequency " + fmt(v, 3) + " hertz, " + (ok ? "within" : "outside") + " the operational band " + band[0] + " to " + band[1] },
+        h("path", { className: "ge-g-track", d: arc(Math.PI, 2 * Math.PI, R) }),
+        h("path", { className: "ge-g-band", d: arc(ang(band[0]), ang(band[1]), R) }),
         [min, band[0], 50, band[1], max].map(function(f, i) {
           var a = ang(f), o = pt(a, R + 10), i1 = pt(a, R - 8), i2 = pt(a, R + 8);
           return h("g", { key: i }, h("line", { x1: i1[0], y1: i1[1], x2: i2[0], y2: i2[1], className: f === 50 ? "gl-axis" : "gl-grid", strokeWidth: f === 50 ? 2 : 1 }), h("text", { x: o[0], y: o[1] + (i === 2 ? -2 : 4), textAnchor: i < 2 ? "end" : i > 2 ? "start" : "middle" }, f.toFixed(1)));
         }),
-        h("line", { className: "gl-g-needle", x1: cx0, y1: cy0, x2: np[0], y2: np[1] }),
-        h("circle", { className: "gl-g-hub", cx: cx0, cy: cy0, r: 5 }),
-        h("text", { className: "gl-g-read", x: cx0, y: cy0 + 28, textAnchor: "middle" }, fmt(v, 3), h("tspan", { style: { fontSize: 12, fill: "var(--ink-muted)" } }, " Hz"))
+        h("line", { className: "ge-g-needle", x1: cx0, y1: cy0, x2: np[0], y2: np[1] }),
+        h("circle", { className: "ge-g-hub", cx: cx0, cy: cy0, r: 5 }),
+        h("text", { className: "ge-g-read", x: cx0, y: cy0 + 28, textAnchor: "middle" }, fmt(v, 3), h("tspan", { style: { fontSize: 12, fill: "var(--ink-muted)" } }, " Hz"))
       ),
       h(Badge, { tone: ok ? "positive" : "critical", icon: ok ? "check" : "critical" }, ok ? "Within operational band" : "Frequency excursion")
     );
   }
   function YieldStrip(p) {
-    return h("ul", { className: "gl-yields", style: { listStyle: "none", margin: 0, padding: 0 }, "aria-label": p.label || "Yields" }, p.items.map(function(it, i) {
+    return h("ul", { className: "ge-yields", style: { listStyle: "none", margin: 0, padding: 0 }, "aria-label": p.label || "Yields" }, p.items.map(function(it, i) {
       var c = col(it.color || "fuel-" + (it.fuel || "other"));
-      return h("li", { key: i, className: "gl-yield", title: it.label }, h("span", { className: "gl-yield-hex", style: { background: c } }, h(Icon, { name: it.icon || it.fuel || "bolt", size: 14 })), h("span", null, it.value), it.unit && h("span", { className: "gl-yield-unit" }, it.unit), h("span", { className: "sr-only", style: { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" } }, it.label));
+      return h("li", { key: i, className: "ge-yield", title: it.label }, h("span", { className: "ge-yield-hex", style: { background: c } }, h(Icon, { name: it.icon || it.fuel || "bolt", size: 14 })), h("span", null, it.value), it.unit && h("span", { className: "ge-yield-unit" }, it.unit), h("span", { className: "sr-only", style: { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" } }, it.label));
     }));
   }
   function Pathway(p) {
@@ -966,18 +1058,18 @@
     });
     return h("div", { style: { overflowX: "auto" } }, h(
       "svg",
-      { className: "gl-chart gl-pathway", width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": (p.label || "Pathway") + ": " + nodes.map(function(n) {
+      { className: "gl-chart ge-pathway", width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": (p.label || "Pathway") + ": " + nodes.map(function(n) {
         return n.label + " (" + n.year + ", " + (n.status || "locked") + ")";
       }).join("; ") },
       years.map(function(yv, i) {
-        return h("g", { key: yv }, i > 0 && h("line", { className: "gl-grid", x1: i * colW, x2: i * colW, y1: 0, y2: H }), h("text", { className: "gl-pw-year", x: i * colW + colW / 2, y: 14, textAnchor: "middle" }, yv));
+        return h("g", { key: yv }, i > 0 && h("line", { className: "gl-grid", x1: i * colW, x2: i * colW, y1: 0, y2: H }), h("text", { className: "ge-pw-year", x: i * colW + colW / 2, y: 14, textAnchor: "middle" }, yv));
       }),
       nodes.map(function(n) {
         return (n.requires || []).map(function(rid) {
           var a = pos[rid], b = pos[n.id];
           if (!a) return null;
           var mx = (a.x + b.x) / 2, done = byId[rid].status === "done" && n.status !== "locked";
-          return h("path", { key: rid + n.id, className: cx("gl-pw-link", done && "gl-pw-link-done"), d: "M" + (a.x + w2 / 2) + " " + a.y + "C" + mx + " " + a.y + " " + mx + " " + b.y + " " + (b.x - w2 / 2) + " " + b.y });
+          return h("path", { key: rid + n.id, className: cx("ge-pw-link", done && "ge-pw-link-done"), d: "M" + (a.x + w2 / 2) + " " + a.y + "C" + mx + " " + a.y + " " + mx + " " + b.y + " " + (b.x - w2 / 2) + " " + b.y });
         });
       }),
       nodes.map(function(n) {
@@ -985,66 +1077,318 @@
         return h(
           "g",
           { key: n.id },
-          h("path", { className: cx("gl-pw-node", "gl-pw-" + st), d: hexPath(q.x, q.y, w2) }),
+          h("path", { className: cx("ge-pw-node", "ge-pw-" + st), d: hexPath(q.x, q.y, w2) }),
           n.icon && h("g", { transform: "translate(" + (q.x - 9) + "," + (q.y - 9) + ") scale(.75)", style: { color: st === "done" ? "var(--on-current)" : st === "active" ? "var(--on-flare)" : "var(--ink-muted)" } }, h("g", { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }, iconEls(n.icon))),
-          h("text", { className: "gl-pw-label", x: q.x, y: q.y + 36, textAnchor: "middle" }, n.label),
+          h("text", { className: "ge-pw-label", x: q.x, y: q.y + 36, textAnchor: "middle" }, n.label),
           n.meta && h("text", { x: q.x, y: q.y + 50, textAnchor: "middle" }, n.meta)
         );
       })
     ));
   }
 
+  // src/sport/index.ts
+  var sport_exports = {};
+  __export(sport_exports, {
+    HighlightLink: () => HighlightLink,
+    PlayIcon: () => PlayIcon,
+    Podium: () => Podium,
+    SeasonTimeline: () => SeasonTimeline,
+    StageRibbon: () => StageRibbon,
+    TERRAIN_LABEL: () => TERRAIN_LABEL,
+    runtime: () => runtime,
+    stageShort: () => stageShort,
+    youtubeThumb: () => youtubeThumb,
+    youtubeUrl: () => youtubeUrl
+  });
+
+  // src/sport/terrain.ts
+  var TERRAIN_LABEL = { flat: "Flat", hilly: "Hilly", "medium-mountain": "Medium mountain", mountain: "Mountain", itt: "Time trial", ttt: "Team time trial" };
+  function stageShort(n, prologue) {
+    return prologue ? n === 1 ? "P" : String(n - 1) : String(n);
+  }
+
+  // src/sport/StageRibbon.tsx
+  var React3 = __toESM(require_react());
+  function StageRibbon({ stages, label, current, raced, after, href, onPick, pickToCome = true, title }) {
+    var _a;
+    const prologue = ((_a = stages[0]) == null ? void 0 : _a.label) === "Prologue";
+    const track = React3.useRef(null);
+    const first = React3.useRef(true);
+    React3.useEffect(() => {
+      const ol = track.current, li = current ? ol == null ? void 0 : ol.children[current - 1] : void 0;
+      if (!ol || !li || ol.scrollWidth <= ol.clientWidth) return;
+      const left = li.offsetLeft - ol.offsetLeft, right = left + li.offsetWidth;
+      if (first.current || left < ol.scrollLeft || right > ol.scrollLeft + ol.clientWidth) {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        ol.scrollTo({ left: left - ol.clientWidth / 2 + li.offsetWidth / 2, behavior: first.current || reduce ? "auto" : "smooth" });
+      }
+      first.current = false;
+    }, [current]);
+    const tip = title != null ? title : ((s) => {
+      var _a2;
+      return `${(_a2 = s.label) != null ? _a2 : `Stage ${stageShort(s.n, prologue)}`}${s.from ? ` \xB7 ${s.from}${s.to && s.to !== s.from ? ` \u2013 ${s.to}` : ""}` : ""}${s.type ? ` \xB7 ${TERRAIN_LABEL[s.type]}` : ""}${s.n > raced ? " \xB7 to come" : ""}`;
+    });
+    return /* @__PURE__ */ React3.createElement("div", { className: "gs-ribbon" }, /* @__PURE__ */ React3.createElement("ol", { ref: track, className: "gs-ribbon-track", "aria-label": label, style: { gridTemplateColumns: `repeat(${stages.length}, minmax(28px, 1fr))` } }, stages.map((s) => {
+      const cls = cx("gs-ribbon-cell", `gs-t-${s.type || "none"}`, s.n === current && "is-current", after != null && s.n > after && s.n <= raced && "is-after", raced > 0 && s.n > raced && "is-tocome");
+      const text = stageShort(s.n, prologue);
+      return /* @__PURE__ */ React3.createElement("li", { key: s.n }, href ? /* @__PURE__ */ React3.createElement("a", { href: href(s.n), className: cls, "aria-current": s.n === current ? "page" : void 0, title: tip(s) }, text) : !onPick ? /* @__PURE__ */ React3.createElement("span", { className: cls, title: tip(s) }, text) : /* @__PURE__ */ React3.createElement(
+        "button",
+        {
+          type: "button",
+          className: cls,
+          "aria-pressed": s.n === current,
+          title: tip(s),
+          disabled: !pickToCome && s.n > raced,
+          onClick: () => onPick == null ? void 0 : onPick(s.n)
+        },
+        text
+      ));
+    })));
+  }
+
+  // src/sport/Podium.tsx
+  var React4 = __toESM(require_react());
+  var ORDINAL = ["", "1st", "2nd", "3rd"];
+  function Podium({ places, label, className }) {
+    if (!places.length) return null;
+    return /* @__PURE__ */ React4.createElement("ol", { className: cx("gs-podium", className), "aria-label": label || "Podium" }, places.map((p, i) => /* @__PURE__ */ React4.createElement("li", { key: i }, /* @__PURE__ */ React4.createElement(Card, { dense: true, className: `gs-podium-step gs-medal-${p.rank}` }, /* @__PURE__ */ React4.createElement("div", { className: "overline gs-podium-rank" }, ORDINAL[p.rank] || `${p.rank}th`), /* @__PURE__ */ React4.createElement("div", { className: "heading-4" }, p.name), /* @__PURE__ */ React4.createElement("div", { className: "gl-help" }, p.detail)))));
+  }
+
+  // src/sport/SeasonTimeline.tsx
+  var React5 = __toESM(require_react());
+  var DAY = 864e5;
+  var ROW = 30;
+  var LANE = 22;
+  var LANE_NARROW = 14;
+  var ROW_GAP = 14;
+  var BG = "var(--surface-raised)";
+  var REACH = 24;
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var t = (d) => (/* @__PURE__ */ new Date(`${d}T00:00:00Z`)).getTime();
+  function timeTicks(lo, hi, count) {
+    const want = (hi - lo) / count / DAY, steps = [1, 2, 7, 30.4, 91.3, 365];
+    const step = steps.reduce((best, s) => Math.abs(Math.log(s / want)) < Math.abs(Math.log(best / want)) ? s : best);
+    const out = [];
+    let last = "";
+    const add = (ms, text, sub) => {
+      out.push({ ms, text, sub: sub !== last ? sub : void 0 });
+      last = sub;
+    };
+    if (step < 30) {
+      const first = Math.ceil(lo / DAY), off = step === 7 ? ((4 - first) % 7 + 7) % 7 : 0;
+      for (let d = first + off; d * DAY <= hi; d += step) {
+        const x = new Date(d * DAY);
+        add(d * DAY, String(x.getUTCDate()), MONTHS[x.getUTCMonth()]);
+      }
+      return out;
+    }
+    const months = step === 365 ? 12 : step > 31 ? 3 : 1, from = new Date(lo);
+    for (let i = Math.floor(from.getUTCMonth() / months) * months; ; i += months) {
+      const ms = Date.UTC(from.getUTCFullYear(), i, 1), x = new Date(ms);
+      if (ms > hi) return out;
+      if (ms >= lo) {
+        if (months === 12) out.push({ ms, text: String(x.getUTCFullYear()) });
+        else add(ms, MONTHS[x.getUTCMonth()], String(x.getUTCFullYear()));
+      }
+    }
+  }
+  function layout(p, width) {
+    const { items, rows, lanes, today, pillMin = 18, labelWidth = [76, 60] } = p;
+    const narrow = width < 560, small = !!lanes && narrow;
+    const R = small ? 4 : 6, RING = small ? 2 : 3, lane = lanes ? small ? LANE_NARROW : LANE : ROW;
+    const gap = lanes ? ROW_GAP : 0, minPill = small ? Math.round(pillMin * 2 / 3) : pillMin;
+    const left = narrow ? labelWidth[1] : labelWidth[0], right = width - 12, top = today ? 26 : 10;
+    const times = items.flatMap((m) => [t(m.start), t(m.end) + DAY]).concat(today ? [t(today) + DAY / 2] : []);
+    const first = Math.min(...times), last = Math.max(...times);
+    const PAD = 14, plotW = Math.max(1, right - left);
+    const padMs = Math.max(last - first, DAY) / Math.max(1, plotW - 2 * PAD) * PAD;
+    const lo = first - padMs, hi = last + padMs, x = (ms) => left + (ms - lo) / (hi - lo) * plotW;
+    const placed = [], bands = [];
+    let y = top;
+    for (const row of rows) {
+      const mine = items.filter((m) => m.row === row.key).sort((a, b) => a.start.localeCompare(b.start));
+      if (!mine.length && lanes) continue;
+      const ends = [];
+      for (const m of mine) {
+        const dot = m.shape === "dot", a = x(t(m.start)), b = x(t(m.end) + DAY), mid = (a + b) / 2;
+        const half = Math.max(dot ? 0 : (b - a) / 2, (dot ? 2 * (R + RING) : minPill) / 2);
+        let ln = 0;
+        if (lanes) {
+          ln = ends.findIndex((end) => end + 3 <= mid - half);
+          if (ln < 0) ln = ends.push(0) - 1;
+          ends[ln] = mid + half;
+        }
+        placed.push({ m, x0: dot ? mid : mid - half, x1: dot ? mid : mid + half, y: y + ln * lane + lane / 2 });
+      }
+      bands.push({ row, y });
+      y += Math.max(1, ends.length) * lane + gap;
+    }
+    const bottom = y - gap;
+    return {
+      small,
+      R,
+      RING,
+      lane,
+      gap,
+      left,
+      right,
+      top,
+      bottom,
+      height: bottom + 26,
+      placed,
+      bands,
+      ticks: timeTicks(lo, hi, narrow ? 4 : 8).map((k) => ({ ...k, x: x(k.ms) })),
+      now: today ? x(t(today) + DAY / 2) : null
+    };
+  }
+  function SeasonTimeline(p) {
+    const { items, rows, lanes, today, todayColour = "var(--current)", pillMin, labelWidth, onPick, label, className, children } = p;
+    const box = React5.useRef(null);
+    const [width, setWidth] = React5.useState(0);
+    const [over, setOver] = React5.useState(null);
+    const some = items.length > 0;
+    React5.useEffect(() => {
+      if (!box.current) return;
+      const ro = new ResizeObserver(([e]) => setWidth(Math.floor(e.contentRect.width)));
+      ro.observe(box.current);
+      return () => ro.disconnect();
+    }, [some]);
+    const [wide, slim] = labelWidth || [];
+    const L = React5.useMemo(() => width && some ? layout(p, width) : null, [width, items, rows, lanes, today, pillMin, wide, slim]);
+    if (!some) return null;
+    const at = (e) => {
+      const r = box.current.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+      let best = null, d = REACH;
+      for (const q of L.placed) {
+        const dq = Math.hypot(Math.max(q.x0 - px, 0, px - q.x1), q.y - py);
+        if (dq < d) {
+          best = q;
+          d = dq;
+        }
+      }
+      return best && best.m;
+    };
+    const tip = L && over && L.placed.find((q) => q.m === over);
+    return /* @__PURE__ */ React5.createElement("figure", { className: cx("gs-timeline", className) }, /* @__PURE__ */ React5.createElement("div", { ref: box, className: "gs-timeline-plot" }, L && /* @__PURE__ */ React5.createElement(
+      "svg",
+      {
+        width,
+        height: L.height,
+        viewBox: `0 0 ${width} ${L.height}`,
+        role: "img",
+        "aria-label": label,
+        style: onPick && tip ? { cursor: "pointer" } : void 0,
+        onPointerMove: (e) => setOver(at(e)),
+        onPointerDown: (e) => setOver(at(e)),
+        onPointerLeave: (e) => {
+          if (e.pointerType === "mouse") setOver(null);
+        },
+        onClick: (e) => {
+          const m = onPick && at(e);
+          if (m) onPick(m.data);
+        }
+      },
+      /* @__PURE__ */ React5.createElement("rect", { width, height: L.height, fill: "none", pointerEvents: "all" }),
+      L.ticks.map((k) => /* @__PURE__ */ React5.createElement("g", { key: k.ms }, /* @__PURE__ */ React5.createElement("line", { className: "gs-timeline-grid", x1: k.x, x2: k.x, y1: L.top, y2: L.bottom }), /* @__PURE__ */ React5.createElement("line", { className: "gs-timeline-tick", x1: k.x, x2: k.x, y1: L.bottom, y2: L.bottom + 6 }), /* @__PURE__ */ React5.createElement("text", { className: "gs-timeline-axis", x: k.x, y: L.bottom + 18, textAnchor: "middle" }, k.text, k.sub && /* @__PURE__ */ React5.createElement("tspan", { x: k.x, dy: "1em" }, k.sub)))),
+      L.now != null && /* @__PURE__ */ React5.createElement("g", null, /* @__PURE__ */ React5.createElement("line", { x1: L.now, x2: L.now, y1: L.top, y2: L.bottom, style: { stroke: todayColour }, strokeDasharray: "4,3" }), /* @__PURE__ */ React5.createElement("text", { x: L.now, y: L.top - 6, textAnchor: "middle", fontWeight: 600, style: { fill: todayColour } }, "Today")),
+      L.bands.map((b, i) => /* @__PURE__ */ React5.createElement("g", { key: b.row.key }, i > 0 && lanes && /* @__PURE__ */ React5.createElement("line", { className: "gs-timeline-divider", x1: 0, x2: L.right, y1: b.y - L.gap / 2, y2: b.y - L.gap / 2 }), /* @__PURE__ */ React5.createElement("text", { x: L.left - 12, y: b.y + L.lane / 2, dy: "0.35em", textAnchor: "end" }, b.row.label))),
+      L.placed.map((q, i) => /* @__PURE__ */ React5.createElement(Mark, { key: i, q, R: L.R, RING: L.RING, small: L.small }))
+    ), tip && /* @__PURE__ */ React5.createElement("div", { className: "gs-timeline-tip", "aria-hidden": "true", ref: (el) => {
+      if (!el) return;
+      const off = L.R + L.RING + 4;
+      el.style.left = `${Math.max(0, Math.min(width - el.offsetWidth, (tip.x0 + tip.x1) / 2 - el.offsetWidth / 2))}px`;
+      el.style.top = `${tip.y < L.height / 2 ? tip.y + off : tip.y - off - el.offsetHeight}px`;
+    } }, tip.m.tip)), children && /* @__PURE__ */ React5.createElement("figcaption", { className: "gl-help gs-timeline-key" }, children));
+  }
+  function Mark({ q: { m, x0, x1, y }, R, RING, small }) {
+    if (m.shape === "dot") {
+      return /* @__PURE__ */ React5.createElement("g", null, /* @__PURE__ */ React5.createElement("circle", { cx: x0, cy: y, r: R + RING, style: { fill: BG } }), /* @__PURE__ */ React5.createElement("circle", { cx: x0, cy: y, r: m.big ? R + 1 : R, style: { fill: m.hollow ? BG : m.colour, stroke: m.colour }, strokeWidth: 2 }));
+    }
+    const line = { x1: x0 + R, x2: x1 - R, y1: y, y2: y, strokeLinecap: "round" };
+    const size = small ? 8 : 9, room = x1 - x0 - 2 * R, text = m.labels && m.labels.find((s) => room >= s.length * size * 0.62 + 4);
+    return /* @__PURE__ */ React5.createElement("g", null, /* @__PURE__ */ React5.createElement("line", { ...line, style: { stroke: BG }, strokeWidth: 2 * (R + RING) }), /* @__PURE__ */ React5.createElement("line", { ...line, style: { stroke: m.colour }, strokeWidth: 2 * R + 2 }), m.hollow && /* @__PURE__ */ React5.createElement("line", { ...line, style: { stroke: BG }, strokeWidth: 2 * R - 2 }), text && /* @__PURE__ */ React5.createElement("text", { x: (x0 + x1) / 2, y, dy: "0.35em", textAnchor: "middle", style: { fontSize: size, fontWeight: 700, fill: m.hollow ? m.colour : BG } }, text));
+  }
+
+  // src/sport/Highlight.tsx
+  var React6 = __toESM(require_react());
+  function youtubeUrl(id) {
+    return `https://www.youtube.com/watch?v=${id}`;
+  }
+  function youtubeThumb(id) {
+    return `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+  }
+  function runtime(s) {
+    return s == null ? "" : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  }
+  function PlayIcon() {
+    return /* @__PURE__ */ React6.createElement("svg", { className: "gs-play", viewBox: "0 0 10 10", "aria-hidden": "true" }, /* @__PURE__ */ React6.createElement("path", { d: "M2 1l7 4-7 4z" }));
+  }
+  function HighlightLink({ id, url, thumb, layout: layout2 = "row", overline, title, caption, seconds, accent, tip, onOpen }) {
+    const chip = layout2 === "chip";
+    return /* @__PURE__ */ React6.createElement("a", { className: `gs-video gs-video-${layout2}`, href: url || youtubeUrl(id), target: "_blank", rel: "noopener", title: tip, onClick: onOpen }, /* @__PURE__ */ React6.createElement("span", { className: "gs-video-thumb" }, /* @__PURE__ */ React6.createElement("img", { src: thumb || youtubeThumb(id), alt: "", loading: "lazy" }), !chip && /* @__PURE__ */ React6.createElement("span", { className: "gs-video-play" }, /* @__PURE__ */ React6.createElement(PlayIcon, null)), !chip && seconds != null && /* @__PURE__ */ React6.createElement("span", { className: "gs-video-len" }, runtime(seconds))), /* @__PURE__ */ React6.createElement("span", { className: cx("gs-video-body", chip && "body-s") }, overline && /* @__PURE__ */ React6.createElement("span", { className: "overline gs-video-overline", style: accent ? { color: accent } : void 0 }, overline), /* @__PURE__ */ React6.createElement("span", { className: layout2 === "row" ? "heading-4" : "label" }, title), caption && /* @__PURE__ */ React6.createElement("span", { className: "gl-help" }, caption)));
+  }
+
   // src/window.ts
+  var G = { ...index_exports, ...energy_exports, ...sport_exports };
   var gridline = {
-    Icon,
-    Button,
-    IconButton,
-    TextField,
-    Select,
-    Checkbox,
-    RadioGroup,
-    Switch,
-    SegmentedControl,
-    Slider,
-    Num,
-    Badge,
-    Card,
-    Stat,
-    DataTable,
-    Tooltip,
-    Callout,
-    ProgressBar,
-    Tabs,
-    TopBar,
-    SideNav,
-    Breadcrumbs,
-    Dialog,
-    Toast,
-    Spinner,
-    Skeleton,
-    EmptyState,
-    HexTile,
-    HexMap,
-    Legend,
-    ScaleLegend,
-    GenerationMix,
-    MeritOrder,
-    TimeSeries,
-    Sparkline,
-    FrequencyGauge,
-    YieldStrip,
-    Pathway,
-    Wordmark,
-    Delta,
-    /** Icon names available to Icon. */
-    icons: Object.keys(IC),
+    Icon: G.Icon,
+    Button: G.Button,
+    IconButton: G.IconButton,
+    TextField: G.TextField,
+    Select: G.Select,
+    Checkbox: G.Checkbox,
+    RadioGroup: G.RadioGroup,
+    Switch: G.Switch,
+    SegmentedControl: G.SegmentedControl,
+    Slider: G.Slider,
+    Num: G.Num,
+    Badge: G.Badge,
+    Card: G.Card,
+    Stat: G.Stat,
+    DataTable: G.DataTable,
+    Tooltip: G.Tooltip,
+    Callout: G.Callout,
+    ProgressBar: G.ProgressBar,
+    Tabs: G.Tabs,
+    TopBar: G.TopBar,
+    SideNav: G.SideNav,
+    Breadcrumbs: G.Breadcrumbs,
+    Dialog: G.Dialog,
+    Toast: G.Toast,
+    Spinner: G.Spinner,
+    Skeleton: G.Skeleton,
+    EmptyState: G.EmptyState,
+    HexTile: G.HexTile,
+    HexMap: G.HexMap,
+    Legend: G.Legend,
+    ScaleLegend: G.ScaleLegend,
+    GenerationMix: G.GenerationMix,
+    MeritOrder: G.MeritOrder,
+    TimeSeries: G.TimeSeries,
+    Sparkline: G.Sparkline,
+    FrequencyGauge: G.FrequencyGauge,
+    YieldStrip: G.YieldStrip,
+    Pathway: G.Pathway,
+    StageRibbon: G.StageRibbon,
+    Podium: G.Podium,
+    SeasonTimeline: G.SeasonTimeline,
+    HighlightLink: G.HighlightLink,
+    PlayIcon: G.PlayIcon,
+    Wordmark: G.Wordmark,
+    Delta: G.Delta,
+    /** Icon names available to Icon: the interface set, then the fuels. */
+    icons: Object.keys(G.IC),
+    addIcons: G.addIcons,
     /** Canonical fuel order: stacks, legends and tables follow it. */
-    fuels: FUELS,
-    fuelLabel: FUEL_LABEL,
-    scales,
-    hex: { path: hexPath, points: hexPoints, offsetToPixel },
-    data: { dnoRegions: DNO, dnoCells, demoCarbon: DEMO_CARBON },
-    util: { spTime, format: fmt }
+    fuels: G.FUELS,
+    fuelLabel: G.FUEL_LABEL,
+    /** A fuel as a Legend item. */
+    fuelItem: G.fuelItem,
+    scales: G.scales,
+    hex: { path: G.hexPath, points: G.hexPoints, offsetToPixel: G.offsetToPixel },
+    data: { dnoRegions: G.DNO, dnoCells: G.dnoCells, demoCarbon: G.DEMO_CARBON },
+    sport: { terrainLabel: G.TERRAIN_LABEL, stageShort: G.stageShort, runtime: G.runtime, youtubeUrl: G.youtubeUrl, youtubeThumb: G.youtubeThumb },
+    util: { spTime: G.spTime, format: G.fmt }
   };
   var w = window;
   w.Gridline = w.Gridline || {};

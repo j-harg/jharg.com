@@ -1,7 +1,7 @@
 // DUoS data from ../uk-pricing-model (publish/duos/build_data.py → src/data/). Bundled at build time.
 import duosJson from "@energy-data/duos.json";
 import bandsJson from "@energy-data/bands.json";
-import {G} from "../../../gridline";
+import {REGIONS} from "../../../gridline/energy";
 
 export type Band = "red" | "amber" | "green";
 export const BANDS: Band[] = ["red", "amber", "green"];
@@ -27,7 +27,7 @@ export const YEARS = [...new Set(RECORDS.map((d) => d.year_label))].sort();
 
 /** `area` is the region's everyday name ("Eastern", "London"); `name` is the network operator. */
 export interface Dno { id: string; name: string; short: string; area: string; region: string; code: string }
-const REGION = new Map(G.data.dnoRegions.map((r) => [r.id, r]));
+const REGION = new Map(REGIONS.map((r) => [r.id, r]));
 export const DNOS: Dno[] = [...new Map(RECORDS.map((d) => [d.bsc_id, d])).values()]
   .map((d) => {
     const region = d.gsp_letter.replace("_", "");

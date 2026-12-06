@@ -1,10 +1,10 @@
 @import url("../assets/fonts/fonts.css");
-/* Gridline components. Tokens come from tokens.css; nothing here declares a token name. */
+/* Gridline core: component styles. Tokens come from tokens.css; nothing here declares a token name. */
 html, body { margin: 0; }
 body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; background: var(--surface); color: var(--ink); -webkit-font-smoothing: antialiased; }
 .display-xl, .display-l, .heading-1, .heading-2 { letter-spacing: -0.015em; }
 /* Martian Mono is set at 87.5% width everywhere it appears. */
-.data-xl, .data-l, .data, .data-s, .data-inline, .gl-num, .gl-n, .gl-chart, .gl-stat-value, .gl-delta, .gl-unit, .gl-yield, .gl-slider-ticks, .gl-ramp-step, .gl-legend-val, .gl-tab-count, .gl-hexval { font-stretch: 87.5%; }
+.data-xl, .data-l, .data, .data-s, .data-inline, .gl-num, .gl-n, .gl-chart, .gl-stat-value, .gl-delta, .gl-unit, .gl-slider-ticks, .gl-ramp-step, .gl-legend-val, .gl-tab-count { font-stretch: 87.5%; }
 .gl-n { font-family: var(--font-mono); font-size: .9em; font-variant-numeric: tabular-nums slashed-zero; white-space: nowrap; }
 .gl-n-unit { color: var(--ink-muted); }
 .gl-n-strong { font-weight: 500; color: var(--ink); }
@@ -104,6 +104,7 @@ select.gl-input { appearance: none; padding-right: 36px; background-image: linea
 .gl-card-sub { margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted); }
 .gl-card-body { padding: var(--space-4) var(--space-5) var(--space-5); }
 .gl-card-foot { border-top: 1px solid var(--line); padding: var(--space-3) var(--space-5); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.gl-card-dense .gl-card-body { padding: var(--space-3) var(--space-4); }
 
 /* Stat */
 .gl-stat { display: flex; flex-direction: column; gap: 2px; min-width: 160px; }
@@ -207,32 +208,143 @@ select.gl-input { appearance: none; padding-right: 36px; background-image: linea
 .gl-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: 12px; line-height: 16px; color: var(--ink-muted); list-style: none; padding: 0; margin: 0; }
 .gl-legend li { display: inline-flex; align-items: center; gap: 6px; }
 .gl-legend .gl-legend-val { font-family: var(--font-mono); color: var(--ink); }
-.gl-hexmap .gl-hexcell { stroke: var(--hex-edge); stroke-width: 1.5; cursor: pointer; transition: opacity 120ms; }
-.gl-hexmap .gl-hexcell-sel { stroke: var(--selection-halo); stroke-width: 5; }
-.gl-hexmap .gl-hexcell-flare { fill: none; stroke: var(--flare); stroke-width: 2; pointer-events: none; }
-.gl-hexmap .gl-hexcell:focus-visible { outline: none; stroke: var(--focus); stroke-width: 3; }
-.gl-hexmap .gl-hexlabel { font-family: var(--font-sans); font-weight: 600; font-size: 11px; pointer-events: none; }
-.gl-hexmap .gl-hexval { font-family: var(--font-mono); font-size: 10px; pointer-events: none; }
 .gl-ramp { display: flex; gap: 2px; align-items: stretch; }
 .gl-ramp-step { flex: 1; display: flex; flex-direction: column; gap: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); min-width: 44px; }
 .gl-ramp-step span:first-child { height: 10px; }
-.gl-mix-bar { display: flex; height: 28px; gap: 1.5px; background: var(--hex-edge); }
-.gl-mix-bar > span { display: block; min-width: 2px; }
-.gl-waffle { display: block; }
-.gl-yields { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.gl-yield { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 4px; background: var(--surface-sunken); clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%); font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--ink); }
-.gl-yield-hex { width: 22px; height: 24px; display: grid; place-items: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); color: var(--on-data-strong); }
-.gl-yield-unit { font-weight: 400; color: var(--ink-muted); font-size: 11px; }
-.gl-pathway .gl-pw-link { fill: none; stroke: var(--line-strong); stroke-width: 2; }
-.gl-pathway .gl-pw-link-done { stroke: var(--current); }
-.gl-pathway .gl-pw-node { stroke-width: 2; }
-.gl-pathway .gl-pw-done { fill: var(--current); stroke: var(--current); }
-.gl-pathway .gl-pw-active { fill: var(--flare); stroke: var(--ink); }
-.gl-pathway .gl-pw-locked { fill: var(--surface-raised); stroke: var(--line-strong); stroke-dasharray: 3 3; }
-.gl-pathway .gl-pw-label { font-family: var(--font-sans); font-size: 12px; font-weight: 600; fill: var(--ink); }
-.gl-pathway .gl-pw-year { font-size: 11px; fill: var(--ink-muted); }
-.gl-gauge .gl-g-track { fill: none; stroke: var(--hex-ground); stroke-width: 14; }
-.gl-gauge .gl-g-band { fill: none; stroke: var(--positive-soft); stroke-width: 14; }
-.gl-gauge .gl-g-needle { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
-.gl-gauge .gl-g-hub { fill: var(--ink); }
-.gl-gauge .gl-g-read { font-size: 24px; font-weight: 500; fill: var(--ink); }
+
+/* Gridline energy: the hex map, generation mix, yields, pathway and frequency gauge. Classes are ge-*. */
+.ge-yield, .ge-hexval { font-stretch: 87.5%; }
+.ge-hexmap .ge-hexcell { stroke: var(--hex-edge); stroke-width: 1.5; cursor: pointer; transition: opacity 120ms; }
+.ge-hexmap .ge-hexcell-sel { stroke: var(--selection-halo); stroke-width: 5; }
+.ge-hexmap .ge-hexcell-flare { fill: none; stroke: var(--flare); stroke-width: 2; pointer-events: none; }
+.ge-hexmap .ge-hexcell:focus-visible { outline: none; stroke: var(--focus); stroke-width: 3; }
+.ge-hexmap .ge-hexlabel { font-family: var(--font-sans); font-weight: 600; font-size: 11px; pointer-events: none; }
+.ge-hexmap .ge-hexval { font-family: var(--font-mono); font-size: 10px; pointer-events: none; }
+.ge-mix-bar { display: flex; height: 28px; gap: 1.5px; background: var(--hex-edge); }
+.ge-mix-bar > span { display: block; min-width: 2px; }
+.ge-waffle { display: block; }
+.ge-yields { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ge-yield { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 4px; background: var(--surface-sunken); clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%); font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--ink); }
+.ge-yield-hex { width: 22px; height: 24px; display: grid; place-items: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); color: var(--on-data-strong); }
+.ge-yield-unit { font-weight: 400; color: var(--ink-muted); font-size: 11px; }
+.ge-pathway .ge-pw-link { fill: none; stroke: var(--line-strong); stroke-width: 2; }
+.ge-pathway .ge-pw-link-done { stroke: var(--current); }
+.ge-pathway .ge-pw-node { stroke-width: 2; }
+.ge-pathway .ge-pw-done { fill: var(--current); stroke: var(--current); }
+.ge-pathway .ge-pw-active { fill: var(--flare); stroke: var(--ink); }
+.ge-pathway .ge-pw-locked { fill: var(--surface-raised); stroke: var(--line-strong); stroke-dasharray: 3 3; }
+.ge-pathway .ge-pw-label { font-family: var(--font-sans); font-size: 12px; font-weight: 600; fill: var(--ink); }
+.ge-pathway .ge-pw-year { font-size: 11px; fill: var(--ink-muted); }
+.ge-gauge .ge-g-track { fill: none; stroke: var(--hex-ground); stroke-width: 14; }
+.ge-gauge .ge-g-band { fill: none; stroke: var(--positive-soft); stroke-width: 14; }
+.ge-gauge .ge-g-needle { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.ge-gauge .ge-g-hub { fill: var(--ink); }
+.ge-gauge .ge-g-read { font-size: 24px; font-weight: 500; fill: var(--ink); }
+
+/* Gridline sport: terrain, jerseys, medals, stages, highlights, season timelines. Classes are gs-*. The colours
+   (--terrain-*, --medal-*, --tier-classic) are tokens, in tokens/sport.json; jerseys are classes here, since a jersey is
+   the same colour by day and night. */
+.gs-t-flat { --terrain: var(--terrain-flat); }
+.gs-t-hilly { --terrain: var(--terrain-hilly); --on-terrain: var(--on-terrain-hilly); }
+.gs-t-medium-mountain { --terrain: var(--terrain-medium-mountain); }
+.gs-t-mountain { --terrain: var(--terrain-mountain); }
+.gs-t-itt { --terrain: var(--terrain-itt); }
+.gs-t-ttt { --terrain: var(--terrain-ttt); }
+.gs-t-none { --terrain: var(--line-strong); }
+
+/* Jerseys: the colour, and the ink that reads on it */
+.gs-j-yellow { --jersey: #f3c623; --on-jersey: #1c1a14; }
+.gs-j-green { --jersey: #23864a; --on-jersey: #fff; }
+.gs-j-white { --jersey: #f7f7f4; --on-jersey: #1c1a14; }
+.gs-j-pink { --jersey: #f29ab8; --on-jersey: #1c1a14; }
+.gs-j-red { --jersey: #c8302c; --on-jersey: #fff; }
+.gs-j-blue { --jersey: #2f67b1; --on-jersey: #fff; }
+.gs-j-cyan { --jersey: #34b6d6; --on-jersey: #1c1a14; }
+.gs-j-purple { --jersey: #6c3d9a; --on-jersey: #fff; }
+.gs-j-polkadot { --jersey: #f7f7f4; --on-jersey: #1c1a14;
+  --jersey-pattern: radial-gradient(circle, #d2232a 28%, transparent 30%) 0 0 / 9px 9px; }
+.gs-j-orange { --jersey: #ef7d22; --on-jersey: #1c1a14; }
+.gs-j-black { --jersey: #1c1a14; --on-jersey: #fff; }
+.gs-j-polkadot-blue { --jersey: #f7f7f4; --on-jersey: #1c1a14;
+  --jersey-pattern: radial-gradient(circle, #2f67b1 28%, transparent 30%) 0 0 / 9px 9px; }
+.gs-j-polkadot-green { --jersey: #f7f7f4; --on-jersey: #1c1a14;
+  --jersey-pattern: radial-gradient(circle, #23864a 28%, transparent 30%) 0 0 / 9px 9px; }
+.gs-j-none { --jersey: var(--surface-sunken); --on-jersey: var(--ink); }
+
+/* A jersey as a swatch */
+.gs-jersey { flex: none; display: inline-block; width: 22px; height: 22px; border-radius: var(--radius-sm);
+  background: var(--jersey-pattern, none), var(--jersey); border: 1px solid var(--line-strong); margin-top: 2px; }
+
+/* StageRibbon: every stage as a cell coloured by terrain. One look wherever a stage is picked. */
+.gs-ribbon { display: flex; min-width: 0; }
+.gs-ribbon-track { flex: 1; min-width: 0; list-style: none; margin: 0; padding: 4px 3px; display: grid; gap: 4px; overflow-x: auto;
+  scrollbar-width: thin; }
+.gs-ribbon-track li { display: flex; }
+.gs-ribbon-cell { flex: 1; display: flex; align-items: center; justify-content: center; height: 32px; padding: 0; border: 0;
+  border-radius: var(--radius-sm); background: var(--terrain); color: var(--on-terrain); font-family: var(--font-mono); font-size: 12px;
+  text-decoration: none; cursor: pointer; }
+/* terrain not known: the grey of the strips is too light to read a number on */
+.gs-ribbon-cell.gs-t-none { --terrain: var(--ink-muted); }
+.gs-ribbon-cell:hover { filter: brightness(1.1); }
+.gs-ribbon-cell:focus-visible, .gs-ribbon-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.gs-ribbon-cell.is-current, .gs-ribbon-btn.is-on { outline: 2px solid var(--ink); outline-offset: 2px; }
+.gs-ribbon-cell.is-after { background: color-mix(in srgb, var(--terrain) 30%, transparent); color: var(--ink); }
+.gs-ribbon-cell.is-tocome { background: transparent; color: var(--ink-muted); box-shadow: inset 0 0 0 1px var(--line); filter: none; }
+a.gs-ribbon-cell.is-tocome:hover { box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
+.gs-ribbon-cell:disabled { cursor: default; }
+/* buttons beside the cells (Story's Final), the same height */
+.gs-ribbon-btn { height: 32px; padding: 0 var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: none;
+  color: var(--ink); font-family: var(--font-mono); font-size: 12px; cursor: pointer; }
+.gs-ribbon-btn:hover { background: var(--surface-sunken); }
+.gs-terrain { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+.gs-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--terrain); }
+
+/* Podium: the first three as cards, each topped with its medal colour. Sections place it (margins are theirs). */
+.gs-medal-1 { --medal: var(--medal-gold); }
+.gs-medal-2 { --medal: var(--medal-silver); }
+.gs-medal-3 { --medal: var(--medal-bronze); }
+.gs-podium { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); }
+.gs-podium > li { min-width: 0; }
+.gs-podium-step { height: 100%; border-top: 4px solid var(--medal); }
+.gs-podium-rank { color: var(--ink-muted); }
+.gs-podium a { color: inherit; text-decoration: none; }
+.gs-podium a:hover { text-decoration: underline; }
+
+/* Highlights (Highlight.tsx): links to a race's video on YouTube, in three layouts */
+.gs-play { width: 0.7em; height: 0.7em; fill: currentColor; flex: none; }
+.gs-video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-4); }
+.gs-video-chips { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.gs-video { display: flex; gap: var(--space-3); align-items: center; color: inherit; text-decoration: none; background: var(--surface-raised);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); transition: box-shadow 120ms, border-color 120ms; }
+.gs-video:hover { border-color: var(--line-strong); box-shadow: var(--shadow-1); }
+.gs-video:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.gs-video-thumb { position: relative; flex: none; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-sunken); }
+.gs-video-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gs-video-play { position: absolute; inset: 0; margin: auto; width: 40px; height: 40px; border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; background: rgb(0 0 0 / .6); color: #fff; font-size: 18px; }
+.gs-video-play .gs-play { margin-left: 3px; }
+.gs-video-len { position: absolute; right: 6px; bottom: 6px; padding: 0 5px; border-radius: var(--radius-sm); background: rgb(0 0 0 / .75);
+  color: #fff; font-size: 11px; font-family: var(--font-mono); }
+.gs-video-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gs-video-overline { color: var(--ink-muted); }
+.gs-video-row { padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2); }
+.gs-video-row .gs-video-thumb { width: 168px; border-radius: var(--radius-md); }
+.gs-video-stack { flex-direction: column; align-items: stretch; gap: 0; overflow: hidden; }
+.gs-video-stack .gs-video-thumb { width: 100%; }
+.gs-video-stack .gs-video-body { padding: var(--space-3); }
+.gs-video-chip { padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1); border-radius: var(--radius-md); }
+.gs-video-chip .gs-video-thumb { width: 96px; border-radius: var(--radius-sm); }
+
+/* Season timeline (SeasonTimeline.tsx): a card holding the chart, its key underneath */
+.gs-timeline { margin: 0; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4); }
+.gs-timeline-plot { position: relative; }
+.gs-timeline svg { display: block; overflow: visible; font-family: var(--font-sans); font-size: 12px; fill: var(--ink); }
+.gs-timeline-grid { stroke: var(--ink); stroke-opacity: .1; }
+.gs-timeline-tick { stroke: var(--ink); }
+.gs-timeline-axis { font-variant-numeric: tabular-nums; }
+.gs-timeline-divider { stroke: var(--line); }
+.gs-timeline-tip { position: absolute; left: 0; z-index: 1; box-sizing: border-box; width: max-content; max-width: min(320px, 100%);
+  padding: var(--space-2); background: var(--surface-raised); color: var(--ink); border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm); box-shadow: var(--shadow-1); font-size: 12px; line-height: 16px; white-space: pre-wrap; pointer-events: none; }
+.gs-timeline-key { margin-top: var(--space-2); }

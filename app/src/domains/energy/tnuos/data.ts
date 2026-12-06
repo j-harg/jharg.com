@@ -2,7 +2,7 @@
 import nhhCsv from "@energy-data/tnuos_nhh_locational.csv?raw";
 import tdrCsv from "@energy-data/tnuos_tdr.csv?raw";
 import zoneCsv from "@energy-data/dno_tnuos_zone.csv?raw";
-import {G} from "../../../gridline";
+import {REGIONS} from "../../../gridline/energy";
 import {groupBy, LLF, parseCsv, pickBest, STATUS_ORDER as STRENGTH, yearLabel, type Pub, type Status} from "../neso";
 
 export {LLF, STATUS_LABEL, yearLabel, type Status} from "../neso";
@@ -26,7 +26,7 @@ const TDR_BY_YEAR = new Map([...groupBy(TDR, (r) => r.year_fy).values()].map((pu
 
 /** One TNUoS zone, which lines up one-to-one with a DNO region. `id` is the DNO's BSC id, the same `?region=` the DUoS page uses. */
 export interface Zone { id: string; zoneNo: number; zoneName: string; area: string; region: string; code: string }
-const REGION = new Map(G.data.dnoRegions.map((r) => [r.id, r]));
+const REGION = new Map(REGIONS.map((r) => [r.id, r]));
 export const ZONES: Zone[] = parseCsv(zoneCsv).map((z) => {
   const region = z.gsp_letter.replace("_", "");
   const r = REGION.get(region);

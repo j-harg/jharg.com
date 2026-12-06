@@ -5,7 +5,7 @@ export declare const Frag: React.ExoticComponent<{
     children?: React.ReactNode | undefined;
 }>;
 export declare const useState: typeof React.useState, useEffect: typeof React.useEffect, useRef: typeof React.useRef;
-/** A colour token name from tokens.json (e.g. "fuel-wind", "current"), or a raw CSS colour. */
+/** A colour token name from tokens.json (e.g. "current", "category-1", or a domain's "fuel-wind"), or a raw CSS colour. */
 export type ColorToken = string;
 export type Tone = 'neutral' | 'current' | 'positive' | 'caution' | 'critical' | 'info' | 'live';
 export type Opt = string | {
@@ -15,7 +15,7 @@ export type Opt = string | {
 };
 /** Class names, falsy ones dropped */
 export declare function cx(...names: unknown[]): string;
-/** A token name as var(--name); a raw colour as it is */
+/** A token name as var(--name); a raw colour as it is; muted ink for none */
 export declare function col(c?: ColorToken | null | false): string;
 /** An id stable for the component's life: prefix-1, prefix-2, … */
 export declare function useId(prefix?: string): string;

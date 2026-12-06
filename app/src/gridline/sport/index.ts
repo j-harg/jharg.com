@@ -1,10 +1,7 @@
-// Gridline sport: what sport means on screen (terrain, jerseys, medals, stages), built on Gridline core.
-// Staged here in jharg.com until it moves to the gridline repo as `gridline/sport` (see ../README.md).
-// Import sport pieces from here, never from a section.
-import "./sport.css";
+// Gridline sport: what sport means on screen (terrain, jerseys, medals, stages, highlights), built on Gridline core.
+// Vendored with it, from `gridline/sport` in the gridline repo (see ../README.md). Import sport pieces from here.
+import {G} from "..";
 
-export {HighlightLink, PlayIcon, runtime, youtubeThumb, youtubeUrl} from "./Highlight";
-export {Podium, type PodiumPlace} from "./Podium";
-export {SeasonTimeline, type TimelineItem, type TimelineRow} from "./SeasonTimeline";
-export {StageRibbon, type RibbonStage} from "./StageRibbon";
-export {stageShort, TERRAIN_LABEL, type Terrain} from "./terrain";
+export const {HighlightLink, PlayIcon, Podium, SeasonTimeline, StageRibbon} = G;
+export const {runtime, stageShort, terrainLabel: TERRAIN_LABEL, youtubeThumb, youtubeUrl} = G.sport;
+export type {PodiumPlace, RibbonStage, Terrain, TimelineItem, TimelineRow} from "../../../../vendor/gridline/dist/gridline";

@@ -1,17 +1,16 @@
 # Gridline in jharg.com: a core and two domains
 
-Gridline is the design system. It's becoming a **core** and two **domains**, `gridline/energy` and `gridline/sport`.
-The core lives in the `j-harg/gridline` repo, vendored at `vendor/gridline/`. The domains, and the pieces on their way
-into core, are being built here first and will move to the gridline repo later. This file is the rules and the
-ledger of what's waiting to move. **Keep the ledger current**: every piece added here, merged, or promoted.
+Gridline is the design system: a **core** and two **domains**, `gridline/energy` and `gridline/sport`. All three live
+in the `j-harg/gridline` repo, vendored at `vendor/gridline/`. New shared pieces are built here first, in the domain's
+folder, and move to the gridline repo later. This file is the rules and the ledger of what's waiting to move. **Keep the ledger current**: every piece added here, merged, or promoted.
 
 ## Where things go
 
 | Layer | Holds | Lives | Import from |
 |---|---|---|---|
 | Core | No subject meaning; any domain could use it. Highest bar: docs, a11y and visual tests. | gridline repo (vendored) | `app/src/gridline` |
-| Energy | Electricity's meanings: fuels, carbon, prices, the GB hex map, regions. | `energy/` here, and inside vendored core today | `app/src/gridline/energy` |
-| Sport | Sport's meanings: terrain, jerseys, medals, stages, races. | `sport/` here | `app/src/gridline/sport` |
+| Energy | Electricity's meanings: fuels, carbon, prices, the GB hex map, regions. | gridline repo (vendored); new pieces in `energy/` here | `app/src/gridline/energy` |
+| Sport | Sport's meanings: terrain, jerseys, medals, stages, races. | gridline repo (vendored); new pieces in `sport/` here | `app/src/gridline/sport` |
 | Section | One page's own pieces, data, routing, analytics. | `app/src/domains/<section>/` | (itself) |
 
 Rules:
@@ -33,8 +32,6 @@ Rules:
 ## When to promote to the gridline repo
 
 Do it as one piece of work, in the gridline repo, when any of these is true:
-- the gridline repo has its TypeScript build and per-domain entry points (route step 2 below); until then the sport
-  layer stays here;
 - a ledger section below has five or more items ready;
 - someone is about to work in the gridline repo anyway.
 
@@ -55,8 +52,12 @@ copy, and update this ledger.
    each. One-declaration theming wasn't needed: the token files already give each colour once
    (Day and Night side by side) and the build writes the theme blocks, so sections now only assign meanings
    (`--cx-wc: var(--category-1)`) and write no palettes of their own.
-4. Energy components and icons move behind `gridline/energy`; Gridline 3.0.0; docs get a section per domain.
-5. Sport moves from here to the gridline repo.
+4. Energy components and icons moved behind `gridline/energy`: Gridline 3.0.0, with a docs section per domain. Core
+   names no fuel or scale (its tests check). Energy's classes are `ge-*`.
+5. Sport moved from here to the gridline repo, in the same release (both 6 Dec 2026,
+   j-harg/gridline#4), synced here. `SeasonTimeline` became plain SVG
+   on the way, so Gridline needs only React and the calendar pages no longer load Plot. jharg.com still loads the
+   `window` bundle, which has every layer; `sport/index.ts` and `energy/index.ts` pick out theirs.
 6. Core gains (below) land; the section overrides go.
 7. Core docs describe Gridline without the grid; each domain says what its colours mean.
 
@@ -69,12 +70,6 @@ A piece leaves the ledger once it's merged in the gridline repo and synced here;
 ### Sport → `gridline/sport`
 | Piece | Status | Where now | Notes |
 |---|---|---|---|
-| Terrain classes (`gs-t-*`), `TERRAIN_LABEL`, `stageShort` | staged | `sport/` | |
-| Jersey colours and swatch (`gs-j-*`, `gs-jersey`) | staged | `sport/sport.css` | |
-| StageRibbon (`gs-ribbon*`) | staged | `sport/StageRibbon.tsx` | road Stages list, stage page and Story, 16px under the tabs on each; links, buttons or plain |
-| Podium (`gs-podium*`, `gs-medal-*`) | staged | `sport/Podium.tsx` | merged from cx results and road (one-day head, final GC) |
-| SeasonTimeline (`gs-timeline*`) | staged | `sport/SeasonTimeline.tsx` | merged; cx and road map their races onto it (road with lanes and click-through) |
-| HighlightLink (row, stack, chip), `PlayIcon`, `runtime`, YouTube URLs | staged | `sport/Highlight.tsx` | merged from road VideoCard and cx VideoGrid/VideoChips. Maybe core later (a media link card) |
 | Mini stage strip and its key | to stage | `road/parts.tsx` Stages/StagesKey | the ribbon's small size |
 | Race story chart | to stage | `road/StoryPlayer.tsx` | its SVG chart anatomy is a core gain |
 | Leader cards, jersey runs | to stage | `road/EditionPage.tsx` Leaders/JerseyRuns | |
@@ -82,15 +77,12 @@ A piece leaves the ledger once it's merged in the gridline repo and synced here;
 ### Energy → `gridline/energy`
 | Piece | Status | Where now | Notes |
 |---|---|---|---|
-| HexMap entry point | staged | `energy/index.ts` | re-exports vendored core for now |
-| Fuel icons | to move | vendored core | gridline repo work |
-| HexTile, HexMap, GenerationMix, MeritOrder, FrequencyGauge, YieldStrip, Pathway | to move | vendored core | |
-| ScaleLegend's carbon and price presets | to move | vendored core | ScaleLegend itself stays core |
 | RegionPicker, RegionMapView, deviation steps | to stage | `energy/shared.tsx` | |
 
 ### Core, to add
 | Piece | Status | Where now | Notes |
 |---|---|---|---|
+| TimeSeries without settlement periods | to fix | gridline repo, `src/core/charts.ts` | 48 values read as `SP 34 · 16:30`: energy's wording, still in core |
 | Rich tooltip (picture, edge nudge) | to stage | `road/parts.tsx` RichTip | |
 | Tabs as links (`aria-current`) | to stage | `road.css .road-tabs` | restyles `gl-tab` |
 | Sticky table header above positioned cells | to fix | `road.css .road-season-wrap thead th` | restyles a `gl-table` |

@@ -1,7 +1,7 @@
 // Pieces the energy articles share: colour helpers, the page-wide region picker, and the
 // hex map with its ranked list that compares regions.
-import {G, Legend, Select} from "../../gridline";
-import {HexMap} from "../../gridline/energy";
+import {Legend, Select} from "../../gridline";
+import {HexMap, REGIONS} from "../../gridline/energy";
 import {gbp} from "../../lib/GlPlot";
 import "./article.css";
 
@@ -57,7 +57,7 @@ export function RegionMapView({rows, selected, onSelect, label, missing, digits 
 }) {
   const avg = rows.reduce((s, r) => s + r.total, 0) / rows.length;
   const byRegion = new Map(rows.map((r) => [r.region, r]));
-  const cells = G.data.dnoRegions.map((reg) => {
+  const cells = REGIONS.map((reg) => {
     const r = byRegion.get(reg.id);
     return {id: reg.id, col: reg.col, row: reg.row, label: reg.code, name: r ? `${reg.name} · ${r.detail}` : `${reg.name}: ${missing}`,
       value: r ? Math.round(r.total) : undefined, fill: r ? stepFor(r.total / avg - 1).token : "hex-ground"};

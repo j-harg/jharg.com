@@ -28,6 +28,7 @@ export interface CardProps {
     actions?: React.ReactNode;
     footer?: React.ReactNode;
     floating?: boolean;
+    dense?: boolean;
     children?: React.ReactNode;
     className?: string;
     style?: React.CSSProperties;

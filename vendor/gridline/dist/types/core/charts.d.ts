@@ -1,10 +1,7 @@
 import type * as React from 'react';
 import { type ColorToken } from './util';
-import { type Fuel } from '../energy/fuels';
-import { type ScaleName } from '../energy/scales';
 export interface LegendItem {
-    fuel?: Fuel;
-    label?: string;
+    label: string;
     color?: ColorToken;
     shape?: 'hex' | 'line';
     dashed?: boolean;
@@ -14,15 +11,19 @@ export interface LegendProps {
     items: LegendItem[];
     label?: string;
 }
+/** One step of a stepped scale: its colour token, and the label under it */
+export interface ScaleStep {
+    token: ColorToken;
+    label: string;
+}
 export interface ScaleLegendProps {
-    scale?: ScaleName;
-    label?: string;
+    steps: ScaleStep[];
+    label: string;
 }
 export interface Series {
     name: string;
     values: number[];
     color?: ColorToken;
-    fuel?: Fuel;
     forecastFrom?: number;
     emphasis?: boolean;
     muted?: boolean;

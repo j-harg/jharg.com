@@ -1,7 +1,7 @@
 export { cx, col, fmt, spTime, useId, type ColorToken, type Tone, type Opt } from './util';
 export { hexPath, hexPoints, offsetToPixel } from './hex';
 export { niceTicks, niceStep, niceMax } from './scale';
-export { Icon, IC, iconEls, type IconProps } from './icons';
+export { Icon, IC, addIcons, iconEls, type IconEl, type IconProps } from './icons';
 export * from './actions';
 export * from './inputs';
 export * from './display';

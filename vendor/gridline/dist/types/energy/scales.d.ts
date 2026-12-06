@@ -1,13 +1,12 @@
+import type { ScaleStep } from '../core/charts';
 export type ScaleName = 'carbon' | 'price';
+/** A stepped scale: a value's colour token, and the label and steps ScaleLegend draws its key from */
 export interface Scale {
     token: (v: number, o?: {
         avg?: number;
     }) => string;
     label: string;
-    steps: {
-        token: string;
-        label: string;
-    }[];
+    steps: ScaleStep[];
 }
 export declare const CARBON_BANDS: number[];
 export declare function carbonStep(v: number): number;
