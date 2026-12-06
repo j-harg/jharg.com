@@ -6,6 +6,7 @@ import {SeriesTag, VideoChips} from "./components";
 import {seasonLabel, seasonOf, seasonPath, useResults, useSeason} from "./data";
 import {dayLabel} from "./format";
 import type {Category, RaceDetails, Rider} from "./types";
+import "../../gridline/sport"; // medal colours
 import "./cx.css";
 import {track} from "../../lib/analytics";
 

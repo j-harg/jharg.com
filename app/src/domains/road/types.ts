@@ -2,7 +2,8 @@
 // road/pipeline/roadpipe/editions.py.
 
 export type Gender = "men" | "women";
-export type Terrain = "flat" | "hilly" | "medium-mountain" | "mountain" | "itt" | "ttt";
+import type {Terrain} from "../../gridline/sport";
+export type {Terrain};
 /** The standings tables: overall time, points, mountains, youth (best young rider, on time). */
 export type Kind = "gc" | "points" | "mountains" | "youth";
 /** DNF did not finish, DNS did not start, OTL outside the time limit, DSQ disqualified. */

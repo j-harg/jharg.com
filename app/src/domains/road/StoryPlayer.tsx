@@ -1,8 +1,8 @@
 import {useEffect, useMemo, useRef, useState, type ReactNode} from "react";
 import {track} from "../../lib/analytics";
-import {dayLabel, clock, surname, stageShort} from "./format";
+import {dayLabel, clock, surname, stageShort, stageTip} from "./format";
 import {Play} from "./parts";
-import {StageRibbon} from "./StageRibbon";
+import {StageRibbon} from "../../gridline/sport";
 import type {Edition} from "./types";
 
 /* The Story tab's chart, playable: a playhead runs through the stages and the chart redraws as it goes.
@@ -209,7 +209,7 @@ export function StoryPlayer({e, raced, between, after}: {e: Edition; raced: numb
 
   return <section className="road-section road-story">
     <h2 className="heading-2">{raced === n ? "How the race unfolded" : "How the race has unfolded so far"}</h2>
-    <StageRibbon stages={e.stages} label="Show the race as it stood after a stage" raced={raced} pickToCome={false}
+    <StageRibbon stages={e.stages} label="Show the race as it stood after a stage" raced={raced} pickToCome={false} title={(x) => stageTip(e, x.n, raced)}
       current={at < raced || playing ? at : null} after={at}
       onPick={(n) => { seek(n); track("road_story_stage", {race: e.id, stage: n}); }} />
     <div className="road-player">
@@ -217,7 +217,7 @@ export function StoryPlayer({e, raced, between, after}: {e: Edition; raced: numb
         {playing ? <svg viewBox="0 0 10 10" className="road-play" aria-hidden="true"><rect x="1.5" y="1" width="2.5" height="8" /><rect x="6" y="1" width="2.5" height="8" /></svg> : <Play />}
         <span>{playing ? "Pause" : p >= raced - 1e-6 ? "Play" : "Resume"}</span>
       </button>
-      <button type="button" className={`road-ribbon-btn ${at === raced && !playing ? "is-on" : ""}`} aria-pressed={at === raced && !playing}
+      <button type="button" className={`gs-ribbon-btn ${at === raced && !playing ? "is-on" : ""}`} aria-pressed={at === raced && !playing}
         onClick={() => seek(raced)}>{raced === n ? "Final" : "Now"}</button>
       <p className="road-player-now body-s" aria-live="polite">
         <b>After {cur.label?.toLowerCase() ?? `stage ${stageShort(at, prologue)}`}</b>

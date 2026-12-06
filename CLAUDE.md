@@ -32,7 +32,11 @@ Personal website for jharg.com, published via GitHub Pages. It's one site with s
 **Design system: Gridline**. It's vendored in `vendor/gridline/`: built files only, from the private `j-harg/gridline` repo. Refresh it with `npm run sync-gridline` (uses `../gridline` if present, else clones). Don't edit the vendored files.
 - In the app, import components from `app/src/gridline` (typed via `gridline.d.ts`), never from `window`.
 - Use Gridline tokens (`var(--ink)`, `var(--space-4)`, type classes like `heading-2`) rather than raw values.
-- Gridline's fuel, carbon and price colours have energy meanings. Other sections define their own palettes (e.g. the `--cx-*` series colours in `cx.css`, the `--cost-*` layer colours in `energy/pricing/pricing.css`).
+- Gridline is becoming a **core** and two **domains**, `gridline/energy` and `gridline/sport`. The domains (and pieces on their way into core) are built here first, in `app/src/gridline/energy/` and `app/src/gridline/sport/`, and move to the gridline repo later. **Read `app/src/gridline/README.md` before adding or moving anything shared**: the rules, and the ledger of what's waiting to move.
+  - Import core from `app/src/gridline`, energy pieces from `app/src/gridline/energy`, sport pieces from `app/src/gridline/sport`; never a section's code from another section, or from a domain.
+  - A piece moves from a section to its domain when a second section needs it; from a domain to core when it has no subject meaning left. Restyling a `gl-*` class in a section means core is missing something: add it to the ledger.
+  - Keep the ledger current in the same change: anything staged, merged or promoted. When a ledger section has five or more pieces ready, or the gridline repo is being worked on, suggest moving them (the README says how).
+  - Sport's classes are `gs-*` and its tokens are named for their meaning (`--terrain-flat`, `--medal-gold`, jerseys `gs-j-*`). Gridline's fuel, carbon and price colours carry energy meanings: never use them elsewhere.
 
 **Static files (`public/`)** are served as-is at stable URLs: the two cx calendar feeds (`public/cx/races.ics`, `public/cx/start-times.ics`), the road feed (`public/road/races.ics`), the cx data at `public/cx/data/` (fetched at runtime), and `CNAME`.
 

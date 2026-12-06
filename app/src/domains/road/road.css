@@ -1,47 +1,7 @@
-/* Road section. Terrain colours are this domain's own palette (Gridline's fuel, carbon and price colours
-   carry energy meanings). Jersey colours are the real jerseys': each race says which it uses (races.yaml). */
-:root, [data-theme="day"] {
-  --road-flat: #5d8f4a; --road-hilly: #c49a2c; --road-medium-mountain: #c06a2e; --road-mountain: #8c3a2b;
-  --road-itt: #3c6ea6; --road-ttt: #6a52a3;
-  --road-classic: #12808a; /* Monuments and classics on the timeline */
-  --road-gold: #c9a227; --road-silver: #9aa3ad; --road-bronze: #b07a4f; /* the podium, as on /cx/ */
-}
-[data-theme="night"] {
-  --road-flat: #79ad65; --road-hilly: #d6b04a; --road-medium-mountain: #d9854b; --road-mountain: #c25e4b;
-  --road-itt: #6a98cf; --road-ttt: #9481cf; --road-classic: #45c2c9;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --road-flat: #79ad65; --road-hilly: #d6b04a; --road-medium-mountain: #d9854b; --road-mountain: #c25e4b;
-    --road-itt: #6a98cf; --road-ttt: #9481cf; --road-classic: #45c2c9;
-  }
-}
-.road-t-flat { --terrain: var(--road-flat); }
-.road-t-hilly { --terrain: var(--road-hilly); }
-.road-t-medium-mountain { --terrain: var(--road-medium-mountain); }
-.road-t-mountain { --terrain: var(--road-mountain); }
-.road-t-itt { --terrain: var(--road-itt); }
-.road-t-ttt { --terrain: var(--road-ttt); }
-.road-t-none { --terrain: var(--line-strong); }
-
-/* Jerseys: the colour, and the ink that reads on it */
-.road-j-yellow { --jersey: #f3c623; --on-jersey: #1c1a14; }
-.road-j-green { --jersey: #23864a; --on-jersey: #fff; }
-.road-j-white { --jersey: #f7f7f4; --on-jersey: #1c1a14; }
-.road-j-pink { --jersey: #f29ab8; --on-jersey: #1c1a14; }
-.road-j-red { --jersey: #c8302c; --on-jersey: #fff; }
-.road-j-blue { --jersey: #2f67b1; --on-jersey: #fff; }
-.road-j-cyan { --jersey: #34b6d6; --on-jersey: #1c1a14; }
-.road-j-purple { --jersey: #6c3d9a; --on-jersey: #fff; }
-.road-j-polkadot { --jersey: #f7f7f4; --on-jersey: #1c1a14;
-  --jersey-pattern: radial-gradient(circle, #d2232a 28%, transparent 30%) 0 0 / 9px 9px; }
-.road-j-orange { --jersey: #ef7d22; --on-jersey: #1c1a14; }
-.road-j-black { --jersey: #1c1a14; --on-jersey: #fff; }
-.road-j-polkadot-blue { --jersey: #f7f7f4; --on-jersey: #1c1a14;
-  --jersey-pattern: radial-gradient(circle, #2f67b1 28%, transparent 30%) 0 0 / 9px 9px; }
-.road-j-polkadot-green { --jersey: #f7f7f4; --on-jersey: #1c1a14;
-  --jersey-pattern: radial-gradient(circle, #23864a 28%, transparent 30%) 0 0 / 9px 9px; }
-.road-j-none { --jersey: var(--surface-sunken); --on-jersey: var(--ink); }
+/* Road section. Terrain, jersey and medal colours and the stage ribbon are Gridline sport's (app/src/gridline/sport). */
+:root, [data-theme="day"] { --road-classic: #12808a; } /* Monuments and classics on the timeline */
+[data-theme="night"] { --road-classic: #45c2c9; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --road-classic: #45c2c9; } }
 
 /* Season page head and toolbar, as on /cx/ */
 .road-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3) var(--space-6); }
@@ -63,39 +23,16 @@
 /* Leaders */
 .road-leaders { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-4); margin: var(--space-6) 0; }
 .road-leader { display: flex; gap: var(--space-3); align-items: flex-start; }
-.road-jersey { flex: none; display: inline-block; width: 22px; height: 22px; border-radius: var(--radius-sm);
-  background: var(--jersey-pattern, none), var(--jersey); border: 1px solid var(--line-strong); margin-top: 2px; }
 
-/* The stage ribbon (StageRibbon.tsx): every stage as a cell coloured by terrain. One look wherever a stage is picked. */
-.road-ribbon { display: flex; min-width: 0; }
-.road-ribbon-track { flex: 1; min-width: 0; list-style: none; margin: 0; padding: 4px 3px; display: grid; gap: 4px; overflow-x: auto;
-  scrollbar-width: thin; }
-.road-ribbon-track li { display: flex; }
-.road-ribbon-cell { flex: 1; display: flex; align-items: center; justify-content: center; height: 32px; padding: 0; border: 0;
-  border-radius: var(--radius-sm); background: var(--terrain); color: #fff; font-family: var(--font-mono); font-size: 12px;
-  text-decoration: none; cursor: pointer; }
-.road-ribbon-cell:hover { filter: brightness(1.1); }
-.road-ribbon-cell:focus-visible, .road-ribbon-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.road-ribbon-cell.is-current, .road-ribbon-btn.is-on { outline: 2px solid var(--ink); outline-offset: 2px; }
-.road-ribbon-cell.is-after { opacity: .35; }
-.road-ribbon-cell.is-tocome { background: transparent; color: var(--ink-muted); box-shadow: inset 0 0 0 1px var(--line); filter: none; }
-a.road-ribbon-cell.is-tocome:hover { box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
-.road-ribbon-cell:disabled { cursor: default; }
-/* buttons beside the cells (Story's Final), the same height */
-.road-ribbon-btn { height: 32px; padding: 0 var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: none;
-  color: var(--ink); font-family: var(--font-mono); font-size: 12px; cursor: pointer; }
-.road-ribbon-btn:hover { background: var(--surface-sunken); }
-.road-terrain { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
-.road-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--terrain); }
 
 .road-stage-head { margin: var(--space-6) 0; display: grid; gap: var(--space-2); }
 .road-stage-head .gl-callout { margin-top: var(--space-2); }
 /* Podium and the race in numbers, as on /cx/ results pages */
 .road-podium { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); margin-top: var(--space-3); }
 .road-step { border-top: 4px solid var(--medal); }
-.road-step-1 { --medal: var(--road-gold); }
-.road-step-2 { --medal: var(--road-silver); }
-.road-step-3 { --medal: var(--road-bronze); }
+.road-step-1 { --medal: var(--medal-gold); }
+.road-step-2 { --medal: var(--medal-silver); }
+.road-step-3 { --medal: var(--medal-bronze); }
 .road-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-3) var(--space-4); margin: var(--space-3) 0 0; }
 @supports (grid-template-rows: subgrid) {
   .road-facts > .gl-stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 2px; }
@@ -106,7 +43,7 @@ a.road-ribbon-cell.is-tocome:hover { box-shadow: inset 0 0 0 1px var(--line-stro
 .road-runs { display: grid; gap: var(--space-2); margin-top: var(--space-5); }
 .road-runs-row { display: grid; grid-template-columns: 150px 1fr; gap: var(--space-3); align-items: center; }
 .road-runs-label { display: flex; align-items: center; gap: var(--space-2); }
-.road-runs-label .road-jersey { width: 14px; height: 14px; margin: 0; }
+.road-runs-label .gs-jersey { width: 14px; height: 14px; margin: 0; }
 .road-runs-track { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; min-width: 0; }
 .road-run { height: 26px; border-radius: var(--radius-sm); background: var(--jersey-pattern, none), var(--jersey); color: var(--on-jersey);
   border: 1px solid var(--line-strong); display: flex; align-items: center; padding: 0 var(--space-2); overflow: hidden; min-width: 0; }
@@ -156,7 +93,7 @@ a.road-ribbon-cell.is-tocome:hover { box-shadow: inset 0 0 0 1px var(--line-stro
 .road-nowrap { white-space: nowrap; }
 .road-season-jerseys { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .road-season-jerseys li { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
-.road-season-jerseys .road-jersey { width: 12px; height: 12px; margin: 0; }
+.road-season-jerseys .gs-jersey { width: 12px; height: 12px; margin: 0; }
 
 /* Most wins */
 .road-wins { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-6); }
@@ -256,7 +193,7 @@ a.road-ribbon-cell.is-tocome:hover { box-shadow: inset 0 0 0 1px var(--line-stro
 .road-key-terrain > span, .road-mix > span { display: inline-flex; align-items: center; gap: 6px; }
 .road-mix { display: grid; grid-template-columns: max-content 1fr max-content; gap: 4px 8px; align-items: center; }
 .road-mix-n { justify-content: end; font-family: var(--font-mono); }
-.gl-tip-body .road-swatch { width: 10px; height: 10px; border-radius: 2px; background: var(--terrain); flex: none; }
+.gl-tip-body .gs-swatch { width: 10px; height: 10px; border-radius: 2px; background: var(--terrain); flex: none; }
 
 /* ===== A stage race's page (EditionPage: RaceTabs, OverallTab, StageList, StageView, StoryTab) ===== */
 /* Gridline's tabs, as links: the page's address is the tab */
@@ -269,8 +206,8 @@ a.road-ribbon-cell.is-tocome:hover { box-shadow: inset 0 0 0 1px var(--line-stro
   padding: var(--space-2) var(--space-3); border: 1px dashed var(--line-strong); border-radius: var(--radius-md); }
 .road-pill.is-on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 /* Overall, before: when it starts and the route in a line */
-.road-next { margin: var(--space-6) 0; display: grid; gap: var(--space-1); }
-.road-next p { margin: 0; }
+.road-before { margin: var(--space-6) 0; display: grid; gap: var(--space-1); }
+.road-before p { margin: 0; }
 .road-terrain-counts { display: inline-flex; flex-wrap: wrap; gap: 0 var(--space-3); }
 .road-terrain-counts > span { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
 /* Overall, during: the latest stage and the next */
@@ -285,7 +222,7 @@ a.road-ribbon-cell.is-tocome:hover { box-shadow: inset 0 0 0 1px var(--line-stro
 .road-now-card:hover .road-now-link { text-decoration: underline; }
 .road-now-watch { position: relative; z-index: 1; }
 .road-now-next { background: transparent; border-style: dashed; }
-.road-now-card .road-swatch { vertical-align: baseline; }
+.road-now-card .gs-swatch { vertical-align: baseline; }
 .road-now-watch { margin-top: var(--space-1); }
 .road-after { margin: 0; }
 /* Overall, after: the final podium */
@@ -299,7 +236,7 @@ a.road-ribbon-cell.is-tocome:hover { box-shadow: inset 0 0 0 1px var(--line-stro
 /* Stages: the list, raced then to come */
 .road-stagelist td { vertical-align: middle; }
 .road-lead-new { display: inline-flex; align-items: center; gap: var(--space-2); }
-.road-lead-new .road-jersey { width: 12px; height: 12px; }
+.road-lead-new .gs-jersey { width: 12px; height: 12px; }
 .road-tocome-head td { padding-top: var(--space-5); background: transparent; }
 .road-tocome td { color: var(--ink-muted); }
 .road-tocome .label, .road-tocome a { color: var(--ink); }
@@ -339,7 +276,7 @@ a.road-ribbon-cell.is-tocome:hover { box-shadow: inset 0 0 0 1px var(--line-stro
 .road-change a:hover { text-decoration: underline; }
 /* Story: the playable chart (StoryPlayer.tsx), drawn as plain SVG in Gridline's chart style */
 .road-story { margin-top: var(--space-5); }
-.road-story .road-ribbon { margin: var(--space-3) 0 0; }
+.road-story .gs-ribbon { margin: var(--space-3) 0 0; }
 .road-player { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: var(--space-3) 0 var(--space-4); }
 .road-play-btn { display: inline-flex; align-items: center; gap: var(--space-2); height: 32px; padding: 0 var(--space-3); flex: none;
   border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--ink); color: var(--surface); font: inherit; font-size: 13px;

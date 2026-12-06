@@ -1,8 +1,10 @@
 import {useEffect, useRef} from "react";
-import {dayLabel, stageShort, TERRAIN_LABEL} from "./format";
-import type {Stage} from "./types";
+import {stageShort, TERRAIN_LABEL, type Terrain} from "./terrain";
 
-/** The stage ribbon: a stage race's stages as one row of cells coloured by terrain, numbered as raced. One component
+/** What the ribbon needs of a stage */
+export interface RibbonStage { n: number; label: string | null; type: Terrain | null; from?: string | null; to?: string | null }
+
+/** Gridline sport · StageRibbon. A stage race's stages as one row of cells coloured by terrain, numbered as raced. One component
  * for every place that lets you pick a stage (the stage page's navigator, the Story tab's scrubber), so they share
  * the cell size, the gap between cells and the states:
  *   - current: ringed (the stage you're on, or the playhead's)
@@ -11,9 +13,10 @@ import type {Stage} from "./types";
  * Cells are links (href) or buttons (onPick). The ribbon always has the full width, so its cells are the same size
  * everywhere; controls that go with it (Story's Play and Final) sit in their own row.
  * On a narrow screen the cells scroll sideways and the current one is kept in view.
- * The season table's small strip and its key (parts.tsx) are the same picture at a smaller size, with no states. */
+ * The road season table's small strip and its key are the same picture at a smaller size, with no states.
+ * title: each cell's tooltip (the section adds what it knows, such as the date); by default the stage, route and terrain. */
 export function StageRibbon({stages, label, current, raced, after, href, onPick, pickToCome = true, title}: {
-  stages: Stage[];
+  stages: RibbonStage[];
   label: string;
   current: number | null;
   raced: number;
@@ -21,7 +24,7 @@ export function StageRibbon({stages, label, current, raced, after, href, onPick,
   href?: (n: number) => string;
   onPick?: (n: number) => void;
   pickToCome?: boolean;
-  title?: (s: Stage) => string;
+  title?: (s: RibbonStage) => string;
 }) {
   const prologue = stages[0]?.label === "Prologue";
   const track = useRef<HTMLOListElement>(null);
@@ -36,12 +39,12 @@ export function StageRibbon({stages, label, current, raced, after, href, onPick,
     }
     first.current = false;
   }, [current]);
-  const tip = title ?? ((s: Stage) => `${s.label ?? `Stage ${stageShort(s.n, prologue)}`} · ${dayLabel(s.date)}`
+  const tip = title ?? ((s: RibbonStage) => `${s.label ?? `Stage ${stageShort(s.n, prologue)}`}`
     + `${s.from ? ` · ${s.from}${s.to && s.to !== s.from ? ` – ${s.to}` : ""}` : ""}${s.type ? ` · ${TERRAIN_LABEL[s.type]}` : ""}${s.n > raced ? " · to come" : ""}`);
-  return <div className="road-ribbon">
-    <ol ref={track} className="road-ribbon-track" aria-label={label} style={{gridTemplateColumns: `repeat(${stages.length}, minmax(28px, 1fr))`}}>
+  return <div className="gs-ribbon">
+    <ol ref={track} className="gs-ribbon-track" aria-label={label} style={{gridTemplateColumns: `repeat(${stages.length}, minmax(28px, 1fr))`}}>
       {stages.map((s) => {
-        const cls = `road-ribbon-cell road-t-${s.type ?? "none"}${s.n === current ? " is-current" : ""}${after != null && s.n > after && s.n <= raced ? " is-after" : ""}${s.n > raced ? " is-tocome" : ""}`;
+        const cls = `gs-ribbon-cell gs-t-${s.type ?? "none"}${s.n === current ? " is-current" : ""}${after != null && s.n > after && s.n <= raced ? " is-after" : ""}${s.n > raced ? " is-tocome" : ""}`;
         const text = stageShort(s.n, prologue);
         return <li key={s.n}>{href
           ? <a href={href(s.n)} className={cls} aria-current={s.n === current ? "page" : undefined} title={tip(s)}>{text}</a>

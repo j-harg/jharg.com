@@ -2,7 +2,6 @@
    carbon and price scales carry energy meanings and `current`/`flare` are reserved, so none are reused. */
 :root, [data-theme="day"] {
   --cx-wc: #2a6a9e; --cx-sp: #b0592a; --cx-x2o: #23806a; --cx-hg: #9a7414; --cx-champs: #a8385a; --cx-nt: #5b6670;
-  --cx-gold: #c9a227; --cx-silver: #9aa3ad; --cx-bronze: #b07a4f;
 }
 [data-theme="night"] {
   --cx-wc: #74b4e6; --cx-sp: #ec9a66; --cx-x2o: #5fc9a8; --cx-hg: #e2bf52; --cx-champs: #ec7f9f; --cx-nt: #a3afba;
@@ -124,9 +123,9 @@
 }
 .cx-u23 { margin-left: var(--space-2); padding: 0 var(--space-1); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink-muted); }
 .cx-step { border-top: 4px solid var(--medal); }
-.cx-step-1 { --medal: var(--cx-gold); }
-.cx-step-2 { --medal: var(--cx-silver); }
-.cx-step-3 { --medal: var(--cx-bronze); }
+.cx-step-1 { --medal: var(--medal-gold); }
+.cx-step-2 { --medal: var(--medal-silver); }
+.cx-step-3 { --medal: var(--medal-bronze); }
 .cx-step .gl-card-body { padding: var(--space-3) var(--space-4); }
 .cx-rtable tr.cx-gb td { background: var(--info-soft); }
 .cx-rtable tr.cx-out td { color: var(--ink-muted); }

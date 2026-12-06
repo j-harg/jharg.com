@@ -4,9 +4,9 @@ import {Breadcrumbs, Callout, Card, EmptyState, SegmentedControl, Select, Skelet
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
 import {daysUntil, editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, useRoadVideos, riderPath, videoUrl} from "./data";
-import {clock, dayLabel, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL, stageShort, raceKind} from "./format";
+import {clock, dayLabel, stageTip, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL, stageShort, raceKind} from "./format";
 import {Play, runtime, VideoCard, videoLabel, Winner} from "./parts";
-import {StageRibbon} from "./StageRibbon";
+import {StageRibbon} from "../../gridline/sport";
 import {StoryPlayer} from "./StoryPlayer";
 import type {Edition, EditionSummary, Kind, RoadVideo, RoadVideos, Stage, StandingRow} from "./types";
 import "./road.css";
@@ -16,7 +16,7 @@ const TAB_LABEL: Record<Kind, string> = {gc: "Overall", points: "Points", mounta
 const POINTS = new Set<Kind>(["points", "mountains"]);
 type Tab = Kind | "stage";
 
-const jerseyClass = (e: Edition, k: Kind) => `road-jersey road-j-${e.jerseys[k]?.colour ?? "none"}`;
+const jerseyClass = (e: Edition, k: Kind) => `gs-jersey gs-j-${e.jerseys[k]?.colour ?? "none"}`;
 
 /** The four leaders (the winners, at the end) with their jersey colours. */
 function Leaders({e, at, kinds = KINDS}: {e: Edition; at: number; kinds?: Kind[]}) {
@@ -64,7 +64,7 @@ function JerseyRuns({e, at, last}: {e: Edition; at: number; last?: number}) {
         {runs.map((r) => {
           const who = e.riders[r.rider].name;
           const span = r.from === r.to ? `stage ${r.from}` : `stages ${r.from}–${r.to}`;
-          return <div key={`${r.from}`} className={`road-run road-j-${e.jerseys[k]!.colour} ${r.from <= at && at <= r.to ? "is-now" : ""}`}
+          return <div key={`${r.from}`} className={`road-run gs-j-${e.jerseys[k]!.colour} ${r.from <= at && at <= r.to ? "is-now" : ""}`}
             style={{gridColumn: `${r.from} / ${r.to + 1}`}} title={`${who}: led after ${span}`}>
             <span>{r.to - r.from >= 1 || n <= 9 ? surname(who) : ""}</span>
           </div>;
@@ -381,7 +381,7 @@ function TerrainCounts({e}: {e: Edition}) {
   const parts = [["mountain", n(["mountain"]), "mountain"], ["medium-mountain", n(["medium-mountain"]), "medium mountain"],
     ["hilly", n(["hilly"]), "hilly"], ["flat", n(["flat"]), "flat"], ["itt", n(["itt", "ttt"]), "against the clock"]] as const;
   return <span className="road-terrain-counts">{parts.filter(([, c]) => c > 0).map(([t, c, label]) =>
-    <span key={t}><span className={`road-swatch road-t-${t}`} />{c} {label}</span>)}</span>;
+    <span key={t}><span className={`gs-swatch gs-t-${t}`} />{c} {label}</span>)}</span>;
 }
 
 function RecentWinners({past}: {past: (EditionSummary & {year: number})[]}) {
@@ -407,7 +407,7 @@ function OverallTab({e, raced, phase, videos, past}: {e: Edition; raced: number;
     const days = daysUntil(e.start);
     const total = e.stages.reduce((t, x) => t + (x.km ?? 0), 0);
     return <>
-      <div className="road-next">
+      <div className="road-before">
         <p className="overline muted">{days > 0 ? `Starts ${dayLabel(e.start)}, in ${days} day${days === 1 ? "" : "s"}` : days === 0 ? "Starts today" : `Started ${dayLabel(e.start)}`}</p>
         {e.stages.length ? <>
           <p className="heading-4">{e.stages[0].label === "Prologue" ? "A prologue" : e.stages[0].type === "ttt" ? "A team time trial" : e.stages[0].type === "itt" ? "A time trial" : "Stage 1"} in {route(e.stages[0])} to open</p>
@@ -436,7 +436,7 @@ function OverallTab({e, raced, phase, videos, past}: {e: Edition; raced: number;
         <div className="road-now-card road-now-next">
           <span className="overline muted">Next · {stageName(e, next).toLowerCase()} · {dayLabel(next.date)}{days > 0 ? `, in ${days} day${days === 1 ? "" : "s"}` : days === 0 ? ", today" : ""}{rest ? " · after a rest day" : ""}</span>
           <a className="heading-4 road-now-link" href={editionPath(e.race, e.year, next.n)}>{route(next)}</a>
-          <span className="body-s">{next.type && <><span className={`road-swatch road-t-${next.type}`} /> {TERRAIN_LABEL[next.type]}</>}{next.km != null ? ` · ${km(next.km)} km` : ""}</span>
+          <span className="body-s">{next.type && <><span className={`gs-swatch gs-t-${next.type}`} /> {TERRAIN_LABEL[next.type]}</>}{next.km != null ? ` · ${km(next.km)} km` : ""}</span>
         </div>
       </div>
       <p className="overline muted road-after">After {stageName(e, last).toLowerCase()} of {e.stages.length}</p>
@@ -467,7 +467,7 @@ function StageList({e, raced, videos}: {e: Edition; raced: number; videos: RoadV
         const label = stageShort(s.n, e.stages[0].label === "Prologue");
         const num = linked ? <a href={editionPath(e.race, e.year, s.n)} className="label">{label}</a> : <span className="label">{label}</span>;
         const where = <>{linked ? <a href={editionPath(e.race, e.year, s.n)} className="road-quiet">{route(s)}</a> : route(s)}</>;
-        const head = <td className="road-nowrap"><span className={`road-swatch road-t-${s.type ?? "none"}`} title={s.type ? TERRAIN_LABEL[s.type] : undefined} /> {num}</td>;
+        const head = <td className="road-nowrap"><span className={`gs-swatch gs-t-${s.type ?? "none"}`} title={s.type ? TERRAIN_LABEL[s.type] : undefined} /> {num}</td>;
         if (s.n > raced) {
           const divider = raced > 0 && s.n === raced + 1 && <tr className="road-tocome-head"><td colSpan={6} className="overline muted">
             To come · {toCome.length} stage{toCome.length === 1 ? "" : "s"}{toCome.some((x) => x.km) ? ` · ${km(toCome.reduce((t, x) => t + (x.km ?? 0), 0))} km` : ""}</td></tr>;
@@ -508,7 +508,7 @@ function StageView({e, s, raced, videos}: {e: Edition; s: Stage; raced: number; 
   return <>
     <StageNav e={e} s={s} raced={raced} />
     <div className="road-stagehead">
-      <div className="overline muted">{stageName(e, s)} · {dayLabel(s.date)}{s.type ? <> · <span className={`road-swatch road-t-${s.type}`} /> {TERRAIN_LABEL[s.type]}</> : ""}</div>
+      <div className="overline muted">{stageName(e, s)} · {dayLabel(s.date)}{s.type ? <> · <span className={`gs-swatch gs-t-${s.type}`} /> {TERRAIN_LABEL[s.type]}</> : ""}</div>
       <h2 className="heading-1">{route(s)}</h2>
       <p className="body-s muted">{[s.km != null && `${km(s.km)} km`, kmh && `won at ${km(Math.round(kmh * 10) / 10)} km/h`,
         done && `${s.result.filter((r) => r[1] != null).length} of ${s.result.length} finished`].filter(Boolean).join(" · ")}</p>
@@ -532,7 +532,8 @@ function StageView({e, s, raced, videos}: {e: Edition; s: Stage; raced: number; 
  * The Stages tab above is the way back to the list. */
 function StageNav({e, s, raced}: {e: Edition; s: Stage; raced: number}) {
   return <nav className="road-stagenav" aria-label="Stages">
-    <StageRibbon stages={e.stages} label={`${e.name} ${e.year}: stages`} current={s.n} raced={raced} href={(n) => editionPath(e.race, e.year, n)} />
+    <StageRibbon stages={e.stages} label={`${e.name} ${e.year}: stages`} current={s.n} raced={raced} href={(n) => editionPath(e.race, e.year, n)}
+      title={(x) => stageTip(e, x.n, raced)} />
   </nav>;
 }
 
@@ -540,7 +541,7 @@ function StageNav({e, s, raced}: {e: Edition; s: Stage; raced: number}) {
 function StageCard({e, s, raced, dir}: {e: Edition; s: Stage; raced: number; dir: "prev" | "next"}) {
   const w = s.n <= raced ? stageTop(e, s)[0] : null;
   return <a href={editionPath(e.race, e.year, s.n)} className={`road-stage-card is-${dir}`}>
-    <span className="overline muted">{dir === "prev" ? "‹ " : ""}{stageName(e, s)}{s.type ? <> · <span className={`road-swatch road-t-${s.type}`} /> {TERRAIN_LABEL[s.type]}</> : ""}{dir === "next" ? " ›" : ""}</span>
+    <span className="overline muted">{dir === "prev" ? "‹ " : ""}{stageName(e, s)}{s.type ? <> · <span className={`gs-swatch gs-t-${s.type}`} /> {TERRAIN_LABEL[s.type]}</> : ""}{dir === "next" ? " ›" : ""}</span>
     <span className="heading-4">{route(s)}</span>
     <span className="caption muted">{w ? `Won by ${w.name}` : `To come · ${dayLabel(s.date)}`}{s.km != null ? ` · ${km(s.km)} km` : ""}</span>
   </a>;

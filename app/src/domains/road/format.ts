@@ -1,9 +1,6 @@
-import type {Terrain} from "./types";
-
-export const TERRAIN_LABEL: Record<Terrain, string> = {
-  flat: "Flat", hilly: "Hilly", "medium-mountain": "Medium mountain", mountain: "Mountain",
-  itt: "Time trial", ttt: "Team time trial",
-};
+// terrain names and stage numbers are Gridline sport's
+import {stageShort, TERRAIN_LABEL, type Terrain} from "../../gridline/sport";
+export {stageShort, TERRAIN_LABEL};
 
 export const CLASS_LABEL: Record<string, string> = {
   "1.UWT": "Men's WorldTour", "2.UWT": "Men's WorldTour", "1.WWT": "Women's WorldTour", "2.WWT": "Women's WorldTour",
@@ -49,4 +46,11 @@ export const surname = (name: string) => name.split(" ").slice(1).join(" ") || n
 export const km = (n: number) => n.toLocaleString("en-GB", {maximumFractionDigits: 1});
 
 /** A stage's short name: "P" for a prologue, else its number as raced ("Stage 1" after a prologue is n = 2). */
-export const stageShort = (n: number, prologue: boolean) => (prologue ? (n === 1 ? "P" : String(n - 1)) : String(n));
+
+/** A stage's tooltip on the stage ribbon: "Stage 5 · Wed 8 Jul · Lannemezan – Pau · Flat · to come" */
+export const stageTip = (e: {stages: {n: number; label: string | null; date: string; type: Terrain | null; from: string | null; to: string | null}[]},
+  n: number, raced: number) => {
+  const s = e.stages[n - 1], prologue = e.stages[0].label === "Prologue";
+  return [s.label ?? `Stage ${stageShort(n, prologue)}`, dayLabel(s.date), s.from ? `${s.from}${s.to && s.to !== s.from ? ` – ${s.to}` : ""}` : null,
+    s.type ? TERRAIN_LABEL[s.type] : null, n > raced ? "to come" : null].filter(Boolean).join(" · ");
+};

@@ -28,7 +28,7 @@ export function Stages({e, mix}: {e: EditionSummary; mix?: boolean}) {
   if (!isStage(e)) return <span className="caption muted">{isTeamRace(e) ? "Team time trial" : e.types[0] === "itt" ? "Time trial" : "One day"}</span>;
   const strip = <span className="road-stages">
     <span className="road-mini" aria-label={e.types.map((x) => (x ? TERRAIN_LABEL[x] : "Stage")).join(", ")}>
-      {e.types.map((x, i) => <span key={i} className={`road-t-${x ?? "none"}`} />)}
+      {e.types.map((x, i) => <span key={i} className={`gs-t-${x ?? "none"}`} />)}
     </span>
     <span className="caption muted">{e.stages}</span></span>;
   return mix ? <RichTip content={<StageMix e={e} />}>{strip}</RichTip> : strip;
@@ -61,7 +61,7 @@ function StageMix({e}: {e: EditionSummary}) {
   return <span className="road-key">
     <span className="road-key-title">{e.name} · {e.stages} stages</span>
     <span className="road-mix">{rows.map(([t, label, c]) => <Fragment key={label}>
-      <span className={`road-swatch road-t-${t ?? "none"}`} /><span>{label}</span><span className="road-mix-n">{c}</span>
+      <span className={`gs-swatch gs-t-${t ?? "none"}`} /><span>{label}</span><span className="road-mix-n">{c}</span>
     </Fragment>)}</span>
   </span>;
 }
@@ -73,14 +73,14 @@ export function StagesKey({example}: {example?: EditionSummary}) {
     {example && <>
       <span className="road-key-title muted">{example.name}, for example</span>
       <span className="road-key-eg">
-        <span className="road-key-strip">{example.types.map((x, i) => <span key={i} className={`road-t-${x ?? "none"}`} />)}</span>
+        <span className="road-key-strip">{example.types.map((x, i) => <span key={i} className={`gs-t-${x ?? "none"}`} />)}</span>
         <span className="road-key-n">{example.stages}</span>
         <span className="road-key-bracket" />
         <span className="road-key-ends"><span>Stage 1</span><span>Stage {example.stages}</span></span>
         <span className="road-key-unit">stages</span>
       </span>
     </>}
-    <span className="road-key-terrain">{TERRAINS.map((t) => <span key={t}><span className={`road-swatch road-t-${t}`} />{TERRAIN_LABEL[t]}</span>)}</span>
+    <span className="road-key-terrain">{TERRAINS.map((t) => <span key={t}><span className={`gs-swatch gs-t-${t}`} />{TERRAIN_LABEL[t]}</span>)}</span>
   </span>;
   return <RichTip content={body} below>
     <button type="button" className="road-info" aria-label="How to read the Stages column"><Icon name="info" size={14} /></button>
@@ -99,7 +99,7 @@ export function Jerseys({e}: {e: EditionSummary}) {
   if (!ks.length) return null;
   return <ul className="road-season-jerseys">
     {ks.map((k) => <li key={k} title={`${e.jerseys[k]?.name ?? k}: ${e.leaders[k]!.name}`}>
-      <span className={`road-jersey road-j-${e.jerseys[k]?.colour ?? "none"}`} role="img" aria-label={e.jerseys[k]?.name ?? k} />
+      <span className={`gs-jersey gs-j-${e.jerseys[k]?.colour ?? "none"}`} role="img" aria-label={e.jerseys[k]?.name ?? k} />
       <a href={riderPath(e.leaders[k]!.id)} className="caption">{surname(e.leaders[k]!.name)}</a>
     </li>)}
   </ul>;

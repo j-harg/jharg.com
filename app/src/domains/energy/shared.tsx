@@ -1,6 +1,7 @@
 // Pieces the energy articles share: colour helpers, the page-wide region picker, and the
 // hex map with its ranked list that compares regions.
-import {G, HexMap, Legend, Select} from "../../gridline";
+import {G, Legend, Select} from "../../gridline";
+import {HexMap} from "../../gridline/energy";
 import {gbp} from "../../lib/GlPlot";
 import "./article.css";
 

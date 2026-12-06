@@ -1,0 +1,95 @@
+# Gridline in jharg.com: a core and two domains
+
+Gridline is the design system. It's becoming a **core** and two **domains**, `gridline/energy` and `gridline/sport`.
+The core lives in the `j-harg/gridline` repo, vendored at `vendor/gridline/`. The domains, and the pieces on their way
+into core, are being built here first and will move to the gridline repo later. This file is the rules and the
+ledger of what's waiting to move. **Keep the ledger current**: every piece added here, merged, or promoted.
+
+## Where things go
+
+| Layer | Holds | Lives | Import from |
+|---|---|---|---|
+| Core | No subject meaning; any domain could use it. Highest bar: docs, a11y and visual tests. | gridline repo (vendored) | `app/src/gridline` |
+| Energy | Electricity's meanings: fuels, carbon, prices, the GB hex map, regions. | `energy/` here, and inside vendored core today | `app/src/gridline/energy` |
+| Sport | Sport's meanings: terrain, jerseys, medals, stages, races. | `sport/` here | `app/src/gridline/sport` |
+| Section | One page's own pieces, data, routing, analytics. | `app/src/domains/<section>/` | (itself) |
+
+Rules:
+- **Promote** a section's piece to its domain when a second section needs it (cx and road both do). Promote a
+  domain's piece to core when it has no subject meaning left and another domain could use it.
+- A domain uses only core and itself, never a section: components take small data shapes (a stage is
+  `{n, label, type}`), and anything a section knows (dates, URLs, analytics) comes in as props.
+- A domain composes core; it never restyles `gl-*` classes. **A section restyling `gl-*` is a bug report against
+  core**: list it under "Core, to add" below.
+- Domain palettes give Day and Night values (and Auto follows the system), and pass the same contrast checks as core.
+- Class prefixes: core `gl-`, energy `ge-`, sport `gs-`. Tokens are named for their meaning (`--terrain-flat`,
+  `--medal-gold`, `--fuel-wind`), not their layer.
+- Pages import a layer from its entry point (`gridline`, `gridline/energy`, `gridline/sport`), so moving a piece
+  between repos only changes the entry file.
+
+## When to promote to the gridline repo
+
+Do it as one piece of work, in the gridline repo, when any of these is true:
+- the gridline repo has its TypeScript build and per-domain entry points (route step 2 below); until then the sport
+  layer stays here;
+- a ledger section below has five or more items ready;
+- someone is about to work in the gridline repo anyway.
+
+Each promotion: move the code and its CSS, add its README and example to the gridline docs, run the a11y and visual
+tests, bump the version, `npm run sync-gridline` here, point the entry file at the vendored copy, delete the staged
+copy, and update this ledger.
+
+## Route
+
+1. Boundaries agreed (6 Dec 2026). Name stays Gridline; `current` and `flare` keep their names.
+2. Gridline repo: TypeScript source and a build emitting ES modules per entry point (`gridline`, `gridline/energy`,
+   `gridline/sport`) plus the `window` bundle its docs site uses.
+3. Split tokens into core, energy and sport files; core gains the categorical palette and one-declaration theming.
+4. Energy components and icons move behind `gridline/energy`; Gridline 3.0.0; docs get a section per domain.
+5. Sport moves from here to the gridline repo.
+6. Core gains (below) land; the section overrides go.
+7. Core docs describe Gridline without the grid; each domain says what its colours mean.
+
+## Ledger
+
+Status: **staged** (built here, ready to move), **to stage** (still inside a section), **to move** (in vendored
+core, belongs in a domain).
+
+### Sport → `gridline/sport`
+| Piece | Status | Where now | Notes |
+|---|---|---|---|
+| Terrain tokens and classes (`--terrain-*`, `gs-t-*`), `TERRAIN_LABEL`, `stageShort` | staged | `sport/` | |
+| Medal tokens (`--medal-*`) | staged | `sport/sport.css` | were in both cx.css and road.css |
+| Jersey colours and swatch (`gs-j-*`, `gs-jersey`) | staged | `sport/sport.css` | |
+| StageRibbon (`gs-ribbon*`) | staged | `sport/StageRibbon.tsx` | road stage page, road Story |
+| Podium | to stage | `cx.css .cx-podium/.cx-step`, `road.css .road-podium/.road-step` | two copies: merge |
+| Season timeline | to stage | `cx/SeasonTimeline.tsx`, `road/RoadTimeline.tsx` | two copies: merge |
+| Highlight links (video card, chips, play pill) | to stage | `road/parts.tsx` VideoCard/WatchCell, `cx/components.tsx` VideoGrid/VideoChips | two copies: merge |
+| Mini stage strip and its key | to stage | `road/parts.tsx` Stages/StagesKey | the ribbon's small size |
+| Race story chart | to stage | `road/StoryPlayer.tsx` | its SVG chart anatomy is a core gain |
+| Leader cards, jersey runs | to stage | `road/EditionPage.tsx` Leaders/JerseyRuns | |
+| cx series colours | to stage | `cx.css --cx-*` | as assignments over core's categorical palette |
+
+### Energy → `gridline/energy`
+| Piece | Status | Where now | Notes |
+|---|---|---|---|
+| HexMap entry point | staged | `energy/index.ts` | re-exports vendored core for now |
+| Fuel, carbon, price, hex tokens; fuel icons | to move | vendored core | gridline repo work |
+| HexTile, HexMap, GenerationMix, MeritOrder, FrequencyGauge, YieldStrip, Pathway | to move | vendored core | |
+| ScaleLegend's carbon and price presets | to move | vendored core | ScaleLegend itself stays core |
+| RegionPicker, RegionMapView, deviation steps | to stage | `energy/shared.tsx` | |
+| Cost layer colours (`--cost-*`) | to stage | `energy/pricing/pricing.css` | assignments over core's categorical palette |
+
+### Core, to add
+| Piece | Status | Where now | Notes |
+|---|---|---|---|
+| Categorical series palette | to stage | `cx.css --cx-*` = `pricing.css --cost-*` | the same values, defined twice |
+| One-declaration Day/Night/Auto palettes | to design | every section's CSS | each palette is written three times today |
+| Rich tooltip (picture, edge nudge) | to stage | `road/parts.tsx` RichTip | |
+| Tabs as links (`aria-current`) | to stage | `road.css .road-tabs` | restyles `gl-tab` |
+| Sticky table header above positioned cells | to fix | `road.css .road-season-wrap thead th` | restyles a `gl-table` |
+| Observable Plot styling | to stage | `lib/GlPlot.tsx`, `lib/glplot.css` | |
+| SVG chart anatomy (axes, grid, end labels) | to stage | `road.css .road-anim-*` | |
+| Pill link | to stage | `road.css .road-pill` | |
+| Calendar subscribe menu | maybe | `lib/AddToCalendar.tsx` | cx and road |
+| Article layout | maybe | `energy/article.css en-*` | if other sections get long-form pages |
