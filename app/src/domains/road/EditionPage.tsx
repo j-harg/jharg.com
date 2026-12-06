@@ -1,13 +1,13 @@
-import {Fragment, useMemo, useState} from "react";
+import {Fragment, useCallback, useMemo, useState} from "react";
 import {useNavigate, useParams, useSearchParams} from "react-router";
-import * as Plot from "@observablehq/plot";
 import {Breadcrumbs, Callout, Card, EmptyState, SegmentedControl, Select, Skeleton, Stat, TextField} from "../../gridline";
-import {GlPlot, PLOT_BASE} from "../../lib/GlPlot";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
 import {daysUntil, editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, useRoadVideos, riderPath, videoUrl} from "./data";
 import {clock, dayLabel, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL, stageShort, raceKind} from "./format";
 import {Play, runtime, VideoCard, videoLabel, Winner} from "./parts";
+import {StageRibbon} from "./StageRibbon";
+import {StoryPlayer} from "./StoryPlayer";
 import type {Edition, EditionSummary, Kind, RoadVideo, RoadVideos, Stage, StandingRow} from "./types";
 import "./road.css";
 
@@ -75,66 +75,6 @@ function JerseyRuns({e, at, last}: {e: Edition; at: number; last?: number}) {
   </div>;
 }
 
-/** The top 10 (as they stood after the chosen stage), their gap to the leader after every stage before it. */
-function GapChart({e, at, ghost}: {e: Edition; at: number; ghost?: boolean}) {
-  const now = standingAt(e.stages, "gc", at);
-  const data = useMemo(() => {
-    if (!now) return [];
-    const top = now.rows.slice(0, 10).map((r) => r[0]);
-    const pts: {stage: number; gap: number; rider: string; rank: number; final: number}[] = [];
-    e.stages.slice(0, ghost ? e.stages.length : at).forEach((s) => {
-      const gc = s.standings?.gc;
-      if (!gc) return;
-      for (const [i, rider] of top.entries()) {
-        const row = gc.find((r) => r[0] === rider);
-        if (row && row[2] != null) pts.push({stage: s.n, gap: row[2] / 60, rider: e.riders[rider].name, rank: row[1] ?? 0, final: i + 1});
-      }
-    });
-    return pts;
-  }, [e, at, now, ghost]);
-  if (data.length < 2) return null;
-  // ghost (layout C): the stages after the chosen one stay on the chart, faint
-  const later = ghost ? data.filter((d) => d.stage >= at) : [];
-  const shown = ghost ? data.filter((d) => d.stage <= at) : data;
-  const lastStage = Math.max(...shown.map((x) => x.stage));
-  const ends = shown.filter((d) => d.stage === lastStage).sort((a, b) => a.gap - b.gap);
-  const HEIGHT = 360, TOP = 20, BOTTOM = 30;
-  return <GlPlot label={`Gaps to the leader after each stage, for the top 10 after stage ${at}`} deps={[data]}
-    render={(width) => {
-      // End labels: pushed apart so they're at least 13px from each other, then the y domain covers them
-      const maxGap = Math.max(...shown.map((d) => d.gap), 1);
-      const perPx = maxGap / (HEIGHT - TOP - BOTTOM);
-      const labels: {gap: number; y: number; text: string}[] = [];
-      for (const d of ends) {
-        const y = Math.max(d.gap, labels.length ? labels[labels.length - 1].y + 13 * perPx : -Infinity);
-        labels.push({gap: d.gap, y, text: `${d.final}. ${surname(d.rider)}`});
-      }
-      const top = Math.max(maxGap, labels[labels.length - 1]?.y ?? 0);
-      return Plot.plot({
-      ...PLOT_BASE, width, height: HEIGHT, marginTop: TOP, marginBottom: BOTTOM, marginRight: width < 500 ? 110 : 160, marginLeft: 44,
-      x: {label: "Stage", tickFormat: (d: number) => String(d), nice: false,
-        // whole stages only, thinned to fit: never "1.5"
-        ticks: (() => { const last = ghost ? e.stages.length : at, step = Math.ceil(last / (width < 600 ? 7 : 21));
-          return Array.from({length: last}, (_, i) => i + 1).filter((x) => (x - 1) % step === 0 || x === last); })(),
-        ...(ghost ? {domain: [1, e.stages.length]} : {})},
-      y: {label: "Behind the leader (min)", reverse: true, grid: true, domain: [0, top]},
-      marks: [
-        Plot.ruleY([0], {stroke: "var(--line-strong)"}),
-        ...(later.some((d) => d.stage > at) ? [Plot.ruleX([at], {stroke: "var(--line-strong)", strokeDasharray: "3 3"}),
-          Plot.line(later, {x: "stage", y: "gap", z: "rider", stroke: "var(--ink-muted)", strokeOpacity: 0.18, curve: "monotone-x", clip: true})] : []),
-        Plot.line(shown, {x: "stage", y: "gap", z: "rider", stroke: (d) => (d.final === 1 ? "var(--ink)" : "var(--ink-muted)"),
-          strokeWidth: (d) => (d.final <= 3 ? 2 : 1), strokeOpacity: (d) => (d.final <= 3 ? 1 : 0.55), curve: "monotone-x"}),
-        Plot.dot(ends, {x: "stage", y: "gap", r: 2.5, fill: (d) => (d.final === 1 ? "var(--ink)" : "var(--ink-muted)")}),
-        Plot.link(labels, {x1: lastStage, y1: "gap", x2: lastStage, y2: "y", dx: 4, stroke: "var(--line-strong)"}),
-        Plot.text(labels, {x: lastStage, y: "y", text: "text", textAnchor: "start", dx: 8, fill: "var(--ink)", fontSize: 11}),
-        Plot.tip(shown, Plot.pointer({x: "stage", y: "gap",
-          title: (d) => `${d.rider}\nAfter stage ${d.stage}: ${d.rank === 1 ? "leader" : `${d.rank}${ord(d.rank)}, +${clock(d.gap * 60)}`}`})),
-      ],
-    });
-    }} />;
-}
-
-const ord = (n: number) => (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th");
 
 /** The stage's (or one-day race's) head, laid out like /cx/'s results pages: where and when, the podium, then the
  * race in numbers. */
@@ -566,12 +506,8 @@ function StageView({e, s, raced, videos}: {e: Edition; s: Stage; raced: number; 
   const kmh = done && s.km && s.winner_time_s ? s.km / (s.winner_time_s / 3600) : null;
   const v = videos?.races[e.race]?.[String(s.n)];
   return <>
+    <StageNav e={e} s={s} raced={raced} />
     <div className="road-stagehead">
-      <nav className="road-stepper" aria-label="Stages">
-        {prev ? <a href={editionPath(e.race, e.year, prev.n)} className="road-step-link">‹ {stageName(e, prev)}</a> : <span />}
-        <a href={tabPath(e, "stages")} className="road-step-link">All stages</a>
-        {next ? <a href={editionPath(e.race, e.year, next.n)} className="road-step-link">{stageName(e, next)} ›</a> : <span />}
-      </nav>
       <div className="overline muted">{stageName(e, s)} · {dayLabel(s.date)}{s.type ? <> · <span className={`road-swatch road-t-${s.type}`} /> {TERRAIN_LABEL[s.type]}</> : ""}</div>
       <h2 className="heading-1">{route(s)}</h2>
       <p className="body-s muted">{[s.km != null && `${km(s.km)} km`, kmh && `won at ${km(Math.round(kmh * 10) / 10)} km/h`,
@@ -585,38 +521,41 @@ function StageView({e, s, raced, videos}: {e: Edition; s: Stage; raced: number; 
       </div>
       <Tables e={e} at={s.n} stage={s} caption={`Standings after ${stageName(e, s).toLowerCase()}`} />
     </> : <Callout tone="info" title={`To come: ${dayLabel(s.date)}`}>The result appears here the day after it's raced.</Callout>}
+    {(prev || next) && <nav className="road-stage-pager" aria-label="Previous and next stage">
+      {prev ? <StageCard e={e} s={prev} raced={raced} dir="prev" /> : <span />}
+      {next ? <StageCard e={e} s={next} raced={raced} dir="next" /> : <span />}
+    </nav>}
   </>;
+}
+
+/** Every stage as the terrain strip, the one you're on ringed: where you are in the race, and a click to any other.
+ * The Stages tab above is the way back to the list. */
+function StageNav({e, s, raced}: {e: Edition; s: Stage; raced: number}) {
+  return <nav className="road-stagenav" aria-label="Stages">
+    <StageRibbon stages={e.stages} label={`${e.name} ${e.year}: stages`} current={s.n} raced={raced} href={(n) => editionPath(e.race, e.year, n)} />
+  </nav>;
+}
+
+/** The stage either side, as a card at the foot of a stage's page: where it goes, its terrain, who won it */
+function StageCard({e, s, raced, dir}: {e: Edition; s: Stage; raced: number; dir: "prev" | "next"}) {
+  const w = s.n <= raced ? stageTop(e, s)[0] : null;
+  return <a href={editionPath(e.race, e.year, s.n)} className={`road-stage-card is-${dir}`}>
+    <span className="overline muted">{dir === "prev" ? "‹ " : ""}{stageName(e, s)}{s.type ? <> · <span className={`road-swatch road-t-${s.type}`} /> {TERRAIN_LABEL[s.type]}</> : ""}{dir === "next" ? " ›" : ""}</span>
+    <span className="heading-4">{route(s)}</span>
+    <span className="caption muted">{w ? `Won by ${w.name}` : `To come · ${dayLabel(s.date)}`}{s.km != null ? ` · ${km(s.km)} km` : ""}</span>
+  </a>;
 }
 
 /** Story: how the race unfolded, up to now; pick a stage to see the race as it stood after it (the only place the
  * page goes back in time). Stages still to race are empty space at the right. */
 function StoryTab({e, raced}: {e: Edition; raced: number}) {
-  const [at, setAt] = useState(raced);
-  const n = e.stages.length;
-  const prologue = e.stages[0].label === "Prologue";
-  const pick = (k: number) => { setAt(k); track("road_story_stage", {race: e.id, stage: k}); };
-  return <>
-    <div className="road-strip road-scrub" role="group" aria-label="Show the race as it stood after a stage">
-      <button type="button" className={`road-strip-all ${at === raced ? "is-on" : ""}`} aria-pressed={at === raced} onClick={() => pick(raced)}>
-        {raced === n ? "Final" : "Now"}</button>
-      <ol style={{gridTemplateColumns: `repeat(${n}, minmax(26px, 1fr))`}}>
-        {e.stages.map((s) => <li key={s.n}>
-          <button type="button" disabled={s.n > raced} aria-pressed={at === s.n} onClick={() => pick(s.n)}
-            className={`road-cell road-t-${s.type ?? "none"} ${at === s.n ? "is-on" : ""} ${s.n > at ? "is-after" : ""} ${s.n > raced ? "is-tocome" : ""}`}
-            title={`${stageName(e, s)} · ${dayLabel(s.date)} · ${route(s)}${s.type ? ` · ${TERRAIN_LABEL[s.type]}` : ""}${s.n > raced ? " · to come" : ""}`}>
-            {stageShort(s.n, prologue)}</button>
-        </li>)}
-      </ol>
-    </div>
-    <p className="caption muted road-scrub-note">Pick a stage to see the race as it stood after it.</p>
-    <Leaders e={e} at={at} />
-    <section className="road-section">
-      <h2 className="heading-2">{at === raced ? (raced === n ? "How the race unfolded" : "How the race has unfolded so far")
-        : `The race after ${stageName(e, e.stages[at - 1]).toLowerCase()}`}</h2>
-      {raced >= 2 ? <GapChart e={e} at={at} ghost /> : <p className="body-s muted">The chart starts after stage 2.</p>}
-      <JerseyRuns e={e} at={at} last={raced} />
-    </section>
+  const between = useCallback((at: number) => <Leaders e={e} at={at} />, [e]);
+  const after = useCallback((at: number) => <JerseyRuns e={e} at={at} last={at} />, [e]);
+  if (raced < 2) return <>
+    <Leaders e={e} at={raced} />
+    <p className="body-s muted road-section">The story starts after stage 2.</p>
   </>;
+  return <StoryPlayer e={e} raced={raced} between={between} after={after} />;
 }
 
 /* ===== end of a stage race's page ===== */

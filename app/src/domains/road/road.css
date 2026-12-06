@@ -66,25 +66,27 @@
 .road-jersey { flex: none; display: inline-block; width: 22px; height: 22px; border-radius: var(--radius-sm);
   background: var(--jersey-pattern, none), var(--jersey); border: 1px solid var(--line-strong); margin-top: 2px; }
 
-/* Stage strip */
-.road-strip { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-3); align-items: center; margin: var(--space-6) 0; }
-.road-strip ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; overflow-x: auto; }
-.road-strip-all, .road-cell { display: flex; align-items: center; justify-content: center; height: 32px; border-radius: var(--radius-sm);
-  font-family: var(--font-mono); font-size: 12px; text-decoration: none; }
-.road-strip-all { padding: 0 var(--space-3); border: 1px solid var(--line-strong); color: var(--ink); }
-.road-cell { background: var(--terrain); color: #fff; min-width: 26px; }
-.road-cell.is-after { opacity: .35; }
-.road-strip-all.is-on, .road-cell.is-on { outline: 2px solid var(--ink); outline-offset: 2px; }
-.road-cell:hover, .road-strip-all:hover { filter: brightness(1.1); }
-.road-terrain-key { grid-column: 2; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
-.road-terrain-key li { display: inline-flex; align-items: center; gap: var(--space-1); }
+/* The stage ribbon (StageRibbon.tsx): every stage as a cell coloured by terrain. One look wherever a stage is picked. */
+.road-ribbon { display: flex; min-width: 0; }
+.road-ribbon-track { flex: 1; min-width: 0; list-style: none; margin: 0; padding: 4px 3px; display: grid; gap: 4px; overflow-x: auto;
+  scrollbar-width: thin; }
+.road-ribbon-track li { display: flex; }
+.road-ribbon-cell { flex: 1; display: flex; align-items: center; justify-content: center; height: 32px; padding: 0; border: 0;
+  border-radius: var(--radius-sm); background: var(--terrain); color: #fff; font-family: var(--font-mono); font-size: 12px;
+  text-decoration: none; cursor: pointer; }
+.road-ribbon-cell:hover { filter: brightness(1.1); }
+.road-ribbon-cell:focus-visible, .road-ribbon-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.road-ribbon-cell.is-current, .road-ribbon-btn.is-on { outline: 2px solid var(--ink); outline-offset: 2px; }
+.road-ribbon-cell.is-after { opacity: .35; }
+.road-ribbon-cell.is-tocome { background: transparent; color: var(--ink-muted); box-shadow: inset 0 0 0 1px var(--line); filter: none; }
+a.road-ribbon-cell.is-tocome:hover { box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
+.road-ribbon-cell:disabled { cursor: default; }
+/* buttons beside the cells (Story's Final), the same height */
+.road-ribbon-btn { height: 32px; padding: 0 var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: none;
+  color: var(--ink); font-family: var(--font-mono); font-size: 12px; cursor: pointer; }
+.road-ribbon-btn:hover { background: var(--surface-sunken); }
 .road-terrain { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
 .road-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--terrain); }
-@media (max-width: 560px) {
-  .road-strip { grid-template-columns: 1fr; }
-  .road-strip-all { justify-self: start; }
-  .road-terrain-key { grid-column: 1; }
-}
 
 .road-stage-head { margin: var(--space-6) 0; display: grid; gap: var(--space-2); }
 .road-stage-head .gl-callout { margin-top: var(--space-2); }
@@ -307,10 +309,21 @@
 .road-stagehead .overline { display: flex; align-items: center; gap: var(--space-1); }
 .road-stagehead .heading-1 { margin: 0; }
 .road-stagehead p { margin: 0; }
-.road-stepper { display: flex; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--line); }
-.road-step-link { color: var(--ink-muted); text-decoration: none; font-size: 14px; }
-.road-step-link:hover { color: var(--ink); text-decoration: underline; }
+/* the stage ribbon at the top: a link each, the one you're on ringed */
+.road-stagenav { margin: var(--space-4) 0 var(--space-5); }
+/* the stage either side, at the foot */
+.road-stage-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-6) 0 var(--space-4); }
+.road-stage-card { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--space-4); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); background: var(--surface-raised); color: inherit; text-decoration: none; }
+.road-stage-card:hover { border-color: var(--line-strong); }
+.road-stage-card:hover .heading-4 { text-decoration: underline; }
+.road-stage-card.is-next { text-align: right; align-items: flex-end; }
+.road-stage-card .overline { display: inline-flex; align-items: center; gap: var(--space-1); }
+@media (max-width: 560px) {
+  .road-stage-pager { grid-template-columns: minmax(0, 1fr); }
+  .road-stage-pager > span:empty { display: none; }
+  .road-stage-card.is-next { text-align: left; align-items: flex-start; }
+}
 .road-day { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: var(--space-4) var(--space-6); align-items: start;
   margin: var(--space-4) 0 var(--space-6); }
 .road-day-text { display: grid; gap: var(--space-5); }
@@ -324,10 +337,32 @@
 .road-change li.is-new .label { font-weight: 600; }
 .road-change a { color: inherit; text-decoration: none; }
 .road-change a:hover { text-decoration: underline; }
-/* Story: pick a stage; the ones to come can't be picked */
-.road-scrub { margin: var(--space-5) 0 var(--space-1); }
-.road-scrub button { border: 0; cursor: pointer; }
-.road-scrub .road-strip-all { background: none; }
-.road-cell.is-tocome, .road-cell.is-tocome.is-after { opacity: 1; background: transparent; color: var(--ink-muted);
-  box-shadow: inset 0 0 0 1px var(--line); cursor: default; filter: none; }
-.road-scrub-note { margin: 0 0 var(--space-4); }
+/* Story: the playable chart (StoryPlayer.tsx), drawn as plain SVG in Gridline's chart style */
+.road-story { margin-top: var(--space-5); }
+.road-story .road-ribbon { margin: var(--space-3) 0 0; }
+.road-player { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: var(--space-3) 0 var(--space-4); }
+.road-play-btn { display: inline-flex; align-items: center; gap: var(--space-2); height: 32px; padding: 0 var(--space-3); flex: none;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--ink); color: var(--surface); font: inherit; font-size: 13px;
+  font-weight: 600; cursor: pointer; }
+.road-play-btn:hover { filter: brightness(1.15); }
+.road-play-btn .road-play { width: 10px; height: 10px; }
+.road-player-now { margin: 0 0 0 var(--space-1); min-width: 0; }
+.road-player-event { font-weight: 600; }
+.road-anim { position: relative; }
+.road-anim svg { display: block; overflow: visible; touch-action: pan-y; }
+.road-anim-axis { font-family: var(--font-mono); font-size: 11px; fill: var(--ink-muted); }
+.road-anim-axis.is-dim { opacity: .4; }
+.road-anim-grid { stroke: var(--line); }
+.road-anim-zero { stroke: var(--line-strong); }
+.road-anim-head { stroke: var(--line-strong); stroke-dasharray: 3 3; }
+.road-anim-line { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+.road-anim-line.is-top { stroke-width: 2; }
+.road-anim-line.is-lead { stroke: var(--ink); stroke-width: 2; }
+.road-anim-dot { fill: var(--ink-muted); }
+.road-anim-dot.is-lead { fill: var(--ink); }
+.road-anim-out { font-size: 12px; font-weight: 700; fill: var(--ink-muted); }
+.road-anim-label { font-family: var(--font-mono); font-size: 11px; fill: var(--ink); }
+.road-anim-label.is-lead { font-weight: 700; }
+.road-anim-hover { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.road-anim-tip { position: absolute; pointer-events: none; padding: var(--space-1) var(--space-2); background: var(--ink); color: var(--surface);
+  border-radius: var(--radius-sm); white-space: nowrap; z-index: 2; }
