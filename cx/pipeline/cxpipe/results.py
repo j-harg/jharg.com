@@ -3,7 +3,7 @@
 Files: public/cx/data/results/<event_id>.json — also the cache.
 
 When a race is looked at again (to save fetches; corrections come early):
-- results not found yet: every run for 2 days, then daily, giving up after GIVE_UP_DAYS;
+- results not found yet, or an elite race still missing from them: every run for 2 days, then daily, giving up after GIVE_UP_DAYS;
 - found: on the days in CHECK_DAYS after the race, then never again (it's final);
 - World Cup details (from the official PDFs, see wcresults.py) still missing: daily until final.
 The last check per race is kept in cx/state/results.json, so a check that finds nothing new
@@ -36,6 +36,12 @@ def _needs_details(ev: dict, doc: dict) -> bool:
     return ev["series"] == "wc" and any("race" not in c for c in doc["categories"])
 
 
+def _complete(ev: dict, doc: dict | None) -> bool:
+    """False until every elite race is in: the juniors' results can be out while the elite men are still racing."""
+    have = {c["category"] for c in doc["categories"]} if doc else set()
+    return doc is not None and all(r["category"] in have for r in ev["races"] if r["category"].startswith("Elite"))
+
+
 def due_reason(ev: dict, doc: dict | None, last: date | None, today: date, *,
                force: bool = False, backfill: bool = False) -> str | None:
     """Why this race's results should be fetched this run, or None to leave it."""
@@ -44,7 +50,7 @@ def due_reason(ev: dict, doc: dict | None, last: date | None, today: date, *,
     if not ev["confirmed"] or (ev["series"] == "nt" and not backfill) or end > today:
         return None
     age = (today - end).days
-    if doc is None:
+    if not _complete(ev, doc):
         if age > GIVE_UP_DAYS and not backfill:
             return None
         return "new" if age <= 2 or last != today or force else None
