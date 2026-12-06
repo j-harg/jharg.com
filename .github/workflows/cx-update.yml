@@ -54,6 +54,8 @@ jobs:
             git config user.name "cx-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "cx: data update $(date -u +%Y-%m-%d)"
+            # something may have been pushed while the pipeline ran
+            git pull --rebase
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
