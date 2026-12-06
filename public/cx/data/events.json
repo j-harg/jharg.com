@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T20:22:40Z",
+ "generated_at": "2026-12-06T20:48:32Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -104,7 +104,26 @@
      "Junior Men": 46
     }
    },
-   "videos": []
+   "videos": [
+    {
+     "video_id": "d2UmS5WNABU",
+     "url": "https://www.youtube.com/watch?v=d2UmS5WNABU",
+     "title": "A win in the rainbows 🌈🏆",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-10-11T14:07:14Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "xRKXaZAvLjs",
+     "url": "https://www.youtube.com/watch?v=xRKXaZAvLjs",
+     "title": "Using all his experience 🏆🇧🇪",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-10-11T14:08:04Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
   },
   {
    "id": "2026-10-17-hg-meulebeke",
@@ -1677,7 +1696,10 @@
      "time_source": "Sporza (Belgian time)"
     }
    ],
-   "winners": {},
+   "winners": {
+    "Elite Women": "Inge van der Heijden",
+    "Elite Men": "Michael Vanthourenhout"
+   },
    "broadcast_uk": {
     "where": "HBO Max (TNT Sports)",
     "confidence": "likely",
@@ -1688,6 +1710,16 @@
    "results": {
     "page": "/cx/results/2026-12-06-sp-ruddervoorde",
     "podiums": {
+     "Elite Women": [
+      "Inge van der Heijden",
+      "Manon Bakker",
+      "Aniek van Alphen"
+     ],
+     "Elite Men": [
+      "Michael Vanthourenhout",
+      "Kevin Kuhn",
+      "Joran Wyseure"
+     ],
      "Junior Women": [
       "Phebe Blieck",
       "Lotte Bouman",
@@ -1700,11 +1732,32 @@
      ]
     },
     "finishers": {
+     "Elite Women": 29,
+     "Elite Men": 37,
      "Junior Women": 12,
      "Junior Men": 48
     }
    },
-   "videos": []
+   "videos": [
+    {
+     "video_id": "00GeKpYxb4s",
+     "url": "https://www.youtube.com/watch?v=00GeKpYxb4s",
+     "title": "WHAT A DUEL 🔥 | 2026 Women's Cyclo-cross Superprestige Ruddervoorde Highlights | TNT Sports Cycling",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-06T15:20:59Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "Zih6V4zmHe4",
+     "url": "https://www.youtube.com/watch?v=Zih6V4zmHe4",
+     "title": "WHAT A BATTLE 🍿 | 2026 Men's Cyclo-cross Superprestige Ruddervoorde Highlights | TNT Sports Cycling",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-06T16:24:12Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    }
+   ]
   },
   {
    "id": "2026-12-13-wc-glasgow",
