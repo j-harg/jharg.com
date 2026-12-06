@@ -8,9 +8,9 @@ A self-updating cyclocross page at **jharg.com/cx**. The goal is near-zero upkee
 |---|---|
 | Hosting | Static site (Vite + React app on GitHub Pages) plus a scheduled GitHub Action. No server and no database. |
 | "Database" | JSON in git. `public/cx/data/events.json` is the published data and `cx/cache/*.json` holds the last good parse of each source. Git history doubles as the audit log. |
-| Coverage | UCI World Cup, Superprestige, X²O Trofee, HG Cross (formerly Exact Cross), championships (Worlds, Europeans, BE/NL/GB nationals), British National Trophy. One-off races ("losse crossen") are excluded. |
+| Coverage | UCI World Cup, Superprestige, X²O Trofee, HG Cross (formerly Exact Cross), championships (Worlds, Europeans, BE/NL/GB nationals), British National Trophy. One-off races are excluded. |
 | Categories | All categories are tracked. Elite times exist now; U23 and junior times come in phase 2. |
-| Viewer | UK: times shown in Europe/London, UK broadcasters first, Belgian broadcasters marked geo-locked. |
+| Viewer | UK: times shown in Europe/London, UK broadcasters. |
 | Reminders | Two ICS feeds: `/cx/races.ics` (Race days: an all-day event per race, every season since 2018–19, elite UK start times in the title) and `/cx/start-times.ics` (Start times: elite races as time blocks with a 30-minute alarm; Google ignores alarms in subscribed calendars). Push notifications come in phase 3. |
 | LLM | Claude (`claude-haiku-5-5`, low effort, structured JSON output) matches YouTube videos to races. That's the only LLM job. It picks only from races dated near each upload, and every answer is re-validated. Cost is pennies a day. |
 | Video | Official channels only (whitelist in `season.yaml`), so no re-uploads. RSS every run, plus a YouTube Data API search to fill gaps for finished races with no video. Stored videos are looked up again weekly (YouTube's API policies: refresh or delete within 30 days). |
@@ -21,14 +21,13 @@ A self-updating cyclocross page at **jharg.com/cx**. The goal is near-zero upkee
 GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC; "force" on a manual run)
   └─ uv run cx/pipeline/update.py   (off-season, with no race within 21 days: Mondays only)
        ├─ sources (each wrapped in net.with_cache: on failure, reuse last good parse)
-       │    ├─ sporza.py  Sporza season-calendar article → dates, places, series, BE broadcasters,
-       │    │             elite start times (Belgian clock), winners. PAUSED since 6 Dec 2026 (sporza_paused in
-       │    │             season.yaml): not fetched, the copy in cx/cache/sporza.json stands
-       │    └─ wiki.py    Wikipedia WC page → round numbers, categories (Elite vs All)
+       │    ├─ ucical.py  the UCI's calendar (uci.org/api/calendar, discipline CRO) → dates, places, countries,
+       │    │             classes; also fills placeholder championships and NOTEs disagreements
+       │    └─ wiki.py    Wikipedia WC page → categories (Elite vs All), a check on the dates
        │                  Wikipedia season page → National Trophy rounds + men's winners
-       ├─ build.py    merge + cx/config/season.yaml (series, UK broadcasters, extra events, overrides)
-       ├─ ucical.py   the UCI's calendar (uci.org/api/calendar, discipline CRO): venue and dates for placeholder
-       │              championships; NOTEs where our calendar and the UCI's disagree (missing, moved, extra)
+       ├─ build.py    picks our races from the UCI calendar + cx/config/season.yaml (how to tell each series, our
+       │              names for places, UK broadcasters, extra events, overrides)
+       ├─ starttimes.py  start times seen once, kept in cx/state/start_times.json
        ├─ videos.py   youtube.py: channel RSS (latest 15/channel) + gap-fill search (ytapi.py: the Data API, YOUTUBE_API_KEY; whitelisted channels;
        │              less often as a race ages: video_search.retry_after_days in season.yaml)
        │              → store in cx/state/videos.json (each video seen and classified once); weekly, every stored
@@ -82,14 +81,13 @@ GitHub Action cx-update.yml  (daily 05:17 UTC + Fri–Sun 18:47 UTC; "force" on 
   "races": [{"category": "Elite Women", "start_utc": "2026-12-13T12:40:00Z", "time_source": "…"}],
   "winners": {"Elite Women": "…", "Elite Men": "…"},
   "broadcast_uk": {"where": "TNT Sports / HBO Max", "confidence": "likely", "source": "…"},
-  "broadcast_be": ["Play Sports", "Pickx+ Sports"],
   "confirmed": true, "note": null
 }
 ```
 
 ## Yearly upkeep (each August/September)
 
-1. Update `cx/config/season.yaml`: the `season` field, a calendar source (Sporza is paused: see Known gaps), Wikipedia page titles, `broadcast_uk`, and `extra_events`.
+1. Update `cx/config/season.yaml`: the `season` field, the HG Cross rounds (`series.hg.uci.races`, by their UCI names), any new place names (`uci_names`), Wikipedia page titles, `broadcast_uk`, and `extra_events`.
 2. Run `uv run cx/pipeline/update.py` and check the page. The first run archives last season (it stays at `/cx/<old season>/`).
 
 Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens a PR.
@@ -97,10 +95,10 @@ Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens 
 ## Known gaps
 
 - YouTube RSS only holds a channel's latest 15 uploads (about 3 days for TNT and UCI), so the daily run must keep going in season. A missed week is recovered by gap-fill search.
-- **Sporza is paused** (6 Dec 2026). VRT's terms forbid scripts reading its sites without written permission. The 2026–27 calendar and start times are its last copy, so a time that changes needs an `overrides` entry from the organiser's site, and dates that move show up as the UCI calendar's NOTEs. Winners come from DataRide. 2027–28 needs VRT's permission or another source (the UCI calendar for dates, the organisers for times); the run stops with a message if the season changes without one.
+- **No source for new start times.** The UCI calendar has dates and places only. 2026–27's elite times were read from Sporza until 6 Dec 2026, when it was dropped (VRT's terms forbid scripts), and are kept in `cx/state/start_times.json`; a time that changes needs an `overrides` entry from the organiser's site. 2027–28 needs a source: the World Cup's site and the Superprestige, X²O and HG Cross organisers' are the candidates, terms unchecked.
 - Gap-fill search costs 100 of the API's 10,000 daily quota units a race (`max_searches_per_run`). It's best-effort and logs a note rather than failing the run.
 - Start times for non-elite categories, Worlds/Euros/nationals, and the National Trophy are missing.
-- Sporza lists a race's start times only until it's run. Since 5 Dec 2026 a time seen once is kept in `cx/state/start_times.json` (`cxpipe/starttimes.py`) and put back on later runs, so past races keep their times in both feeds. World Cup results sheets fill in their rounds' times too. The 2026–27 races before that date (other than the World Cup rounds) lost theirs.
+- Start times are listed only until a race is run. Since 5 Dec 2026 a time seen once is kept (`cxpipe/starttimes.py`) and put back on later runs, so past races keep their times in both feeds. World Cup results sheets fill in their rounds' times too. The 2026–27 races before that date (other than the World Cup rounds) lost theirs.
 - The National Trophy has no results page or women's winners. It isn't UCI-classed this season, so it's not in DataRide, and British Cycling's site blocks bots.
 - Teams and race details exist only for World Cup rounds (DataRide sends no teams). The PDFs leave out riders who didn't finish.
 - DataRide dates are midnight on the UCI's Swiss clock, whatever the venue (read them there, or British and Irish races land a day early). It lists a season's races only once they've been run.
@@ -112,7 +110,7 @@ Phase 2 could automate step 1 with an LLM job that finds the new URLs and opens 
 
 ## Phases
 
-1. **Done:** calendar, elite times, UK where-to-watch, winners from Sporza, ICS feed, daily auto-update.
+1. **Done:** calendar, elite times, UK where-to-watch, winners, ICS feed, daily auto-update.
 2. **Video (built Dec 2026):** RSS + gap-fill search → Claude classification → links on the page and in the ICS. The run log lists races with no video. Needs the `ANTHROPIC_API_KEY` repo secret.
    - **Results (built Dec 2026):** full results for every category on per-race subpages (`/cx/results/<event_id>`), from UCI DataRide. No key needed.
 3. **Push notifications:** ntfy.sh or a Telegram bot for "full race now on YouTube" and "results are in", plus a morning-of-race digest.
@@ -127,6 +125,6 @@ From the original brief, these are left:
 
 Smaller follow-ups:
 
-- **Automate the yearly upkeep.** An LLM job would find next season's Sporza article and Wikipedia pages, then open a PR against `season.yaml`.
+- **Automate the yearly upkeep.** An LLM job would find next season's Wikipedia pages and HG Cross rounds, then open a PR against `season.yaml`.
 - **Fill data gaps.** Start times for non-elite categories, the Worlds, Euros, nationals and the National Trophy; National Trophy results. (The UCI calendar's race pages also give each race's categories by day, which could set `categories_confirmed`.)
 - **Per-round UK broadcasters.** At the moment they're set per series.

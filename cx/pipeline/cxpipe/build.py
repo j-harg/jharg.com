@@ -11,7 +11,6 @@ COUNTRY_TZ = {"BEL": "Europe/Brussels", "NED": "Europe/Amsterdam", "CZE": "Europ
               "ITA": "Europe/Rome", "LUX": "Europe/Luxembourg", "GER": "Europe/Berlin",
               "SUI": "Europe/Zurich", "IRL": "Europe/Dublin", "USA": "America/Chicago",
               "DEN": "Europe/Copenhagen", "POL": "Europe/Warsaw"}
-BELGIAN_CLOCK = ZoneInfo("Europe/Brussels")
 RACE_MINUTES = 75  # elite race ~60 min plus a little either side
 
 
@@ -26,77 +25,67 @@ def _utc(day: str, hhmm: str, tz: ZoneInfo) -> str:
     return datetime(y, mo, d, h, m, tzinfo=tz).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _group_multiday(rows: list[dict]) -> list[dict]:
-    """Merge consecutive-day rows of the same competition at the same place (championships)."""
-    out: list[dict] = []
-    for r in sorted(rows, key=lambda r: r["date"]):
-        prev = out[-1] if out else None
-        if (prev and prev["competition"] == r["competition"] and prev["place"] == r["place"]
-                and date.fromisoformat(r["date"]) - date.fromisoformat(prev.get("end_date", prev["date"]))
-                == timedelta(days=1)):
-            prev["end_date"] = r["date"]
-            continue
-        out.append(dict(r))
-    return out
+def _series(r: dict, cfg: dict) -> str | None:
+    """Which followed series a UCI race belongs to: by class, by words in its name, or by its exact name."""
+    for key, s in cfg["series"].items():
+        uci = s.get("uci") or {}
+        if (r["cls"] and r["cls"] == uci.get("cls")) or r["name"] in uci.get("races", []) \
+                or (uci.get("name") and uci["name"].lower() in r["name"].lower()):
+            return key
+    return None
 
 
-def build_events(cfg: dict, sporza_rows: list[dict], wc_rows: list[dict], nt_rows: list[dict]) -> list[dict]:
-    series_by_sporza = {v["sporza"]: k for k, v in cfg["series"].items() if v.get("sporza")}
-    champs = cfg["championships"]
-    cats = cfg["categories"]
-    bc = cfg["broadcast_uk"]
+def _championship(r: dict, cfg: dict) -> dict | None:
+    return next((c for c in cfg["championships"] if r["cls"] == c["cls"]
+                 and c.get("country", r["country"]) == r["country"] and c.get("uci", "").lower() in r["name"].lower()), None)
+
+
+def uci_events(cfg: dict, cal: list[dict], wc_rows: list[dict], warnings: list[str]) -> list[dict]:
+    """The followed series and championships from the UCI's calendar (ucical.py). Places and race names go
+    through `uci_names` in season.yaml; event ids are built from the place, so a changed name is a changed id."""
+    cats, bc = cfg["categories"], cfg["broadcast_uk"]
+    venues, race_names = cfg["uci_names"]["venues"], cfg["uci_names"]["races"]
     wc_by_date = {r["date"]: r for r in wc_rows}
     events: list[dict] = []
-
-    for r in _group_multiday(sporza_rows):
-        comp = r["competition"]
-        if comp in series_by_sporza:
-            series = series_by_sporza[comp]
-            short = cfg["series"][series]["short"]
-            name = r.get("race_name") if series in ("x2o", "hg") and r.get("race_name") else f"{short} {r['place']}"
-            if series == "hg" and r.get("race_name") and r["race_name"] in (r["place_nl"], r["place"]):
-                name = f"HG Cross {r['place']}"
-            categories, cat_known = cats["elite"], False
-            if series == "wc" and r["date"] in wc_by_date:
-                categories = cats["all"] if wc_by_date[r["date"]]["categories"] == "All" else cats["elite"]
-                cat_known = True
-            broadcast = bc.get(series)
-        elif comp in champs:
-            series, name = "champs", champs[comp]["name"]
-            categories, cat_known = cats["championship"], True
-            broadcast = bc.get("worlds") if comp == "WK" else bc.get("champs")
+    for r in cal:
+        series, champ = _series(r, cfg), _championship(r, cfg)
+        if not (series or champ):
+            continue  # one-off races, other countries' races, the juniors' own races on World Cup days
+        place, rnd, cat_known = venues.get(r["venue"], r["venue"]), None, False
+        if champ:
+            series, name, categories, cat_known = "champs", champ["name"], cats["championship"], True
+            broadcast = bc.get("worlds" if champ["cls"] == "CM" else "champs")
         else:
-            continue  # one-off races not in a followed series
-
-        tz = ZoneInfo(COUNTRY_TZ.get(r["country"], "Europe/Brussels"))
-        races = []
-        for cat in categories:
-            t = r.get("times_be", {}).get(cat)
-            races.append({
-                "category": cat,
-                "start_utc": _utc(r["date"], t, BELGIAN_CLOCK) if t else None,
-                "time_source": "Sporza (Belgian time)" if t else None,
-            })
-        wc = wc_by_date.get(r["date"]) if series == "wc" else None
-        ev = {
-            "id": f"{r['date']}-{series}-{slug(r['place'])}",
-            "date": r["date"],
-            "end_date": r.get("end_date", r["date"]),
-            "series": series,
-            "name": name,
-            "place": r["place"],
-            "country": r["country"],
-            "tz": str(tz),
-            "round": wc["round"] if wc else None,
+            name, categories, broadcast = f"{cfg['series'][series]['short']} {place}", cats["elite"], bc.get(series)
+            if series == "x2o":  # these go by their own names: 'X2O Badkamers Trofee - Krawatencross'
+                own = r["name"].split(" - ", 1)[-1].strip()
+                name = race_names.get(own, own)
+            elif series == "wc":
+                wc, n = wc_by_date.get(r["start"]), re.search(r"#\s*(\d+)", r["name"])
+                rnd = int(n.group(1)) if n else wc["round"] if wc else None
+                if wc:
+                    categories, cat_known = cats["all"] if wc["categories"] == "All" else cats["elite"], True
+        events.append({
+            "id": f"{r['start']}-{series}-{slug(place)}",
+            "date": r["start"], "end_date": r["end"], "series": series, "name": name, "place": place,
+            "country": r["country"], "tz": COUNTRY_TZ.get(r["country"], "Europe/Brussels"), "round": rnd,
             "categories_confirmed": cat_known,
-            "races": races,
-            "winners": r.get("winners", {}),
-            "broadcast_uk": broadcast,
-            "broadcast_be": r.get("live_be", []),
-            "confirmed": True,
-            "note": None,
-        }
-        events.append(ev)
+            "races": [{"category": c, "start_utc": None, "time_source": None} for c in categories],
+            "winners": {}, "broadcast_uk": broadcast, "confirmed": True, "note": None,
+        })
+    listed = {r["name"] for r in cal}
+    for key, s in cfg["series"].items():
+        for name in (s.get("uci") or {}).get("races", []):
+            if name not in listed:
+                warnings.append(f"UCI calendar has no race called '{name}' ({s['short']}): renamed or cancelled? "
+                                f"Fix series.{key}.uci.races in season.yaml")
+    return events
+
+
+def build_events(cfg: dict, cal: list[dict], wc_rows: list[dict], nt_rows: list[dict], warnings: list[str]) -> list[dict]:
+    cats = cfg["categories"]
+    bc = cfg["broadcast_uk"]
+    events = uci_events(cfg, cal, wc_rows, warnings)
 
     # Number series rounds by date where no source gives a round number
     for s in ("sp", "x2o", "hg"):
@@ -112,7 +101,7 @@ def build_events(cfg: dict, sporza_rows: list[dict], wc_rows: list[dict], nt_row
             "name": f"National Trophy {r['place']}", "place": r["place"], "country": "GBR",
             "tz": str(tz), "round": r["round"], "categories_confirmed": False,
             "races": [{"category": c, "start_utc": None, "time_source": None} for c in cats["all"]],
-            "winners": winners, "broadcast_uk": bc.get("nt"), "broadcast_be": [],
+            "winners": winners, "broadcast_uk": bc.get("nt"),
             "confirmed": True, "note": None,
         })
 
@@ -126,7 +115,7 @@ def build_events(cfg: dict, sporza_rows: list[dict], wc_rows: list[dict], nt_row
             "categories_confirmed": False,
             "races": [{"category": c, "start_utc": None, "time_source": None}
                       for c in cats[x.get("categories", "elite")]],
-            "winners": {}, "broadcast_uk": bc.get(x["series"]), "broadcast_be": [],
+            "winners": {}, "broadcast_uk": bc.get(x["series"]),
             "confirmed": bool(x.get("confirmed", False)), "note": x.get("note"),
         })
 
@@ -249,8 +238,6 @@ def render_ics(events: list[dict], cfg: dict, page_url: str, stamp: str, kind: s
         if b:
             unsure = b.get("confidence") != "confirmed" and not b["where"].lower().startswith("check")
             parts.append(f"📺 UK: {b['where']}" + (" (check listings)" if unsure else ""))
-        if ev.get("broadcast_be"):
-            parts.append("🇧🇪 Belgium: " + ", ".join(ev["broadcast_be"]) + " (geo-locked)")
         if ev.get("note"):
             parts.append(f"📝 {ev['note']}")
         seen = set()

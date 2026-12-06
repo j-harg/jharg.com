@@ -34,7 +34,7 @@ from pathlib import Path
 
 import yaml
 
-from cxpipe import build, derived, names, net, results, seasons, sporza, starttimes, ucical, videos, wiki
+from cxpipe import build, derived, names, net, results, seasons, starttimes, ucical, videos, wiki
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
@@ -77,7 +77,6 @@ def main() -> int:
     archived = seasons.archive_previous(cfg["season"])
     if archived:
         print(f"new season {cfg['season']}: archived {archived} to public/cx/data/seasons/{archived}.json")
-    start_year = int(cfg["season"][:4])
     warnings: list[str] = []   # fail the run (email) - a core source broke
     notes: list[str] = []      # print only - best-effort extras
 
@@ -86,29 +85,29 @@ def main() -> int:
             return json.loads((net.CACHE_DIR / f"{name}.json").read_text())
         return net.with_cache(name, produce, min_rows=min_rows, warnings=warnings)
 
-    if src.get("sporza_paused"):  # not fetched: the last copy in cx/cache/ stands (see season.yaml)
-        sporza_rows = json.loads((net.CACHE_DIR / "sporza.json").read_text())
-        if not any(r["date"].startswith(str(start_year)) for r in sporza_rows):
-            raise SystemExit(f"Sporza is paused and cx/cache/sporza.json has no {cfg['season']} races: "
-                             "the new season needs another calendar source")
-    else:
-        sporza_rows = source("sporza", lambda: sporza.parse(net.fetch(src["sporza_calendar"]), start_year), 20)
+    # The UCI's calendar is the calendar: a failure here is a warning, and the last good copy is used
+    uci_cal = ucical.in_season(source("uci_calendar", lambda: ucical.fetch(cfg["season"]), 100), cfg["season"])
     wc_rows = source("wiki_world_cup", lambda: wiki.world_cup(net.wiki_wikitext(src["wiki_world_cup"])), 6)
     nt_rows = source("wiki_national_trophy",
                      lambda: wiki.national_trophy(net.wiki_wikitext(src["wiki_season"]),
                                                   src["wiki_national_trophy_section"]), 3)
 
-    events = build.build_events(cfg, sporza_rows, wc_rows, nt_rows)
-    # The UCI's calendar: championship venues and dates for placeholders, then a check on the rest
-    uci_cal = ucical.load(cfg["season"], notes, offline=args.offline)
-    ucical.fill_championships(events, uci_cal, notes)
-    ucical.check(events, uci_cal, notes)
+    events = build.build_events(cfg, uci_cal, wc_rows, nt_rows, warnings)
+    ucical.fill_championships(events, uci_cal, notes)  # venues and dates for placeholders in extra_events
+    ucical.check(events, uci_cal, wc_rows, notes)
+    previous = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() else {}
+    if previous.get("season") == cfg["season"]:
+        ids = {e["id"] for e in events}
+        for e in previous["events"]:  # an id that goes takes its feed entry, start times, videos and results page
+            if e["id"] not in ids:
+                warnings.append(f"{e['id']} was on the published calendar and isn't any more: moved, renamed or "
+                                "cancelled? (names: uci_names in season.yaml)")
 
     fetched_results = 0 if args.offline else results.update(
         cfg, events, warnings=warnings, notes=notes, cap=args.results_cap, force=args.force, backfill=args.backfill)
     names.normalize(notes)  # one spelling per rider, everywhere (cx/config/names.yaml)
     results.attach(events)
-    starttimes.apply(events)  # times seen once stay (Sporza drops them after the race)
+    starttimes.apply(events)  # times seen once stay (no source lists them after the race)
 
     vstate = videos.load()
     new_videos = 0 if args.offline else videos.gather(
@@ -124,11 +123,10 @@ def main() -> int:
     videos.save(vstate)
     videos.attach(vstate, events)
 
-    previous = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() else {}
     content = {"season": cfg["season"], "display_tz": cfg["display_tz"],
                "series": {k: {"name": v["name"], "short": v["short"]} for k, v in cfg["series"].items()},
                "events": events,
-               "sources": {"sporza": src["sporza_calendar"], "sporza_paused": src.get("sporza_paused"),
+               "sources": {"calendar": "uci",
                            "wikipedia": [f"https://en.wikipedia.org/wiki/{src['wiki_world_cup'].replace(' ', '_')}",
                                          f"https://en.wikipedia.org/wiki/{src['wiki_season'].replace(' ', '_')}"]}}
     changed = {k: previous.get(k) for k in content} != content

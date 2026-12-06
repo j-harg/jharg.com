@@ -1,7 +1,6 @@
 """Calendars for past seasons, rebuilt from sources that keep their history.
 
-The live pipeline builds the calendar from Sporza's season article, which only exists for the
-season in progress. For a finished season we use:
+The live pipeline builds its calendar from the UCI's (ucical.py). For a finished season we use:
 - Wikipedia's "<season> UCI Cyclo-cross season" page: one table per series (World Cup,
   Superprestige, X²O Trofee, Exact/HG Cross, British National Trophy) for elite men and for elite
   women, with date, venue, round and winner;
@@ -160,7 +159,7 @@ def _event(name: str, series: str, start: str, end: str, place: str, country: st
         "tz": str(ZoneInfo(COUNTRY_TZ.get(country, "Europe/Brussels"))), "round": rnd,
         "categories_confirmed": False,
         "races": [{"category": c, "start_utc": None, "time_source": None} for c in categories],
-        "winners": winners, "broadcast_uk": None, "broadcast_be": [], "confirmed": True, "note": None,
+        "winners": winners, "broadcast_uk": None, "confirmed": True, "note": None,
     }
 
 

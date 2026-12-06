@@ -20,7 +20,6 @@ export interface CxEvent {
   races: Race[];
   winners?: Partial<Record<Category, string>>;
   broadcast_uk?: {where: string; confidence: "confirmed" | "likely" | "unknown"; source?: string} | null;
-  broadcast_be?: string[];
   confirmed: boolean;
   note: string | null;
   results?: {page: string; podiums: Partial<Record<Category, string[]>>; finishers: Partial<Record<Category, number>>} | null;
@@ -33,11 +32,10 @@ export interface Season {
   display_tz: string;
   series: Record<SeriesKey, {name: string; short: string}>;
   events: CxEvent[];
-  /** sporza is null for past seasons built from Wikipedia and DataRide (cx/pipeline/backfill.py); sporza_paused is
-   * the date it stopped being read */
-  /** `calendar: "dataride"`: an older past season whose calendar came from UCI DataRide (wikipedia[0] is then
-   * the article for the third Belgian series). */
-  sources: {sporza: string | null; sporza_paused?: string | null; wikipedia: string[]; calendar?: "wikipedia" | "dataride"};
+  /** Where the calendar came from: "uci" for the seasons the daily job ran; past seasons built later
+   * (cx/pipeline/backfill.py) have "wikipedia" or, for the older ones, "dataride" (wikipedia[0] is then the article
+   * for the third Belgian series). */
+  sources: {wikipedia: string[]; calendar?: "uci" | "wikipedia" | "dataride"};
 }
 
 /** public/cx/data/seasons.json: the current season first, then past ones, newest first */

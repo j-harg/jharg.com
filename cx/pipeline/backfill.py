@@ -74,7 +74,7 @@ def backfill(season: str, base: dict, hist: dict) -> int:
         "season": season, "display_tz": cfg["display_tz"],
         "series": {k: {"name": v["name"], "short": v["short"]} for k, v in cfg["series"].items()},
         "events": events,
-        "sources": {"sporza": None, "wikipedia": wiki,
+        "sources": {"wikipedia": wiki,
                     "calendar": "dataride" if hist[season].get("calendar") == "dataride" else "wikipedia"},
     }
     path = seasons.write_season(doc)

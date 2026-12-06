@@ -1,24 +1,22 @@
-"""The UCI's own cyclo-cross calendar (uci.org/calendar), as a check on ours and the source for championship venues.
+"""The UCI's own cyclo-cross calendar (uci.org/calendar): the source for this season's races.
 
 uci.org's calendar pages load their races from a JSON endpoint: /api/calendar/upcoming and /api/calendar/past,
 with `discipline=CRO` and `year` = the year the season ends (2027 for 2026-27). It isn't a documented public
-API, so: few requests (one per class, once a run), cached like the other sources, and nothing depends on it
-being up. It lists every UCI-classed race months ahead, with venue, country and dates, but no start times and
-no National Trophy (not UCI-classed).
+API, so: few requests (one per class, once a run), and the last good copy (cx/cache/uci_calendar.json) is used
+when it fails. It lists every UCI-classed race months ahead, with venue, country and dates, but no start times
+and no National Trophy (not UCI-classed).
 
-Two jobs, both after build.build_events:
+build.uci_events picks our races out of it. Then, here:
 - fill_championships: a championship we only know as a placeholder (place "TBC" or `confirmed: false`, from
   extra_events) takes its venue and dates from the UCI. Its id doesn't change (ICS UIDs and results pages
   hang off it).
-- check: notes where our calendar and the UCI's disagree: one of our races the UCI doesn't list, different
-  dates or venue, or a World Cup round, Worlds, Europeans or BE/NL/GB nationals missing from ours.
+- check: notes championships that disagree or are missing, and World Cup dates Wikipedia has differently.
 """
 from __future__ import annotations
 
 import json
 import re
 import time
-import unicodedata
 import urllib.parse
 import urllib.request
 from datetime import date, datetime
@@ -29,8 +27,6 @@ API = "https://www.uci.org/api/calendar"
 # Classes we tag; anything else (C1, C2: the Belgian series and other races) comes through untagged
 CLASSES = ("CDM", "CM", "CC", "CN")
 TRACKED_NATIONALS = {"BEL", "NED", "GBR"}
-# Words in the UCI's race names that say which of our series it is (sponsor names change; these don't)
-SERIES_WORDS = {"wc": ("worldcup",), "sp": ("superprestige",), "x2o": ("x2o", "trofee"), "hg": ("hgcross", "exactcross")}
 
 
 def _get(kind: str, params: dict, discipline: str = "CRO") -> dict:
@@ -81,43 +77,20 @@ def fetch(season: str) -> list[dict]:
     return sorted(races.values(), key=lambda r: (r["start"], r["name"]))
 
 
-def _fold(s: str) -> str:
-    return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
-
-
-def _overlaps(ev: dict, r: dict) -> bool:
-    return r["start"] <= ev["end_date"] and ev["date"] <= r["end"]
-
-
-def _nationals(ev: dict) -> bool:
-    return ev["series"] == "champs" and "National" in ev["name"]
-
-
 def _placeholder(ev: dict) -> bool:
     return not ev["confirmed"] or ev["place"] in ("", "TBC")
 
 
 def match(ev: dict, cal: list[dict]) -> dict | None:
-    """The UCI race for one of our events: same country, overlapping dates (or, for a placeholder whose date
-    is a guess, within a week), then the place, then the class, to choose between races that day."""
+    """The UCI's entry for one of our championships: same class and country, overlapping dates (or, for a
+    placeholder whose date is a guess, within a week)."""
     near = 7 if _placeholder(ev) else 0
     d0 = date.fromisoformat(ev["date"]).toordinal() - near
     d1 = date.fromisoformat(ev["end_date"]).toordinal() + near
-    cands = [r for r in cal if r["country"] == ev["country"]
-             and date.fromisoformat(r["start"]).toordinal() <= d1 and d0 <= date.fromisoformat(r["end"]).toordinal()]
-    if ev["series"] == "champs":
-        want = "CN" if _nationals(ev) else "CM" if "World" in ev["name"] else "CC"
-        cands = [r for r in cands if r["cls"] == want] or cands
-    elif ev["series"] == "wc":
-        cands = [r for r in cands if r["cls"] == "CDM"] or cands
-    place = _fold(ev["place"])
-    if place and place != "tbc" and ev["series"] != "champs":
-        named = [r for r in cands if place in _fold(r["venue"] + r["name"]) or _fold(r["venue"]) in place]
-        # the UCI sometimes files a race under a nearby town (the Noordzeecross in Middelkerke is "Gistel"):
-        # then take the race carrying the series' name, or the only race in that country those days
-        series = [r for r in cands if any(w in _fold(r["name"]) for w in SERIES_WORDS.get(ev["series"], ()))]
-        cands = named or (series if len(series) == 1 else cands if len(cands) == 1 else [])
-    return cands[0] if cands else None
+    want = "CN" if "National" in ev["name"] else "CM" if "World" in ev["name"] else "CC"
+    return next((r for r in cal if r["cls"] == want and r["country"] == ev["country"]
+                 and date.fromisoformat(r["start"]).toordinal() <= d1
+                 and d0 <= date.fromisoformat(r["end"]).toordinal()), None)
 
 
 def fill_championships(events: list[dict], cal: list[dict], notes: list[str]) -> int:
@@ -140,39 +113,37 @@ def fill_championships(events: list[dict], cal: list[dict], notes: list[str]) ->
     return changed
 
 
-def check(events: list[dict], cal: list[dict], notes: list[str]) -> None:
-    """Note every disagreement between our calendar and the UCI's (print only: the UCI isn't always right)."""
+def check(events: list[dict], cal: list[dict], wc_rows: list[dict], notes: list[str]) -> None:
+    """Note (print only) what needs a look: a championship added by hand that the UCI has differently, one the UCI
+    lists and we don't, and a World Cup round Wikipedia has on another day."""
     used: set[str] = set()
     for ev in events:
-        if ev["series"] == "nt" or not ev["confirmed"] or re.match(r"(?i)cancell?ed", ev.get("note") or ""):
+        if ev["series"] != "champs" or not ev["confirmed"]:
             continue
         r = match(ev, cal)
         if not r:
             notes.append(f"UCI calendar: no race for {ev['id']} ({ev['place']}, {ev['country']}, {ev['date']})")
             continue
         used.add(r["url"])
-        if (r["start"], r["end"]) != (ev["date"], ev["end_date"]) and not (ev["series"] == "champs"
-                                                                          and r["start"] <= ev["date"] <= ev["end_date"] <= r["end"]):
+        if not r["start"] <= ev["date"] <= ev["end_date"] <= r["end"]:
             notes.append(f"UCI calendar: {ev['id']} is {r['start']}–{r['end']} there ({r['url']})")
     for r in cal:
-        wanted = (r["cls"] in ("CDM", "CM") or (r["cls"] == "CC" and re.search(r"(?i)europe|UEC", r["name"]))
+        wanted = (r["cls"] == "CM" or (r["cls"] == "CC" and re.search(r"(?i)europe|UEC", r["name"]))
                   or (r["cls"] == "CN" and r["country"] in TRACKED_NATIONALS))
         if wanted and r["url"] not in used:
             notes.append(f"UCI calendar lists {r['name']} ({r['venue']}, {r['start']}) but our calendar doesn't: "
                          f"add it to season.yaml if it belongs ({r['url']})")
+    ours, theirs = {e["date"] for e in events if e["series"] == "wc"}, {r["date"] for r in wc_rows}
+    if ours != theirs:
+        notes.append(f"World Cup dates differ: only the UCI has {sorted(ours - theirs)}, "
+                     f"only Wikipedia has {sorted(theirs - ours)}")
 
 
-def load(season: str, notes: list[str], offline: bool = False) -> list[dict]:
-    """The calendar, or the last good copy (cx/cache/uci_calendar.json) if uci.org fails. A failure here is a
-    note, not a warning: the UCI calendar only checks and fills in, so it shouldn't turn the run red."""
-    path = net.CACHE_DIR / "uci_calendar.json"
-    if offline:
-        return json.loads(path.read_text()) if path.exists() else []
-    problems: list[str] = []
-    try:
-        return net.with_cache("uci_calendar", lambda: fetch(season), min_rows=20, warnings=problems)
-    except Exception as e:  # noqa: BLE001 - no cache yet and the fetch failed
-        problems.append(f"uci_calendar: {e}")
-        return []
-    finally:
-        notes.extend(f"UCI calendar unavailable, used the last copy: {p}" for p in problems)
+def in_season(cal: list[dict], season: str) -> list[dict]:
+    """The calendar's races in this season. Stops the run if there are none: the fetch failed in a new season's
+    first run, and the last good copy is last season's."""
+    y = int(season[:4])
+    rows = [r for r in cal if f"{y}-07-01" <= r["start"] < f"{y + 1}-07-01"]
+    if not rows:
+        raise SystemExit(f"cx/cache/uci_calendar.json has no {season} races and the UCI calendar couldn't be read")
+    return rows

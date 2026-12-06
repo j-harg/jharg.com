@@ -90,6 +90,10 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
   const toolbar = useStickyToolbar(Boolean(season));
   const today = todayIso();
   const label = seasonLabel(season?.season ?? seasonKey ?? "");
+  // 2026–27's elite start times came from Sporza's calendar, which isn't read any more: say so while any are shown
+  const sporzaTimes = season?.events.some((e) => e.races.some((r) => r.time_source?.startsWith("Sporza")))
+    ? <> Most elite start times come from Sporza's season calendar as it stood on 6 December 2026{past ? "." : ", so check the organiser's site for late changes."}</>
+    : null;
   useTitle(label ? `Cyclocross ${label}` : "Cyclocross");
   const nextEvents = useMemo(() => {
     const upcoming = events.filter((e) => !e.done && e.confirmed);
@@ -209,21 +213,20 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
           <strong>How this page works.</strong> A record of the {label} season. {season.sources.calendar === "dataride"
             ? <>The calendar, championships and full results come from UCI DataRide, with
               the {season.series.hg.name} rounds from <a href={season.sources.wikipedia[0]}>Wikipedia</a>.</>
-            : <>The calendar and series winners come
-              from {season.sources.sporza ? <><a href={season.sources.sporza}>Sporza's season calendar</a> and </> : null}
-              <a href={season.sources.wikipedia[0]}>Wikipedia</a>, and the championships and full results from UCI
-              DataRide.</>} World Cup race details come from the official results sheets. Videos are linked only from
+            : season.sources.calendar === "uci"
+              ? <>The calendar comes from the <a href="https://www.uci.org/calendar">UCI's calendar</a>, World Cup
+                categories and the National Trophy from <a href={season.sources.wikipedia[1]}>Wikipedia</a>, and winners
+                and full results from UCI DataRide.{sporzaTimes}</>
+              : <>The calendar and series winners come from <a href={season.sources.wikipedia[0]}>Wikipedia</a>, and the
+                championships and full results from UCI DataRide.</>} World Cup race details come from the official results sheets. Videos are linked only from
           official channels. <YouTubeCredit />
         </p> : <p>
           <strong>How this page works.</strong> A scheduled job rebuilds it every day from public sources. The calendar
-          and elite start times (converted from Belgian time) come
-          from <a href={season.sources.sporza ?? undefined}>Sporza's season calendar (sporza.be)</a>{season.sources.sporza_paused
-            ? <>, as it stood on {new Date(season.sources.sporza_paused).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"})}.
-              They aren't updated from there any more, so check the organiser's site for late changes.</> : "."}{" "}
-          World Cup rounds and categories come from <a href={season.sources.wikipedia[0]}>Wikipedia</a>, and the National
-          Trophy from <a href={season.sources.wikipedia[1]}>Wikipedia's season page</a>. Winners and
+          comes from the <a href="https://www.uci.org/calendar">UCI's calendar</a>, World Cup categories
+          from <a href={season.sources.wikipedia[0]}>Wikipedia</a>, and the National Trophy
+          from <a href={season.sources.wikipedia[1]}>Wikipedia's season page</a>.{sporzaTimes} Winners and
           full results come from UCI DataRide. Videos are linked only from official channels. <YouTubeCredit /> UK broadcasters are set once per
-          season and can change round to round, so check listings. "BE" lists Belgian broadcasters, which are geo-locked.
+          season and can change round to round, so check listings.
           A "?" after the support categories means they haven't been confirmed for that event.
         </p>}
         <p>Data last changed {new Date(season.generated_at).toLocaleString("en-GB", {timeZone: "Europe/London", dateStyle: "medium", timeStyle: "short"})}.</p>

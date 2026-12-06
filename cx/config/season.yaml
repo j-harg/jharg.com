@@ -5,37 +5,37 @@ season: "2026-27"
 display_tz: Europe/London   # viewer timezone (times shown and ICS descriptions)
 
 sources:
-  # Sporza's season calendar article: full Belgian calendar + World Cup + championships,
-  # with elite start times (Belgian clock) and winners, updated through the season.
-  # Paused: VRT's terms (vrt.be/nl/info/gebruiksvoorwaarden, 4.1) don't allow scripts to read its sites without
-  # written permission. While sporza_paused is set nothing is fetched and the last copy (cx/cache/sporza.json)
-  # stands: winners come from DataRide, and a changed start time goes in `overrides` by hand (from the
-  # organiser's site). ucical.py's NOTEs show dates that have moved. Remove the line only with permission.
-  sporza_paused: "2026-12-06"
-  sporza_calendar: "https://sporza.be/nl/2026/09/29/wanneer-is-welke-cross-en-welke-wedstrijden-zijn-live-bij-sporza-dit-is-de-complete-veldritkalender-2026-2027~1790685673220/"
+  # The calendar is the UCI's (cxpipe/ucical.py), which needs no address here. It has no start times: those go in
+  # `overrides`, from the organiser's site. (Sporza's calendar was read until 6 Dec 2026, and this season's times
+  # came from it. VRT's terms, vrt.be/nl/info/gebruiksvoorwaarden 4.1, forbid scripts: don't go back to it.)
   # Wikipedia pages (fetched via the MediaWiki API as wikitext)
   wiki_world_cup: "2026–27 UCI Cyclo-cross World Cup"
   wiki_season: "2026–27 UCI Cyclo-cross season"
   wiki_national_trophy_section: "British Cyclo-cross National Trophy"
 
-# Series shown on the page (Sporza's "losse cross" one-off races are left out).
+# Series shown on the page, and how to tell their races in the UCI calendar: by class, by words in the race's
+# name, or by its exact name there. One-off races are left out.
 series:
   wc:
     name: UCI Cyclo-cross World Cup
     short: World Cup
-    sporza: Wereldbeker
+    uci: {cls: CDM}
   sp:
     name: Superprestige
     short: Superprestige
-    sporza: Superprestige
+    uci: {name: Superprestige}
   x2o:
     name: X²O Badkamers Trofee
     short: X²O Trofee
-    sporza: X²O Badkamers Trofee
+    uci: {name: X2O Badkamers Trofee}
   hg:
     name: HG Cross (formerly Exact Cross)
     short: HG Cross
-    sporza: HG Cross
+    # The UCI doesn't say which races are HG Cross rounds, so they're listed: check each autumn. (Wikipedia's
+    # season page mixes X²O rounds in with them.) The run warns if one isn't in the calendar.
+    uci:
+      races: [Dendermonde, Berencross, Internationale Cyclocross Heerderstrand, Rapencross, Zilvermeercross,
+              Parkcross Maldegem, Waaslandcross]
   champs:
     name: Championships
     short: Championships
@@ -43,11 +43,27 @@ series:
     name: British National Trophy
     short: National Trophy
 
-# Championship rows in the Sporza table -> display names
+# Championships taken from the UCI calendar, by class (and country, or words in the name)
 championships:
-  WK: {name: "UCI Cyclo-cross World Championships", short: "Worlds"}
-  EK: {name: "UEC European Championships", short: "Europeans"}
-  BK: {name: "Belgian National Championships", short: "Belgian nationals"}
+  - {cls: CM, name: "UCI Cyclo-cross World Championships"}
+  - {cls: CC, uci: UEC, name: "UEC European Championships"}
+  - {cls: CN, country: BEL, name: "Belgian National Championships"}
+
+# What the UCI calls a place or an X²O race: what we call it. Event ids (feed UIDs, results pages) are built from
+# the place, so don't change one once its race is published.
+uci_names:
+  venues:
+    Antwerpen: Antwerp
+    Gistel: Middelkerke   # the Noordzeecross
+    Glasgow Scotland: Glasgow
+    Montferland-Zeddam: Zeddam
+    Ostende: Ostend
+    "Sports Area Komora,Tábor": Tábor
+    Tielt (Meulebeke): Meulebeke
+  races:
+    BE-Mine cross: BE-Mine Cross
+    Brussels Universities Cyclocross: Brussels Universities CX
+    Hofstade Plage cross: Plage Cross
 
 # Categories raced at each event type. "known" = from a source; otherwise flagged as unconfirmed.
 categories:
@@ -107,4 +123,4 @@ overrides:
   2026-12-13-wc-glasgow:
     times_local: {"Elite Women": "12:40", "Elite Men": "14:10"}
     time_source: "https://www.ucicyclocrossworldcup.com/en/calendar/2026-2027/glasgow"
-    note: "Official programme (local time). Sporza lists 13:00 / 14:30 Belgian time."
+    note: "Official programme (local time)."

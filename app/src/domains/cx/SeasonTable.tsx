@@ -19,7 +19,6 @@ function Times({e}: {e: EventView}) {
 function Watch({e}: {e: EventView}) {
   return <>
     {e.broadcast_uk?.where ?? "—"}
-    {e.broadcast_be?.length ? <div className="cx-sub">BE: {e.broadcast_be.join(", ")}</div> : null}
   </>;
 }
 

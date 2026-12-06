@@ -1,12 +1,13 @@
 """Start times, kept once known.
 
-Sporza lists a race's start times only until it has been run, so a time seen once is kept in
+Sources list a race's start times only until it has been run, so a time seen once is kept in
 cx/state/start_times.json ({event_id: {category: [start_utc, time_source]}}) and filled back in on
 later runs. That keeps past races in the start-times feed and their times in the race-day titles.
 A World Cup round's results sheet also gives each race's start (local time), used when nothing
 else has.
 
-A time from this run (Sporza, or an override in season.yaml) always wins over a stored one.
+A time from this run (an override in season.yaml) always wins over a stored one. Most of 2026-27's stored
+times came from Sporza's calendar, which isn't read any more (see season.yaml).
 """
 from __future__ import annotations
 
