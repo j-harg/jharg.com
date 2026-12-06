@@ -50,29 +50,9 @@
 .cx-card .gl-overline, .cx-card .gl-card-title {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 
-/* Videos */
-.cx-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-4); }
-.cx-video { display: flex; flex-direction: column; color: inherit; text-decoration: none; background: var(--surface-raised);
-  border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; transition: box-shadow 120ms, border-color 120ms; }
-.cx-video:hover { border-color: var(--line-strong); box-shadow: var(--shadow-1); }
-.cx-video:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.cx-video img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface-sunken); }
-.cx-video-body { padding: var(--space-3); display: flex; flex-direction: column; gap: 2px; }
-.cx-video-kind { color: var(--series); }
-
-/* Compact video chips (results page) */
-.cx-chips { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.cx-chip { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
-  color: inherit; text-decoration: none; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); }
-.cx-chip:hover { border-color: var(--line-strong); }
-.cx-chip img { width: 96px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-sm); }
-
 /* Filters + timeline */
 .cx-filters { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); align-items: center; margin-bottom: var(--space-4); }
 .cx-filters .gl-check { white-space: nowrap; }
-.cx-timeline { --plot-background: var(--surface-raised); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4); }
-.cx-timeline svg { display: block; overflow: visible; font-family: var(--font-sans); }
-.cx-timeline-key { margin-top: var(--space-2); }
 
 /* Season table */
 .cx-toolbar { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3) 0; margin-top: var(--space-2); background: var(--surface); }
@@ -105,7 +85,7 @@
 .cx-controls { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; margin: var(--space-6) 0 var(--space-4); }
 .cx-controls .gl-field { min-width: 260px; }
 .cx-cat-scroll { max-width: 100%; overflow-x: auto; }
-.cx-podium { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
+.cx-podium { margin-bottom: var(--space-3); }
 .cx-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-3) var(--space-4); margin: var(--space-4) 0; }
 /* The season's numbers: three longer stats ("Mathieu van der Poel: 27 of 35 international races · 5 other
    winners"). Each column is as wide as its stat, with a fixed gap; when the row runs out of room the text
@@ -122,11 +102,6 @@
   .cx-facts > .gl-stat > .gl-overline { align-self: end; }
 }
 .cx-u23 { margin-left: var(--space-2); padding: 0 var(--space-1); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink-muted); }
-.cx-step { border-top: 4px solid var(--medal); }
-.cx-step-1 { --medal: var(--medal-gold); }
-.cx-step-2 { --medal: var(--medal-silver); }
-.cx-step-3 { --medal: var(--medal-bronze); }
-.cx-step .gl-card-body { padding: var(--space-3) var(--space-4); }
 .cx-rtable tr.cx-gb td { background: var(--info-soft); }
 .cx-rtable tr.cx-out td { color: var(--ink-muted); }
 .cx-rtable td:first-child { width: 3.5em; }

@@ -1,6 +1,7 @@
 import {type CSSProperties} from "react";
 import {Badge, Card, Icon} from "../../gridline";
-import {catShort, countdown, dayLabel, KIND_LABEL, raceTime, seriesVar, shortDate, thumb} from "./format";
+import {catShort, countdown, dayLabel, KIND_LABEL, raceTime, seriesVar, shortDate} from "./format";
+import {HighlightLink} from "../../gridline/sport";
 import type {EventView} from "./data";
 import type {Season, SeriesKey, Video} from "./types";
 import {track} from "../../lib/analytics";
@@ -48,30 +49,18 @@ export function EventCard({e, season, today}: {e: EventView; season: Season; tod
 export type VideoWithEvent = Video & {event: EventView};
 
 export function VideoGrid({videos, season}: {videos: VideoWithEvent[]; season: Season}) {
-  return <div className="cx-videos">
-    {videos.map((v) => <a key={v.video_id} className="cx-video" href={v.url} target="_blank" rel="noopener" title={v.title}
-      onClick={() => track("video_opened", {kind: v.kind, race: v.event.id, channel: v.channel, from: "calendar"})}>
-      <img src={thumb(v.video_id)} alt="" loading="lazy" />
-      <div className="cx-video-body">
-        <span className="overline cx-video-kind" style={seriesStyle(v.event.series)}>
-          {KIND_LABEL[v.kind]}{catShort(v.category) && ` · ${catShort(v.category)}`}
-        </span>
-        <span className="label">{v.event.name}</span>
-        <span className="caption muted">{v.channel} · {shortDate(v.published)} · {season.series[v.event.series].short}</span>
-      </div>
-    </a>)}
+  return <div className="gs-video-grid">
+    {videos.map((v) => <HighlightLink key={v.video_id} layout="stack" id={v.video_id} url={v.url} tip={v.title}
+      onOpen={() => track("video_opened", {kind: v.kind, race: v.event.id, channel: v.channel, from: "calendar"})}
+      accent={seriesVar(v.event.series)} overline={<>{KIND_LABEL[v.kind]}{catShort(v.category) && ` · ${catShort(v.category)}`}</>}
+      title={v.event.name} caption={`${v.channel} · ${shortDate(v.published)} · ${season.series[v.event.series].short}`} />)}
   </div>;
 }
 
 export function VideoChips({videos, race}: {videos: Video[]; race?: string}) {
-  return <div className="cx-chips">
-    {videos.map((v) => <a key={v.video_id} className="cx-chip" href={v.url} target="_blank" rel="noopener" title={v.title}
-      onClick={() => track("video_opened", {kind: v.kind, race, channel: v.channel, from: "results"})}>
-      <img src={thumb(v.video_id)} alt="" loading="lazy" />
-      <span className="body-s">
-        <span className="label">{KIND_LABEL[v.kind]}{catShort(v.category) && ` · ${catShort(v.category)}`}</span><br />
-        <span className="caption muted">{v.channel}</span>
-      </span>
-    </a>)}
+  return <div className="gs-video-chips">
+    {videos.map((v) => <HighlightLink key={v.video_id} layout="chip" id={v.video_id} url={v.url} tip={v.title}
+      onOpen={() => track("video_opened", {kind: v.kind, race, channel: v.channel, from: "results"})}
+      title={<>{KIND_LABEL[v.kind]}{catShort(v.category) && ` · ${catShort(v.category)}`}</>} caption={v.channel} />)}
   </div>;
 }

@@ -1,12 +1,12 @@
 import {Fragment, useCallback, useMemo, useState} from "react";
 import {useNavigate, useParams, useSearchParams} from "react-router";
-import {Breadcrumbs, Callout, Card, EmptyState, SegmentedControl, Select, Skeleton, Stat, TextField} from "../../gridline";
+import {Breadcrumbs, Callout, EmptyState, SegmentedControl, Select, Skeleton, Stat, TextField} from "../../gridline";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
-import {daysUntil, editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, useRoadVideos, riderPath, videoUrl} from "./data";
+import {daysUntil, editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, useRoadVideos, riderPath} from "./data";
 import {clock, dayLabel, stageTip, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL, stageShort, raceKind} from "./format";
-import {Play, runtime, VideoCard, videoLabel, Winner} from "./parts";
-import {StageRibbon} from "../../gridline/sport";
+import {VideoCard, videoLabel, Winner} from "./parts";
+import {PlayIcon, Podium, runtime, StageRibbon, youtubeUrl} from "../../gridline/sport";
 import {StoryPlayer} from "./StoryPlayer";
 import type {Edition, EditionSummary, Kind, RoadVideo, RoadVideos, Stage, StandingRow} from "./types";
 import "./road.css";
@@ -97,13 +97,8 @@ function StageHead({e, s, videos}: {e: Edition; s: Stage; videos: RoadVideos | n
     {s.from && <h2 className="heading-2">{s.from}{s.to && s.to !== s.from ? ` – ${s.to}` : ""}</h2>}
     {s.note && <Callout tone="info" title="Changed stage">{s.note}</Callout>}
     {(() => {
-      const pod = podium.length > 0 && <div className="road-podium">
-        {podium.map((p) => <Card key={p.rank} className={`road-step road-step-${p.rank}`}>
-          <div className="overline muted">{["", "1st", "2nd", "3rd"][p.rank]}</div>
-          <div className="heading-4">{p.name}</div>
-          <div className="caption muted">{p.sub}</div>
-        </Card>)}
-      </div>;
+      const pod = <Podium className="road-podium"
+        places={podium.map((p) => ({rank: p.rank, name: p.name, detail: p.sub}))} />;
       const v = videos?.races[e.race]?.[String(s.n)];
       if (!v) return pod;
       const stageRace = e.class.startsWith("2.");
@@ -297,16 +292,11 @@ function FinalPodium({e}: {e: Edition}) {
   return <section className="road-final">
     {top.length > 0 && <>
       <div className="overline muted"><span className={jerseyClass(e, "gc")} aria-hidden="true" /> {e.jerseys.gc?.name ?? "Overall"}, final</div>
-      <div className="road-podium">
-        {top.map(([i, rank, gap]) => {
-          const r = e.riders[i];
-          return <Card key={i} className={`road-step road-step-${rank}`}>
-            <div className="overline muted">{["", "1st", "2nd", "3rd"][rank!]}</div>
-            <div className="heading-4"><a href={riderPath(r.id)}>{r.name}</a></div>
-            <div className="caption muted">{r.team != null ? e.teams[r.team] : r.nation} · {rank === 1 ? clock(gc!.stage.leader_time_s?.gc ?? 0) : standGap(gap)}</div>
-          </Card>;
-        })}
-      </div>
+      <Podium label="Final overall podium" places={top.map(([i, rank, gap]) => {
+        const r = e.riders[i];
+        return {rank: rank!, name: <a href={riderPath(r.id)}>{r.name}</a>,
+          detail: `${r.team != null ? e.teams[r.team] : r.nation} · ${rank === 1 ? clock(gc!.stage.leader_time_s?.gc ?? 0) : standGap(gap)}`};
+      })} />
     </>}
     <Leaders e={e} at={e.stages.length} kinds={KINDS.filter((k) => k !== "gc")} />
   </section>;
@@ -314,10 +304,10 @@ function FinalPodium({e}: {e: Edition}) {
 
 function WatchPill({e, s, v, videos, from}: {e: Edition; s: Stage; v: RoadVideo; videos: RoadVideos; from: string}) {
   const channel = v.channel ? videos.channels[v.channel] : undefined;
-  return <a className="road-pill" href={videoUrl(v.id)} target="_blank" rel="noopener"
+  return <a className="road-pill" href={youtubeUrl(v.id)} target="_blank" rel="noopener"
     title={`${videoLabel(v, stageName(e, s))}${channel ? ` (${channel})` : ""}`}
     onClick={(ev) => { ev.stopPropagation(); track("video_opened", {race: e.race, stage: s.n, channel, kind: v.kind, from}); }}>
-    <Play />{v.s != null ? runtime(v.s) : "Watch"}</a>;
+    <PlayIcon />{v.s != null ? runtime(v.s) : "Watch"}</a>;
 }
 
 /** The tables, with the search: tabs are the stage's result (when there is one) and the standings at `at` */

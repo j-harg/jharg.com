@@ -3,5 +3,8 @@
 // Import sport pieces from here, never from a section.
 import "./sport.css";
 
+export {HighlightLink, PlayIcon, runtime, youtubeThumb, youtubeUrl} from "./Highlight";
+export {Podium, type PodiumPlace} from "./Podium";
+export {SeasonTimeline, type TimelineItem, type TimelineRow} from "./SeasonTimeline";
 export {StageRibbon, type RibbonStage} from "./StageRibbon";
 export {stageShort, TERRAIN_LABEL, type Terrain} from "./terrain";

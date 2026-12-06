@@ -62,9 +62,9 @@ core, belongs in a domain).
 | Medal tokens (`--medal-*`) | staged | `sport/sport.css` | were in both cx.css and road.css |
 | Jersey colours and swatch (`gs-j-*`, `gs-jersey`) | staged | `sport/sport.css` | |
 | StageRibbon (`gs-ribbon*`) | staged | `sport/StageRibbon.tsx` | road stage page, road Story |
-| Podium | to stage | `cx.css .cx-podium/.cx-step`, `road.css .road-podium/.road-step` | two copies: merge |
-| Season timeline | to stage | `cx/SeasonTimeline.tsx`, `road/RoadTimeline.tsx` | two copies: merge |
-| Highlight links (video card, chips, play pill) | to stage | `road/parts.tsx` VideoCard/WatchCell, `cx/components.tsx` VideoGrid/VideoChips | two copies: merge |
+| Podium (`gs-podium*`, `gs-medal-*`) | staged | `sport/Podium.tsx` | merged from cx results and road (one-day head, final GC) |
+| SeasonTimeline (`gs-timeline*`) | staged | `sport/SeasonTimeline.tsx` | merged; cx and road map their races onto it (road with lanes and click-through) |
+| HighlightLink (row, stack, chip), `PlayIcon`, `runtime`, YouTube URLs | staged | `sport/Highlight.tsx` | merged from road VideoCard and cx VideoGrid/VideoChips. Maybe core later (a media link card) |
 | Mini stage strip and its key | to stage | `road/parts.tsx` Stages/StagesKey | the ribbon's small size |
 | Race story chart | to stage | `road/StoryPlayer.tsx` | its SVG chart anatomy is a core gain |
 | Leader cards, jersey runs | to stage | `road/EditionPage.tsx` Leaders/JerseyRuns | |
@@ -90,6 +90,6 @@ core, belongs in a domain).
 | Sticky table header above positioned cells | to fix | `road.css .road-season-wrap thead th` | restyles a `gl-table` |
 | Observable Plot styling | to stage | `lib/GlPlot.tsx`, `lib/glplot.css` | |
 | SVG chart anatomy (axes, grid, end labels) | to stage | `road.css .road-anim-*` | |
-| Pill link | to stage | `road.css .road-pill` | |
+| Pill link | to stage | `road.css .road-pill` | road's Watch pills (with sport's PlayIcon) |
 | Calendar subscribe menu | maybe | `lib/AddToCalendar.tsx` | cx and road |
 | Article layout | maybe | `energy/article.css en-*` | if other sections get long-form pages |

@@ -47,8 +47,6 @@ export function channelShort(c: string) {
     "Golazo Group": "Golazo", "British Cycling": "BC"} as Record<string, string>)[c] ?? c;
 }
 
-export const thumb = (videoId: string) => `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
-
 export function groupBy<T, K>(xs: T[], key: (x: T) => K): [K, T[]][] {
   const m = new Map<K, T[]>();
   for (const x of xs) {

@@ -1,7 +1,8 @@
 import {Fragment, useLayoutEffect, useRef} from "react";
 import {Icon, Tooltip} from "../../gridline";
 import {track} from "../../lib/analytics";
-import {editionPath, riderPath, videoThumb, videoUrl} from "./data";
+import {editionPath, riderPath} from "./data";
+import {HighlightLink, PlayIcon, runtime, youtubeUrl} from "../../gridline/sport";
 import {rangeLabel, surname, TERRAIN_LABEL} from "./format";
 import type {EditionSummary, Gender, Kind, RoadVideo, RoadVideos, Terrain, Tier} from "./types";
 
@@ -128,12 +129,6 @@ export const SORTS: Record<Sort, (e: Classed) => boolean> = {
 };
 export const GENDERS: {value: Gender; label: string}[] = [{value: "men", label: "Men"}, {value: "women", label: "Women"}];
 
-/** 437 -> "7:17" */
-export const runtime = (s: number | null) => (s == null ? "" : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`);
-
-/** A play triangle (an SVG, so iOS doesn't swap in an emoji) */
-export const Play = () => <svg className="road-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" /></svg>;
-
 const KIND_TEXT = {highlights: "highlights", final_km: "final kilometres"} as const;
 
 /** "Race highlights" / "Stage 5 highlights" / "Final kilometres" */
@@ -147,17 +142,8 @@ const opened = (race: string, stage: number | null, v: RoadVideo, channel: strin
 export function VideoCard({v, channels, race, stage, label}: {v: RoadVideo; channels: Record<string, string>; race: string;
   stage: number | null; label: string | null}) {
   const channel = v.channel ? channels[v.channel] : undefined;
-  return <a className="road-video" href={videoUrl(v.id)} target="_blank" rel="noopener"
-    onClick={() => opened(race, stage, v, channel, "card")}>
-    <span className="road-video-thumb"><img src={videoThumb(v.id)} alt="" loading="lazy" />
-      <span className="road-video-play"><Play /></span>
-      {v.s != null && <span className="road-video-len">{runtime(v.s)}</span>}</span>
-    <span className="road-video-body">
-      <span className="overline muted">Watch</span>
-      <span className="heading-4">{videoLabel(v, label)}</span>
-      <span className="caption muted">{channel ? `${channel} · ` : ""}YouTube ↗</span>
-    </span>
-  </a>;
+  return <HighlightLink id={v.id} seconds={v.s} overline="Watch" title={videoLabel(v, label)}
+    caption={`${channel ? `${channel} · ` : ""}YouTube ↗`} onOpen={() => opened(race, stage, v, channel, "card")} />;
 }
 
 /** The season table's Watch cell: a one-day race's video, or how many of a stage race's stages have one (to its page) */
@@ -167,12 +153,12 @@ export function WatchCell({e, year, videos}: {e: EditionSummary; year: number; v
   if (!isStage(e)) {
     const v = got["1"];
     if (!v) return null;
-    return <a className="road-pill" href={videoUrl(v.id)} target="_blank" rel="noopener"
+    return <a className="road-pill" href={youtubeUrl(v.id)} target="_blank" rel="noopener"
       title={`${videoLabel(v, null)}${v.channel ? ` (${videos.channels[v.channel]})` : ""}`}
       onClick={() => opened(e.race, null, v, v.channel ? videos.channels[v.channel] : undefined, "season_table")}>
-      <Play />{v.s != null ? runtime(v.s) : "Watch"}</a>;
+      <PlayIcon />{v.s != null ? runtime(v.s) : "Watch"}</a>;
   }
   const n = Object.keys(got).length;
   return <a className="road-pill" href={editionPath(e.race, year)} title="Highlights of each stage, on the race's page">
-    <Play />{n === e.stages ? `${n} stages` : `${n} of ${e.stages}`}</a>;
+    <PlayIcon />{n === e.stages ? `${n} stages` : `${n} of ${e.stages}`}</a>;
 }

@@ -54,9 +54,6 @@ export function useRoadVideos(year: string | number | null) {
   const v = useJson<RoadVideos>(year ? `/road/data/videos/${year}.json` : null);
   return v.status === "ready" ? v.data : null;
 }
-export const videoUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
-export const videoThumb = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
-
 export function useRoadRiders(year: string | number | null) {
   return useJson<RoadRiders>(year ? `/road/data/riders/${year}.json` : null);
 }

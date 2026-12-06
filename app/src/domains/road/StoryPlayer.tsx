@@ -1,8 +1,7 @@
 import {useEffect, useMemo, useRef, useState, type ReactNode} from "react";
 import {track} from "../../lib/analytics";
 import {dayLabel, clock, surname, stageShort, stageTip} from "./format";
-import {Play} from "./parts";
-import {StageRibbon} from "../../gridline/sport";
+import {PlayIcon, StageRibbon} from "../../gridline/sport";
 import type {Edition} from "./types";
 
 /* The Story tab's chart, playable: a playhead runs through the stages and the chart redraws as it goes.
@@ -214,7 +213,7 @@ export function StoryPlayer({e, raced, between, after}: {e: Edition; raced: numb
       onPick={(n) => { seek(n); track("road_story_stage", {race: e.id, stage: n}); }} />
     <div className="road-player">
       <button type="button" className="road-play-btn" onClick={play} aria-label={playing ? "Pause" : "Play the race stage by stage"}>
-        {playing ? <svg viewBox="0 0 10 10" className="road-play" aria-hidden="true"><rect x="1.5" y="1" width="2.5" height="8" /><rect x="6" y="1" width="2.5" height="8" /></svg> : <Play />}
+        {playing ? <svg viewBox="0 0 10 10" className="gs-play" aria-hidden="true"><rect x="1.5" y="1" width="2.5" height="8" /><rect x="6" y="1" width="2.5" height="8" /></svg> : <PlayIcon />}
         <span>{playing ? "Pause" : p >= raced - 1e-6 ? "Play" : "Resume"}</span>
       </button>
       <button type="button" className={`gs-ribbon-btn ${at === raced && !playing ? "is-on" : ""}`} aria-pressed={at === raced && !playing}

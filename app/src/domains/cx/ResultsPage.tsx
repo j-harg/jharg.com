@@ -1,12 +1,12 @@
 import {useMemo, useState} from "react";
 import {useParams} from "react-router";
-import {Breadcrumbs, Card, Callout, EmptyState, SegmentedControl, Skeleton, Stat, TextField} from "../../gridline";
+import {Breadcrumbs, Callout, EmptyState, SegmentedControl, Skeleton, Stat, TextField} from "../../gridline";
 import {useTitle} from "../../shell/useTitle";
 import {SeriesTag, VideoChips} from "./components";
 import {seasonLabel, seasonOf, seasonPath, useResults, useSeason} from "./data";
 import {dayLabel} from "./format";
 import type {Category, RaceDetails, Rider} from "./types";
-import "../../gridline/sport"; // medal colours
+import {Podium} from "../../gridline/sport";
 import "./cx.css";
 import {track} from "../../lib/analytics";
 
@@ -106,13 +106,8 @@ export function ResultsPage() {
       <TextField label="Find a rider" placeholder="Name, nation or team" value={query} onChange={(e) => setQuery(e.target.value)} />
     </div>
 
-    {podium.length > 0 && <div className="cx-podium">
-      {podium.map((x) => <Card key={x.rank} className={`cx-step cx-step-${x.rank}`}>
-        <div className="overline muted">{["", "1st", "2nd", "3rd"][x.rank!]}</div>
-        <div className="heading-4">{x.name}</div>
-        <div className="caption muted">{x.nation}{x.gap ? ` · ${x.gap}` : x.time ? ` · ${x.time}` : ""}</div>
-      </Card>)}
-    </div>}
+    <Podium className="cx-podium" label={`${CAT_LABEL[cat.category]} podium`} places={podium.map((x) => ({rank: x.rank!, name: x.name,
+      detail: `${x.nation}${x.gap ? ` · ${x.gap}` : x.time ? ` · ${x.time}` : ""}`}))} />
 
     <RaceFacts d={cat.race} riders={cat.riders} />
 
