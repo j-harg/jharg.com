@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T21:34:13Z",
+ "generated_at": "2026-12-06T14:23:35Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -1657,7 +1657,10 @@
      "time_source": "Sporza (Belgian time)"
     }
    ],
-   "winners": {},
+   "winners": {
+    "Elite Men": "nog 7 rondes",
+    "Elite Women": "Inge van der Heijden"
+   },
    "broadcast_uk": {
     "where": "HBO Max (TNT Sports)",
     "confidence": "likely",
@@ -1668,7 +1671,25 @@
    ],
    "confirmed": true,
    "note": null,
-   "results": null,
+   "results": {
+    "page": "/cx/results/2026-12-06-sp-ruddervoorde",
+    "podiums": {
+     "Junior Women": [
+      "Phebe Blieck",
+      "Lotte Bouman",
+      "Lonneke Heesemans"
+     ],
+     "Junior Men": [
+      "Delano Heeren",
+      "Lars Willems",
+      "Jop van den Biggelaar"
+     ]
+    },
+    "finishers": {
+     "Junior Women": 12,
+     "Junior Men": 48
+    }
+   },
    "videos": []
   },
   {
