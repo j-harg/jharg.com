@@ -12,6 +12,7 @@ Run:  uv run cx/pipeline/update.py            (from the repo root)
 How often things are looked at (to save fetches and model calls):
 - Off-season (no race within QUIET_DAYS either side of today): only Mondays' runs do anything.
 - Results: see results.py (re-checked on a falling schedule for 14 days after a race).
+- Start times: see programmes.py (daily in the fortnight before a race, weekly before that).
 - Video search: see video_search in season.yaml (less often as a race gets older).
 - YouTube RSS: every run in season; the feeds only hold a channel's last 15 uploads.
 - Stored videos: looked up again weekly, as YouTube's API policies ask (videos.refresh).
@@ -34,7 +35,7 @@ from pathlib import Path
 
 import yaml
 
-from cxpipe import build, derived, names, net, results, seasons, starttimes, ucical, videos, wiki
+from cxpipe import build, derived, names, net, programmes, results, seasons, starttimes, ucical, videos, wiki
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
@@ -107,7 +108,11 @@ def main() -> int:
         cfg, events, warnings=warnings, notes=notes, cap=args.results_cap, force=args.force, backfill=args.backfill)
     names.normalize(notes)  # one spelling per rider, everywhere (cx/config/names.yaml)
     results.attach(events)
-    starttimes.apply(events)  # times seen once stay (no source lists them after the race)
+    if not args.offline:
+        programmes.update(cfg, events, notes, force=args.force)
+    programmes.apply(events)  # start times from the organisers' sites
+    starttimes.apply(events)  # times seen once stay
+    programmes.missing(cfg, events, warnings)
 
     vstate = videos.load()
     new_videos = 0 if args.offline else videos.gather(

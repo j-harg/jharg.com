@@ -116,3 +116,7 @@
 .cx-h2h-pick > .caption { padding-bottom: var(--space-2); }
 .cx-h2h-sum { line-height: 1.7; }
 .cx-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: var(--space-2); }
+
+/* a start time that links to the organiser's page: reads as data until you point at it */
+.cx-times-link { color: inherit; text-decoration: none; }
+.cx-times-link:hover, .cx-times-link:focus-visible { color: var(--link); text-decoration: underline; }

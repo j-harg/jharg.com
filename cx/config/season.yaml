@@ -5,9 +5,9 @@ season: "2026-27"
 display_tz: Europe/London   # viewer timezone (times shown and ICS descriptions)
 
 sources:
-  # The calendar is the UCI's (cxpipe/ucical.py), which needs no address here. It has no start times: those go in
-  # `overrides`, from the organiser's site. (Sporza's calendar was read until 6 Dec 2026, and this season's times
-  # came from it. VRT's terms, vrt.be/nl/info/gebruiksvoorwaarden 4.1, forbid scripts: don't go back to it.)
+  # The calendar is the UCI's (cxpipe/ucical.py), which needs no address here. It has no start
+  # times: see `programmes` below. (Sporza's calendar was read until 6 Dec 2026. VRT's terms,
+  # vrt.be/nl/info/gebruiksvoorwaarden 4.1, forbid scripts: don't go back to it.)
   # Wikipedia pages (fetched via the MediaWiki API as wikitext)
   wiki_world_cup: "2026–27 UCI Cyclo-cross World Cup"
   wiki_season: "2026–27 UCI Cyclo-cross season"
@@ -86,6 +86,23 @@ broadcast_uk:
   champs: {where: "Check listings", confidence: unknown}
   nt:     {where: "Check British Cycling channels", confidence: unknown}
 
+# Where each series' start times are (cxpipe/programmes.py): the organiser's calendar page, which links to every
+# round, or a page per race, by our name for it. Check a site's terms and robots.txt before adding it. A race with
+# no page here needs its times in `overrides`; the run warns three days ahead if it has none.
+programmes:
+  wc: {calendar: "https://www.ucicyclocrossworldcup.com/en/calendar"}
+  sp: {calendar: "https://www.superprestigecyclocross.be/en/calendar"}
+  hg: {calendar: "https://hgcross.be/kalender/"}
+  x2o:
+    races:   # no page for Brussels Universities CX yet (6 Dec 2026)
+      Koppenbergcross: "https://koppenbergcross.be/programma/"
+      Bollekescross: "https://bollekescrosshammezogge.be/programma/"
+      BE-Mine Cross: "https://beminecross.be/programma/"
+      Plage Cross: "https://plagecross.be/programma/"
+      Azencross: "https://azencross.be/programma/"
+      GP Sven Nys: "https://gpsvennys.be/programma/"
+      Krawatencross: "https://www.krawatencross.be/sportief/programma"
+
 # Official YouTube channels to watch (RSS, no API key). Only these are ever linked,
 # so re-upload/pirate channels never appear. Find an id: open the channel page, view source,
 # search for rel="canonical" .../channel/UC...
@@ -118,9 +135,9 @@ extra_events:
      confirmed: false, categories: championship,
      note: "National championships share the UCI weekend. Venue and exact date not yet found."}
 
-# Per-event fixes where sources disagree. Keyed by event id.
-overrides:
-  2026-12-13-wc-glasgow:
-    times_local: {"Elite Women": "12:40", "Elite Men": "14:10"}
-    time_source: "https://www.ucicyclocrossworldcup.com/en/calendar/2026-2027/glasgow"
-    note: "Official programme (local time)."
+# Per-event fixes, keyed by event id. These win over every source:
+#   2026-12-13-wc-glasgow:
+#     times_local: {"Elite Women": "12:40", "Elite Men": "14:10"}
+#     time_source: "https://..."
+#     note: "Shown on the page"
+overrides: {}

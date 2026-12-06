@@ -1,6 +1,6 @@
 import {type CSSProperties} from "react";
 import {Badge, Card, Icon} from "../../gridline";
-import {catShort, countdown, dayLabel, KIND_LABEL, raceTime, seriesVar, shortDate} from "./format";
+import {catShort, countdown, dayLabel, KIND_LABEL, raceTime, seriesVar, shortDate, supportTimes, timesUrl} from "./format";
 import {HighlightLink} from "../../gridline/sport";
 import type {EventView} from "./data";
 import type {Season, SeriesKey, Video} from "./types";
@@ -27,7 +27,7 @@ export const CX_FEEDS: Feed[] = [
 export const AddToCalendar = () => <AddToCalendarMenu feeds={CX_FEEDS} />;
 
 export function EventCard({e, season, today}: {e: EventView; season: Season; today: string}) {
-  const uk = e.broadcast_uk;
+  const uk = e.broadcast_uk, support = supportTimes(e), url = timesUrl(e);
   return <Card className="cx-card" style={seriesStyle(e.series)}
     eyebrow={`${season.series[e.series].short}${e.round ? ` · Round ${e.round}` : ""}`}
     title={e.name} subtitle={`${dayLabel(e)} · ${e.place}, ${e.country}`}
@@ -38,6 +38,9 @@ export function EventCard({e, season, today}: {e: EventView; season: Season; tod
         <span className="data-l">{raceTime(e, c) ?? "TBC"}</span>
       </div>)}
     </div>
+    {(support || url) && <div className="caption muted">
+      {support}{support && url && " · "}{url && <a href={url} target="_blank" rel="noopener">Organiser's page</a>}
+    </div>}
     <div className="cx-card-watch body-s">
       <Icon name="external" size={16} />
       <span>{uk?.where ?? "TBC"}{uk && uk.confidence !== "confirmed" && <span className="muted"> (check listings)</span>}</span>

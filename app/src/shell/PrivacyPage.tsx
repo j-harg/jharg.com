@@ -48,7 +48,7 @@ export function PrivacyPage() {
       <li>Transmission charges and AAHEDC: supported by National Energy SO Open Data, under
         the <Ext href="https://www.neso.energy/data-portal/neso-open-licence">NESO Open Data Licence</Ext>.</li>
       <li>Distribution charges: the network operators' published charging statements.</li>
-      <li>Race results and calendars: UCI DataRide, the UCI calendar and official results sheets. The site isn't connected
+      <li>Race results and calendars: UCI DataRide, the UCI calendar, official results sheets and race organisers' sites. The site isn't connected
         with the UCI or any race.</li>
       <li>Race routes and some calendars: Wikipedia,
         under <Ext href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</Ext>; some riders' names: Wikidata.</li>

@@ -1,7 +1,7 @@
 import {Fragment} from "react";
 import {Link} from "react-router";
 import {Badge} from "../../gridline";
-import {catShort, channelShort, dayLabel, groupBy, KIND_LABEL, monthLabel, raceTime} from "./format";
+import {catShort, channelShort, dayLabel, groupBy, KIND_LABEL, monthLabel, raceTime, supportTimes, timesUrl} from "./format";
 import {seriesStyle} from "./components";
 import type {EventView} from "./data";
 import type {Season} from "./types";
@@ -10,9 +10,12 @@ function Times({e}: {e: EventView}) {
   const w = raceTime(e, "Elite Women"), m = raceTime(e, "Elite Men");
   const others = e.races.filter((r) => !r.category.startsWith("Elite")).map((r) => r.category);
   const groups = [others.some((c) => c.startsWith("U23")) && "U23", others.some((c) => c.startsWith("Junior")) && "juniors"].filter(Boolean);
+  const url = timesUrl(e), times = `W ${w ?? "TBC"} · M ${m ?? "TBC"}`;
   return <>
-    {w || m ? <div className="cx-nowrap gl-n">W {w ?? "TBC"} · M {m ?? "TBC"}</div> : <span className="muted">TBC</span>}
-    {groups.length > 0 && <div className="cx-sub" title={others.join(", ")}>+ {groups.join(" & ")}{e.categories_confirmed ? "" : "?"}</div>}
+    {w || m ? <div className="cx-nowrap gl-n">
+      {url ? <a className="cx-times-link" href={url} target="_blank" rel="noopener" title="From the organiser's site">{times}</a> : times}
+    </div> : <span className="muted">TBC</span>}
+    {groups.length > 0 && <div className="cx-sub" title={supportTimes(e) || others.join(", ")}>+ {groups.join(" & ")}{e.categories_confirmed ? "" : "?"}</div>}
   </>;
 }
 

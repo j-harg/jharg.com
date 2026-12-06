@@ -27,6 +27,17 @@ export function raceTime(e: CxEvent, cat: Category) {
   return r?.start_utc ? fmtTime.format(new Date(r.start_utc)) : null;
 }
 
+/** The U23 and junior races with known start times, in order: "Junior men 09:00 · U23 men 11:00" */
+export function supportTimes(e: CxEvent) {
+  return e.races.filter((r) => r.start_utc && !r.category.startsWith("Elite"))
+    .sort((a, b) => a.start_utc!.localeCompare(b.start_utc!))
+    .map((r) => `${r.category.replace(/ (Wom|M)en$/, (s) => s.toLowerCase())} ${raceTime(e, r.category)}`).join(" · ");
+}
+
+/** The organiser's page the start times came from, if they did (cx/pipeline/cxpipe/programmes.py) */
+export const timesUrl = (e: CxEvent) =>
+  e.races.find((r) => r.category.startsWith("Elite") && r.time_source?.startsWith("https://"))?.time_source ?? null;
+
 export function countdown(e: CxEvent, today: string) {
   if (e.date <= today && e.end_date >= today) return "today";
   const days = Math.round((noon(e.date).getTime() - noon(today).getTime()) / 864e5);

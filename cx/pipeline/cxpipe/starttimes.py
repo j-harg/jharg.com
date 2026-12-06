@@ -6,8 +6,7 @@ later runs. That keeps past races in the start-times feed and their times in the
 A World Cup round's results sheet also gives each race's start (local time), used when nothing
 else has.
 
-A time from this run (an override in season.yaml) always wins over a stored one. Most of 2026-27's stored
-times came from Sporza's calendar, which isn't read any more (see season.yaml).
+A time from this run (the organiser's programme, or an override in season.yaml) always wins over a stored one.
 """
 from __future__ import annotations
 
