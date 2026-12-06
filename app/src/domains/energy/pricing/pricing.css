@@ -1,15 +1,8 @@
-/* Pricing overview. The four cost layers get their own categorical palette: Gridline's fuel, carbon and price
-   scales carry other energy meanings and `current`/`flare` are reserved, so none are reused. */
-:root, [data-theme="day"] {
-  --cost-wholesale: #2a6a9e; --cost-network: #b0592a; --cost-policy: #23806a; --cost-supplier: #5b6670;
-}
-[data-theme="night"] {
-  --cost-wholesale: #74b4e6; --cost-network: #ec9a66; --cost-policy: #5fc9a8; --cost-supplier: #a3afba;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --cost-wholesale: #74b4e6; --cost-network: #ec9a66; --cost-policy: #5fc9a8; --cost-supplier: #a3afba;
-  }
+/* Pricing overview. The four cost layers are Gridline's categorical palette (not the fuel, carbon or price scales,
+   which mean other things), named here for what they mean. */
+:root, [data-theme] {
+  --cost-wholesale: var(--category-1); --cost-network: var(--category-2); --cost-policy: var(--category-3);
+  --cost-supplier: var(--category-6);
 }
 
 

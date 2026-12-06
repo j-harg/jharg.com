@@ -1,7 +1,5 @@
-/* Road section. Terrain, jersey and medal colours and the stage ribbon are Gridline sport's (app/src/gridline/sport). */
-:root, [data-theme="day"] { --road-classic: #12808a; } /* Monuments and classics on the timeline */
-[data-theme="night"] { --road-classic: #45c2c9; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --road-classic: #45c2c9; } }
+/* Road section. Terrain, jersey and medal colours and the stage ribbon are Gridline sport's (app/src/gridline/sport);
+   Monuments and classics on the timeline are sport's --tier-classic. */
 
 /* Season page head and toolbar, as on /cx/ */
 .road-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3) var(--space-6); }
@@ -79,8 +77,8 @@
 /* Race marks (timeline key, and beside race names in the table) */
 .road-mark { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
 .road-mark-stage { width: 22px; border-radius: 5px; background: var(--ink-muted); }
-.road-mark-monument { width: 12px; height: 12px; background: var(--road-classic); }
-.road-mark-classic { background: transparent; border: 2px solid var(--road-classic); }
+.road-mark-monument { width: 12px; height: 12px; background: var(--tier-classic); }
+.road-mark-classic { background: transparent; border: 2px solid var(--tier-classic); }
 .road-mark-champs { background: var(--current); }
 .road-race-name { display: inline-flex; align-items: baseline; gap: var(--space-2); }
 .road-race-name .road-mark { align-self: center; }

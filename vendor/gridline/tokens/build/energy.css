@@ -1,0 +1,75 @@
+/* Gridline energy tokens (load after core.css) — generated from the token files by scripts/build-tokens.mjs */
+:root, [data-theme="day"] {
+  --fuel-wind: #3a7fbf;
+  --fuel-solar: #a87500;
+  --fuel-hydro: #1b4f8c;
+  --fuel-nuclear: #6f55a8;
+  --fuel-gas: #d0682c;
+  --fuel-coal: #4a3f38;
+  --fuel-oil: #8a5434;
+  --fuel-biomass: #5f7d2e;
+  --fuel-storage: #b23f7e;
+  --fuel-interconnector: #5e6f80;
+  --fuel-other: #8f8a7e;
+  --carbon-1: #b4ddc5;
+  --carbon-2: #8fcaa2;
+  --carbon-3: #c99a3c;
+  --carbon-4: #a8552b;
+  --carbon-5: #4e2a22;
+  --price-neg-2: #1d5a9e;
+  --price-neg-1: #86afdb;
+  --price-mid: #e4ded2;
+  --price-pos-1: #f0a462;
+  --price-pos-2: #c04a17;
+  --price-spike: #7f1a0e;
+}
+[data-theme="night"] {
+  --fuel-wind: #6fb0e8;
+  --fuel-solar: #f2c14a;
+  --fuel-hydro: #4f8fd9;
+  --fuel-nuclear: #a690e0;
+  --fuel-gas: #f08c4e;
+  --fuel-coal: #a39286;
+  --fuel-oil: #c2876a;
+  --fuel-biomass: #9cc160;
+  --fuel-storage: #e27ab2;
+  --fuel-interconnector: #9badbd;
+  --fuel-other: #7d8a8c;
+  --carbon-1: #173a2e;
+  --carbon-2: #245a41;
+  --carbon-3: #735d1c;
+  --carbon-4: #c9703c;
+  --carbon-5: #f0a07a;
+  --price-neg-2: #5f9de6;
+  --price-neg-1: #2d5684;
+  --price-mid: #2a3538;
+  --price-pos-1: #8a4a1f;
+  --price-pos-2: #e0743a;
+  --price-spike: #ffb08a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --fuel-wind: #6fb0e8;
+    --fuel-solar: #f2c14a;
+    --fuel-hydro: #4f8fd9;
+    --fuel-nuclear: #a690e0;
+    --fuel-gas: #f08c4e;
+    --fuel-coal: #a39286;
+    --fuel-oil: #c2876a;
+    --fuel-biomass: #9cc160;
+    --fuel-storage: #e27ab2;
+    --fuel-interconnector: #9badbd;
+    --fuel-other: #7d8a8c;
+    --carbon-1: #173a2e;
+    --carbon-2: #245a41;
+    --carbon-3: #735d1c;
+    --carbon-4: #c9703c;
+    --carbon-5: #f0a07a;
+    --price-neg-2: #5f9de6;
+    --price-neg-1: #2d5684;
+    --price-mid: #2a3538;
+    --price-pos-1: #8a4a1f;
+    --price-pos-2: #e0743a;
+    --price-spike: #ffb08a;
+  }
+}

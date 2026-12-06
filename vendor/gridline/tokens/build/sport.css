@@ -1,0 +1,33 @@
+/* Gridline sport tokens (load after core.css) — generated from the token files by scripts/build-tokens.mjs */
+:root, [data-theme="day"] {
+  --terrain-flat: #5d8f4a;
+  --terrain-hilly: #c49a2c;
+  --terrain-medium-mountain: #c06a2e;
+  --terrain-mountain: #8c3a2b;
+  --terrain-itt: #3c6ea6;
+  --terrain-ttt: #6a52a3;
+  --medal-gold: #c9a227;
+  --medal-silver: #9aa3ad;
+  --medal-bronze: #b07a4f;
+  --tier-classic: #12808a;
+}
+[data-theme="night"] {
+  --terrain-flat: #79ad65;
+  --terrain-hilly: #d6b04a;
+  --terrain-medium-mountain: #d9854b;
+  --terrain-mountain: #c25e4b;
+  --terrain-itt: #6a98cf;
+  --terrain-ttt: #9481cf;
+  --tier-classic: #45c2c9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --terrain-flat: #79ad65;
+    --terrain-hilly: #d6b04a;
+    --terrain-medium-mountain: #d9854b;
+    --terrain-mountain: #c25e4b;
+    --terrain-itt: #6a98cf;
+    --terrain-ttt: #9481cf;
+    --tier-classic: #45c2c9;
+  }
+}

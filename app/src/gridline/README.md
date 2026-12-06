@@ -21,7 +21,10 @@ Rules:
   `{n, label, type}`), and anything a section knows (dates, URLs, analytics) comes in as props.
 - A domain composes core; it never restyles `gl-*` classes. **A section restyling `gl-*` is a bug report against
   core**: list it under "Core, to add" below.
-- Domain palettes give Day and Night values (and Auto follows the system), and pass the same contrast checks as core.
+- Colours are tokens in the gridline repo's token files (core `tokens.json`, `energy.json`, `sport.json`), each with
+  Day and Night values and the same contrast checks as core. Sections write no palettes: they name meanings over
+  tokens (`--cost-network: var(--category-2)`) on `:root, [data-theme]`, so a nested theme follows. A new colour a
+  section needs goes into a token file first (stage it in a section's CSS only until the next gridline change).
 - Class prefixes: core `gl-`, energy `ge-`, sport `gs-`. Tokens are named for their meaning (`--terrain-flat`,
   `--medal-gold`, `--fuel-wind`), not their layer.
 - Pages import a layer from its entry point (`gridline`, `gridline/energy`, `gridline/sport`), so moving a piece
@@ -45,7 +48,11 @@ copy, and update this ledger.
 2. Gridline repo: TypeScript source and a build emitting ES modules per entry point (`gridline`, `gridline/energy`,
    `gridline/sport`) plus the `window` bundle its docs site uses. Done 6 Dec 2026 (j-harg/gridline#2), synced here.
    jharg.com still loads the `window` bundle; `vendor/gridline/dist/esm` is there for when imports switch to it.
-3. Split tokens into core, energy and sport files; core gains the categorical palette and one-declaration theming.
+3. Split tokens into core, energy and sport files; core gains the categorical palette. Done 6 Dec 2026 on the gridline
+   branch `token-layers` (j-harg/gridline#3), synced here from it. `tokens.css` still has every layer; `core.css`, `energy.css`
+   and `sport.css` have one each. One-declaration theming wasn't needed: the token files already give each colour once
+   (Day and Night side by side) and the build writes the theme blocks, so sections now only assign meanings
+   (`--cx-wc: var(--category-1)`) and write no palettes of their own.
 4. Energy components and icons move behind `gridline/energy`; Gridline 3.0.0; docs get a section per domain.
 5. Sport moves from here to the gridline repo.
 6. Core gains (below) land; the section overrides go.
@@ -54,13 +61,13 @@ copy, and update this ledger.
 ## Ledger
 
 Status: **staged** (built here, ready to move), **to stage** (still inside a section), **to move** (in vendored
-core, belongs in a domain).
+core, belongs in a domain), **in gridline** (moved to the gridline repo and synced; listed until its PR is merged).
 
 ### Sport → `gridline/sport`
 | Piece | Status | Where now | Notes |
 |---|---|---|---|
-| Terrain tokens and classes (`--terrain-*`, `gs-t-*`), `TERRAIN_LABEL`, `stageShort` | staged | `sport/` | |
-| Medal tokens (`--medal-*`) | staged | `sport/sport.css` | were in both cx.css and road.css |
+| Terrain, medal and race tier tokens (`--terrain-*`, `--medal-*`, `--tier-classic`) | in gridline | `tokens/sport.json` | route step 3; `--tier-classic` was road's `--road-classic` |
+| Terrain classes (`gs-t-*`), `TERRAIN_LABEL`, `stageShort` | staged | `sport/` | |
 | Jersey colours and swatch (`gs-j-*`, `gs-jersey`) | staged | `sport/sport.css` | |
 | StageRibbon (`gs-ribbon*`) | staged | `sport/StageRibbon.tsx` | road Stages list, stage page and Story, 16px under the tabs on each; links, buttons or plain |
 | Podium (`gs-podium*`, `gs-medal-*`) | staged | `sport/Podium.tsx` | merged from cx results and road (one-day head, final GC) |
@@ -69,23 +76,21 @@ core, belongs in a domain).
 | Mini stage strip and its key | to stage | `road/parts.tsx` Stages/StagesKey | the ribbon's small size |
 | Race story chart | to stage | `road/StoryPlayer.tsx` | its SVG chart anatomy is a core gain |
 | Leader cards, jersey runs | to stage | `road/EditionPage.tsx` Leaders/JerseyRuns | |
-| cx series colours | to stage | `cx.css --cx-*` | as assignments over core's categorical palette |
 
 ### Energy → `gridline/energy`
 | Piece | Status | Where now | Notes |
 |---|---|---|---|
 | HexMap entry point | staged | `energy/index.ts` | re-exports vendored core for now |
-| Fuel, carbon, price, hex tokens; fuel icons | to move | vendored core | gridline repo work |
+| Fuel, carbon and price tokens | in gridline | `tokens/energy.json` | route step 3; the hex tokens stay core |
+| Fuel icons | to move | vendored core | gridline repo work |
 | HexTile, HexMap, GenerationMix, MeritOrder, FrequencyGauge, YieldStrip, Pathway | to move | vendored core | |
 | ScaleLegend's carbon and price presets | to move | vendored core | ScaleLegend itself stays core |
 | RegionPicker, RegionMapView, deviation steps | to stage | `energy/shared.tsx` | |
-| Cost layer colours (`--cost-*`) | to stage | `energy/pricing/pricing.css` | assignments over core's categorical palette |
 
 ### Core, to add
 | Piece | Status | Where now | Notes |
 |---|---|---|---|
-| Categorical series palette | to stage | `cx.css --cx-*` = `pricing.css --cost-*` | the same values, defined twice |
-| One-declaration Day/Night/Auto palettes | to design | every section's CSS | each palette is written three times today |
+| Categorical palette (`--category-1` … `6`) | in gridline | `tokens/tokens.json` | route step 3; cx's series and pricing's cost layers assign their meanings over it |
 | Rich tooltip (picture, edge nudge) | to stage | `road/parts.tsx` RichTip | |
 | Tabs as links (`aria-current`) | to stage | `road.css .road-tabs` | restyles `gl-tab` |
 | Sticky table header above positioned cells | to fix | `road.css .road-season-wrap thead th` | restyles a `gl-table` |

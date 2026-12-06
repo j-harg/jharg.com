@@ -14,7 +14,7 @@ type Classed = {class: string; tier?: Tier};
 const isChamps = (e: Classed) => e.class === "CM" || e.class === "CC";
 const isStage = (e: Classed) => e.class.startsWith("2.");
 const colour = (e: EditionSummary) =>
-  isChamps(e) ? "var(--current)" : e.tier ? "var(--road-classic)" : isStage(e) ? "var(--ink-muted)" : "var(--ink)";
+  isChamps(e) ? "var(--current)" : e.tier ? "var(--tier-classic)" : isStage(e) ? "var(--ink-muted)" : "var(--ink)";
 /** The mark a race gets, on the timeline and beside its name in the table */
 const markOf = (e: Classed) =>
   isChamps(e) ? "champs" : e.tier === "monument" ? "monument" : e.tier ? "classic" : isStage(e) ? "stage" : "day";
