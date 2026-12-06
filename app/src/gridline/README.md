@@ -43,7 +43,8 @@ copy, and update this ledger.
 
 1. Boundaries agreed (6 Dec 2026). Name stays Gridline; `current` and `flare` keep their names.
 2. Gridline repo: TypeScript source and a build emitting ES modules per entry point (`gridline`, `gridline/energy`,
-   `gridline/sport`) plus the `window` bundle its docs site uses.
+   `gridline/sport`) plus the `window` bundle its docs site uses. Built 6 Dec 2026 on the gridline branch `ts-build`
+   (not merged yet). Then: resync here (`npm run sync-gridline` now copies `dist/types` and `dist/esm` too).
 3. Split tokens into core, energy and sport files; core gains the categorical palette and one-declaration theming.
 4. Energy components and icons move behind `gridline/energy`; Gridline 3.0.0; docs get a section per domain.
 5. Sport moves from here to the gridline repo.
