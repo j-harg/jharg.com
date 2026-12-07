@@ -13,20 +13,31 @@
   .gl-table.pt tbody td { display: block; padding: 0; border: 0; width: auto; min-width: 0; background: none; }
   .gl-table.pt tbody td:empty { display: none; }
 
-  .gl-table.pt .pt-lead { grid-area: 1 / 1 / span 2; }
+  .gl-table.pt .pt-lead { grid-area: 1 / 1 / span 6; }
+  .gl-table.pt .pt-lead2 { grid-area: 2 / 1 / span 5; font-size: 11px; line-height: 16px; }
+  .gl-table.pt tr:has(> .pt-lead2:not(:empty)) > .pt-lead { grid-row: 1; }
   .gl-table.pt .pt-main { grid-area: 1 / 2 / auto / span 2; font-size: 14px; }
   .gl-table.pt .pt-line { grid-area: 2 / 2 / auto / -1; }
   .gl-table.pt .pt-sub { grid-area: 2 / 2; }
   .gl-table.pt .pt-sub2 { grid-area: 2 / 3; }
   .gl-table.pt .pt-more { grid-area: 3 / 2 / auto / -1; }
   .gl-table.pt .pt-more2 { grid-area: 4 / 2 / auto / -1; }
+  .gl-table.pt .pt-more3 { grid-area: 5 / 2 / auto / -1; }
+  .gl-table.pt .pt-more4 { grid-area: 6 / 2 / auto / -1; }
+  /* no lead: its column closes up, with the gap after it */
+  .gl-table.pt tbody tr:not(.pt-group):not(:has(> .pt-lead)) { grid-template-columns: 0 auto minmax(0, 1fr) auto; padding-left: var(--space-1); }
   .gl-table.pt .pt-end { grid-area: 1 / 4; text-align: right; }
   .gl-table.pt .pt-end2 { grid-area: 2 / 4; text-align: right; }
   /* a button on the right of the first line, let into the space around it so the row stays short */
   .gl-table.pt .pt-action { grid-area: 1 / 4; align-self: start; margin: calc(-1 * var(--space-1)) 0; }
+  .gl-table.pt .pt-end, .gl-table.pt .pt-end2 { white-space: nowrap; }
   .gl-table.pt .pt-sub, .gl-table.pt .pt-sub2, .gl-table.pt .pt-end2 { font-size: 12px; line-height: 16px; color: var(--ink-muted); }
   /* nothing above it (the winner has a time but no gap): the second figure takes the first line */
   .gl-table.pt tr:has(> .pt-end:empty) > .pt-end2 { grid-row: 1; font-size: 13px; line-height: 18px; color: var(--ink); }
+
+  /* a cell's heading, where it needs one; not read out, as the column heading is */
+  .gl-table.pt td[data-label]:not(:empty)::before { content: attr(data-label) " "; content: attr(data-label) " " / ""; color: var(--ink-muted);
+    font-family: var(--font-sans); }
 
   /* the whole row opens its main link; other links and buttons in it sit above that */
   .gl-table.pt .pt-open::after { content: ""; position: absolute; inset: 0; z-index: 1; }
@@ -42,8 +53,11 @@
   .gl-table.pt thead th:not(.pt-th-show), .gl-table.pt .pt-hide { position: absolute; width: 1px; height: 1px; padding: 0;
     overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   .gl-table.pt thead th.pt-th-show { flex: 1; }
-}
-/* a finger leaves the last row it touched "hovered" */
-@media (max-width: 640px) and (hover: none) {
+
+  /* pointing at a row colours the row, not each cell */
   .gl-table.pt tbody tr:hover td { background: none; }
+}
+/* not by touch: a finger leaves the last row it touched "hovered" */
+@media (max-width: 640px) and (hover: hover) {
+  .gl-table.pt tbody tr:hover { background: var(--surface-sunken); }
 }

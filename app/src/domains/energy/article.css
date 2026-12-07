@@ -22,6 +22,14 @@
 .en-calc-out { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .en-calc-out p { margin: 0; }
 .en-total td { font-weight: 600; border-top: 1px solid var(--line-strong); }
+/* on a phone (lib/PhoneTable) the units aren't on show in a heading, and the total's rule is the row's */
+@media (max-width: 640px) {
+  .pt .en-kwh:not(.pt-hide)::after { content: " kWh"; }
+  .pt .pt-sub2.en-kwh::before { content: "· "; }
+  .pt .en-pkwh::after { content: " p/kWh"; }
+  .pt tbody tr.en-total { border-top: 1px solid var(--line-strong); margin-top: -1px; }
+  .gl-table.pt .pt-sub.gl-num, .gl-table.pt .pt-sub2.gl-num { text-align: left; }
+}
 @media (max-width: 980px) { .en-calc { grid-template-columns: 1fr; gap: var(--space-6); } }
 
 /* Compare regions: hex map + ranked list */

@@ -2,14 +2,15 @@ import "./phonetable.css";
 
 /** Where a cell goes on a phone, when the row becomes two or three lines:
  *
- *   lead | main      | end (or action: a button)
- *        | sub, sub2 | end2
- *        | more
- *        | more2
+ *   lead  | main      | end (or action: a button)
+ *   lead2 | sub, sub2 | end2
+ *         | more
+ *         | more2 … more4
  *
- * line: the whole second line, instead of sub, sub2 and end2.
+ * line: the whole second line, instead of sub, sub2 and end2. An empty cell takes no room, and neither does a row's
+ * missing lead.
  * hide: not shown on a phone (still read out by screen readers). */
-export type Slot = "lead" | "main" | "line" | "sub" | "sub2" | "more" | "more2" | "end" | "end2" | "action" | "hide";
+export type Slot = "lead" | "lead2" | "main" | "line" | "sub" | "sub2" | "more" | "more2" | "more3" | "more4" | "end" | "end2" | "action" | "hide";
 
 /** Gridline's table, whose rows become short stacked blocks on a phone (640px and under) instead of scrolling
  * sideways. It's one table at every width: the CSS places each cell by its slot. The roles are the ones a table has
@@ -36,8 +37,9 @@ export function Tr(props: React.HTMLAttributes<HTMLTableRowElement>) {
   return <tr role="row" {...props} />;
 }
 
-export function Td({at, className = "", ...rest}: React.TdHTMLAttributes<HTMLTableCellElement> & {at: Slot}) {
-  return <td role="cell" className={`pt-${at} ${className}`} {...rest} />;
+/** label: words put before the cell on a phone, where its column heading isn't on show ("Stage wins 4, 9") */
+export function Td({at, label, className = "", ...rest}: React.TdHTMLAttributes<HTMLTableCellElement> & {at: Slot; label?: string}) {
+  return <td role="cell" data-label={label} className={`pt-${at} ${className}`} {...rest} />;
 }
 
 /** A heading row across the table (a month) */

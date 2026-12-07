@@ -2,6 +2,7 @@ import {Fragment, useCallback, useMemo, useState} from "react";
 import {useNavigate, useParams, useSearchParams} from "react-router";
 import {Breadcrumbs, Callout, EmptyState, Icon, SegmentedControl, Select, Skeleton, Stat, TextField} from "../../gridline";
 import {track} from "../../lib/analytics";
+import {GroupRow, PhoneTable, Td, Th, Tr} from "../../lib/PhoneTable";
 import {YouTubeCredit} from "../../lib/YouTubeCredit";
 import {useTitle} from "../../shell/useTitle";
 import {daysUntil, editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, useRoadVideos, riderPath} from "./data";
@@ -134,12 +135,12 @@ function StageTable({e, s, q, limit}: {e: Edition; s: Stage; q: string; limit?: 
     <Table cols={["Pos", "Rider", "Nat", "Team", ttt ? "Time" : "Gap"]} numeric={[4]}>
       {rows.map(([i, rank, gap, status]) => {
         const r = e.riders[i];
-        return <tr key={i} className={`${r.nation === "GBR" ? "road-gb" : ""} ${rank == null ? "road-out" : ""}`}>
-          <td className="gl-n">{rank ?? status ?? ""}</td>
-          <td><a href={riderPath(r.id)} className="label">{r.name}</a></td><td>{r.nation}</td>
-          <td className="body-s">{r.team != null ? e.teams[r.team] : ""}</td>
-          <td className="gl-num">{ttt && gap != null && s.winner_time_s ? clock(s.winner_time_s + gap) : stageGap(gap, rank)}</td>
-        </tr>;
+        return <Tr key={i} className={`${r.nation === "GBR" ? "road-gb" : ""} ${rank == null ? "road-out" : ""}`}>
+          <Td at="lead" className="gl-n">{rank ?? status ?? ""}</Td>
+          <Td at="main"><a href={riderPath(r.id)} className="label pt-open">{r.name}</a></Td><Td at="sub">{r.nation}</Td>
+          <Td at="sub2" className="body-s">{r.team != null ? e.teams[r.team] : ""}</Td>
+          <Td at="end" className="gl-num">{ttt && gap != null && s.winner_time_s ? clock(s.winner_time_s + gap) : stageGap(gap, rank)}</Td>
+        </Tr>;
       })}
     </Table>
   </>;
@@ -165,15 +166,15 @@ function StandingTable({e, kind, at, q}: {e: Edition; kind: Kind; at: number; q:
         const old = before.get(i);
         const move = prev && rank != null ? (old?.[1] != null ? old[1] - rank : null) : undefined;
         const gained = pts && prev ? (value ?? 0) - (old?.[2] ?? 0) : null;
-        return <tr key={i} className={r.nation === "GBR" ? "road-gb" : ""}>
-          <td className="gl-n">{rank ?? ""}</td>
-          <td className={`gl-n road-move ${move ? (move > 0 ? "up" : "down") : ""}`}>
-            {move === undefined ? "" : move === null ? "new" : move === 0 ? "–" : `${move > 0 ? "▲" : "▼"}${Math.abs(move)}`}</td>
-          <td><a href={riderPath(r.id)} className="label">{r.name}</a></td><td>{r.nation}</td>
-          <td className="body-s">{r.team != null ? e.teams[r.team] : ""}</td>
-          <td className="gl-num">{pts ? value ?? "" : rank === 1 ? clock(now.stage.leader_time_s?.[kind as "gc" | "youth"] ?? 0) : standGap(value)}</td>
-          {pts && prev && <td className="gl-num muted">{gained ? `${gained > 0 ? "+" : ""}${gained}` : ""}</td>}
-        </tr>;
+        return <Tr key={i} className={r.nation === "GBR" ? "road-gb" : ""}>
+          <Td at="lead" className="gl-n">{rank ?? ""}</Td>
+          <Td at={move || move === null ? "lead2" : "hide"} className={`gl-n road-move ${move ? (move > 0 ? "up" : "down") : ""}`}>
+            {move === undefined ? "" : move === null ? "new" : move === 0 ? "–" : `${move > 0 ? "▲" : "▼"}${Math.abs(move)}`}</Td>
+          <Td at="main"><a href={riderPath(r.id)} className="label pt-open">{r.name}</a></Td><Td at="sub">{r.nation}</Td>
+          <Td at="sub2" className="body-s">{r.team != null ? e.teams[r.team] : ""}</Td>
+          <Td at="end" className="gl-num">{pts ? value ?? "" : rank === 1 ? clock(now.stage.leader_time_s?.[kind as "gc" | "youth"] ?? 0) : standGap(value)}</Td>
+          {pts && prev && <Td at="end2" className="gl-num muted">{gained ? `${gained > 0 ? "+" : ""}${gained}` : ""}</Td>}
+        </Tr>;
       })}
     </Table>
   </>;
@@ -183,12 +184,8 @@ const NO_MATCH = <Callout tone="info" title="No riders match">Try a different na
 
 function Table({cols, numeric, children}: {cols: string[]; numeric: number[]; children: React.ReactNode[]}) {
   if (!children.length) return NO_MATCH;
-  return <div className="gl-table-wrap">
-    <table className="gl-table gl-table-dense road-table">
-      <thead><tr>{cols.map((c, i) => <th key={c} scope="col" className={numeric.includes(i) ? "gl-num" : ""}>{c}</th>)}</tr></thead>
-      <tbody>{children}</tbody>
-    </table>
-  </div>;
+  return <PhoneTable className="gl-table-dense road-table road-places"
+    head={cols.map((c, i) => <Th key={c} className={numeric.includes(i) ? "gl-num" : ""}>{c}</Th>)}>{children}</PhoneTable>;
 }
 
 function Abandons({e, at}: {e: Edition; at: number}) {
@@ -379,14 +376,12 @@ function RecentWinners({past}: {past: (EditionSummary & {year: number})[]}) {
   if (!past.length) return null;
   return <section className="road-section">
     <h2 className="heading-2">Recent winners</h2>
-    <div className="gl-table-wrap road-season-wrap">
-      <table className="gl-table road-table road-season-table">
-        <thead><tr><th scope="col">Year</th><th scope="col">Winner</th></tr></thead>
-        <tbody>{past.slice(0, 5).map((p) => <tr key={p.year}>
-          <td><a href={editionPath(p.race, p.year)} className="label">{p.year}</a></td><td><Winner e={p} /></td>
-        </tr>)}</tbody>
-      </table>
-    </div>
+    <PhoneTable wrapClassName="road-season-wrap" className="road-table road-season-table road-by-year" head={<><Th>Year</Th><Th>Winner</Th></>}>
+      {past.slice(0, 5).map((p) => <Tr key={p.year}>
+        <Td at="lead"><a href={editionPath(p.race, p.year)} className="label pt-open">{p.year}</a></Td>
+        <Td at="main" className="road-winner"><Winner e={p} /></Td>
+      </Tr>)}
+    </PhoneTable>
   </section>;
 }
 
@@ -449,44 +444,43 @@ function StageList({e, raced, videos}: {e: Edition; raced: number; videos: RoadV
   const got = videos?.races[e.race];
   const toCome = e.stages.slice(raced);
   const linked = !e.upcoming; // a race not yet run has no stage pages
-  return <><StageNav e={e} s={null} raced={raced} /><div className="gl-table-wrap">
-    <table className="gl-table road-table road-stagelist">
-      <thead><tr><th scope="col">Stage</th><th scope="col">Date</th><th scope="col">Route</th>
-        {raced > 0 ? <><th scope="col">Won by</th><th scope="col">{e.jerseys.gc?.name ?? "Leader"} after</th><th scope="col">Watch</th></>
-          : <><th scope="col">Terrain</th><th scope="col" className="gl-num">Distance</th></>}</tr></thead>
-      <tbody>{e.stages.map((s) => {
+  const leader = e.jerseys.gc?.name ?? "Leader";
+  return <><StageNav e={e} s={null} raced={raced} />
+    <PhoneTable className="road-table road-stagelist" head={<><Th>Stage</Th><Th>Date</Th><Th>Route</Th>
+      {raced > 0 ? <><Th>Won by</Th><Th>{leader} after</Th><Th>Watch</Th></> : <><Th>Terrain</Th><Th className="gl-num">Distance</Th></>}</>}>
+      {e.stages.map((s) => {
         const label = stageShort(s.n, e.stages[0].label === "Prologue");
         const num = linked ? <a href={editionPath(e.race, e.year, s.n)} className="label">{label}</a> : <span className="label">{label}</span>;
-        const where = <>{linked ? <a href={editionPath(e.race, e.year, s.n)} className="road-quiet">{route(s)}</a> : route(s)}</>;
-        const head = <td className="road-nowrap"><span className={`gs-swatch gs-t-${s.type ?? "none"}`} title={s.type ? TERRAIN_LABEL[s.type] : undefined} /> {num}</td>;
+        const where = <>{linked ? <a href={editionPath(e.race, e.year, s.n)} className="road-quiet pt-open">{route(s)}</a> : route(s)}</>;
+        const head = <Td at="lead" className="road-nowrap"><span className={`gs-swatch gs-t-${s.type ?? "none"}`} title={s.type ? TERRAIN_LABEL[s.type] : undefined} /> {num}</Td>;
+        const date = <Td at="sub" className="road-nowrap body-s">{dayLabel(s.date)}</Td>;
         if (s.n > raced) {
-          const divider = raced > 0 && s.n === raced + 1 && <tr className="road-tocome-head"><td colSpan={6} className="overline muted">
-            To come · {toCome.length} stage{toCome.length === 1 ? "" : "s"}{toCome.some((x) => x.km) ? ` · ${km(toCome.reduce((t, x) => t + (x.km ?? 0), 0))} km` : ""}</td></tr>;
+          const divider = raced > 0 && s.n === raced + 1 && <GroupRow cols={6} className="road-tocome-head">
+            To come · {toCome.length} stage{toCome.length === 1 ? "" : "s"}{toCome.some((x) => x.km) ? ` · ${km(toCome.reduce((t, x) => t + (x.km ?? 0), 0))} km` : ""}</GroupRow>;
           const next = raced > 0 && s.n === raced + 1;
           return <Fragment key={s.n}>{divider}
-            <tr className={`road-tocome ${next ? "is-next" : ""}`}>
-              {head}<td className="road-nowrap body-s">{dayLabel(s.date)}</td><td>{where}</td>
-              {raced > 0 ? <><td className="body-s">{s.type ? TERRAIN_LABEL[s.type] : ""}{s.km != null ? ` · ${km(s.km)} km` : ""}</td>
-                <td colSpan={2}>{next && <span className="label">Next</span>}</td></>
-                : <><td className="body-s">{s.type ? TERRAIN_LABEL[s.type] : ""}</td><td className="gl-num">{s.km != null ? `${km(s.km)} km` : ""}</td></>}
-            </tr></Fragment>;
+            <Tr className={`road-tocome ${next ? "is-next" : ""}`}>
+              {head}{date}<Td at="main">{where}</Td>
+              {raced > 0 ? <><Td at="sub2" className="body-s">{s.type ? TERRAIN_LABEL[s.type] : ""}{s.km != null ? ` · ${km(s.km)} km` : ""}</Td>
+                <Td at="end" colSpan={2}>{next && <span className="label">Next</span>}</Td></>
+                : <><Td at="sub2" className="body-s">{s.type ? TERRAIN_LABEL[s.type] : ""}</Td><Td at="end2" className="gl-num">{s.km != null ? `${km(s.km)} km` : ""}</Td></>}
+            </Tr></Fragment>;
         }
         const w = stageTop(e, s)[0];
         const lead = leaderAt(e.stages, "gc", s.n), before = s.n > 1 ? leaderAt(e.stages, "gc", s.n - 1) : null;
         const changed = lead != null && before !== lead;
         const v = got?.[String(s.n)];
-        return <tr key={s.n}>
-          {head}<td className="road-nowrap body-s">{dayLabel(s.date)}</td>
-          <td>{where}{s.km != null && <span className="caption muted"> · {km(s.km)} km</span>}</td>
-          <td>{w ? (w.id ? <a href={riderPath(w.id)} className="road-quiet">{w.name}</a> : w.name) : ""}</td>
-          <td>{lead != null && (changed
+        return <Tr key={s.n}>
+          {head}{date}
+          <Td at="main">{where}{s.km != null && <span className="caption muted"> · {km(s.km)} km</span>}</Td>
+          <Td at="sub2" className="road-won-by">{w ? (w.id ? <a href={riderPath(w.id)} className="road-quiet">{w.name}</a> : w.name) : ""}</Td>
+          <Td at="more" label={leader} className="road-led">{lead != null && (changed
             ? <span className="road-lead-new"><span className={jerseyClass(e, "gc")} aria-hidden="true" /><b>{e.riders[lead].name}</b></span>
-            : <span className="muted">{e.riders[lead].name}</span>)}</td>
-          <td>{v && videos && <WatchPill e={e} s={s} v={v} videos={videos} from="stage_list" />}</td>
-        </tr>;
-      })}</tbody>
-    </table>
-  </div></>;
+            : <span className="muted">{e.riders[lead].name}</span>)}</Td>
+          <Td at="action">{v && videos && <WatchPill e={e} s={s} v={v} videos={videos} from="stage_list" />}</Td>
+        </Tr>;
+      })}
+    </PhoneTable></>;
 }
 
 /** A stage's page (in the Stages tab): a step to the stages either side, the route; raced: who won, what it changed,

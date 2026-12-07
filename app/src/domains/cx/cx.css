@@ -107,6 +107,26 @@
 .cx-table td.cx-results-cell { min-width: 190px; }
 .cx-table td:first-child { width: 7.5em; }
 
+/* The season on a phone (lib/PhoneTable): date | race, then (to come) start times and where to watch, or (raced) the
+   winners and a button per video. The whole row opens the results. */
+@media (max-width: 640px) {
+  .cx-table { --pt-lead: 40px; }
+  .cx-table .pt-lead { font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: normal; }
+  .cx-table tbody tr.cx-live { background: var(--current-soft); }
+  .cx-table .pt-more, .cx-table .pt-more3 { margin-top: var(--space-1); }
+  /* side by side: when it starts, where it's on */
+  .gl-table.cx-table .pt-more.cx-times { grid-column: 2; }
+  .gl-table.cx-table .pt-more2.cx-watch { grid-area: 3 / 3 / auto / -1; font-size: 12px; color: var(--ink-muted); }
+  .cx-table .pt-more3.cx-results-cell { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+  /* the videos use the date's column too, so two fit on a line */
+  .gl-table.cx-table .pt-lead { grid-row-end: span 5; }
+  .gl-table.cx-table .pt-more4.cx-videos { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-1); margin: var(--space-2) 0 var(--space-1); }
+  .cx-videos > div { position: relative; z-index: 2; padding: 5px var(--space-2); border: 1px solid var(--line-strong); border-radius: 999px;
+    font-size: 12px; line-height: 16px; }
+  .cx-videos > div > a { position: static; color: var(--ink); text-decoration: none; }
+  .cx-videos > div > a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+}
+
 /* Page title with the season picker beside it (under it on narrow screens) */
 .cx-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3) var(--space-6); }
 .cx-season-pick { min-width: 220px; }

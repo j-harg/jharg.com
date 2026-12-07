@@ -2,6 +2,7 @@ import {Fragment} from "react";
 import {Link} from "react-router";
 import {Badge} from "../../gridline";
 import {catShort, channelShort, dayLabel, groupBy, KIND_LABEL, monthLabel, raceTime, supportTimes, timesUrl} from "./format";
+import {GroupRow, PhoneTable, Td, Th, Tr} from "../../lib/PhoneTable";
 import {seriesStyle} from "./components";
 import type {EventView} from "./data";
 import type {Season} from "./types";
@@ -27,7 +28,7 @@ function Watch({e}: {e: EventView}) {
 
 function Results({e, past}: {e: EventView; past: boolean}) {
   const w = e.winners ?? {};
-  const link = e.results && <div><Link to={e.results.page} className="body-s">Full results →</Link> <span className="cx-sub">{Object.keys(e.results.podiums).length} categories</span></div>;
+  const link = e.results && <div><Link to={e.results.page} className="body-s pt-open">Full results →</Link> <span className="cx-sub">{Object.keys(e.results.podiums).length} categories</span></div>;
   if (!w["Elite Women"] && !w["Elite Men"]) return e.done ? (link || <span className="muted">{past ? "—" : "results soon"}</span>) : null;
   return <>
     {w["Elite Women"] && <div>W: {w["Elite Women"]}</div>}
@@ -60,34 +61,30 @@ function arrange(events: EventView[], sort: SeasonSort): [string | null, EventVi
 export function SeasonTable({events, season, sort, past = false}: {events: EventView[]; season: Season; sort: SeasonSort; past?: boolean}) {
   const groups = arrange(events, sort);
   const cols = past ? 4 : 6;
-  return <div className="gl-table-wrap cx-season-wrap">
-    <table className="gl-table cx-table">
-      <thead><tr>
-        <th scope="col">Date</th><th scope="col">Race</th>
-        {!past && <><th scope="col">Start (UK)</th><th scope="col">Watch (UK)</th></>}
-        <th scope="col">Results</th><th scope="col">Video</th>
-      </tr></thead>
-      <tbody>
-        {groups.map(([month, evs]) => <Fragment key={month ?? "all"}>
-          {month && <tr className="cx-month"><td colSpan={cols} className="overline">{monthLabel(month)}</td></tr>}
-          {evs.map((e) => <tr key={e.id} className={`${e.done && !past ? "cx-done" : ""} ${e.live ? "cx-live" : ""}`}>
-            <td className="cx-nowrap">{dayLabel(e)}</td>
-            <td>
-              <div className="cx-race-name" style={seriesStyle(e.series)}>
-                <span className="cx-dot" />
-                <span className="label">{e.name}</span>
-                {!e.confirmed && <Badge tone="caution">TBC</Badge>}
-                {e.live && <Badge tone="live">Today</Badge>}
-              </div>
-              <div className="cx-sub">{season.series[e.series].short}{e.round ? ` R${e.round}` : ""} · {e.place}, {e.country}</div>
-              {e.note && <div className="cx-note caption">{e.note}</div>}
-            </td>
-            {!past && <><td><Times e={e} /></td><td><Watch e={e} /></td></>}
-            <td className="cx-results-cell"><Results e={e} past={past} /></td>
-            <td><Videos e={e} past={past} /></td>
-          </tr>)}
-        </Fragment>)}
-      </tbody>
-    </table>
-  </div>;
+  return <PhoneTable wrapClassName="cx-season-wrap" className="cx-table" head={<>
+      <Th>Date</Th><Th>Race</Th>
+      {!past && <><Th>Start (UK)</Th><Th>Watch (UK)</Th></>}
+      <Th>Results</Th><Th>Video</Th></>}>
+    {groups.map(([month, evs]) => <Fragment key={month ?? "all"}>
+      {month && <GroupRow cols={cols} className="cx-month">{monthLabel(month)}</GroupRow>}
+      {evs.map((e) => <Tr key={e.id} className={`${e.done && !past ? "cx-done" : ""} ${e.live ? "cx-live" : ""}`}>
+        <Td at="lead" className="cx-nowrap">{dayLabel(e)}</Td>
+        <Td at="main">
+          <div className="cx-race-name" style={seriesStyle(e.series)}>
+            <span className="cx-dot" />
+            <span className="label">{e.name}</span>
+            {!e.confirmed && <Badge tone="caution">TBC</Badge>}
+            {e.live && <Badge tone="live">Today</Badge>}
+          </div>
+          <div className="cx-sub">{season.series[e.series].short}{e.round ? ` R${e.round}` : ""} · {e.place}, {e.country}</div>
+          {e.note && <div className="cx-note caption">{e.note}</div>}
+        </Td>
+        {/* on a phone, a race that's been run drops when it started and where it was on */}
+        {!past && <><Td at={e.done ? "hide" : "more"} className="cx-times"><Times e={e} /></Td>
+          <Td at={e.done ? "hide" : "more2"} className="cx-watch"><Watch e={e} /></Td></>}
+        <Td at="more3" className="cx-results-cell"><Results e={e} past={past} /></Td>
+        <Td at={e.videos?.some((v) => v.kind !== "interview") ? "more4" : "hide"} className="cx-videos"><Videos e={e} past={past} /></Td>
+      </Tr>)}
+    </Fragment>)}
+  </PhoneTable>;
 }

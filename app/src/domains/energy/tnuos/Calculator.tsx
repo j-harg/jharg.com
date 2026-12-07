@@ -3,6 +3,7 @@ import * as Plot from "@observablehq/plot";
 import {Card, Legend, Select, Slider, Stat} from "../../../gridline";
 import {useTrackFirstChange} from "../../../lib/analytics";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
+import {PhoneTable, Td, Th, Tr} from "../../../lib/PhoneTable";
 import {annualCost, LLF, PART, PEAK_WINDOW, record, STATUS_LABEL, TYPICAL, YEARS, yearStatus, ZONE_BY_ID, yearLabel} from "./data";
 import {cssVar} from "../shared";
 
@@ -56,17 +57,15 @@ export function Calculator({zone, defaultYear}: {zone: string; defaultYear: numb
             ],
           })} />
         <Legend items={parts.map((p) => ({label: p.label, color: p.token, value: gbp(p.cost, 2)}))} />
-        <div className="gl-table-wrap">
-          <table className="gl-table gl-table-dense">
-            <thead><tr><th scope="col">Part</th><th scope="col" className="gl-num">Charged on</th><th scope="col" className="gl-num">Rate</th><th scope="col" className="gl-num">£/year</th></tr></thead>
-            <tbody>
-              {parts.map((p) => <tr key={p.key}>
-                <td>{p.label}</td><td className="gl-num">{p.basis}</td><td className="gl-num">{p.rate}</td><td className="gl-num">{gbp(p.cost, 2)}</td>
-              </tr>)}
-              <tr className="en-total"><td>Total TNUoS</td><td className="gl-num">—</td><td className="gl-num">—</td><td className="gl-num">{gbp(c.total, 2)}</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <PhoneTable className="gl-table-dense" label="TNUoS a year, by part" head={<>
+            <Th>Part</Th><Th className="gl-num">Charged on</Th><Th className="gl-num">Rate</Th><Th className="gl-num">£/year</Th></>}>
+          {parts.map((p) => <Tr key={p.key}>
+            <Td at="main">{p.label}</Td><Td at="sub" className="gl-num">{p.basis}</Td><Td at="end2" className="gl-num">{p.rate}</Td>
+            <Td at="end" className="gl-num">{gbp(p.cost, 2)}</Td>
+          </Tr>)}
+          <Tr className="en-total"><Td at="main">Total TNUoS</Td><Td at="hide" className="gl-num">—</Td><Td at="hide" className="gl-num">—</Td>
+            <Td at="end" className="gl-num">{gbp(c.total, 2)}</Td></Tr>
+        </PhoneTable>
         {rec.tdrGbpDay === 0 && <p className="caption muted">There was no standing charge before April 2023: all of TNUoS was charged on peak use.</p>}
         {rec.status !== "final" && <p className="caption muted">{rec.year} uses NESO's {STATUS_LABEL[rec.status].toLowerCase()} tariffs, which may change.</p>}
       </div>

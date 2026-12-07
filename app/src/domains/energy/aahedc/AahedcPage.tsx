@@ -4,6 +4,7 @@ import * as Plot from "@observablehq/plot";
 import {Breadcrumbs, Card, Legend, Slider, Stat} from "../../../gridline";
 import {useTrackFirstChange} from "../../../lib/analytics";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
+import {PhoneTable, Td, Th, Tr} from "../../../lib/PhoneTable";
 import {NesoCredit} from "../NesoCredit";
 import {useTitle} from "../../../shell/useTitle";
 import {annualCost, LLF, PART, STATUS_LABEL, TYPICAL_KWH, YEARS, type AahedcYear} from "./data";
@@ -95,19 +96,15 @@ export function AahedcPage() {
           });
         }} />
         <p className="caption muted">Labels show the annual cost at {kwh.toLocaleString("en-GB")} kWh a year.</p>
-        <div className="gl-table-wrap">
-          <table className="gl-table gl-table-dense">
-            <thead><tr><th scope="col">Year</th><th scope="col">Tariffs</th><th scope="col" className="gl-num">Main levy</th><th scope="col" className="gl-num">Shetland</th>
-              <th scope="col" className="gl-num">Total p/kWh</th><th scope="col" className="gl-num">£/year</th></tr></thead>
-            <tbody>
-              {YEARS.slice().reverse().map((y) => <tr key={y.fy}>
-                <td>{y.year}</td><td>{STATUS_LABEL[y.status]}</td>
-                <td className="gl-num">{p4(y.main)}</td><td className="gl-num">{p4(y.shetland)}</td>
-                <td className="gl-num">{p4(y.total)}</td><td className="gl-num">{gbp(annualCost(y.total, kwh), 2)}</td>
-              </tr>)}
-            </tbody>
-          </table>
-        </div>
+        <PhoneTable className="gl-table-dense" label="AAHEDC by year" head={<>
+            <Th>Year</Th><Th>Tariffs</Th><Th className="gl-num">Main levy</Th><Th className="gl-num">Shetland</Th>
+            <Th className="gl-num">Total p/kWh</Th><Th className="gl-num">£/year</Th></>}>
+          {YEARS.slice().reverse().map((y) => <Tr key={y.fy}>
+            <Td at="main">{y.year}</Td><Td at="sub">{STATUS_LABEL[y.status]}</Td>
+            <Td at="more" label="Main levy" className="gl-num">{p4(y.main)}</Td><Td at="more2" label="Shetland" className="gl-num">{p4(y.shetland)}</Td>
+            <Td at="end2" className="gl-num en-pkwh">{p4(y.total)}</Td><Td at="end" className="gl-num">{gbp(annualCost(y.total, kwh), 2)}</Td>
+          </Tr>)}
+        </PhoneTable>
       </Card>
     </section>
 

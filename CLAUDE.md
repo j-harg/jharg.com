@@ -26,7 +26,7 @@ Personal website for jharg.com, published via GitHub Pages. It's one site with s
 - Energy data is imported at build time from `src/data` via the `@energy-data/...` alias. CSVs come in with `?raw`; `energy/neso.ts` has the parser, year labels and the Final > Draft > Forecast choice for NESO tariff files.
 - Pages with a region picker keep it in the URL with `energy/useRegion.ts` (`?region=<BSC id>`), so a link keeps the region from one article to the next.
 - Shared between articles: `energy/shared.tsx` (`RegionPicker`, `RegionMapView` for the hex map + ranked list, `cssVar`, `pctChange`, the price-token deviation steps) and `energy/article.css` (`en-*` layout classes: prose, region bar, stats, controls, calculator, rank list). An article's own CSS holds only what's unique to it.
-- Tables on a phone: `app/src/lib/PhoneTable.tsx` is a Gridline table whose rows stack at 640px and under instead of scrolling sideways; each cell says where it goes (`<Td at="main">`). The road season and cx results use it; other tables still scroll.
+- Tables on a phone: `app/src/lib/PhoneTable.tsx` is a Gridline table whose rows stack at 640px and under instead of scrolling sideways; each cell says where it goes (`<Td at="main">`). Use it for any new table; only `/road/races/` (a real grid) scrolls.
 - Charts Gridline doesn't have use Observable Plot through `app/src/lib/GlPlot.tsx`, which applies Gridline's chart styling. Gridline's `TimeSeries` can't show gaps in data, so use Plot when years or regions are missing.
 - Old article URLs (`/duos/` etc.) redirect to `/energy/...` (see `scripts/postbuild.mjs`).
 
@@ -113,3 +113,7 @@ npm run dev        # app on localhost:3000
 npm run typecheck  # tsc for app/
 npm run build      # full build to dist/
 ```
+
+Work in progress: making the site work on phones, `docs/mobile.md` (what's done, and the next step in full). `node scripts/check-phone.mjs` measures it.
+
+**A new machine:** Node 22, `uv` (pipelines) and `gh` signed in. Clone this repo and `j-harg/gridline` side by side and run `npm install` in each; the site then runs. Not in git: `ideas/`, the pipelines' API keys (`YOUTUBE_API_KEY`, `ANTHROPIC_API_KEY`: only needed to run pipelines by hand, CI has its own) and the raw caches in `road/cache/` (refetched when needed). Pull before starting: the data jobs commit to `main` daily.

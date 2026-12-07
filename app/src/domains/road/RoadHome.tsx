@@ -115,7 +115,7 @@ export function RoadHome() {
     <div className="road-section">
       <h2 className="heading-2">{raced ? "Races and winners" : "The races"}</h2>
       {eds.length === 0 ? <p className="body muted">No races match these filters.</p> : <PhoneTable
-        wrapClassName="road-season-wrap" className="road-table road-season-table road-season-list" head={<>
+        wrapClassName="road-season-wrap" className="road-table road-season-table" head={<>
           <Th>Dates</Th><Th>Race</Th><Th onPhone aria-label="Stages"><span className="road-th-key">Stages<StagesKey example={example} /></span></Th>
           {raced ? <><Th>Winner</Th><Th>Other jerseys</Th>{watch && <Th>Watch</Th>}</> : <Th>Country</Th>}</>}>
         {sorted.flatMap((e) => {
@@ -123,7 +123,7 @@ export function RoadHome() {
           const head = order !== "az" && m !== month ? [<GroupRow key={`m-${m}`} cols={cols} className="road-month">{m}</GroupRow>] : [];
           month = m;
           return [...head, <Tr key={e.id}>
-            <Td at="lead" className="road-nowrap"><Dates e={e} /></Td>
+            <Td at="lead" className="road-nowrap road-when"><Dates e={e} /></Td>
             <Td at="main"><span className="road-race-name"><RaceMark e={e} /><a href={editionPath(e.race, season.year)} className="label pt-open">{e.name}</a></span>
               <div className="caption muted road-kind">{raceKind(e)}</div></Td>
             <Td at={!isStage(e) ? "hide" : raced ? "more" : "sub2"}><Stages e={e} mix /></Td>

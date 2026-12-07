@@ -91,19 +91,36 @@
 .road-season-jerseys li { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
 .road-season-jerseys .gs-jersey { width: 12px; height: 12px; margin: 0; }
 
-/* The season list on a phone (lib/PhoneTable): dates | race, winner, then a stage race's stages and jerseys | video */
+/* The tables on a phone (lib/PhoneTable) */
 @media (max-width: 640px) {
-  .road-season-list { --pt-lead: 48px; }
-  .road-season-list .pt-lead { font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: normal; }
-  .road-season-list .road-kind { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .road-season-list .pt-line.road-winner { display: flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
-  .road-season-list .road-winner .label { font-weight: 400; padding: 4px 0; }
-  .road-season-list .road-winner .caption { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  .road-season-list .road-season-jerseys { flex-flow: row wrap; gap: 0 var(--space-3); }
-  .road-season-list .road-season-jerseys li { gap: 5px; }
-  .road-season-list .road-season-jerseys a { padding: 4px 0; }
-  .road-season-list .road-pill { padding: 5px 10px; }
-  .road-season-list .road-info { padding: 11px; margin: -11px -9px; }
+  .road-season-table { --pt-lead: 48px; }
+  .road-by-year, .road-stagelist { --pt-lead: 36px; }
+  .road-places { --pt-lead: 26px; }
+  .road-table .pt-lead.road-when { font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: normal; }
+  /* what kind of race (its mark says), or what it was called that year (the page's intro says) */
+  .pt .road-kind { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* the winner, with the team beside them */
+  .pt td.road-winner:not(.pt-hide) { display: flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
+  .pt .road-winner .label { padding: 4px 0; }
+  .pt .pt-line.road-winner .label { font-weight: 400; }
+  .pt .road-winner .caption { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .pt .road-season-jerseys { flex-flow: row wrap; gap: 0 var(--space-3); }
+  .pt .road-season-jerseys li { gap: 5px; }
+  .pt .road-season-jerseys a { padding: 4px 0; }
+  .pt .road-pill { padding: 5px 10px; }
+  .pt .road-info { padding: 11px; margin: -11px -9px; }
+  .pt .road-stage-wins a { padding: 4px; margin: 0 -2px; text-decoration: underline; }
+  .gl-table.pt .road-won-by { font-size: 13px; line-height: 18px; color: var(--ink); }
+  .road-stagelist .pt-main { font-weight: 600; }
+  .road-stagelist .pt-main .caption { font-weight: 400; white-space: nowrap; }
+  .pt .road-led { font-size: 12px; }
+  .pt .road-lead-new { align-items: baseline; gap: var(--space-1); }
+  .pt .road-lead-new .gs-jersey { align-self: center; margin: 0; }
+  .road-by-year .pt-sub { white-space: normal; }
+  .pt .road-won-by a { display: inline-block; padding: 3px 0; }
+  /* a row's colour is the row's, not each cell's */
+  .road-table tbody tr.road-gb { background: var(--info-soft); }
+  .road-table tbody tr.road-tocome.is-next { background: var(--surface-sunken); }
 }
 
 /* Most wins */
@@ -231,7 +248,7 @@
 .road-stagelist td { vertical-align: middle; }
 .road-lead-new { display: inline-flex; align-items: center; gap: var(--space-2); }
 .road-lead-new .gs-jersey { width: 12px; height: 12px; }
-.road-tocome-head td { padding-top: var(--space-5); background: transparent; }
+.road-tocome-head td { padding-top: var(--space-5); background: transparent; color: var(--ink-muted); }
 .road-tocome td { color: var(--ink-muted); }
 .road-tocome .label, .road-tocome a { color: var(--ink); }
 .road-tocome.is-next td { background: var(--surface-sunken); }

@@ -3,3 +3,8 @@
 @media (min-width: 1100px) { .aahedc-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .aahedc-stats { grid-template-columns: 1fr; } }
 .aahedc .gl-table-wrap { margin-top: var(--space-4); }
+/* on a phone (lib/PhoneTable) the two parts share a line */
+@media (max-width: 640px) {
+  .aahedc .gl-table.pt .pt-more { grid-column: 2; text-align: left; font-size: 12px; }
+  .aahedc .gl-table.pt .pt-more2 { grid-area: 3 / 3 / auto / -1; font-size: 12px; }
+}
