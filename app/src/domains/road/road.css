@@ -91,6 +91,21 @@
 .road-season-jerseys li { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
 .road-season-jerseys .gs-jersey { width: 12px; height: 12px; margin: 0; }
 
+/* The season list on a phone (lib/PhoneTable): dates | race, winner, then a stage race's stages and jerseys | video */
+@media (max-width: 640px) {
+  .road-season-list { --pt-lead: 48px; }
+  .road-season-list .pt-lead { font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: normal; }
+  .road-season-list .road-kind { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .road-season-list .pt-line.road-winner { display: flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
+  .road-season-list .road-winner .label { font-weight: 400; padding: 4px 0; }
+  .road-season-list .road-winner .caption { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .road-season-list .road-season-jerseys { flex-flow: row wrap; gap: 0 var(--space-3); }
+  .road-season-list .road-season-jerseys li { gap: 5px; }
+  .road-season-list .road-season-jerseys a { padding: 4px 0; }
+  .road-season-list .road-pill { padding: 5px 10px; }
+  .road-season-list .road-info { padding: 11px; margin: -11px -9px; }
+}
+
 /* Most wins */
 .road-wins { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-6); }
 .road-wins-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-3); }

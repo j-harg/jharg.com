@@ -26,6 +26,7 @@ Personal website for jharg.com, published via GitHub Pages. It's one site with s
 - Energy data is imported at build time from `src/data` via the `@energy-data/...` alias. CSVs come in with `?raw`; `energy/neso.ts` has the parser, year labels and the Final > Draft > Forecast choice for NESO tariff files.
 - Pages with a region picker keep it in the URL with `energy/useRegion.ts` (`?region=<BSC id>`), so a link keeps the region from one article to the next.
 - Shared between articles: `energy/shared.tsx` (`RegionPicker`, `RegionMapView` for the hex map + ranked list, `cssVar`, `pctChange`, the price-token deviation steps) and `energy/article.css` (`en-*` layout classes: prose, region bar, stats, controls, calculator, rank list). An article's own CSS holds only what's unique to it.
+- Tables on a phone: `app/src/lib/PhoneTable.tsx` is a Gridline table whose rows stack at 640px and under instead of scrolling sideways; each cell says where it goes (`<Td at="main">`). The road season and cx results use it; other tables still scroll.
 - Charts Gridline doesn't have use Observable Plot through `app/src/lib/GlPlot.tsx`, which applies Gridline's chart styling. Gridline's `TimeSeries` can't show gaps in data, so use Plot when years or regions are missing.
 - Old article URLs (`/duos/` etc.) redirect to `/energy/...` (see `scripts/postbuild.mjs`).
 

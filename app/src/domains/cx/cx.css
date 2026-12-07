@@ -98,6 +98,11 @@
 .cx-rtable tr.cx-gb td { background: var(--info-soft); }
 .cx-rtable tr.cx-out td { color: var(--ink-muted); }
 .cx-rtable td:first-child { width: 3.5em; }
+/* on a phone (lib/PhoneTable) a row's colour is the row's, not each cell's */
+@media (max-width: 640px) {
+  .cx-rtable { --pt-lead: 24px; }
+  .cx-rtable tbody tr.cx-gb { background: var(--info-soft); }
+}
 .cx-table { min-width: 960px; }
 .cx-table td.cx-results-cell { min-width: 190px; }
 .cx-table td:first-child { width: 7.5em; }

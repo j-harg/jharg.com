@@ -3,6 +3,7 @@ import {useNavigate, useParams} from "react-router";
 import {Breadcrumbs, EmptyState, SegmentedControl, Select, Skeleton} from "../../gridline";
 import {YouTubeCredit} from "../../lib/YouTubeCredit";
 import {AddToCalendarMenu, type Feed} from "../../lib/AddToCalendar";
+import {GroupRow, PhoneTable, Td, Th, Tr} from "../../lib/PhoneTable";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
 import {currentSeason, daysUntil, editionPath, useRoadRiders, useRoadSeason, useRoadSeasons, useRoadVideos} from "./data";
@@ -113,27 +114,25 @@ export function RoadHome() {
 
     <div className="road-section">
       <h2 className="heading-2">{raced ? "Races and winners" : "The races"}</h2>
-      {eds.length === 0 ? <p className="body muted">No races match these filters.</p> : <div className="gl-table-wrap road-season-wrap">
-        <table className="gl-table road-table road-season-table">
-          <thead><tr><th scope="col">Dates</th><th scope="col">Race</th><th scope="col" aria-label="Stages"><span className="road-th-key">Stages<StagesKey example={example} /></span></th>
-            {raced ? <><th scope="col">Winner</th><th scope="col">Other jerseys</th>{watch && <th scope="col">Watch</th>}</> : <th scope="col">Country</th>}</tr></thead>
-          <tbody>
-            {sorted.flatMap((e) => {
-              const m = new Date(t(e.start)).toLocaleDateString("en-GB", {month: "long", timeZone: "UTC"});
-              const head = order !== "az" && m !== month ? [<tr key={`m-${m}`} className="road-month"><td colSpan={cols} className="overline">{m}</td></tr>] : [];
-              month = m;
-              return [...head, <tr key={e.id}>
-                <td className="road-nowrap"><Dates e={e} /></td>
-                <td><span className="road-race-name"><RaceMark e={e} /><a href={editionPath(e.race, season.year)} className="label">{e.name}</a></span>
-                  <div className="caption muted">{raceKind(e)}</div></td>
-                <td><Stages e={e} mix /></td>
-                {raced ? <><td><Winner e={e} /></td><td><Jerseys e={e} /></td>{watch && <td><WatchCell e={e} year={season.year} videos={videos!} /></td>}</>
-                  : <td className="body-s">{e.country}</td>}
-              </tr>];
-            })}
-          </tbody>
-        </table>
-      </div>}
+      {eds.length === 0 ? <p className="body muted">No races match these filters.</p> : <PhoneTable
+        wrapClassName="road-season-wrap" className="road-table road-season-table road-season-list" head={<>
+          <Th>Dates</Th><Th>Race</Th><Th onPhone aria-label="Stages"><span className="road-th-key">Stages<StagesKey example={example} /></span></Th>
+          {raced ? <><Th>Winner</Th><Th>Other jerseys</Th>{watch && <Th>Watch</Th>}</> : <Th>Country</Th>}</>}>
+        {sorted.flatMap((e) => {
+          const m = new Date(t(e.start)).toLocaleDateString("en-GB", {month: "long", timeZone: "UTC"});
+          const head = order !== "az" && m !== month ? [<GroupRow key={`m-${m}`} cols={cols} className="road-month">{m}</GroupRow>] : [];
+          month = m;
+          return [...head, <Tr key={e.id}>
+            <Td at="lead" className="road-nowrap"><Dates e={e} /></Td>
+            <Td at="main"><span className="road-race-name"><RaceMark e={e} /><a href={editionPath(e.race, season.year)} className="label pt-open">{e.name}</a></span>
+              <div className="caption muted road-kind">{raceKind(e)}</div></Td>
+            <Td at={!isStage(e) ? "hide" : raced ? "more" : "sub2"}><Stages e={e} mix /></Td>
+            {raced ? <><Td at="line" className="road-winner"><Winner e={e} /></Td><Td at="more2"><Jerseys e={e} /></Td>
+              {watch && <Td at="action"><WatchCell e={e} year={season.year} videos={videos!} /></Td>}</>
+              : <Td at="sub" className="body-s">{e.country}</Td>}
+          </Tr>];
+        })}
+      </PhoneTable>}
     </div>
 
     {riders.status === "ready" && riders.data.races.length > 0 && <Leaderboards data={riders.data} genders={genders}

@@ -86,6 +86,7 @@ A piece leaves the ledger once it's merged in the gridline repo and synced here;
 | Rich tooltip (picture, edge nudge) | to stage | `road/parts.tsx` RichTip | |
 | Tabs as links (`aria-current`) | to stage | `road.css .road-tabs` | restyles `gl-tab` |
 | Sticky table header above positioned cells | to fix | `road.css .road-season-wrap thead th` | restyles a `gl-table` |
+| Table that stacks on a phone | trial | `lib/PhoneTable.tsx`, `lib/phonetable.css` | road season and cx results so far; move once the other tables use it. Lays out `gl-table` itself at 640px and under |
 | Observable Plot styling | to stage | `lib/GlPlot.tsx`, `lib/glplot.css` | |
 | SVG chart anatomy (axes, grid, end labels) | to stage | `road.css .road-anim-*` | |
 | Visually hidden text (`.sr-only`) | to stage | `shell/shell.css` | core has none; YieldStrip inlines its own |

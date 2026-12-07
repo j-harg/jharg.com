@@ -9,6 +9,7 @@ import type {Category, RaceDetails, Rider} from "./types";
 import {Podium} from "../../gridline/sport";
 import "./cx.css";
 import {track} from "../../lib/analytics";
+import {PhoneTable, Td, Th, Tr} from "../../lib/PhoneTable";
 import {YouTubeCredit} from "../../lib/YouTubeCredit";
 
 const CAT_LABEL: Record<Category, string> = {
@@ -119,26 +120,19 @@ export function ResultsPage() {
 
     {rows.length === 0
       ? <Callout tone="info" title="No riders match">Try a different name, nation (e.g. GBR) or team.</Callout>
-      : <div className="gl-table-wrap">
-        <table className="gl-table gl-table-dense cx-rtable">
-          <thead><tr>
-            <th scope="col">Pos</th><th scope="col">Rider</th><th scope="col">Nat</th>
-            {hasTeams && <th scope="col">Team</th>}
-            <th scope="col" className="gl-num">Time</th><th scope="col" className="gl-num">Gap</th>
-          </tr></thead>
-          <tbody>
-            {rows.map((x, i) => <tr key={`${x.rank ?? "x"}-${x.name}-${i}`}
-              className={`${x.nation === "GBR" ? "cx-gb" : ""} ${x.rank ? "" : "cx-out"}`}>
-              <td className="gl-n">{x.rank ?? x.status ?? ""}</td>
-              <td className="label">{x.name}{markU23 && x.u23 && <span className="cx-u23 caption" title="Under 23">U23</span>}</td>
-              <td>{x.nation}</td>
-              {hasTeams && <td className="body-s">{x.team ?? ""}</td>}
-              <td className="gl-num">{x.time ?? ""}</td>
-              <td className="gl-num">{x.gap ?? ""}</td>
-            </tr>)}
-          </tbody>
-        </table>
-      </div>}
+      : <PhoneTable className="gl-table-dense cx-rtable" label={`${cat.category} results`} head={<>
+          <Th>Pos</Th><Th>Rider</Th><Th>Nat</Th>{hasTeams && <Th>Team</Th>}
+          <Th className="gl-num">Time</Th><Th className="gl-num">Gap</Th></>}>
+        {rows.map((x, i) => <Tr key={`${x.rank ?? "x"}-${x.name}-${i}`}
+          className={`${x.nation === "GBR" ? "cx-gb" : ""} ${x.rank ? "" : "cx-out"}`}>
+          <Td at="lead" className="gl-n">{x.rank ?? x.status ?? ""}</Td>
+          <Td at="main" className="label">{x.name}{markU23 && x.u23 && <span className="cx-u23 caption" title="Under 23">U23</span>}</Td>
+          <Td at="sub">{x.nation}</Td>
+          {hasTeams && <Td at="sub2" className="body-s">{x.team ?? ""}</Td>}
+          <Td at="end2" className="gl-num">{x.time ?? ""}</Td>
+          <Td at="end" className="gl-num">{x.gap ?? ""}</Td>
+        </Tr>)}
+      </PhoneTable>}
 
     <p className="caption muted" style={{marginTop: "var(--space-6)"}}>
       Results from <a href={r.source.url} target="_blank" rel="noopener">UCI DataRide</a> ({r.source.competition}), last
