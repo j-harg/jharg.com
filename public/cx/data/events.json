@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T16:56:34Z",
+ "generated_at": "2026-12-08T16:40:19Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -1520,7 +1520,9 @@
      "time_source": null
     }
    ],
-   "winners": {},
+   "winners": {
+    "Elite Men": "Luke Gibson"
+   },
    "broadcast_uk": {
     "where": "Check British Cycling channels",
     "confidence": "unknown"
@@ -2182,12 +2184,12 @@
    "videos": []
   },
   {
-   "id": "2026-12-29-wc-besancon",
+   "id": "2026-12-29-wc-parking-de-la-malcombe",
    "date": "2026-12-29",
    "end_date": "2026-12-29",
    "series": "wc",
-   "name": "World Cup Besançon",
-   "place": "Besançon",
+   "name": "World Cup Parking de la Malcombe",
+   "place": "Parking de la Malcombe",
    "country": "FRA",
    "tz": "Europe/Paris",
    "round": 8,
@@ -2363,12 +2365,12 @@
    "videos": []
   },
   {
-   "id": "2027-01-03-wc-zonhoven",
+   "id": "2027-01-03-wc-kapelbergweg",
    "date": "2027-01-03",
    "end_date": "2027-01-03",
    "series": "wc",
-   "name": "World Cup Zonhoven",
-   "place": "Zonhoven",
+   "name": "World Cup Kapelbergweg",
+   "place": "Kapelbergweg",
    "country": "BEL",
    "tz": "Europe/Brussels",
    "round": 9,
@@ -2556,12 +2558,12 @@
    "videos": []
   },
   {
-   "id": "2027-01-17-wc-benidorm",
+   "id": "2027-01-17-wc-pavello-esportiu-raul-mesa",
    "date": "2027-01-17",
    "end_date": "2027-01-17",
    "series": "wc",
-   "name": "World Cup Benidorm",
-   "place": "Benidorm",
+   "name": "World Cup Pavelló esportiu Raúl Mesa",
+   "place": "Pavelló esportiu Raúl Mesa",
    "country": "ESP",
    "tz": "Europe/Madrid",
    "round": 10,
@@ -2653,12 +2655,12 @@
    "videos": []
   },
   {
-   "id": "2027-01-23-wc-hamme",
+   "id": "2027-01-23-wc-mirabrug",
    "date": "2027-01-23",
    "end_date": "2027-01-23",
    "series": "wc",
-   "name": "World Cup Hamme",
-   "place": "Hamme",
+   "name": "World Cup Mirabrug",
+   "place": "Mirabrug",
    "country": "BEL",
    "tz": "Europe/Brussels",
    "round": 11,
@@ -2784,12 +2786,12 @@
    "videos": []
   },
   {
-   "id": "2027-01-29-champs-ostend",
+   "id": "2027-01-29-champs-wellington-racecourse",
    "date": "2027-01-29",
    "end_date": "2027-01-31",
    "series": "champs",
    "name": "UCI Cyclo-cross World Championships",
-   "place": "Ostend",
+   "place": "Wellington Racecourse",
    "country": "BEL",
    "tz": "Europe/Brussels",
    "round": null,
