@@ -52,6 +52,10 @@ def uci_events(cfg: dict, cal: list[dict], wc_rows: list[dict], warnings: list[s
         if not (series or champ):
             continue  # one-off races, other countries' races, the juniors' own races on World Cup days
         place, rnd, cat_known = venues.get(r["venue"], r["venue"]), None, False
+        # A World Cup round's name ends with its town ('World Cup #11, Hamme'); its venue may be a street or a car park
+        town = re.search(r"World Cup #\s*\d+,\s*(.+)$", r["name"])
+        if series == "wc" and not champ and town:
+            place = venues.get(town.group(1).strip(), town.group(1).strip())
         if champ:
             series, name, categories, cat_known = "champs", champ["name"], cats["championship"], True
             broadcast = bc.get("worlds" if champ["cls"] == "CM" else "champs")

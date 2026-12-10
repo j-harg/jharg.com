@@ -58,6 +58,29 @@ def off_season(today: date, season: str) -> bool:
                    for e in published["events"] if e["confirmed"])
 
 
+def keep_published_ids(events: list[dict], published: list[dict], cfg: dict, notes: list[str]) -> None:
+    """A race already published keeps its id, place and name when the UCI renames its venue (in December 2026
+    'Hamme' became 'Mirabrug'): people subscribe to the feeds, and a new id deletes the race from their calendars
+    and adds another. It's the same race when it's the only one missing from the published calendar on its date,
+    in its series and country."""
+    ids = {e["id"] for e in events}
+    gone = [p for p in published if p["id"] not in ids]
+    for e in events:
+        if e["id"] in {p["id"] for p in published}:
+            continue
+        same = [p for p in gone if (p["date"], p["series"], p["country"]) == (e["date"], e["series"], e["country"])]
+        if len(same) != 1:
+            continue
+        p = same[0]
+        notes.append(f"{e['id']}: the UCI now calls {p['place']} '{e['place']}'; kept as {p['id']}. If that's its "
+                     f"real name now, map it under uci_names in season.yaml")
+        # a series race is named after its place ('World Cup Hamme'); others keep their own name
+        if e["name"] == f"{cfg['series'].get(e['series'], {}).get('short')} {e['place']}":
+            e["name"] = p["name"]
+        e["id"], e["place"] = p["id"], p["place"]
+        gone.remove(p)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="use cached source data only")
@@ -98,6 +121,7 @@ def main() -> int:
     ucical.check(events, uci_cal, wc_rows, notes)
     previous = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() else {}
     if previous.get("season") == cfg["season"]:
+        keep_published_ids(events, previous["events"], cfg, notes)
         ids = {e["id"] for e in events}
         for e in previous["events"]:  # an id that goes takes its feed entry, start times, videos and results page
             if e["id"] not in ids:
