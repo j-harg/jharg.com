@@ -1,6 +1,7 @@
 import {useCallback, useMemo} from "react";
 import {useNavigate} from "react-router";
 import {SeasonTimeline, type TimelineItem} from "../../gridline/sport";
+import {Hint} from "../../lib/Hint";
 import {editionPath} from "./data";
 import {rangeLabel} from "./format";
 import type {EditionSummary, Gender, Tier} from "./types";
@@ -31,7 +32,7 @@ function tip(e: EditionSummary) {
 }
 
 /** The season on one time axis, drawn like /cx/'s: a row per gender (races that overlap get lanes), stage races
- * as pills and one-day races as dots. Hover for a race's name, dates and winner; click to open it. */
+ * as pills and one-day races as dots. Hover (or tap) for a race's name, dates and winner; click (or tap again) to open it. */
 export function RoadTimeline({eds, year, genders}: {eds: EditionSummary[]; year: number; genders: Gender[]}) {
   const navigate = useNavigate();
   const rows = useMemo(() => genders.map((g) => ({key: g, label: g === "men" ? "Men" : "Women"})), [genders]);
@@ -53,6 +54,7 @@ export function RoadTimeline({eds, year, genders}: {eds: EditionSummary[]; year:
     <span><i className="road-mark road-mark-monument" /> Monument</span>
     <span><i className="road-mark road-mark-classic" /> Classic</span>
     <span><i className="road-mark road-mark-champs" /> Championships</span>
-    <span>Hover for details; click to open a race. Every race is also in the table below.</span>
+    <span><Hint mouse="Hover for details; click to open a race. Every race is also in the table below."
+      touch="Tap a race for details; tap again to open it. Every race is also in the table below." /></span>
   </SeasonTimeline>;
 }

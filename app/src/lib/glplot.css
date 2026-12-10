@@ -11,7 +11,8 @@
 /* Plot's tooltip: Gridline's raised surface, sans labels, mono values */
 .glplot [aria-label="tip"] path { stroke: var(--line-strong); }
 .glplot [aria-label="tip"] text { fill: var(--ink); font-family: var(--font-sans); }
-/* Plot's built-in legend (swatches) */
-.glplot [class$="-swatches"] { font-family: var(--font-sans); font-size: 12px; color: var(--ink); }
+/* A chart with Plot's built-in legend (swatches) comes in a figure, whose own margins would shrink the chart */
+.glplot figure { margin: 0; }
+.glplot [class*="-swatches"] { font-family: var(--font-sans); font-size: 12px; color: var(--ink); }
 /* Category labels (region names etc.) read better in the sans */
 .glplot [aria-label="y-axis tick label"] { font-family: var(--font-sans); font-size: 12px; font-stretch: 100%; }

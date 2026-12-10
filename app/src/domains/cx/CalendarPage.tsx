@@ -1,6 +1,7 @@
 import {useLayoutEffect, useMemo, useRef, useState} from "react";
 import {Link, useNavigate, useParams} from "react-router";
-import {Breadcrumbs, Callout, Checkbox, EmptyState, SegmentedControl, Select, Skeleton, Stat} from "../../gridline";
+import {Breadcrumbs, Callout, Checkbox, EmptyState, SegmentedControl, Select, Stat} from "../../gridline";
+import {PageLoading} from "../../lib/PageLoading";
 import {NotFound} from "../../shell/NotFound";
 import {track} from "../../lib/analytics";
 import {YouTubeCredit} from "../../lib/YouTubeCredit";
@@ -130,10 +131,11 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
       <div className="cx-title-row">
         <h1 className="display-l">Cyclocross {label}</h1>
         <div className="cx-title-actions">
-          {season && !past && <AddToCalendar />}
-          {index && index.seasons.length > 1 && <div className="cx-season-pick">
-            <Select label="Season" value={season?.season ?? seasonKey ?? index.current} onChange={(e) => pick(e.target.value)}
-              options={index.seasons.map((x) => ({value: x.season, label: x.season === index.current ? `${seasonLabel(x.season)} (this season)` : seasonLabel(x.season)}))} />
+          {(seasonKey ? season && !past : true) && <AddToCalendar />}
+          {/* there from the start, so nothing moves when the list of seasons arrives */}
+          {index?.seasons.length !== 1 && <div className="cx-season-pick">
+            <Select label="Season" value={season?.season ?? seasonKey ?? index?.current ?? ""} onChange={(e) => pick(e.target.value)}
+              options={!index ? [{value: season?.season ?? seasonKey ?? "", label}] : index.seasons.map((x) => ({value: x.season, label: x.season === index.current ? `${seasonLabel(x.season)} (this season)` : seasonLabel(x.season)}))} />
           </div>}
         </div>
       </div>
@@ -144,11 +146,11 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
           : <>The whole season on one page: World Cup, Superprestige, X²O Trofee, HG Cross, the championships and the
             British National Trophy. It refreshes itself every day. Times are UK time.</>}
       </p>
-      <p className="cx-more"><Link to="/cx/stats/" className="gl-link">Every season since 2018–19 in numbers →</Link></p>
+      <p className="cx-more"><Link to="/cx/stats/" className="gl-link tap">Every season since 2018–19 in numbers →</Link></p>
     </div>
 
     {state.status === "error" && <Callout tone="critical" title="Couldn't load the season data">{state.error.message}</Callout>}
-    {state.status === "loading" && <Skeleton variant="chart" height={320} />}
+    {state.status === "loading" && <PageLoading />}
 
     {season && past && <>
       <Callout tone="info" action={<Link to="/cx/" className="gl-link">Go to this season</Link>}>

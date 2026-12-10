@@ -1,6 +1,8 @@
 import {Fragment, useCallback, useMemo, useState} from "react";
 import {useNavigate, useParams, useSearchParams} from "react-router";
-import {Breadcrumbs, Callout, EmptyState, Icon, SegmentedControl, Select, Skeleton, Stat, TextField} from "../../gridline";
+import {Breadcrumbs, Callout, EmptyState, Icon, SegmentedControl, Select, Stat, TextField} from "../../gridline";
+import {Hint} from "../../lib/Hint";
+import {PageLoading} from "../../lib/PageLoading";
 import {track} from "../../lib/analytics";
 import {GroupRow, PhoneTable, Td, Th, Tr} from "../../lib/PhoneTable";
 import {YouTubeCredit} from "../../lib/YouTubeCredit";
@@ -36,7 +38,7 @@ function Leaders({e, at, kinds = KINDS}: {e: Edition; at: number; kinds?: Kind[]
         <span className={jerseyClass(e, k)} aria-hidden="true" />
         <div>
           <div className="overline muted">{e.jerseys[k]?.name ?? TAB_LABEL[k]}{last ? "" : ` · after ${(s.stage.label ?? `stage ${s.stage.n}`).toLowerCase()}`}</div>
-          <div className="heading-4"><a href={riderPath(r.id)}>{r.name}</a></div>
+          <div className="heading-4"><a className="tap" href={riderPath(r.id)}>{r.name}</a></div>
           <div className="caption muted">{r.team != null ? e.teams[r.team] : r.nation} · <span className="gl-n">{value}</span>
             {margin && <> · {margin}</>}</div>
         </div>
@@ -48,6 +50,7 @@ function Leaders({e, at, kinds = KINDS}: {e: Edition; at: number; kinds?: Kind[]
 /** Who led each table after each stage, as runs: "Pogačar, stages 2–21". */
 function JerseyRuns({e, at, last}: {e: Edition; at: number; last?: number}) {
   const n = e.stages.length;
+  const [tapped, setTapped] = useState<string | null>(null); // a tooltip needs a mouse: a tap says it under the runs
   const rows = KINDS.filter((k) => e.jerseys[k]).map((k) => {
     const runs: {rider: number; from: number; to: number}[] = [];
     for (let s = 1; s <= (last ?? n); s++) {
@@ -67,13 +70,14 @@ function JerseyRuns({e, at, last}: {e: Edition; at: number; last?: number}) {
           const who = e.riders[r.rider].name;
           const span = r.from === r.to ? `stage ${r.from}` : `stages ${r.from}–${r.to}`;
           return <div key={`${r.from}`} className={`road-run gs-j-${e.jerseys[k]!.colour} ${r.from <= at && at <= r.to ? "is-now" : ""}`}
-            style={{gridColumn: `${r.from} / ${r.to + 1}`}} title={`${who}: led after ${span}`}>
+            style={{gridColumn: `${r.from} / ${r.to + 1}`}} title={`${who}: led after ${span}`} onClick={() => setTapped(`${who} led the ${e.jerseys[k]!.name.toLowerCase()} after ${span}.`)}>
             <span>{r.to - r.from >= 1 || n <= 9 ? surname(who) : ""}</span>
           </div>;
         })}
       </div>
     </div>)}
-    <p className="caption muted">The leader after each stage, who wears the jersey on the next. Hover a block for the stages.</p>
+    <p className="caption muted">The leader after each stage, who wears the jersey on the next. {tapped ? <b>{tapped}</b>
+      : <Hint mouse="Hover a block for the stages." touch="Tap a block for the stages." />}</p>
   </div>;
 }
 
@@ -277,7 +281,7 @@ function StageChange({e, s}: {e: Edition; s: Stage}) {
     <div className="overline muted">After the stage</div>
     <ul>{rows.map(({k, who, verb, margin, changed}) => <li key={k} className={changed ? "is-new" : ""}>
       <span className={jerseyClass(e, k)} aria-hidden="true" title={e.jerseys[k]?.name} />
-      <span><a href={riderPath(who.id)} className="label">{who.name}</a> {verb}</span>
+      <span><a href={riderPath(who.id)} className="label tap">{who.name}</a> {verb}</span>
       <span className="caption muted">{margin}</span>
     </li>)}</ul>
   </div>;
@@ -575,12 +579,14 @@ export function EditionPage() {
       There's nothing at this address. <a href="/road/">Back to the road season</a>.
     </EmptyState>;
   }
-  if (!e) return <Skeleton variant="chart" height={420} />;
+  if (!e) return <PageLoading />;
 
   const total = e.stages.reduce((n, x) => n + (x.km ?? 0), 0);
   // the race's other years, for the year picker
   const years = Array.isArray(all) ? editionsOf(all, e.race).map((x) => x.year) : [];
   const past = Array.isArray(all) ? editionsOf(all, e.race).filter((x) => !x.upcoming && x.winner && x.year !== e.year) : [];
+  // until they've loaded, the picker shows this year alone, so nothing moves when they arrive
+  const pickYears = years.length || all === "error" ? years : [e.year];
   const pickYear = (v: string) => { track("road_edition_year_switched", {race: e.race, year: v, from: e.year}); navigate(editionPath(e.race, v)); };
   const crumbs = [{label: "Home", href: "/"}, {label: "Road", href: "/road/"}, {label: String(e.year), href: `/road/${e.year}/`},
     {label: e.name, ...(view !== "overall" ? {href: editionPath(e.race, e.year)} : {})},
@@ -591,16 +597,16 @@ export function EditionPage() {
       <Breadcrumbs items={crumbs} />
       <div className="road-title-row">
         <h1 className="display-l">{e.name} {e.year}</h1>
-        {years.length > 1 && <div className="road-season-pick">
+        {(years.length > 1 || all === null) && <div className="road-season-pick">
           <Select label="Year" value={String(e.year)} onChange={(ev) => pickYear(ev.target.value)}
-            options={years.map((y) => ({value: String(y), label: String(y)}))} />
+            options={pickYears.map((y) => ({value: String(y), label: String(y)}))} />
         </div>}
       </div>
       <p className="road-meta body-s muted">
         {rangeLabel(e.start, e.end)}{e.day_tbc && " (day to be set)"} · {raceKind(e)}
         {!oneDay && e.stages.length > 0 && <> · {e.stages.length} stages</>}{total > 0 && <> · {km(total)} km</>}
       </p>
-      <p className="road-more"><a href={racePath(e.race)} className="gl-link">{years.length > 1
+      <p className="road-more"><a href={racePath(e.race)} className="gl-link tap">{years.length > 1
         ? `Every ${e.name} since ${years[years.length - 1]}, with its winners →` : `Every ${e.name}, with its winners →`}</a></p>
     </div>
 

@@ -1,5 +1,6 @@
 import {useMemo} from "react";
 import {SeasonTimeline as Timeline, type TimelineItem} from "../../gridline/sport";
+import {Hint} from "../../lib/Hint";
 import {dayLabel, seriesVar} from "./format";
 import type {EventView} from "./data";
 import type {Season, SeriesKey} from "./types";
@@ -62,8 +63,8 @@ export function SeasonTimeline({events, season, series, today}: {
   return <Timeline items={items} rows={rows} today={today} pillMin={30} labelWidth={LABEL_WIDTH}
     label="Season timeline by series">
     {today ? "Filled = completed · hollow = upcoming · " : ""}Pill = a race over more than one day; a number = that
-    many national championships the same weekend. Hover for details.
+    many national championships the same weekend. <Hint mouse="Hover for details." touch="Tap one for details." />
   </Timeline>;
 }
 
-const LABEL_WIDTH: [number, number] = [110, 84];
+const LABEL_WIDTH: [number, number] = [110, 98];

@@ -12,7 +12,7 @@ import {
   niceTicks,
   offsetToPixel,
   useState
-} from "../chunks/chunk-QZZAEXRH.js";
+} from "../chunks/chunk-WK5YZV7D.js";
 
 // src/energy/fuels.ts
 var FUEL_ICONS = {

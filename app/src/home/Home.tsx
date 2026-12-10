@@ -52,7 +52,7 @@ function RoadSnapshot() {
       </li>)}
     </ul>
     {first && first !== res.data.year && <p className="body-s home-road-more">
-      <Link to="/road/races/" className="gl-link">Every race since {first}, with each year's winner</Link></p>}
+      <Link to="/road/races/" className="gl-link tap">Every race since {first}, with each year's winner</Link></p>}
   </>;
 }
 
@@ -70,7 +70,7 @@ export function Home() {
 
     <div className="home-sections">
       <Card eyebrow="Section" title={<Link to={energy.path}>{energy.name}</Link>} subtitle={energy.blurb}
-        footer={<Link to={energy.path} className="home-more">All energy pieces <Icon name="arrow-right" size={16} /></Link>}>
+        footer={<Link to={energy.path} className="home-more tap">All energy pieces <Icon name="arrow-right" size={16} /></Link>}>
         <ul className="home-list">
           {ENERGY_PIECES.map((p) => <li key={p.path}>
             <a href={p.path} className="label">{p.title}</a>
@@ -81,12 +81,12 @@ export function Home() {
 
       <Card eyebrow="Section" title={<Link to={cx.path}>{cx.name}</Link>} subtitle={cx.blurb}
         actions={<Badge tone="live">Live season</Badge>}
-        footer={<Link to={cx.path} className="home-more">Season calendar, results and videos <Icon name="arrow-right" size={16} /></Link>}>
+        footer={<Link to={cx.path} className="home-more tap">Season calendar, results and videos <Icon name="arrow-right" size={16} /></Link>}>
         <CxSnapshot />
       </Card>
 
       <Card eyebrow="Section" title={<Link to={road.path}>{road.name}</Link>} subtitle={road.blurb}
-        footer={<Link to={road.path} className="home-more">The latest season, and every one since 2020 <Icon name="arrow-right" size={16} /></Link>}>
+        footer={<Link to={road.path} className="home-more tap">The latest season, and every one since 2020 <Icon name="arrow-right" size={16} /></Link>}>
         <RoadSnapshot />
       </Card>
     </div>

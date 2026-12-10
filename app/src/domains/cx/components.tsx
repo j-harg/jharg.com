@@ -39,7 +39,7 @@ export function EventCard({e, season, today}: {e: EventView; season: Season; tod
       </div>)}
     </div>
     {(support || url) && <div className="caption muted">
-      {support}{support && url && " · "}{url && <a href={url} target="_blank" rel="noopener">Organiser's page</a>}
+      {support}{support && url && " · "}{url && <a className="tap" href={url} target="_blank" rel="noopener">Organiser's page</a>}
     </div>}
     <div className="cx-card-watch body-s">
       <Icon name="external" size={16} />

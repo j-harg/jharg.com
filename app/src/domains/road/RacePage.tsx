@@ -1,5 +1,6 @@
 import {useParams} from "react-router";
-import {Breadcrumbs, EmptyState, Skeleton, Stat} from "../../gridline";
+import {Breadcrumbs, EmptyState, Stat} from "../../gridline";
+import {PageLoading} from "../../lib/PageLoading";
 import {PhoneTable, Td, Th, Tr} from "../../lib/PhoneTable";
 import {useTitle} from "../../shell/useTitle";
 import {editionPath, editionsOf, useAllRoadSeasons} from "./data";
@@ -22,7 +23,7 @@ export function RacePage() {
   if (all === "error" || (Array.isArray(all) && !latest)) {
     return <EmptyState title="No such race">There's no race at this address. <a href="/road/races/">Every race</a>.</EmptyState>;
   }
-  if (!latest) return <Skeleton variant="chart" height={320} />;
+  if (!latest) return <PageLoading />;
   if (!eds.length) return <RaceToCome e={latest} />;
 
   const stage = isStage(latest);

@@ -29,22 +29,19 @@ export function seasonOf(isoDate: string): string {
 /** Where a season's calendar page lives: /cx/ for the current one, /cx/<season>/ for the rest. */
 export const seasonPath = (key: string, current: string | null | undefined) => (key === current ? "/cx/" : `/cx/${key}/`);
 
-export function useSeasons() {
-  const s = useJson<SeasonIndex>(SEASONS_URL);
-  return s.status === "ready" ? s.data : null;
-}
-
 /**
  * One season's calendar. No key, or the current season's key, loads events.json (so the home page needs
  * nothing else); a past season loads its frozen file once the index has said where it is.
  */
 export function useSeason(key?: string) {
-  const index = useSeasons();
+  const list = useJson<SeasonIndex>(SEASONS_URL);
+  const index = list.status === "ready" ? list.data : null;
   const entry = key ? index?.seasons.find((x) => x.season === key) : undefined;
   const unknown = Boolean(key && index && !entry);
   const url = !key ? SEASON_URL : entry ? entry.url : null;
   const s = useJson<Season>(url);
-  const state: Loadable<Season> = unknown ? {status: "error", error: new Error(`No data for the ${seasonLabel(key!)} season`)} : s;
+  const state: Loadable<Season> = unknown ? {status: "error", error: new Error(`No data for the ${seasonLabel(key!)} season`)}
+    : key && list.status === "error" ? list : s;
   const events = useMemo<EventView[]>(() => {
     if (state.status !== "ready") return [];
     const today = todayIso();

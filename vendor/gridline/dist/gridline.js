@@ -114,6 +114,37 @@
     });
     return s[0];
   }
+  function useOverflow(chosen) {
+    const ref = useRef(null);
+    useEffect(function() {
+      const el = ref.current;
+      if (!el) return;
+      const mark = function() {
+        const start = el.scrollLeft > 1, end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+        if (start || end) el.dataset.more = start && end ? "both" : start ? "start" : "end";
+        else delete el.dataset.more;
+      };
+      mark();
+      el.addEventListener("scroll", mark, { passive: true });
+      const ro = new ResizeObserver(mark);
+      ro.observe(el);
+      Array.from(el.children).forEach(function(c) {
+        ro.observe(c);
+      });
+      return function() {
+        el.removeEventListener("scroll", mark);
+        ro.disconnect();
+      };
+    });
+    useEffect(function() {
+      const el = ref.current, on = el && el.querySelector('[aria-pressed="true"], [aria-current="page"]');
+      if (!el || !on || el.scrollWidth <= el.clientWidth) return;
+      const r = el.getBoundingClientRect(), b = on.getBoundingClientRect();
+      if (b.right > r.right - 48) el.scrollLeft += b.right - r.right + 48;
+      else if (b.left < r.left + 48) el.scrollLeft += b.left - r.left - 48;
+    }, [chosen]);
+    return ref;
+  }
   function fmt(v, d) {
     if (v == null || isNaN(v)) return "\u2013";
     return Number(v).toLocaleString("en-GB", { maximumFractionDigits: d == null ? 1 : d, minimumFractionDigits: d == null ? 0 : d });
@@ -286,7 +317,8 @@
   }
   function SegmentedControl(p) {
     var s = useState(p.defaultValue || p.options[0] && (p.options[0].value || p.options[0])), v = p.value !== void 0 ? p.value : s[0];
-    return h("div", { className: "gl-seg", role: "group", "aria-label": p.label }, p.options.map(function(o) {
+    var ref = useOverflow(v);
+    return h("div", { ref, className: "gl-seg", role: "group", "aria-label": p.label }, p.options.map(function(o) {
       var val = typeof o === "string" ? o : o.value;
       return h("button", { key: val, type: "button", className: "gl-seg-btn", "aria-pressed": v === val ? "true" : "false", onClick: function() {
         s[1](val);
@@ -589,11 +621,14 @@
     return h("a", { className: "gl-wordmark", href: p.href || "#" }, h("svg", { width: 24, height: 24, viewBox: "0 0 120 120", "aria-hidden": true }, h("polygon", { points: "60,4 108.5,32 108.5,88 60,116 11.5,88 11.5,32", fill: "var(--current)" }), h("path", { d: "M48 31V75L36 81.93 26 76.15M64 25V95M84 36.5V83.5M64 60H84", fill: "none", stroke: "var(--on-current)", strokeWidth: 8.5, strokeLinejoin: "miter" })), p.children || "Gridline");
   }
   function TopBar(p) {
+    var here = (p.items || []).filter(function(it) {
+      return it.current;
+    })[0], ref = useOverflow(here && here.label);
     return h(
       "header",
       { className: "gl-topbar" },
       h(Wordmark, null, p.product),
-      h("nav", { className: "gl-topbar-nav", "aria-label": "Primary" }, (p.items || []).map(function(it) {
+      h("nav", { ref, className: "gl-topbar-nav", "aria-label": "Primary" }, (p.items || []).map(function(it) {
         return h("a", { key: it.label, href: it.href || "#", className: "gl-nav-item", "aria-current": it.current ? "page" : void 0 }, it.label);
       })),
       h("div", { className: "gl-topbar-spacer" }),
@@ -1246,6 +1281,7 @@
     const box = React5.useRef(null);
     const [width, setWidth] = React5.useState(0);
     const [over, setOver] = React5.useState(null);
+    const press = React5.useRef({ touch: false, was: null });
     const some = items.length > 0;
     React5.useEffect(() => {
       if (!box.current) return;
@@ -1269,6 +1305,7 @@
       return best && best.m;
     };
     const tip = L && over && L.placed.find((q) => q.m === over);
+    const tapToOpen = !!onPick && press.current.touch;
     return /* @__PURE__ */ React5.createElement("figure", { className: cx("gs-timeline", className) }, /* @__PURE__ */ React5.createElement("div", { ref: box, className: "gs-timeline-plot" }, L && /* @__PURE__ */ React5.createElement(
       "svg",
       {
@@ -1278,14 +1315,20 @@
         role: "img",
         "aria-label": label,
         style: onPick && tip ? { cursor: "pointer" } : void 0,
-        onPointerMove: (e) => setOver(at(e)),
-        onPointerDown: (e) => setOver(at(e)),
+        onPointerMove: (e) => {
+          if (e.pointerType === "mouse") press.current.touch = false;
+          setOver(at(e));
+        },
+        onPointerDown: (e) => {
+          press.current = { touch: e.pointerType === "touch", was: over };
+          setOver(at(e));
+        },
         onPointerLeave: (e) => {
           if (e.pointerType === "mouse") setOver(null);
         },
         onClick: (e) => {
           const m = onPick && at(e);
-          if (m) onPick(m.data);
+          if (m && (!press.current.touch || press.current.was === m)) onPick(m.data);
         }
       },
       /* @__PURE__ */ React5.createElement("rect", { width, height: L.height, fill: "none", pointerEvents: "all" }),
@@ -1293,12 +1336,27 @@
       L.now != null && /* @__PURE__ */ React5.createElement("g", null, /* @__PURE__ */ React5.createElement("line", { x1: L.now, x2: L.now, y1: L.top, y2: L.bottom, style: { stroke: todayColour }, strokeDasharray: "4,3" }), /* @__PURE__ */ React5.createElement("text", { x: L.now, y: L.top - 6, textAnchor: "middle", fontWeight: 600, style: { fill: todayColour } }, "Today")),
       L.bands.map((b, i) => /* @__PURE__ */ React5.createElement("g", { key: b.row.key }, i > 0 && lanes && /* @__PURE__ */ React5.createElement("line", { className: "gs-timeline-divider", x1: 0, x2: L.right, y1: b.y - L.gap / 2, y2: b.y - L.gap / 2 }), /* @__PURE__ */ React5.createElement("text", { x: L.left - 12, y: b.y + L.lane / 2, dy: "0.35em", textAnchor: "end" }, b.row.label))),
       L.placed.map((q, i) => /* @__PURE__ */ React5.createElement(Mark, { key: i, q, R: L.R, RING: L.RING, small: L.small }))
-    ), tip && /* @__PURE__ */ React5.createElement("div", { className: "gs-timeline-tip", "aria-hidden": "true", ref: (el) => {
-      if (!el) return;
-      const off = L.R + L.RING + 4;
-      el.style.left = `${Math.max(0, Math.min(width - el.offsetWidth, (tip.x0 + tip.x1) / 2 - el.offsetWidth / 2))}px`;
-      el.style.top = `${tip.y < L.height / 2 ? tip.y + off : tip.y - off - el.offsetHeight}px`;
-    } }, tip.m.tip)), children && /* @__PURE__ */ React5.createElement("figcaption", { className: "gl-help gs-timeline-key" }, children));
+    ), tip && /* @__PURE__ */ React5.createElement(
+      "div",
+      {
+        className: cx("gs-timeline-tip", tapToOpen && "gs-timeline-tip-open"),
+        "aria-hidden": "true",
+        onPointerDown: () => {
+          press.current.was = tip.m;
+        },
+        onClick: () => {
+          if (tapToOpen && press.current.was === tip.m) onPick(tip.m.data);
+        },
+        ref: (el) => {
+          if (!el) return;
+          const off = L.R + L.RING + 4;
+          el.style.left = `${Math.max(0, Math.min(width - el.offsetWidth, (tip.x0 + tip.x1) / 2 - el.offsetWidth / 2))}px`;
+          el.style.top = `${tip.y < L.height / 2 ? tip.y + off : tip.y - off - el.offsetHeight}px`;
+        }
+      },
+      tip.m.tip,
+      tapToOpen && /* @__PURE__ */ React5.createElement("span", { className: "gs-timeline-tip-go" }, "Tap to open")
+    )), children && /* @__PURE__ */ React5.createElement("figcaption", { className: "gl-help gs-timeline-key" }, children));
   }
   function Mark({ q: { m, x0, x1, y }, R, RING, small }) {
     if (m.shape === "dot") {

@@ -1,6 +1,7 @@
 import * as Plot from "@observablehq/plot";
 import {Card, Legend} from "../../../gridline";
-import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
+import {gbp, GlPlot, onChartPick, PLOT_BASE} from "../../../lib/GlPlot";
+import {Hint} from "../../../lib/Hint";
 import {annualCost, DNOS, DNO_BY_ID, record, STANDARD_SPLIT, YEARS, type Dno} from "./data";
 
 interface Pt { dno: Dno; year: string; total: number }
@@ -16,7 +17,7 @@ export function Trends({selected, onSelect}: {selected: string; onSelect: (dno: 
   const sel = DNO_BY_ID.get(selected)!;
 
   return <Card title="How costs have moved" subtitle={`Annual DUoS cost, ${KWH.toLocaleString("en-GB")} kWh a year, 15/45/40 split · ${YEARS[0]} to ${YEARS.at(-1)}`}
-    footer="Gaps are years with no published data for that region. Hover a line to see which region it is; click to select it.">
+    footer={<>Gaps are years with no published data for that region. <Hint mouse="Hover a line to see which region it is; click to select it." touch="Tap a line to see which region it is; tap again to select it." /></>}>
     <Legend items={[{label: `${sel.area} (${sel.short})`, color: "current", shape: "line"}, {label: "Other regions", color: "line-strong", shape: "line"}]} />
     <GlPlot label={`Annual DUoS cost by region from ${YEARS[0]} to ${YEARS.at(-1)}, with ${sel.name} highlighted`} deps={[selected]} render={(width) => {
       const others = pts.filter((p) => p.dno.id !== selected);
@@ -38,10 +39,7 @@ export function Trends({selected, onSelect}: {selected: string; onSelect: (dno: 
             format: {x: false, y: false}})),
         ],
       });
-      chart.addEventListener("click", () => {
-        const v = (chart as unknown as {value?: Pt}).value;
-        if (v?.dno) onSelect(v.dno.id);
-      });
+      onChartPick<Pt>(chart, (v) => onSelect(v.dno.id));
       return chart;
     }} />
   </Card>;

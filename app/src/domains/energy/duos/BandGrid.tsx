@@ -1,7 +1,8 @@
 import {useState} from "react";
 import * as Plot from "@observablehq/plot";
 import {Card, Legend, SegmentedControl} from "../../../gridline";
-import {GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
+import {GlPlot, onChartPick, PLOT_BASE} from "../../../lib/GlPlot";
+import {Hint} from "../../../lib/Hint";
 import {BAND_LABEL, BAND_TOKEN, BANDS, DNOS, hhmm, rate, record, WINDOWS, type Band} from "./data";
 import {cssVar} from "../shared";
 
@@ -14,7 +15,7 @@ export function BandGrid({year, selected, onSelect}: {year: string; selected: st
   return <Card title="When each band applies" subtitle={`${year} · ${day === "weekday" ? "Weekdays" : "Weekends"} · rates in p/kWh on the bars`}
     actions={<SegmentedControl label="Day type" value={day} onChange={(v) => setDay(v as typeof day)}
       options={[{value: "weekday", label: "Weekday"}, {value: "weekend", label: "Weekend"}]} />}
-    footer="Source: DNO charging statements, Domestic Aggregated tariff. Hover a band for details; click a region to select it.">
+    footer={<>Source: DNO charging statements, Domestic Aggregated tariff. <Hint mouse="Hover a band for details; click a region to select it." touch="Tap a band for details; tap again to select its region." /></>}>
     <Legend items={BANDS.map((b) => ({label: BAND_LABEL[b], color: BAND_TOKEN[b]}))} />
     <GlPlot label={`Red, amber and green time bands by region on ${day}s, ${year}`} deps={[year, selected, day]} render={(width) => {
       const narrow = width < 600;
@@ -29,6 +30,10 @@ export function BandGrid({year, selected, onSelect}: {year: string; selected: st
       const marginLeft = narrow ? 64 : 160;
       const reach = -marginLeft / (width - marginLeft - 8) * 1440; // x value at the left edge of the labels
       const sel = rows.filter((r) => r.dno === selected);
+      const shown = (r: Row) => r.rate!.toFixed(r.rate! < 10 ? 2 : 1);
+      // a rate goes on its bar only where there's room
+      const fits = (r: Row) => r.rate != null && (narrow ? (r.end - r.start) * (width - marginLeft - 8) / 1440 > shown(r).length * 6.6 + 5
+        : (r.end - r.start) * width / 1440 > 40);
       const chart = Plot.plot({
         ...PLOT_BASE,
         width,
@@ -54,16 +59,13 @@ export function BandGrid({year, selected, onSelect}: {year: string; selected: st
             },
             tip: {format: {x1: false, x2: false, y: false, fill: false}},
           }),
-          Plot.text(rows.filter((r) => r.rate != null && (r.end - r.start) * width / 1440 > (narrow ? 34 : 40)), {
-            x: (r: Row) => (r.start + r.end) / 2, y: "label", text: (r: Row) => r.rate!.toFixed(r.rate! < 10 ? 2 : 1),
-            fill: "var(--on-data-strong)", fontWeight: 600, fontSize: 10,
+          Plot.text(rows.filter(fits), {
+            x: (r: Row) => (r.start + r.end) / 2, y: "label", text: shown,
+            fill: "var(--on-data-strong)", fontWeight: 600, fontSize: narrow ? 11 : 10,
           }),
         ],
       });
-      chart.addEventListener("click", () => {
-        const v = (chart as unknown as {value?: Row}).value;
-        if (v?.dno) onSelect(v.dno);
-      });
+      onChartPick<Row>(chart, (v) => onSelect(v.dno));
       return chart;
     }} />
   </Card>;

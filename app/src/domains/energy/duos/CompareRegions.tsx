@@ -2,7 +2,7 @@ import {useState} from "react";
 import * as Plot from "@observablehq/plot";
 import {Card, Legend, SegmentedControl, Select, Slider} from "../../../gridline";
 import {track} from "../../../lib/analytics";
-import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
+import {gbp, GlPlot, onChartPick, PLOT_BASE} from "../../../lib/GlPlot";
 import {annualCost, BAND_LABEL, BAND_TOKEN, BANDS, DNOS, record, STANDARD_SPLIT, STANDING_TOKEN, YEARS, type Costs, type Dno} from "./data";
 import {cssVar, RegionMapView} from "../shared";
 
@@ -60,10 +60,7 @@ export function CompareRegions({year: defaultYear, selected, onSelect}: {year: s
               fontWeight: 700, filter: (r: Row) => r.dno.id === selected}),
           ],
         });
-        chart.addEventListener("click", () => {
-          const v = (chart as unknown as {value?: {row?: Row}}).value;
-          if (v?.row) onSelect(v.row.dno.id);
-        });
+        onChartPick<{row?: Row}>(chart, (v) => { if (v.row) onSelect(v.row.dno.id); });
         return chart;
       }} />
     </>}

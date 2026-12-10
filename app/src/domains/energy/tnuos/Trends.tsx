@@ -1,6 +1,7 @@
 import * as Plot from "@observablehq/plot";
 import {Card, Legend} from "../../../gridline";
-import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
+import {gbp, GlPlot, onChartPick, PLOT_BASE} from "../../../lib/GlPlot";
+import {Hint} from "../../../lib/Hint";
 import {annualCost, ET3_FY, FINAL_YEARS, RECORDS, STATUS_LABEL, TCR_FY, TYPICAL, YEARS, ZONE_BY_ID, yearLabel, type TnuosRecord} from "./data";
 
 interface Pt { rec: TnuosRecord; total: number }
@@ -14,7 +15,7 @@ export function Trends({selected, onSelect}: {selected: string; onSelect: (zone:
 
   return <Card title="How costs have moved, and where they're forecast to go"
     subtitle={`Annual TNUoS, 2,700 kWh a year with 15% in the evening peak · ${labels[0]} to ${labels.at(-1)}`}
-    footer="Dashed lines are NESO's latest forecasts and drafts, which are revised as each year gets closer. Hover a line to see which region it is; click to select it.">
+    footer={<>Dashed lines are NESO's latest forecasts and drafts, which are revised as each year gets closer. <Hint mouse="Hover a line to see which region it is; click to select it." touch="Tap a line to see which region it is; tap again to select it." /></>}>
     <Legend items={[
       {label: z.area, color: "current", shape: "line"},
       {label: "Other regions", color: "line-strong", shape: "line"},
@@ -51,10 +52,7 @@ export function Trends({selected, onSelect}: {selected: string; onSelect: (zone:
             format: {x: false, y: false}})),
         ],
       });
-      chart.addEventListener("click", () => {
-        const v = (chart as unknown as {value?: Pt}).value;
-        if (v?.rec) onSelect(v.rec.zone.id);
-      });
+      onChartPick<Pt>(chart, (v) => onSelect(v.rec.zone.id));
       return chart;
     }} />
   </Card>;

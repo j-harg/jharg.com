@@ -1,5 +1,6 @@
 import {useState} from "react";
-import {Breadcrumbs, EmptyState, SegmentedControl, Skeleton} from "../../gridline";
+import {Breadcrumbs, EmptyState, SegmentedControl} from "../../gridline";
+import {PageLoading} from "../../lib/PageLoading";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
 import {editionPath, racePath, useAllRoadSeasons} from "./data";
@@ -20,7 +21,7 @@ export function RacesPage() {
   useTitle("Every road race");
 
   if (all === "error") return <EmptyState title="Couldn't load the seasons">Try again later. <a href="/road/">The latest season</a>.</EmptyState>;
-  if (!all) return <Skeleton variant="chart" height={420} />;
+  if (!all) return <PageLoading />;
 
   const years = all.map((s) => s.year); // newest first
   const rows = new Map<string, Row>();

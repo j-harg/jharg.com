@@ -1,5 +1,6 @@
 import {useParams} from "react-router";
-import {Breadcrumbs, EmptyState, Skeleton, Stat} from "../../gridline";
+import {Breadcrumbs, EmptyState, Stat} from "../../gridline";
+import {PageLoading} from "../../lib/PageLoading";
 import {PhoneTable, Td, Th, Tr} from "../../lib/PhoneTable";
 import {useTitle} from "../../shell/useTitle";
 import {editionPath, useRoadRider} from "./data";
@@ -27,7 +28,7 @@ export function RiderPage() {
   if (res.status === "error") {
     return <EmptyState title="No such rider">There's no rider at this address. <a href="/road/">Back to the road season</a>.</EmptyState>;
   }
-  if (!r) return <Skeleton variant="chart" height={320} />;
+  if (!r) return <PageLoading />;
   const res_ = r.seasons.flatMap((s) => s.results);
   const sum = (f: (x: RiderFileResult) => number) => res_.reduce((n, x) => n + f(x), 0);
   const years = r.seasons.map((s) => s.year);
@@ -57,7 +58,7 @@ export function RiderPage() {
             <Td at="main"><span className="road-race-name"><RaceMark e={race} /><a href={editionPath(race.race, sr.year)} className="label pt-open">{race.name}</a></span>
               {x.team != null && <div className="caption muted">{x.team}</div>}</Td>
             <Td at="end" className="gl-n">{result(x, !!race.prologue)}</Td>
-            <Td at="more" label={x.stage_wins?.length === 1 ? "Stage win" : "Stage wins"} className="road-stage-wins">{x.stage_wins?.map((n, i) => <span key={n}>{i ? ", " : ""}<a href={editionPath(race.race, sr.year, n)}>{stageShort(n, !!race.prologue)}</a></span>)}</Td>
+            <Td at="more" label={x.stage_wins?.length === 1 ? "Stage win" : "Stage wins"} className="road-stage-wins">{x.stage_wins?.map((n, i) => <span key={n}>{i ? <span className="road-comma">, </span> : ""}<a href={editionPath(race.race, sr.year, n)}>{stageShort(n, !!race.prologue)}</a></span>)}</Td>
             <Td at="more2" className="caption">{[
               ...(x.jerseys ?? []).filter((k) => k !== "gc").map((k) => `Won ${KIND[k].toLowerCase()}`),
               ...Object.entries(x.led ?? {}).map(([k, n]) => `${KIND[k as Kind]}: led ${n} day${n > 1 ? "s" : ""}`),

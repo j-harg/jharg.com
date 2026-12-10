@@ -1,6 +1,7 @@
 import * as Plot from "@observablehq/plot";
 import {Card, Legend, Stat} from "../../../gridline";
 import {GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
+import {Hint} from "../../../lib/Hint";
 import {BAND_LABEL, BAND_TOKEN, BANDS, DNO_BY_ID, rate, record, WINDOWS, YEARS, yearsFor, type Band} from "./data";
 import {cssVar, pctChange} from "../shared";
 
@@ -30,7 +31,7 @@ export function RegionHistory({dno, year}: {dno: string; year: string}) {
     </div>
 
     <h4 className="heading-4 en-subhead">Weekday rates through the day, every year</h4>
-    <p className="caption muted">One line per year: older years are fainter, {years.at(-1)} is the thickest. Hover for the rate.</p>
+    <p className="caption muted">One line per year: older years are fainter, {years.at(-1)} is the thickest. <Hint mouse="Hover for the rate." touch="Tap a line for the rate." /></p>
     <Legend items={BANDS.map((b) => ({label: BAND_LABEL[b], color: BAND_TOKEN[b], shape: "line" as const}))} />
     <GlPlot label={`Weekday DUoS rate by time of day for ${d.name}, ${years[0]} to ${years.at(-1)}`} deps={[dno]} render={(width) => {
       const n = years.length;

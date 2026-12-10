@@ -1,7 +1,8 @@
 import {useMemo} from "react";
 import {Link, useSearchParams} from "react-router";
 import * as Plot from "@observablehq/plot";
-import {Breadcrumbs, Callout, SegmentedControl, Select, Skeleton} from "../../gridline";
+import {Breadcrumbs, Callout, SegmentedControl, Select} from "../../gridline";
+import {PageLoading} from "../../lib/PageLoading";
 import {GlPlot, PLOT_BASE} from "../../lib/GlPlot";
 import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
@@ -17,6 +18,9 @@ const CAT: Record<Cat, Category> = {women: "Elite Women", men: "Elite Men"};
 const A = "var(--cx-wc)", B = "var(--cx-sp)";
 const surname = (name: string) => name.split(" ").slice(1).join(" ") || name;
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+/** A season under a chart, as long as its room in px allows: "2024–25" needs about 60, "24–25" about 44, else "’24" */
+const seasonTick = (s: string, room: number) =>
+  room >= 64 ? seasonLabel(s) : room >= 46 ? `${s.slice(2, 4)}–${s.slice(5)}` : `’${s.slice(2, 4)}`;
 const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
@@ -97,7 +101,7 @@ function Nations({rows, seasons}: {rows: Finish[]; seasons: string[]}) {
         Plot.barX(data, {...stack, fill: "nation", stroke: "var(--surface-raised)", strokeWidth: 1,
           title: (d) => `${d.nation}: ${Math.round(d.share * 100)}% of top-10 places`, tip: true}),
         Plot.text(data, {...stack, text: (d) => (d.share * plotW > 34 ? `${Math.round(d.share * 100)}%` : ""),
-          fill: "var(--surface-raised)", fontSize: 10}),
+          fill: "var(--surface-raised)", fontSize: 11}),
       ],
     });
   }} />;
@@ -119,7 +123,8 @@ function Gaps({rows, seasons, place}: {rows: Finish[]; seasons: string[]; place:
 
   return <GlPlot label={`Gap from the winner to ${place}th place, per season`} deps={[races]} render={(width) => Plot.plot({
     ...PLOT_BASE, width, height: 300, marginLeft: 48, marginRight: 52,
-    x: {label: null, domain: seasons.map(seasonLabel), padding: 0.4},
+    x: {label: null, domain: seasons.map(seasonLabel), padding: 0.4,
+      tickFormat: (_: string, i: number) => seasonTick(seasons[i], (width - 100) / seasons.length)},
     y: {label: `Behind the winner, ${place === 2 ? "2nd" : `${place}th`} place (min:sec)`, grid: true, tickFormat: mmss, zero: true,
       ticks: minuteTicks(Math.max(...races.map((r) => r.gap)))},
     color: colour,
@@ -204,11 +209,7 @@ function HeadToHead({rows, cat}: {rows: Finish[]; cat: Cat}) {
     </p>
     <GlPlot label={`Wins, podiums and top-10 places per season: ${summary.a} and ${summary.b}`} deps={[bars]} render={(width) => Plot.plot({
       ...PLOT_BASE, width, height: 280, marginLeft: 36, marginBottom: 28,
-      // "2024–25" needs about 60px and "24–25" about 44px; narrower than that, the year it started ("'24")
-      fx: {label: null, padding: 0.12, axis: "bottom", tickFormat: (s: string) => {
-        const per = width / new Set(bars.map((d) => d.season)).size;
-        return per >= 64 ? seasonLabel(s) : per >= 46 ? `${s.slice(2, 4)}–${s.slice(5)}` : `’${s.slice(2, 4)}`;
-      }},
+      fx: {label: null, padding: 0.12, axis: "bottom", tickFormat: (s: string) => seasonTick(s, width / new Set(bars.map((d) => d.season)).size)},
       x: {axis: null, domain: [summary.a, summary.b], padding: 0.08},
       y: {label: "International races", grid: true},
       color: {domain: [summary.a, summary.b], range: [A, B]},
@@ -254,7 +255,7 @@ export function StatsPage() {
     </div>
 
     {state.status === "error" && <Callout tone="critical" title="Couldn't load the results">{state.error.message}</Callout>}
-    {state.status === "loading" && <Skeleton variant="chart" height={320} />}
+    {state.status === "loading" && <PageLoading />}
 
     {state.status === "ready" && <>
       <div className="cx-stats-controls">

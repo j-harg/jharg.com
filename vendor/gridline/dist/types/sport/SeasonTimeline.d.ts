@@ -39,7 +39,8 @@ export interface SeasonTimelineProps<T = unknown> {
 }
 /**
  * A season on one time axis: a row per group (series, gender), pills for races over several days and dots for one-day
- * races, each ringed in the card's colour. Hover a mark for its tooltip; with onPick, click to open it.
+ * races, each ringed in the card's colour. Hover a mark for its tooltip; with onPick, click to open it. On a touch
+ * screen a tap shows the tooltip, and a second tap, on the mark or the tooltip, opens it.
  *
  * - `lanes`: races in a row that would overlap on screen go into lanes below each other, rows get a divider, and marks
  *   shrink on a phone so the busy weeks pack into fewer lanes. Without it, a row is one line and neighbours overlap

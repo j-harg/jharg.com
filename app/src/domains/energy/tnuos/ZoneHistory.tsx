@@ -1,6 +1,7 @@
 import * as Plot from "@observablehq/plot";
 import {Card, Legend, Stat} from "../../../gridline";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
+import {Hint} from "../../../lib/Hint";
 import {annualCost, ET3_FY, PART, PEAK_WINDOW, record, STATUS_LABEL, TCR_FY, TYPICAL, YEARS, ZONE_BY_ID, yearLabel, type TnuosRecord} from "./data";
 import {cssVar, pctChange} from "../shared";
 
@@ -31,7 +32,7 @@ export function ZoneHistory({zone, fy}: {zone: string; fy: number}) {
     </div>
 
     <h4 className="heading-4 en-subhead">Where a typical year's TNUoS comes from</h4>
-    <p className="caption muted">Faded bars are NESO forecasts or drafts, not final tariffs. Hover a bar for the numbers.</p>
+    <p className="caption muted">Faded bars are NESO forecasts or drafts, not final tariffs. <Hint mouse="Hover a bar for the numbers." touch="Tap a bar for the numbers." /></p>
     <Legend items={[{label: PART.peak.label, color: PART.peak.token}, {label: PART.standing.label, color: PART.standing.token}]} />
     <GlPlot label={`Typical annual TNUoS in ${z.area} by year, split into the evening peak charge and the standing charge`} deps={[zone, fy]} render={(width) => {
       const bars: Bar[] = recs.flatMap((r) => {

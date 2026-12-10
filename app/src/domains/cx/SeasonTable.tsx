@@ -14,7 +14,7 @@ function Times({e}: {e: EventView}) {
   const url = timesUrl(e), times = `W ${w ?? "TBC"} · M ${m ?? "TBC"}`;
   return <>
     {w || m ? <div className="cx-nowrap gl-n">
-      {url ? <a className="cx-times-link" href={url} target="_blank" rel="noopener" title="From the organiser's site">{times}</a> : times}
+      {url ? <a className="cx-times-link tap" href={url} target="_blank" rel="noopener" title="From the organiser's site">{times}</a> : times}
     </div> : <span className="muted">TBC</span>}
     {groups.length > 0 && <div className="cx-sub" title={supportTimes(e) || others.join(", ")}>+ {groups.join(" & ")}{e.categories_confirmed ? "" : "?"}</div>}
   </>;

@@ -87,7 +87,8 @@ A piece leaves the ledger once it's merged in the gridline repo and synced here;
 | Tabs as links (`aria-current`) | to stage | `road.css .road-tabs` | restyles `gl-tab` |
 | Sticky table header above positioned cells | to fix | `road.css .road-season-wrap thead th` | restyles a `gl-table` |
 | Table that stacks on a phone | staged | `lib/PhoneTable.tsx`, `lib/phonetable.css` | every table but `/road/races/` (a real grid: it scrolls) and the short one in the pricing article. Lays out `gl-table` itself at 640px and under |
-| Observable Plot styling | to stage | `lib/GlPlot.tsx`, `lib/glplot.css` | |
+| Observable Plot styling | to stage | `lib/GlPlot.tsx`, `lib/glplot.css` | with `onChartPick` (a first tap shows the tooltip, a second picks) |
+| Link with a larger tap area (`.tap`), hover or tap wording | to stage | `shell/shell.css`, `lib/Hint.tsx` | |
 | SVG chart anatomy (axes, grid, end labels) | to stage | `road.css .road-anim-*` | |
 | Visually hidden text (`.sr-only`) | to stage | `shell/shell.css` | core has none; YieldStrip inlines its own |
 | Pill link | to stage | `road.css .road-pill` | road's Watch pills (with sport's PlayIcon) |

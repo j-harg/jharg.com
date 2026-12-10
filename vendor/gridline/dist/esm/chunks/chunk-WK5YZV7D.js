@@ -18,6 +18,37 @@ function useId(prefix) {
   });
   return s[0];
 }
+function useOverflow(chosen) {
+  const ref = useRef(null);
+  useEffect(function() {
+    const el = ref.current;
+    if (!el) return;
+    const mark = function() {
+      const start = el.scrollLeft > 1, end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+      if (start || end) el.dataset.more = start && end ? "both" : start ? "start" : "end";
+      else delete el.dataset.more;
+    };
+    mark();
+    el.addEventListener("scroll", mark, { passive: true });
+    const ro = new ResizeObserver(mark);
+    ro.observe(el);
+    Array.from(el.children).forEach(function(c) {
+      ro.observe(c);
+    });
+    return function() {
+      el.removeEventListener("scroll", mark);
+      ro.disconnect();
+    };
+  });
+  useEffect(function() {
+    const el = ref.current, on = el && el.querySelector('[aria-pressed="true"], [aria-current="page"]');
+    if (!el || !on || el.scrollWidth <= el.clientWidth) return;
+    const r = el.getBoundingClientRect(), b = on.getBoundingClientRect();
+    if (b.right > r.right - 48) el.scrollLeft += b.right - r.right + 48;
+    else if (b.left < r.left + 48) el.scrollLeft += b.left - r.left - 48;
+  }, [chosen]);
+  return ref;
+}
 function fmt(v, d) {
   if (v == null || isNaN(v)) return "\u2013";
   return Number(v).toLocaleString("en-GB", { maximumFractionDigits: d == null ? 1 : d, minimumFractionDigits: d == null ? 0 : d });
@@ -391,6 +422,7 @@ export {
   cx,
   col,
   useId,
+  useOverflow,
   fmt,
   spTime,
   hexPoints,

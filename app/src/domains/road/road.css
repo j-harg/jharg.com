@@ -9,9 +9,6 @@
 .road-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); align-items: center; padding: var(--space-3) 0;
   margin-top: var(--space-2); background: var(--surface); }
 .road-control { display: flex; align-items: center; gap: var(--space-2); max-width: 100%; }
-/* a control scrolls sideways on a narrow screen rather than squashing its labels */
-.road-control .gl-seg { overflow-x: auto; min-width: 0; }
-.road-control .gl-seg-btn { white-space: nowrap; flex: none; }
 .road-season .road-timeline { margin-top: var(--space-3); }
 
 .road-head .road-meta { margin-top: var(--space-2); }
@@ -109,7 +106,8 @@
   .pt .road-season-jerseys a { padding: 4px 0; }
   .pt .road-pill { padding: 5px 10px; }
   .pt .road-info { padding: 11px; margin: -11px -9px; }
-  .pt .road-stage-wins a { padding: 4px; margin: 0 -2px; text-decoration: underline; }
+  .pt .road-stage-wins a { display: inline-block; box-sizing: border-box; min-width: 24px; padding: 4px; text-align: center; text-decoration: underline; }
+  .road-comma { display: none; } /* they're spaced apart as it is */
   .gl-table.pt .road-won-by { font-size: 13px; line-height: 18px; color: var(--ink); }
   .road-stagelist .pt-main { font-weight: 600; }
   .road-stagelist .pt-main .caption { font-weight: 400; white-space: nowrap; }
@@ -128,10 +126,6 @@
 .road-wins-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-3); }
 .road-wins-list li { display: grid; grid-template-columns: 2em 1fr; gap: var(--space-2); align-items: baseline; }
 .road-wins-n { font-size: 20px; font-weight: 600; }
-@media (max-width: 560px) {
-  .road-controls .gl-seg { max-width: 100%; overflow-x: auto; }
-  .road-controls .gl-seg-btn { white-space: nowrap; }
-}
 .road-season-table { min-width: 680px; }
 
 /* Rider names link to rider pages without looking like a page full of links */
@@ -159,6 +153,8 @@
 .road-grid tbody tr:hover th { background: var(--surface-sunken); }
 .road-grid tr.road-month td { background: var(--surface-sunken); padding-top: var(--space-3); }
 .road-grid tr.road-month td:first-child { position: sticky; left: 0; }
+/* a finger's links take the height of their cell */
+@media (pointer: coarse) { .road-grid :is(th, td) a { display: inline-block; min-width: 24px; padding-block: 8px; margin-block: -8px; } }
 .road-more { margin-top: var(--space-2); }
 @media (max-width: 560px) {
   .road-grid tbody th { min-width: 140px; max-width: 160px; }
@@ -258,6 +254,7 @@
   text-decoration: none; }
 .road-back:hover { color: var(--ink); text-decoration: underline; }
 .road-back:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+@media (pointer: coarse) { .road-back { padding-block: 8px; margin-block: 0 -8px; } .road-abandons summary { padding-block: 8px; margin-block: -8px; } }
 .road-stagehead { margin: var(--space-4) 0 0; display: grid; gap: var(--space-1); }
 .road-stagehead .overline { display: flex; align-items: center; gap: var(--space-1); }
 .road-stagehead .heading-1 { margin: 0; }

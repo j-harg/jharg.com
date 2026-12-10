@@ -41,7 +41,7 @@ export function PricingPage() {
       <h2 className="heading-2">The cost stack</h2>
       <p className="en-prose">A domestic unit rate in Great Britain is built from four broad layers.</p>
       <Card title="What makes up a unit of electricity" subtitle="Indicative share of the unit rate, typical 2024/25 domestic tariff"
-        footer="Indicative only. During the 2022–23 energy crisis, wholesale was more than 60% of the unit rate. Click a layer to read about it.">
+        footer="Indicative only. During the 2022–23 energy crisis, wholesale was more than 60% of the unit rate. Choose a layer to read about it.">
         <div className="pricing-stack" role="img" aria-label={STACK.map((s) => `${s.label} ${s.pct}%`).join(", ")}>
           {STACK.map((s) => <a key={s.layer} href={`#${s.layer}`} style={{...layerVar(s.layer), flexGrow: s.pct}} title={`${s.label}: ${s.pct}%`}>
             <span className="pricing-stack-pct">{s.pct}%</span>
@@ -73,9 +73,9 @@ export function PricingPage() {
           <table className="gl-table">
             <thead><tr><th scope="col">Charge</th><th scope="col">Who charges it</th><th scope="col">What it pays for</th></tr></thead>
             <tbody>
-              <tr><td><Link to="/energy/duos/">DUoS</Link></td><td>The 14 regional DNOs</td><td>The local distribution network, from substation to meter</td></tr>
-              <tr><td><Link to="/energy/tnuos/">TNUoS</Link></td><td>NESO</td><td>The high-voltage transmission network across GB</td></tr>
-              <tr><td><Link to="/energy/aahedc/">AAHEDC</Link></td><td>NESO</td><td>Help with the north of Scotland's high distribution costs</td></tr>
+              <tr><td><Link className="tap" to="/energy/duos/">DUoS</Link></td><td>The 14 regional DNOs</td><td>The local distribution network, from substation to meter</td></tr>
+              <tr><td><Link className="tap" to="/energy/tnuos/">TNUoS</Link></td><td>NESO</td><td>The high-voltage transmission network across GB</td></tr>
+              <tr><td><Link className="tap" to="/energy/aahedc/">AAHEDC</Link></td><td>NESO</td><td>Help with the north of Scotland's high distribution costs</td></tr>
             </tbody>
           </table>
         </div>

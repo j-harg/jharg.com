@@ -13,6 +13,14 @@ body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; backgr
 .gl-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-5); }
 .gl-col { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5); }
 .gl-focus:focus-visible, .gl-btn:focus-visible, .gl-input:focus-visible, .gl-tab:focus-visible, .gl-seg-btn:focus-visible, .gl-nav-item:focus-visible, .gl-link:focus-visible, .gl-wordmark:focus-visible, .gl-crumbs a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* a row that can scroll would cut off a ring drawn outside its buttons */
+.gl-seg-btn:focus-visible { outline-offset: -2px; }
+
+/* A row too wide for its space scrolls sideways, and fades out on the side with more to see (useOverflow in util.ts) */
+.gl-seg { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+:is(.gl-seg, .gl-topbar-nav)[data-more] { --more-start: 0px; --more-end: 0px; mask-image: linear-gradient(to right, transparent, #000 var(--more-start), #000 calc(100% - var(--more-end)), transparent); }
+:is(.gl-seg, .gl-topbar-nav):is([data-more="start"], [data-more="both"]) { --more-start: 40px; }
+:is(.gl-seg, .gl-topbar-nav):is([data-more="end"], [data-more="both"]) { --more-end: 40px; }
 
 /* Icon */
 .gl-icon { display: inline-block; flex: none; vertical-align: middle; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -67,13 +75,13 @@ select.gl-input { appearance: none; padding-right: 36px; background-image: linea
 .gl-switch input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* Segmented */
-.gl-seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: 2px; background: var(--surface-sunken); gap: 2px; }
-.gl-seg-btn { font: inherit; font-size: 13px; font-weight: 600; height: 30px; padding: 0 var(--space-3); border: 0; border-radius: 3px; background: none; color: var(--ink-muted); cursor: pointer; }
+.gl-seg { display: inline-flex; max-width: 100%; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: 2px; background: var(--surface-sunken); gap: 2px; }
+.gl-seg-btn { flex: none; white-space: nowrap; font: inherit; font-size: 13px; font-weight: 600; height: 30px; padding: 0 var(--space-3); border: 0; border-radius: 3px; background: none; color: var(--ink-muted); cursor: pointer; }
 .gl-seg-btn[aria-pressed="true"] { background: var(--surface-raised); color: var(--ink); box-shadow: var(--shadow-1); }
 .gl-seg-btn:hover:not([aria-pressed="true"]) { color: var(--ink); }
 
 /* Slider */
-.gl-slider { display: flex; flex-direction: column; gap: var(--space-1); min-width: 280px; }
+.gl-slider { display: flex; flex-direction: column; gap: var(--space-1); min-width: min(280px, 100%); }
 .gl-slider-head { display: flex; justify-content: space-between; align-items: baseline; }
 .gl-slider input[type=range] { appearance: none; width: 100%; height: 24px; background: none; margin: 0; }
 .gl-slider input[type=range]::-webkit-slider-runnable-track { height: 4px; background: var(--line-strong); border-radius: 2px; }
@@ -143,7 +151,7 @@ select.gl-input { appearance: none; padding-right: 36px; background-image: linea
 .gl-callout-critical { background: var(--critical-soft); border-color: var(--critical); } .gl-callout-critical > .gl-icon { color: var(--critical); }
 
 /* Progress */
-.gl-progress { display: flex; flex-direction: column; gap: var(--space-1); min-width: 240px; }
+.gl-progress { display: flex; flex-direction: column; gap: var(--space-1); min-width: min(240px, 100%); }
 .gl-progress-head { display: flex; justify-content: space-between; font-size: 13px; }
 .gl-progress-track { height: 8px; background: var(--hex-ground); position: relative; overflow: hidden; }
 .gl-progress-fill { position: absolute; inset: 0 auto 0 0; background: var(--current); }
@@ -211,6 +219,33 @@ select.gl-input { appearance: none; padding-right: 36px; background-image: linea
 .gl-ramp { display: flex; gap: 2px; align-items: stretch; }
 .gl-ramp-step { flex: 1; display: flex; flex-direction: column; gap: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); min-width: 44px; }
 .gl-ramp-step span:first-child { height: 10px; }
+
+/* Phones: 640px and under. The one width at which components change; keep this and the next block last. */
+@media (max-width: 640px) {
+  .gl-card-head:has(.gl-seg) { flex-wrap: wrap; } /* a control goes under a title it would squash */
+  .gl-topbar { gap: var(--space-3); padding: 0 var(--space-4); }
+  .gl-topbar-spacer { margin-left: calc(-1 * var(--space-3)); } /* empty, so it needs no gap of its own */
+  .gl-topbar-nav { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .gl-topbar-nav .gl-nav-item { flex: none; padding: 0 var(--space-2); }
+  .gl-topbar-nav .gl-nav-item:focus-visible { outline-offset: -2px; }
+}
+
+/* Touch screens, at any width: controls 44px tall, and fields at 16px (iPhone Safari zooms the page in on a smaller one) */
+@media (pointer: coarse) {
+  .gl-input { font-size: 16px; height: 44px; }
+  select.gl-input { background-position: calc(100% - 18px) 20px, calc(100% - 13px) 20px; }
+  .gl-btn { height: 44px; }
+  .gl-btn-icon { width: 44px; }
+  .gl-btn-sm { height: 36px; }
+  .gl-toast .gl-btn-ghost { height: 44px; min-width: 44px; margin: -11px 0; }
+  .gl-btn-icon.gl-btn-sm { width: 36px; }
+  .gl-seg-btn { height: 38px; }
+  .gl-nav-item { height: 44px; }
+  .gl-check, .gl-switch { min-height: 36px; }
+  /* a taller link in the same place; the row gap keeps a wrapped line's links apart */
+  .gl-crumbs { row-gap: var(--space-5); }
+  .gl-crumbs a { padding: 10px 0; margin: -10px 0; }
+}
 
 /* Gridline energy: the hex map, generation mix, yields, pathway and frequency gauge. Classes are ge-*. */
 .ge-yield, .ge-hexval { font-stretch: 87.5%; }
@@ -347,4 +382,7 @@ a.gs-ribbon-cell.is-tocome:hover { box-shadow: inset 0 0 0 1px var(--line-strong
 .gs-timeline-tip { position: absolute; left: 0; z-index: 1; box-sizing: border-box; width: max-content; max-width: min(320px, 100%);
   padding: var(--space-2); background: var(--surface-raised); color: var(--ink); border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm); box-shadow: var(--shadow-1); font-size: 12px; line-height: 16px; white-space: pre-wrap; pointer-events: none; }
+/* on a touch screen the tooltip is also the button that opens its race */
+.gs-timeline-tip-open { pointer-events: auto; cursor: pointer; }
+.gs-timeline-tip-go { display: block; margin-top: var(--space-1); color: var(--link); font-weight: 600; }
 .gs-timeline-key { margin-top: var(--space-2); }

@@ -7,7 +7,7 @@ import {NotFound} from "./shell/NotFound";
 import {PrivacyPage} from "./shell/PrivacyPage";
 import {Home} from "./home/Home";
 import {EnergyHome} from "./domains/energy/EnergyHome";
-import {Skeleton} from "./gridline";
+import {PageLoading} from "./lib/PageLoading";
 import {startAnalytics} from "./lib/analytics";
 
 // Sections load on demand, so the home page doesn't download Plot.
@@ -23,7 +23,7 @@ const DuosPage = lazy(() => import("./domains/energy/duos/DuosPage").then((m) =>
 const TnuosPage = lazy(() => import("./domains/energy/tnuos/TnuosPage").then((m) => ({default: m.TnuosPage})));
 const AahedcPage = lazy(() => import("./domains/energy/aahedc/AahedcPage").then((m) => ({default: m.AahedcPage})));
 const PricingPage = lazy(() => import("./domains/energy/pricing/PricingPage").then((m) => ({default: m.PricingPage})));
-const page = (el: ReactNode) => <Suspense fallback={<Skeleton variant="chart" height={320} />}>{el}</Suspense>;
+const page = (el: ReactNode) => <Suspense fallback={<PageLoading />}>{el}</Suspense>;
 
 // Every route here also needs a static HTML file at build time: see scripts/postbuild.mjs.
 createRoot(document.getElementById("root")!).render(

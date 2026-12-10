@@ -1,6 +1,7 @@
 import {useState} from "react";
 import {useNavigate, useParams} from "react-router";
-import {Breadcrumbs, EmptyState, SegmentedControl, Select, Skeleton} from "../../gridline";
+import {Breadcrumbs, EmptyState, SegmentedControl, Select} from "../../gridline";
+import {PageLoading} from "../../lib/PageLoading";
 import {YouTubeCredit} from "../../lib/YouTubeCredit";
 import {AddToCalendarMenu, type Feed} from "../../lib/AddToCalendar";
 import {GroupRow, PhoneTable, Td, Th, Tr} from "../../lib/PhoneTable";
@@ -41,7 +42,7 @@ export function RoadHome() {
   if (res.status === "error" || (year && !/^\d{4}$/.test(year))) {
     return <EmptyState title="No such season">There's no road season at this address. <a href="/road/">The latest season</a>.</EmptyState>;
   }
-  if (res.status !== "ready") return <Skeleton variant="chart" height={320} />;
+  if (res.status !== "ready") return <PageLoading />;
   const season = res.data;
   const eds = season.editions.filter((e) => (gender === "all" || e.gender === gender) && SORTS[sort](e));
   const genders = gender === "all" ? GENDERS.map((g) => g.value) : [gender];
@@ -88,7 +89,7 @@ export function RoadHome() {
       {next && days != null && <p className="body-s road-next"><span className="overline muted">Next</span>{" "}
         <a href={editionPath(next.race, season.year)} className="label">{next.name}</a>
         <span className="muted"> · {dayLabel(next.start)} · {days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`}</span></p>}
-      <p className="road-more"><a href="/road/races/" className="gl-link">Every race since {index?.seasons[index.seasons.length - 1]?.year ?? season.year}, with each year's winner →</a></p>
+      <p className="road-more"><a href="/road/races/" className="gl-link tap">Every race since {index?.seasons[index.seasons.length - 1]?.year ?? season.year}, with each year's winner →</a></p>
     </div>
 
     <section className="road-season" ref={toolbar.section}>

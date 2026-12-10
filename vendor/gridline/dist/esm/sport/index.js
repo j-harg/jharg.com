@@ -1,7 +1,7 @@
 import {
   Card,
   cx
-} from "../chunks/chunk-QZZAEXRH.js";
+} from "../chunks/chunk-WK5YZV7D.js";
 
 // src/sport/terrain.ts
 var TERRAIN_LABEL = { flat: "Flat", hilly: "Hilly", "medium-mountain": "Medium mountain", mountain: "Mountain", itt: "Time trial", ttt: "Team time trial" };
@@ -148,6 +148,7 @@ function SeasonTimeline(p) {
   const box = React3.useRef(null);
   const [width, setWidth] = React3.useState(0);
   const [over, setOver] = React3.useState(null);
+  const press = React3.useRef({ touch: false, was: null });
   const some = items.length > 0;
   React3.useEffect(() => {
     if (!box.current) return;
@@ -171,6 +172,7 @@ function SeasonTimeline(p) {
     return best && best.m;
   };
   const tip = L && over && L.placed.find((q) => q.m === over);
+  const tapToOpen = !!onPick && press.current.touch;
   return /* @__PURE__ */ React3.createElement("figure", { className: cx("gs-timeline", className) }, /* @__PURE__ */ React3.createElement("div", { ref: box, className: "gs-timeline-plot" }, L && /* @__PURE__ */ React3.createElement(
     "svg",
     {
@@ -180,14 +182,20 @@ function SeasonTimeline(p) {
       role: "img",
       "aria-label": label,
       style: onPick && tip ? { cursor: "pointer" } : void 0,
-      onPointerMove: (e) => setOver(at(e)),
-      onPointerDown: (e) => setOver(at(e)),
+      onPointerMove: (e) => {
+        if (e.pointerType === "mouse") press.current.touch = false;
+        setOver(at(e));
+      },
+      onPointerDown: (e) => {
+        press.current = { touch: e.pointerType === "touch", was: over };
+        setOver(at(e));
+      },
       onPointerLeave: (e) => {
         if (e.pointerType === "mouse") setOver(null);
       },
       onClick: (e) => {
         const m = onPick && at(e);
-        if (m) onPick(m.data);
+        if (m && (!press.current.touch || press.current.was === m)) onPick(m.data);
       }
     },
     /* @__PURE__ */ React3.createElement("rect", { width, height: L.height, fill: "none", pointerEvents: "all" }),
@@ -195,12 +203,27 @@ function SeasonTimeline(p) {
     L.now != null && /* @__PURE__ */ React3.createElement("g", null, /* @__PURE__ */ React3.createElement("line", { x1: L.now, x2: L.now, y1: L.top, y2: L.bottom, style: { stroke: todayColour }, strokeDasharray: "4,3" }), /* @__PURE__ */ React3.createElement("text", { x: L.now, y: L.top - 6, textAnchor: "middle", fontWeight: 600, style: { fill: todayColour } }, "Today")),
     L.bands.map((b, i) => /* @__PURE__ */ React3.createElement("g", { key: b.row.key }, i > 0 && lanes && /* @__PURE__ */ React3.createElement("line", { className: "gs-timeline-divider", x1: 0, x2: L.right, y1: b.y - L.gap / 2, y2: b.y - L.gap / 2 }), /* @__PURE__ */ React3.createElement("text", { x: L.left - 12, y: b.y + L.lane / 2, dy: "0.35em", textAnchor: "end" }, b.row.label))),
     L.placed.map((q, i) => /* @__PURE__ */ React3.createElement(Mark, { key: i, q, R: L.R, RING: L.RING, small: L.small }))
-  ), tip && /* @__PURE__ */ React3.createElement("div", { className: "gs-timeline-tip", "aria-hidden": "true", ref: (el) => {
-    if (!el) return;
-    const off = L.R + L.RING + 4;
-    el.style.left = `${Math.max(0, Math.min(width - el.offsetWidth, (tip.x0 + tip.x1) / 2 - el.offsetWidth / 2))}px`;
-    el.style.top = `${tip.y < L.height / 2 ? tip.y + off : tip.y - off - el.offsetHeight}px`;
-  } }, tip.m.tip)), children && /* @__PURE__ */ React3.createElement("figcaption", { className: "gl-help gs-timeline-key" }, children));
+  ), tip && /* @__PURE__ */ React3.createElement(
+    "div",
+    {
+      className: cx("gs-timeline-tip", tapToOpen && "gs-timeline-tip-open"),
+      "aria-hidden": "true",
+      onPointerDown: () => {
+        press.current.was = tip.m;
+      },
+      onClick: () => {
+        if (tapToOpen && press.current.was === tip.m) onPick(tip.m.data);
+      },
+      ref: (el) => {
+        if (!el) return;
+        const off = L.R + L.RING + 4;
+        el.style.left = `${Math.max(0, Math.min(width - el.offsetWidth, (tip.x0 + tip.x1) / 2 - el.offsetWidth / 2))}px`;
+        el.style.top = `${tip.y < L.height / 2 ? tip.y + off : tip.y - off - el.offsetHeight}px`;
+      }
+    },
+    tip.m.tip,
+    tapToOpen && /* @__PURE__ */ React3.createElement("span", { className: "gs-timeline-tip-go" }, "Tap to open")
+  )), children && /* @__PURE__ */ React3.createElement("figcaption", { className: "gl-help gs-timeline-key" }, children));
 }
 function Mark({ q: { m, x0, x1, y }, R, RING, small }) {
   if (m.shape === "dot") {

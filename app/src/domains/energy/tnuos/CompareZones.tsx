@@ -2,7 +2,7 @@ import {useState} from "react";
 import * as Plot from "@observablehq/plot";
 import {Callout, Card, Legend, SegmentedControl, Select, Slider} from "../../../gridline";
 import {track} from "../../../lib/analytics";
-import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
+import {gbp, GlPlot, onChartPick, PLOT_BASE} from "../../../lib/GlPlot";
 import {yearOptions} from "./Calculator";
 import {annualCost, PART, record, STATUS_LABEL, TCR_FY, TYPICAL, yearLabel, yearStatus, ZONES, type Costs, type Zone} from "./data";
 import {cssVar, RegionMapView} from "../shared";
@@ -66,10 +66,7 @@ export function CompareZones({year: defaultYear, selected, onSelect}: {year: num
               fontWeight: bold ? 700 : 400, filter: (r: Row) => (r.zone.id === selected) === bold})),
           ],
         });
-        chart.addEventListener("click", () => {
-          const v = (chart as unknown as {value?: P}).value;
-          if (v?.row) onSelect(v.row.zone.id);
-        });
+        onChartPick<P>(chart, (v) => onSelect(v.row.zone.id));
         return chart;
       }} />
     </>}

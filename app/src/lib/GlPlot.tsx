@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from "react";
+import {useLayoutEffect, useRef, useState} from "react";
 import "./glplot.css";
 
 /**
@@ -17,14 +17,16 @@ export function GlPlot({render, deps, label, className}: {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
 
-  useEffect(() => {
+  // before the browser paints, so what's below never shows without the chart and then jumps down
+  useLayoutEffect(() => {
     if (!ref.current) return;
+    setWidth(Math.floor(ref.current.getBoundingClientRect().width));
     const ro = new ResizeObserver(([e]) => setWidth(Math.floor(e.contentRect.width)));
     ro.observe(ref.current);
     return () => ro.disconnect();
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el || !width) return;
     const chart = render(width);
@@ -35,6 +37,24 @@ export function GlPlot({render, deps, label, className}: {
   }, [width, ...deps]);
 
   return <div ref={ref} className={`glplot ${className ?? ""}`} role="img" aria-label={label} />;
+}
+
+/**
+ * Calls `pick` with what's clicked on a chart whose marks have a tooltip (Plot puts the one being pointed at in the
+ * chart's `value`). On a touch screen the first tap shows the tooltip, and a second on the same thing picks it.
+ */
+export function onChartPick<T>(chart: Element, pick: (value: T) => void) {
+  const now = () => (chart as Element & {value?: T | null}).value ?? null;
+  let touch = false, shown: T | null = null;
+  chart.addEventListener("pointerdown", (e) => { touch = (e as PointerEvent).pointerType === "touch"; });
+  chart.addEventListener("click", () => {
+    if (!touch) { const v = now(); if (v) pick(v); return; }
+    // a tap can end before Plot has caught up with where it landed
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const v = now();
+      if (v && v === shown) pick(v); else shown = v;
+    }));
+  });
 }
 
 /** Defaults every GlPlot chart starts from. */

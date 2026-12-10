@@ -17,6 +17,7 @@
 .pricing-stack-key li { display: flex; flex-direction: column; gap: 2px; padding-left: var(--space-3); border-left: 4px solid var(--layer); }
 .pricing-stack-key a { color: var(--ink); text-decoration: none; }
 .pricing-stack-key a:hover { text-decoration: underline; }
+@media (pointer: coarse) { .pricing-stack-key a { padding-top: 8px; margin-top: -8px; } }
 
 /* Each layer's section, marked in its colour */
 .pricing-layer { padding-left: var(--space-4); border-left: 4px solid var(--layer); margin: var(--space-6) 0; scroll-margin-top: 80px; }

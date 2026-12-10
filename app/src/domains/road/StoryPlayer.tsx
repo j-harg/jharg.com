@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useRef, useState, type ReactNode} from "react";
+import {useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from "react";
 import {track} from "../../lib/analytics";
 import {dayLabel, clock, surname, stageShort, stageTip} from "./format";
 import {PlayIcon, StageRibbon} from "../../gridline/sport";
@@ -29,8 +29,10 @@ type Series = {id: number; name: string; gap: (number | null)[]; rank: (number |
 function useWidth() {
   const ref = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
-  useEffect(() => {
+  // before the browser paints, so what's below never shows without the chart and then jumps down
+  useLayoutEffect(() => {
     if (!ref.current) return;
+    setW(Math.floor(ref.current.getBoundingClientRect().width));
     const ro = new ResizeObserver(([en]) => setW(Math.floor(en.contentRect.width)));
     ro.observe(ref.current);
     return () => ro.disconnect();

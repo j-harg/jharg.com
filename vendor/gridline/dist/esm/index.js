@@ -32,9 +32,10 @@ import {
   spTime,
   useEffect,
   useId,
+  useOverflow,
   useRef,
   useState
-} from "./chunks/chunk-QZZAEXRH.js";
+} from "./chunks/chunk-WK5YZV7D.js";
 
 // src/core/actions.ts
 function Button(p) {
@@ -113,7 +114,8 @@ function Switch(p) {
 }
 function SegmentedControl(p) {
   var s = useState(p.defaultValue || p.options[0] && (p.options[0].value || p.options[0])), v = p.value !== void 0 ? p.value : s[0];
-  return h("div", { className: "gl-seg", role: "group", "aria-label": p.label }, p.options.map(function(o) {
+  var ref = useOverflow(v);
+  return h("div", { ref, className: "gl-seg", role: "group", "aria-label": p.label }, p.options.map(function(o) {
     var val = typeof o === "string" ? o : o.value;
     return h("button", { key: val, type: "button", className: "gl-seg-btn", "aria-pressed": v === val ? "true" : "false", onClick: function() {
       s[1](val);
@@ -145,11 +147,14 @@ function Wordmark(p) {
   return h("a", { className: "gl-wordmark", href: p.href || "#" }, h("svg", { width: 24, height: 24, viewBox: "0 0 120 120", "aria-hidden": true }, h("polygon", { points: "60,4 108.5,32 108.5,88 60,116 11.5,88 11.5,32", fill: "var(--current)" }), h("path", { d: "M48 31V75L36 81.93 26 76.15M64 25V95M84 36.5V83.5M64 60H84", fill: "none", stroke: "var(--on-current)", strokeWidth: 8.5, strokeLinejoin: "miter" })), p.children || "Gridline");
 }
 function TopBar(p) {
+  var here = (p.items || []).filter(function(it) {
+    return it.current;
+  })[0], ref = useOverflow(here && here.label);
   return h(
     "header",
     { className: "gl-topbar" },
     h(Wordmark, null, p.product),
-    h("nav", { className: "gl-topbar-nav", "aria-label": "Primary" }, (p.items || []).map(function(it) {
+    h("nav", { ref, className: "gl-topbar-nav", "aria-label": "Primary" }, (p.items || []).map(function(it) {
       return h("a", { key: it.label, href: it.href || "#", className: "gl-nav-item", "aria-current": it.current ? "page" : void 0 }, it.label);
     })),
     h("div", { className: "gl-topbar-spacer" }),

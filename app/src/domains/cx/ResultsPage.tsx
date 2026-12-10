@@ -1,6 +1,7 @@
 import {useMemo, useState} from "react";
 import {useParams} from "react-router";
-import {Breadcrumbs, Callout, EmptyState, SegmentedControl, Skeleton, Stat, TextField} from "../../gridline";
+import {Breadcrumbs, Callout, EmptyState, SegmentedControl, Stat, TextField} from "../../gridline";
+import {PageLoading} from "../../lib/PageLoading";
 import {useTitle} from "../../shell/useTitle";
 import {SeriesTag, VideoChips} from "./components";
 import {seasonLabel, seasonOf, seasonPath, useResults, useSeason} from "./data";
@@ -59,8 +60,9 @@ export function ResultsPage() {
   const {race} = useParams();
   const res = useResults(race);
   const r = res.status === "ready" ? res.data : null;
-  // this race's own season (past races aren't in events.json)
-  const {season, events, index, past} = useSeason(r ? seasonOf(r.date) : undefined);
+  // This race's own season (past races aren't in events.json), from the date its id starts with, so both load together.
+  // The page waits for it: the videos go above the results.
+  const {state: seasonState, season, events, index, past} = useSeason(seasonOf(race ?? ""));
   const [picked, setPicked] = useState<Category | null>(null);
   const [query, setQuery] = useState("");
 
@@ -75,7 +77,7 @@ export function ResultsPage() {
       There's no results page at this address. <a href="/cx/">Back to the season calendar</a>.
     </EmptyState>;
   }
-  if (!r || !cat) return <Skeleton variant="chart" height={420} />;
+  if (!r || !cat || seasonState.status === "loading") return <PageLoading />;
 
   const ev = events.find((e) => e.id === r.event_id);
   const videos = (ev?.videos ?? []).filter((v) => v.kind !== "interview");
@@ -101,10 +103,8 @@ export function ResultsPage() {
     {videos.length > 0 && <VideoChips videos={videos} race={r.event_id} />}
 
     <div className="cx-controls">
-      <div className="cx-cat-scroll">
-        <SegmentedControl label="Category" value={cat.category} onChange={(v) => { setPicked(v as Category); track("results_category_switched", {race: r.event_id, category: v}); }}
-          options={r.categories.map((c) => ({value: c.category, label: CAT_LABEL[c.category]}))} />
-      </div>
+      <SegmentedControl label="Category" value={cat.category} onChange={(v) => { setPicked(v as Category); track("results_category_switched", {race: r.event_id, category: v}); }}
+        options={r.categories.map((c) => ({value: c.category, label: CAT_LABEL[c.category]}))} />
       <TextField label="Find a rider" placeholder="Name, nation or team" value={query} onChange={(e) => setQuery(e.target.value)} />
     </div>
 
