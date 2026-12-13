@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T07:46:55Z",
+ "generated_at": "2026-12-13T19:55:11Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -1802,7 +1802,10 @@
      "time_source": "https://www.ucicyclocrossworldcup.com/en/calendar/2026-2027/glasgow"
     }
    ],
-   "winners": {},
+   "winners": {
+    "Elite Women": "Sara Casasola",
+    "Elite Men": "Michael Vanthourenhout"
+   },
    "broadcast_uk": {
     "where": "TNT Sports / HBO Max",
     "confidence": "likely",
@@ -1810,8 +1813,63 @@
    },
    "confirmed": true,
    "note": null,
-   "results": null,
-   "videos": []
+   "results": {
+    "page": "/cx/results/2026-12-13-wc-glasgow",
+    "podiums": {
+     "Elite Women": [
+      "Sara Casasola",
+      "Lucinda Brand",
+      "Manon Bakker"
+     ],
+     "Elite Men": [
+      "Michael Vanthourenhout",
+      "Emiel Verstrynge",
+      "Cameron Mason"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 30,
+     "Elite Men": 29
+    }
+   },
+   "videos": [
+    {
+     "video_id": "T4VFv8zpyfs",
+     "url": "https://www.youtube.com/watch?v=T4VFv8zpyfs",
+     "title": "LIVE - Women Elite - R3 Glasgow (GBR) | 2026/27 UCI Cyclo-cross World Cup",
+     "channel": "UCI",
+     "published": "2026-12-13T14:01:17+00:00",
+     "kind": "live_stream",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "0iUcY0cK3Ag",
+     "url": "https://www.youtube.com/watch?v=0iUcY0cK3Ag",
+     "title": "LIVE - Men Elite - R3 Glasgow (GBR) | 2026/27 UCI Cyclo-cross World Cup",
+     "channel": "UCI",
+     "published": "2026-12-13T15:43:07+00:00",
+     "kind": "live_stream",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "a7tQgXWTfKk",
+     "url": "https://www.youtube.com/shorts/a7tQgXWTfKk",
+     "title": "A double UK CX weekend, please! 🙏🏻",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-13T14:08:56+00:00",
+     "kind": "interview",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "dnPQo6jEV2I",
+     "url": "https://www.youtube.com/shorts/dnPQo6jEV2I",
+     "title": "\"I'm speechless\" 😮‍💨",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-13T14:03:47+00:00",
+     "kind": "interview",
+     "category": "Elite Women"
+    }
+   ]
   },
   {
    "id": "2026-12-17-hg-mol",
