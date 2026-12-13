@@ -54,8 +54,14 @@ def seconds(iso: str | None) -> int | None:
     return d * 86400 + h * 3600 + mi * 60 + s
 
 
+def watchable(content_details: dict, country: str) -> bool:
+    r = content_details.get("regionRestriction") or {}
+    return country in r["allowed"] if "allowed" in r else country not in r.get("blocked", [])
+
+
 def lookup(ids: list[str]) -> dict[str, dict]:
-    """{id: {title, description, published, channel_id, s}} for the videos that still exist (1 unit per 50)."""
+    """{id: {title, description, published, channel_id, s, uk}} for the videos that still exist (1 unit per 50).
+    uk: whether it can be watched in the UK (the UCI's live streams are often blocked there)."""
     out = {}
     ids = list(dict.fromkeys(ids))
     for i in range(0, len(ids), 50):
@@ -63,7 +69,8 @@ def lookup(ids: list[str]) -> dict[str, dict]:
             sn = it["snippet"]
             out[it["id"]] = {"title": sn["title"].strip(), "description": sn.get("description", ""),
                              "published": sn["publishedAt"], "channel_id": sn["channelId"],
-                             "s": seconds(it["contentDetails"].get("duration")) or None}
+                             "s": seconds(it["contentDetails"].get("duration")) or None,
+                             "uk": watchable(it["contentDetails"], "GB")}
     return out
 
 

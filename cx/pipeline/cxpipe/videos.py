@@ -121,7 +121,8 @@ def gather(state: dict, cfg: dict, events: list[dict], *, warnings: list[str], n
 
 def refresh(state: dict, *, warnings: list[str], notes: list[str], force: bool = False) -> int:
     """Look up every stored video again when it's due: new titles, dates and lengths, and drop the ones that are
-    gone. Covers this season's store and the past seasons' files. Returns how many were dropped."""
+    gone, and whether each can be watched in the UK (a past season's video that can't is dropped). Covers this
+    season's store and the past seasons' files. Returns how many were dropped."""
     if not (force or ytapi.due(CHECKED)):
         return 0
     if not ytapi.available():
@@ -148,6 +149,7 @@ def refresh(state: dict, *, warnings: list[str], notes: list[str], force: bool =
         v.update(title=new["title"], published=new["published"],
                  description="" if "match" in v else new["description"].strip()[:400])
         v.pop("published_uncertainty_days", None)
+        v["uk"] = new["uk"]
         if new["s"]:
             v["duration_s"] = new["s"]
     for path, doc in docs.items():
@@ -155,13 +157,33 @@ def refresh(state: dict, *, warnings: list[str], notes: list[str], force: bool =
         for ev in doc["events"]:
             ev["videos"] = [{**v, "title": found[v["video_id"]]["title"].replace("\u200b", ""),
                              "published": found[v["video_id"]]["published"]}
-                            for v in ev.get("videos", []) if v["video_id"] not in lost]
+                            for v in ev.get("videos", []) if v["video_id"] not in lost and found[v["video_id"]]["uk"]]
         if json.dumps(doc, ensure_ascii=False) != before:
             seasons.write_season(doc)
     ytapi.mark(CHECKED)
     if lost:
         notes.append(f"{len(lost)} stored videos are gone from YouTube and were dropped: {', '.join(sorted(lost)[:10])}")
     return len(lost)
+
+
+def check_uk(state: dict, *, notes: list[str]) -> int:
+    """Look up whether each newly linked video can be watched in the UK; the weekly refresh looks again, as the
+    UCI unblocks some streams later. One that can't isn't linked (attach). Returns how many were looked up."""
+    todo = [vid for vid, v in state["videos"].items()
+            if "uk" not in v and (v.get("match") or {}).get("event_id") and v["match"]["kind"] in SHOW_KINDS]
+    if not todo or not ytapi.available():
+        return 0
+    try:
+        found = ytapi.lookup(todo)
+    except Exception as e:  # noqa: BLE001 - linked as before; next run tries again
+        notes.append(f"videos not checked for the UK: {e}")
+        return 0
+    for vid in todo:
+        if vid in found:
+            state["videos"][vid]["uk"] = found[vid]["uk"]
+    if blocked := [state["videos"][v]["title"] for v in todo if v in found and not found[v]["uk"]]:
+        notes.append(f"not linked, as YouTube blocks them in the UK: {'; '.join(blocked)}")
+    return len(todo)
 
 
 def classify_new(state: dict, events: list[dict], *, notes: list[str], cap: int = 160) -> int:
@@ -189,8 +211,8 @@ def attach(state: dict, events: list[dict]) -> None:
     by_event: dict[str, list[dict]] = {}
     for v in state["videos"].values():
         m = v.get("match")
-        if not m or not m.get("event_id") or m["kind"] not in SHOW_KINDS:
-            continue
+        if not m or not m.get("event_id") or m["kind"] not in SHOW_KINDS or v.get("uk") is False:
+            continue  # uk False: blocked in the UK, where the site's readers are
         by_event.setdefault(m["event_id"], []).append({
             "video_id": v["video_id"], "url": v["url"], "title": v["title"], "channel": v["channel"],
             "published": v["published"], "kind": m["kind"], "category": m["category"],

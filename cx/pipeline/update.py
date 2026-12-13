@@ -149,6 +149,8 @@ def main() -> int:
     except Exception as e:  # noqa: BLE001 - keep the calendar publishing even if the model call fails
         warnings.append(f"video classifier: {e}")
         classified = 0
+    if not args.offline:
+        videos.check_uk(vstate, notes=notes)
     videos.save(vstate)
     videos.attach(vstate, events)
 
