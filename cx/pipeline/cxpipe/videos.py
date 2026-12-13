@@ -74,10 +74,19 @@ def gather(state: dict, cfg: dict, events: list[dict], *, warnings: list[str], n
 
     for ch in channels:
         try:
-            for v in youtube.rss(ch):
-                added += _add(state, v, now)
-        except Exception as e:  # noqa: BLE001
-            warnings.append(f"youtube rss {ch['name']}: {e}")
+            got = youtube.rss(ch)
+        except Exception as e:  # noqa: BLE001 - YouTube's feeds go down for hours at a time: ask the API instead
+            if not ytapi.available():
+                warnings.append(f"youtube rss {ch['name']}: {e} (and no YOUTUBE_API_KEY to fall back on)")
+                continue
+            try:
+                got = youtube.uploads(ch)
+                notes.append(f"youtube rss {ch['name']}: {e}; read its uploads from the API instead")
+            except Exception as e2:  # noqa: BLE001 - both ways in failed: that's worth an email
+                warnings.append(f"youtube {ch['name']}: rss: {e}; api: {e2}")
+                continue
+        for v in got:
+            added += _add(state, v, now)
 
     sc = cfg.get("video_search", {})
     cap = sc.get("max_searches_per_run", 6) if search_cap is None else search_cap
