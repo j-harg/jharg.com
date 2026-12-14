@@ -12,6 +12,12 @@ off when it's done (the commit says what was done).
 - **Stage wins while a race is on**: the season's "Stage wins" table counts a race only once it's over
   (`roadpipe/season.py` leaves out `under_way` editions), so it lags during a Grand Tour.
 
+## Riders (`riders/SPEC.md`)
+- **Step 1, before Antwerp (19 December 2026)**: `riders/config/plans.yaml` with the announced cx calendars (Van der
+  Poel, Van Aert, Del Grosso so far; notes in `ideas/rider-calendars.md`), "Expected" on /cx/.
+- **Step 2**: cx rider pages under `/riders/`. **Step 3**: road's rider pages join them; road plans from January.
+- **Update rider calendars**: cx in November and December; road at the January team camps.
+
 ## Checks on dates
 - **cx, after HG Cross Mol (17 December 2026)**: how late the 15-minute runs started and how soon results and
   highlights went up (`docs/faster-updates.md`). Cloudflare Worker only if GitHub is still too slow.
