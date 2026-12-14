@@ -14,7 +14,8 @@ function readTheme(): Theme {
   return t === "day" || t === "night" ? t : "auto";
 }
 
-function ThemeSwitch() {
+/** At the top on wide screens; in the footer on phones, where the top bar has no room (shell.css) */
+function ThemeSwitch({className}: {className: string}) {
   const [theme, setTheme] = useState<Theme>(readTheme);
   const choose = (t: string) => {
     const next = t as Theme;
@@ -27,7 +28,7 @@ function ThemeSwitch() {
       else localStorage.setItem("jharg-theme", next);
     } catch { /* private window: the choice lasts for this page only */ }
   };
-  return <div className="shell-theme">
+  return <div className={className}>
     <SegmentedControl label="Theme" value={theme} onChange={choose}
       options={[{value: "auto", label: "Auto"}, {value: "day", label: "Day"}, {value: "night", label: "Night"}]} />
   </div>;
@@ -81,7 +82,7 @@ export function Layout() {
         {SECTIONS.map((s) => <NavLink key={s.path} to={s.path} className="gl-nav-item">{s.name}</NavLink>)}
       </nav>
       <div className="gl-topbar-spacer" />
-      <ThemeSwitch />
+      <ThemeSwitch className="shell-theme" />
     </header>
     <main className="shell-main">
       <Outlet />
@@ -90,6 +91,7 @@ export function Layout() {
       <span>jharg.com · This site uses anonymous, cookieless analytics.</span>
       <span className="shell-foot-links"><a className="gl-link" href="/privacy/">Privacy and credits</a>
         <a className="gl-link" href="https://github.com/j-harg/jharg.com">Source on GitHub</a></span>
+      <ThemeSwitch className="shell-theme-foot" />
     </footer>
   </div>;
 }

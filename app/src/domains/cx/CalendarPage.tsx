@@ -190,7 +190,7 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
           its YouTube channel in some years. Prices as of December 2026.</p>
       </details>
 
-      <section className="section">
+      <section className="section cx-latest">
         <h2 className="heading-2">Latest videos</h2>
         {latestVideos.length
           ? <VideoGrid videos={latestVideos} season={season} />

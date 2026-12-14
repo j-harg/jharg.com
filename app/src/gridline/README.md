@@ -91,6 +91,7 @@ A piece leaves the ledger once it's merged in the gridline repo and synced here;
 | Link with a larger tap area (`.tap`), hover or tap wording | to stage | `shell/shell.css`, `lib/Hint.tsx` | |
 | SVG chart anatomy (axes, grid, end labels) | to stage | `road.css .road-anim-*` | |
 | Visually hidden text (`.sr-only`) | to stage | `shell/shell.css` | core has none; YieldStrip inlines its own |
+| Card row that swipes on a phone | to stage | `cx.css .cx-latest` | restyles sport's `gs-video-grid` at 640px and under; any card grid could do it |
 | Pill link | to stage | `road.css .road-pill` | road's Watch pills (with sport's PlayIcon) |
 | Calendar subscribe menu | maybe | `lib/AddToCalendar.tsx` | cx and road |
 | Article layout | maybe | `energy/article.css en-*` | if other sections get long-form pages |

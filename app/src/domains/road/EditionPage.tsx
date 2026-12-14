@@ -136,7 +136,7 @@ function StageTable({e, s, q, limit}: {e: Edition; s: Stage; q: string; limit?: 
     <p className="caption muted">{finished} classified{out ? `, ${out} DNF/DNS` : ""} · British riders highlighted</p>
     {ttt && <p className="caption muted">A team time trial: riders are listed by team, each with their own time, and the place is the
       team's. The overall standings use each rider's own time.</p>}
-    <Table cols={["Pos", "Rider", "Nat", "Team", ttt ? "Time" : "Gap"]} numeric={[4]}>
+    <Table cols={["Pos", "Rider", "Nat", "Team", ttt ? "Time" : "Gap"]} numeric={[4]} cut={!q}>
       {rows.map(([i, rank, gap, status]) => {
         const r = e.riders[i];
         return <Tr key={i} className={`${r.nation === "GBR" ? "road-gb" : ""} ${rank == null ? "road-out" : ""}`}>
@@ -163,7 +163,7 @@ function StandingTable({e, kind, at, q}: {e: Edition; kind: Kind; at: number; q:
     {now.stage.n !== at && <p className="caption muted">As they stood after {(now.stage.label ?? `stage ${now.stage.n}`).toLowerCase()}: {(e.stages[at - 1]?.label ?? `stage ${at}`).toLowerCase()} didn't change them.</p>}
     {now.stage.derived?.includes(kind) && <p className="caption muted">DataRide has no table for this after the last stage, so it's worked out
       from the overall standings: the riders in the previous youth standings, in their overall order.</p>}
-    <Table cols={["Pos", "±", "Rider", "Nat", "Team", pts ? "Points" : "Time", ...(pts && prev ? ["Stage"] : [])]} numeric={pts ? [5, 6] : [5]}>
+    <Table cols={["Pos", "±", "Rider", "Nat", "Team", pts ? "Points" : "Time", ...(pts && prev ? ["Stage"] : [])]} numeric={pts ? [5, 6] : [5]} cut={!q}>
       {rows.map((row: StandingRow) => {
         const [i, rank, value] = row;
         const r = e.riders[i];
@@ -186,10 +186,20 @@ function StandingTable({e, kind, at, q}: {e: Edition; kind: Kind; at: number; q:
 
 const NO_MATCH = <Callout tone="info" title="No riders match">Try a different name, nation (e.g. GBR) or team.</Callout>;
 
-function Table({cols, numeric, children}: {cols: string[]; numeric: number[]; children: React.ReactNode[]}) {
+/** On a phone a long table shows its first PHONE_ROWS rows and any British riders, then "Show all" (road.css `.road-cut`);
+ * a search shows every match. Wide screens show it all. */
+const PHONE_ROWS = 30;
+
+function Table({cols, numeric, children, cut}: {cols: string[]; numeric: number[]; children: React.ReactNode[]; cut: boolean}) {
+  const [all, setAll] = useState(false);
   if (!children.length) return NO_MATCH;
-  return <PhoneTable className="gl-table-dense road-table road-places"
-    head={cols.map((c, i) => <Th key={c} className={numeric.includes(i) ? "gl-num" : ""}>{c}</Th>)}>{children}</PhoneTable>;
+  const short = cut && !all && children.length > PHONE_ROWS + 10;
+  return <>
+    <PhoneTable className={`gl-table-dense road-table road-places${short ? " road-cut" : ""}`}
+      head={cols.map((c, i) => <Th key={c} className={numeric.includes(i) ? "gl-num" : ""}>{c}</Th>)}>{children}</PhoneTable>
+    {short && <button type="button" className="gl-btn road-show-all"
+      onClick={() => { setAll(true); track("road_table_expanded", {rows: children.length}); }}>Show all {children.length} riders</button>}
+  </>;
 }
 
 function Abandons({e, at}: {e: Edition; at: number}) {

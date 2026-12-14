@@ -1,6 +1,7 @@
-import {Fragment} from "react";
+import {Fragment, useState} from "react";
 import {Link} from "react-router";
-import {Badge} from "../../gridline";
+import {Badge, Icon} from "../../gridline";
+import {track} from "../../lib/analytics";
 import {catShort, channelShort, dayLabel, groupBy, KIND_LABEL, monthLabel, raceTime, supportTimes, timesUrl} from "./format";
 import {GroupRow, PhoneTable, Td, Th, Tr} from "../../lib/PhoneTable";
 import {seriesStyle} from "./components";
@@ -16,8 +17,22 @@ function Times({e}: {e: EventView}) {
     {w || m ? <div className="cx-nowrap gl-n">
       {url ? <a className="cx-times-link tap" href={url} target="_blank" rel="noopener" title="From the organiser's site">{times}</a> : times}
     </div> : <span className="muted">TBC</span>}
-    {groups.length > 0 && <div className="cx-sub" title={supportTimes(e) || others.join(", ")}>+ {groups.join(" & ")}{e.categories_confirmed ? "" : "?"}</div>}
+    {groups.length > 0 && <Support e={e} label={`+ ${groups.join(" & ")}${e.categories_confirmed ? "" : "?"}`} others={others} />}
   </>;
+}
+
+/** "+ U23 & juniors": once their times are known, a tap shows them (a phone has no hover) */
+function Support({e, label, others}: {e: EventView; label: string; others: string[]}) {
+  const [open, setOpen] = useState(false);
+  const times = supportTimes(e);
+  if (!times) return <div className="cx-sub" title={others.join(", ")}>{label}</div>;
+  return <div className="cx-sub">
+    <button type="button" className="cx-support" aria-expanded={open} title={open ? undefined : times}
+      onClick={() => { if (!open) track("cx_support_times_opened", {event: e.id}); setOpen(!open); }}>
+      {label} <Icon name="chevron-down" size={12} />
+    </button>
+    {open && <div className="gl-n cx-support-times">{times.split(" · ").map((t) => <div key={t} className="cx-nowrap">{t}</div>)}</div>}
+  </div>;
 }
 
 function Watch({e}: {e: EventView}) {
@@ -38,13 +53,20 @@ function Results({e, past}: {e: EventView; past: boolean}) {
 }
 
 function Videos({e, past}: {e: EventView; past: boolean}) {
-  const vs = (e.videos ?? []).filter((v) => v.kind !== "interview");
+  const [more, setMore] = useState(false);
+  const vs = (e.videos ?? []).filter((v) => v.kind !== "interview").slice(0, 8);
   if (!vs.length) return e.done ? <span className="cx-sub">{past ? "—" : "none yet"}</span> : null;
-  return <>{vs.slice(0, 8).map((v) => <div key={v.video_id} className="cx-nowrap">
+  // On a phone the same video from a second channel waits behind "+ n more" (the list is in channel order)
+  const seen = new Set<string>();
+  const alt = vs.map((v) => { const k = `${v.kind} ${v.category}`; const again = seen.has(k); seen.add(k); return again; });
+  const alts = alt.filter(Boolean).length;
+  return <>{vs.map((v, i) => <div key={v.video_id} className={`cx-nowrap${alt[i] && !more ? " cx-video-alt" : ""}`}>
     <a href={v.url} target="_blank" rel="noopener" title={`${v.title} (${v.channel})`}>
       ▶ {KIND_LABEL[v.kind]}{catShort(v.category) && ` · ${catShort(v.category)}`}
     </a> <span className="cx-sub">{channelShort(v.channel)}</span>
-  </div>)}</>;
+  </div>)}
+  {alts > 0 && !more && <button type="button" className="cx-video-more" onClick={() => setMore(true)}>+ {alts} more</button>}
+  </>;
 }
 
 export type SeasonSort = "newest" | "oldest" | "az";

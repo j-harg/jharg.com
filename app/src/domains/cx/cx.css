@@ -112,6 +112,14 @@
 .cx-table td.cx-results-cell { min-width: 190px; }
 .cx-table td:first-child { width: 7.5em; }
 
+/* "+ U23 & juniors": opens their start times */
+.cx-support { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 2px; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.cx-support[aria-expanded="true"] svg { transform: rotate(180deg); }
+.cx-support-times { color: var(--ink); }
+@media (pointer: coarse) { .cx-support { padding: var(--space-2) 0; margin: calc(-1 * var(--space-2)) 0; } }
+/* "+ n more" in the season table's videos: phones only */
+.cx-video-more { display: none; }
 /* The season on a phone (lib/PhoneTable): date | race, then (to come) start times and where to watch, or (raced) the
    winners and a button per video. The whole row opens the results. */
 @media (max-width: 640px) {
@@ -130,6 +138,16 @@
     font-size: 12px; line-height: 16px; }
   .cx-videos > div > a { position: static; color: var(--ink); text-decoration: none; }
   .cx-videos > div > a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  /* the same video from a second channel, until "+ n more" is tapped */
+  .cx-videos > .cx-video-alt { display: none; }
+  .cx-video-more { display: inline-block; position: relative; z-index: 2; padding: 5px var(--space-2); border: 1px dashed var(--line-strong);
+    border-radius: 999px; background: none; color: var(--ink-muted); font: inherit; font-size: 12px; line-height: 16px; cursor: pointer; }
+  /* Latest videos: a row to swipe, the next card showing at the edge */
+  .cx-latest .gs-video-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin: 0 calc(-1 * var(--space-4)); padding: 0 var(--space-4) var(--space-2);
+    scroll-padding: 0 var(--space-4); scrollbar-width: none; }
+  .cx-latest .gs-video-grid::-webkit-scrollbar { display: none; }
+  .cx-latest .gs-video { scroll-snap-align: start; }
 }
 
 /* Page title with the season picker beside it (under it on narrow screens) */

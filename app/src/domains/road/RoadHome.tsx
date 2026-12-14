@@ -113,7 +113,8 @@ export function RoadHome() {
 
     <RoadTimeline eds={eds} year={season.year} genders={genders} />
 
-    <div className="road-section">
+    {/* on a phone the season's best (Leaderboards) comes before this: it's short, and this is screens long (road.css) */}
+    <div className="road-section road-races">
       <h2 className="heading-2">{raced ? "Races and winners" : "The races"}</h2>
       {eds.length === 0 ? <p className="body muted">No races match these filters.</p> : <PhoneTable
         wrapClassName="road-season-wrap" className="road-table road-season-table" head={<>

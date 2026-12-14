@@ -1,6 +1,6 @@
 # Making the site work on phones
 
-Audited 6 December 2026. Steps 1 to 3 are done; **step 4 is next**.
+Audited 6 December 2026. Steps 1 to 4 are done; **step 5 is next**.
 
 The approach: one site that adapts, fixing the shared piece rather than each page, and rearranging content on a phone
 rather than removing it (Google indexes the phone version).
@@ -9,8 +9,8 @@ rather than removing it (Google indexes the phone version).
 2. Done: every other table, except `/road/races/` (a real grid: it scrolls sideways with its first column fixed) and the
    short one in the pricing article.
 3. Done: small shared fixes (below), with Gridline 3.1.0.
-4. **Next: page order and length** (below).
-5. Move the table layout to Gridline, with tests at phone width.
+4. Done: page order and length (below).
+5. **Next:** move the table layout to Gridline, with tests at phone width.
 
 ## Checking
 
@@ -33,14 +33,19 @@ the computer's address with `:4174` in the phone's browser. At 641px and wider n
 Left on purpose: riders' names in the list of abandons (a run of text), stage numbers in the list of stages (the whole row opens
 the same page), and the letters inside the timelines' small pills.
 
-## Step 4: page order and length
-Screens of scrolling now: cx 15.4, a stage 14.0, road 13.3, one-day race 13.1, race overall 12.4, DUoS 10.6, rider 9.9.
-- `/cx/`: "Latest videos" is 8 full-width cards (about 3.5 screens) above the season: a row to swipe, or fewer. The season table
-  itself came out 30% longer than the sideways one; its video buttons take the most room.
-- `/road/`: "The season's best" comes after about 9 screens of races.
-- Stats two across, and a compact podium.
-- Phones have no Day/Night switch (`.shell-theme` is hidden at 640px and under).
-- Details only in `title` tooltips, which a tap doesn't show.
+## Step 4, done: page order and length
+Screens of scrolling at 375px (`check-phone.mjs`), before → after: cx 15.5 → 12.1, a stage 14.0 → 5.1, one-day race 13.1 → 4.7,
+race overall 12.4 → 4.5. Wide screens are unchanged.
+- `/cx/`: "Latest videos" is a row to swipe (`.cx-latest`), the next card showing at the edge. In the season table, a video
+  that a second channel also posted waits behind "+ n more".
+- `/cx/`: "+ U23 & juniors" opens those races' start times on a tap (they were only in a hover tooltip).
+- `/road/`: "The season's best" comes before the races and winners (it's short; they're screens long). Same length, but
+  the summary is no longer 9 screens down.
+- Results tables on a race page show the top 30 and every British rider, then "Show all n riders". A search shows every match.
+- The Day/Night switch is in the footer on phones (`.shell-theme-foot`).
+- Stats were already two to a row, and the podium is a third of a screen: left as they are.
+- Still long, and fine for now: `/road/` 13.4 (its races table), past cx seasons 10.7 (every race has results and videos),
+  DUoS 10.8 and TNUoS 9.6 (articles), a rider 10.0 (a screen per season).
 
 ## Guidance
 - Tap sizes: [WCAG's 24px minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html),

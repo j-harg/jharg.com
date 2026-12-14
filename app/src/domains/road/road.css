@@ -223,6 +223,17 @@
 /* Overall, during: the latest stage and the next */
 .road-now { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-6) 0 var(--space-5); }
 @media (max-width: 640px) { .road-now { grid-template-columns: minmax(0, 1fr); } }
+/* Phones: the season's best (short) before the races and winners (screens long), under the filters it shares */
+@media (max-width: 640px) {
+  .road-season { display: flex; flex-direction: column; }
+  .road-season > .road-races { order: 1; }
+}
+/* Results tables on a phone: the first 30 rows and British riders, until "Show all" (EditionPage Table) */
+.road-show-all { display: none; }
+@media (max-width: 640px) {
+  .road-cut tbody tr:nth-child(n+31):not(.road-gb) { display: none; }
+  .road-show-all { display: flex; width: 100%; justify-content: center; margin-top: var(--space-3); }
+}
 /* the whole card opens the stage (its heading's link covers it); the highlights pill sits above that */
 .road-now-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); padding: var(--space-4);
   border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-raised); }
