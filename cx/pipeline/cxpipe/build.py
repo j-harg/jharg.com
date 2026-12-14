@@ -58,7 +58,7 @@ def uci_events(cfg: dict, cal: list[dict], wc_rows: list[dict], warnings: list[s
             place = venues.get(town.group(1).strip(), town.group(1).strip())
         if champ:
             series, name, categories, cat_known = "champs", champ["name"], cats["championship"], True
-            broadcast = bc.get("worlds" if champ["cls"] == "CM" else "champs")
+            broadcast = bc.get({"CM": "worlds", "CC": "europeans"}.get(champ["cls"], "champs"))
         else:
             name, categories, broadcast = f"{cfg['series'][series]['short']} {place}", cats["elite"], bc.get(series)
             if series == "x2o":  # these go by their own names: 'X2O Badkamers Trofee - Krawatencross'
@@ -119,7 +119,7 @@ def build_events(cfg: dict, cal: list[dict], wc_rows: list[dict], nt_rows: list[
             "categories_confirmed": False,
             "races": [{"category": c, "start_utc": None, "time_source": None}
                       for c in cats[x.get("categories", "elite")]],
-            "winners": {}, "broadcast_uk": bc.get(x["series"]),
+            "winners": {}, "broadcast_uk": bc.get(x.get("broadcast", x["series"])),
             "confirmed": bool(x.get("confirmed", False)), "note": x.get("note"),
         })
 
@@ -240,7 +240,7 @@ def render_ics(events: list[dict], cfg: dict, page_url: str, stamp: str, kind: s
             parts.append("⏱ Start times: not out yet")
         b = ev.get("broadcast_uk")
         if b:
-            unsure = b.get("confidence") != "confirmed" and not b["where"].lower().startswith("check")
+            unsure = b.get("confidence") == "likely"
             parts.append(f"📺 UK: {b['where']}" + (" (check listings)" if unsure else ""))
         if ev.get("note"):
             parts.append(f"📝 {ev['note']}")

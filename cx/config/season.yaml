@@ -74,18 +74,26 @@ categories:
 
 # Where to watch from the UK. Confidence is shown on the page; revisit each autumn.
 broadcast_uk:
-  wc:     {where: "TNT Sports / HBO Max", confidence: likely,
-           source: "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"}
-  sp:     {where: "HBO Max (TNT Sports)", confidence: likely,
-           source: "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"}
-  x2o:    {where: "HBO Max (TNT Sports)", confidence: likely,
-           source: "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"}
-  hg:     {where: "HBO Max (TNT Sports)", confidence: likely,
-           source: "https://www.domestiquecycling.com/en/news/how-to-watch-the-2026-2027-cyclocross-season-on-television/"}
-  worlds: {where: "TNT Sports / HBO Max", confidence: likely,
-           source: "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"}
-  champs: {where: "Check listings", confidence: unknown}
-  nt:     {where: "Check British Cycling channels", confidence: unknown}
+  # One wording for everything TNT shows: the page's "Watching in the UK" (cx/CalendarPage.tsx) says how to get it.
+  # Some Superprestige, X²O and HG Cross races are live only on HBO Max, with highlights on TNT's channels later.
+  wc:        {where: "TNT Sports & HBO Max", confidence: likely,
+              source: "https://www.cyclingweekly.com/racing/uci-cyclo-cross-world-cup-tv-guide"}
+  sp:        {where: "TNT Sports & HBO Max", confidence: likely,
+              source: "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"}
+  x2o:       {where: "TNT Sports & HBO Max", confidence: likely,
+              source: "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"}
+  hg:        {where: "TNT Sports & HBO Max", confidence: likely,
+              source: "https://www.domestiquecycling.com/en/news/how-to-watch-the-2026-2027-cyclocross-season-on-television/"}
+  worlds:    {where: "TNT Sports & HBO Max", confidence: likely,
+              source: "https://procyclinguk.com/how-to-watch-cyclocross-in-the-uk-2026-27/"}
+  europeans: {where: "TNT Sports & HBO Max", confidence: likely,
+              source: "https://procyclinguk.com/how-to-watch-european-cyclocross-championships-zeddam-2026/"}
+  # other countries' national championships: on their own TV only
+  champs:    {where: "Not on UK TV", confidence: unknown}
+  # British Cycling streamed them on YouTube in 2022-24, behind a £2.99 paywall in 2026; 2027 not announced
+  champs_gbr: {where: "British Cycling's YouTube, if streamed", confidence: unknown,
+               source: "https://www.cyclingweekly.com/racing/british-cycling-puts-paywall-on-national-cyclo-cross-championships"}
+  nt:        {where: "Not on UK TV", confidence: unknown}
 
 # Where each series' start times are (cxpipe/programmes.py): the organiser's calendar page, which links to every
 # round, or a page per race, by our name for it. Check a site's terms and robots.txt before adding it. A race with
@@ -127,10 +135,10 @@ video_search:
 results:
   max_per_run: 12
 
-# Events no source lists yet. confirmed: false shows as "TBC" on the page.
+# Events no source lists yet. confirmed: false shows as "TBC" on the page. broadcast: a broadcast_uk key, if not the series'.
 extra_events:
   - {date: "2027-01-10", series: champs, name: "British National Championships", place: "TBC", country: GBR,
-     confirmed: false, categories: championship,
+     confirmed: false, categories: championship, broadcast: champs_gbr,
      note: "National championships share the UCI weekend (Belgian nationals are 9–10 Jan). Venue and exact date not yet found."}
   - {date: "2027-01-10", series: champs, name: "Dutch National Championships", place: "TBC", country: NED,
      confirmed: false, categories: championship,

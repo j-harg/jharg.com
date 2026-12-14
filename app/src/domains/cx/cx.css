@@ -19,6 +19,15 @@
 .cx-card-times { display: flex; gap: var(--space-5); margin: var(--space-2) 0 var(--space-3); }
 .cx-card-times .data-l { display: block; }
 .cx-card-watch { display: flex; align-items: center; gap: var(--space-2); }
+.cx-watch-uk summary { display: flex; align-items: center; gap: var(--space-2); cursor: pointer; list-style: none; width: fit-content; }
+.cx-watch-uk summary::-webkit-details-marker { display: none; }
+.cx-watch-uk summary h2 { margin: 0; }
+.cx-watch-uk summary .gl-icon, .cx-watch-uk summary svg { transition: transform 0.15s; color: var(--ink-muted); }
+.cx-watch-uk[open] summary svg { transform: rotate(180deg); }
+.cx-watch-uk[open] summary { margin-bottom: var(--space-3); }
+.cx-watch-uk p, .cx-watch-uk ul { max-width: 68ch; }
+.cx-watch-uk ul { padding-left: var(--space-5); margin: var(--space-3) 0; }
+.cx-watch-uk li + li { margin-top: var(--space-2); }
 .cx-note { font-style: italic; color: var(--ink-muted); margin-top: var(--space-2); }
 
 /* The "Next up" cards share one grid (subgrid), six rows each: series + countdown, name, date and place,

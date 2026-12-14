@@ -1,6 +1,6 @@
 import {useLayoutEffect, useMemo, useRef, useState} from "react";
 import {Link, useNavigate, useParams} from "react-router";
-import {Breadcrumbs, Callout, Checkbox, EmptyState, SegmentedControl, Select, Stat} from "../../gridline";
+import {Breadcrumbs, Callout, Checkbox, EmptyState, Icon, SegmentedControl, Select, Stat} from "../../gridline";
 import {PageLoading} from "../../lib/PageLoading";
 import {NotFound} from "../../shell/NotFound";
 import {track} from "../../lib/analytics";
@@ -82,6 +82,7 @@ export function CalendarPage() {
 }
 
 function SeasonPage({seasonKey}: {seasonKey?: string}) {
+  const [watchOpenAtLoad] = useState(() => window.location.hash === "#watch-uk");
   const {state, season, events, index, past} = useSeason(seasonKey);
   const navigate = useNavigate();
   const [picked, setPicked] = useState<SeriesKey[]>(SERIES_ORDER);
@@ -170,6 +171,24 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
           ? <div className="cx-cards">{nextEvents.map((e) => <EventCard key={e.id} e={e} season={season} today={today} />)}</div>
           : <p className="muted">No more races this season.</p>}
       </section>
+
+      {/* Closed until asked for: the cards' "how to watch" links open it (openWatchUk), and so does a link to #watch-uk */}
+      <details className="section cx-watch-uk" id="watch-uk" open={watchOpenAtLoad || undefined}
+        onToggle={(ev) => { if (ev.currentTarget.open) track("watch_uk_opened", {}); }}>
+        <summary><h2 className="heading-2">Watching in the UK</h2><Icon name="chevron-down" size={20} /></summary>
+        <p>TNT Sports shows the World Cup, Superprestige, {season.series.x2o.short}, {season.series.hg.short}, the
+          European Championships and the Worlds live. There are two ways to get it:</p>
+        <ul>
+          <li><strong>On TV:</strong> the TNT Sports channels, as an add-on to Sky, Virgin Media, BT or EE TV.</li>
+          <li><strong>Streaming:</strong> the <a href="https://www.hbomax.com/gb/en" target="_blank" rel="noopener">HBO Max</a> app,
+            on a plan with TNT Sports in it: £30.99 a month, or £25.99 a month for a year. HBO Max's cheaper plans
+            have no sport.</li>
+        </ul>
+        <p>Some Superprestige, {season.series.x2o.short} and {season.series.hg.short} races are live only on HBO Max,
+          with highlights on the TV channels later, so check TNT's schedule that week. The National Trophy and other
+          countries' national championships aren't on UK TV; British Cycling has streamed the British championships on
+          its YouTube channel in some years. Prices as of December 2026.</p>
+      </details>
 
       <section className="section">
         <h2 className="heading-2">Latest videos</h2>

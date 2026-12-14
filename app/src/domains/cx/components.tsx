@@ -26,6 +26,12 @@ export const CX_FEEDS: Feed[] = [
 /** "Add to calendar" for the cx feeds. Sits beside the season picker. */
 export const AddToCalendar = () => <AddToCalendarMenu feeds={CX_FEEDS} />;
 
+/** Opens the page's "Watching in the UK" (CalendarPage) before the browser scrolls to it. */
+function openWatchUk() {
+  const d = document.getElementById("watch-uk");
+  if (d instanceof HTMLDetailsElement) d.open = true;
+}
+
 export function EventCard({e, season, today}: {e: EventView; season: Season; today: string}) {
   const uk = e.broadcast_uk, support = supportTimes(e), url = timesUrl(e);
   return <Card className="cx-card" style={seriesStyle(e.series)}
@@ -42,8 +48,8 @@ export function EventCard({e, season, today}: {e: EventView; season: Season; tod
       {support}{support && url && " · "}{url && <a className="tap" href={url} target="_blank" rel="noopener">Organiser's page</a>}
     </div>}
     <div className="cx-card-watch body-s">
-      <Icon name="external" size={16} />
-      <span>{uk?.where ?? "TBC"}{uk && uk.confidence !== "confirmed" && <span className="muted"> (check listings)</span>}</span>
+      <Icon name="info" size={16} />
+      <span>{uk?.where ?? "TBC"}{uk?.confidence === "likely" && <> · <a className="tap" href="#watch-uk" onClick={openWatchUk}>how to watch</a></>}</span>
     </div>
     {e.note && <div className="cx-note caption">{e.note}</div>}
   </Card>;
