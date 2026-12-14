@@ -1,6 +1,6 @@
-"""Is a cyclocross update worth running now? For the outside timer (ideas: .github/workflows/cx-update.yml).
+"""Is a cyclocross update worth running now? For the 15-minute runs of .github/workflows/cx-update.yml.
 
-The timer starts the update every 15 minutes through the day; this decides, in a second and with no network, whether
+GitHub starts the update every 15 minutes through the day; this decides, in a second and with no network, whether
 that run does anything. It's due when an elite race finished (its start plus RACE_MINUTES) in the last WINDOW_HOURS
 and its winner or highlights aren't in yet. Otherwise the run stops here, and GitHub's own daily runs carry on as before.
 

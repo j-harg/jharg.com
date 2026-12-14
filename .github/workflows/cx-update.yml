@@ -7,6 +7,10 @@ on:
     # fetching each run (and does nothing off-season except on Mondays): see cx/pipeline/update.py.
     - cron: "17 5 * * *"
     - cron: "47 18 * * 5,6,0"
+    # Every 15 minutes through the racing day (UTC), for same-day winners and highlights. GitHub starts these late
+    # too, but one late run no longer holds up the day. Each goes ahead only when a race has just finished and its
+    # winner or highlights aren't in (cx/pipeline/due.py); otherwise it stops after a second. docs/faster-updates.md
+    - cron: "7,22,37,52 9-23 * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -14,9 +18,9 @@ on:
         type: boolean
         default: false
       timer:
-        # The outside timer (docs/faster-updates.md) starts a run every 15 minutes; it goes ahead only when a race has
-        # just finished and its winner or highlights aren't in yet (cx/pipeline/due.py).
-        description: "Started by the outside timer: run only if a race has just finished"
+        # As the 15-minute schedule does: go ahead only when a race has just finished and its winner or highlights
+        # aren't in yet (cx/pipeline/due.py). For testing, or an outside timer (docs/faster-updates.md).
+        description: "Run only if a race has just finished (as the 15-minute schedule does)"
         type: boolean
         default: false
 
@@ -35,9 +39,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Anything due? (timer runs only)
+      - name: Anything due? (15-minute runs only)
         id: due
-        if: inputs.timer
+        if: inputs.timer || github.event.schedule == '7,22,37,52 9-23 * * *'
         run: python3 cx/pipeline/due.py && echo "go=true" >> "$GITHUB_OUTPUT" || echo "go=false" >> "$GITHUB_OUTPUT"
 
       - uses: astral-sh/setup-uv@v6
@@ -74,10 +78,10 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # Not for timer runs: a source down for an hour on a race day would send an email every 15 minutes, and the
-      # daily runs still report it
+      # Not for the 15-minute runs: a source down for an hour on a race day would send an email every 15 minutes,
+      # and the daily runs still report it
       - name: Fail on source warnings
-        if: steps.run.outputs.source_warning == 'true' && !inputs.timer
+        if: steps.run.outputs.source_warning == 'true' && !inputs.timer && github.event.schedule != '7,22,37,52 9-23 * * *'
         run: |
           echo "::error::One or more cyclocross sources failed; cached data was used. See 'Run pipeline' log."
           exit 1
