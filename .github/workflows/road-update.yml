@@ -7,10 +7,18 @@ on:
     # nothing once no season is under way: see road/pipeline/update.py.
     - cron: "23 6 * * *"
     - cron: "53 21 * * *"
+    # Every 30 minutes, for a stage's result and highlights the same day. Each goes ahead only when a stage (or a
+    # one-day race) may have just finished without its result or highlights (road/pipeline/due.py); otherwise it
+    # stops after a second. Any hour: races in Australia finish in the early hours UTC. docs/faster-updates.md
+    - cron: "11,41 * * * *"
   workflow_dispatch:
     inputs:
       videos_all:
         description: "Also match highlights for every season (after reading the channels' uploads)"
+        type: boolean
+        default: false
+      timer:
+        description: "Run only if a stage has just finished (as the half-hourly schedule does)"
         type: boolean
         default: false
 
@@ -28,17 +36,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Anything due? (half-hourly runs only)
+        id: due
+        if: inputs.timer || github.event.schedule == '11,41 * * * *'
+        run: python3 road/pipeline/due.py && echo "go=true" >> "$GITHUB_OUTPUT" || echo "go=false" >> "$GITHUB_OUTPUT"
+
       - uses: astral-sh/setup-uv@v6
+        if: steps.due.outputs.go != 'false'
 
       - name: Run pipeline
+        if: steps.due.outputs.go != 'false'
         # The raw DataRide cache (road/cache/raw) is gitignored, so this run asks DataRide only about races
         # just finished; finished editions are kept as committed. Highlights need the YouTube key.
-        run: uv run road/pipeline/update.py ${{ inputs.videos_all && '&& uv run road/pipeline/videos.py' || '' }}
+        # (a half-hourly run: --quick, the race just run and not the route of every race to come)
+        run: uv run road/pipeline/update.py ${{ steps.due.outputs.go == 'true' && '--quick' || '' }} ${{ inputs.videos_all && '&& uv run road/pipeline/videos.py' || '' }}
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
 
       - name: Commit if changed
         id: commit
+        if: steps.due.outputs.go != 'false'
         run: |
           git add public/road road/cache
           if git diff --cached --quiet; then

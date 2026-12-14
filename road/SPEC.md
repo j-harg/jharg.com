@@ -162,7 +162,7 @@ Race ids are stable across years and say the gender when two races share a name:
   - **Stages** (`.../stages/`; "Route" before the start): the terrain strip (every stage a link; before the start all in colour, the race's shape), then one row per stage. Raced: who won, who led after it (bold with the jersey when it changed hands), the highlights. To come: date, terrain and distance, the next one marked.
   - **Story** (`.../story/`, once a stage is raced): how it unfolded, the top 10's gaps (a playable SVG chart, `StoryPlayer.tsx`) and who held each jersey, up to the latest stage; pick a stage on the strip, or press Play, to see the race as it stood after it. No visible heading: the strip comes first, 16px under the tabs, as on Stages and a stage's page, so it stays put between them. The only place the page goes back in time.
 - **`/road/races/<race>/<year>/stage-<n>`** (under Stages): the race's stages as the terrain strip, this one ringed, each a link, and under it "‹ All N stages" back to the list; then who won (no medals: it's one day of many), what it did to each jersey, the highlights, the stage result and the standings after it. A stage to come says when. At the foot, the stages either side as cards (route, terrain, who won).
-- **A race under way** shows as "before" until the pipeline holds partial results (it keeps a race planned until it's over); the during view is ready for when it does. In `npm run dev`, `?asof=<n>` previews a finished race as if only n stages had been raced.
+- **A race under way** shows the during view from its first stage's results: the pipeline writes the stages raced so far, the rest of the route planned, and `under_way` (December 2026). In `npm run dev`, `?asof=<n>` previews a finished race as if only n stages had been raced.
 - **One-day races and the championships:** one result table, using the layout of /cx/ results pages.
 
 **Wiring:**
@@ -187,7 +187,7 @@ Race ids are stable across years and say the gender when two races share a name:
 6. **Season tables and rider pages:** wins, stage wins, days in the lead, per rider and team, from `public/road/data/riders/<year>.json`; a page per rider at `/road/riders/<id>/`. *Done 5 Dec 2026.*
 7. **Earlier seasons, 2020–2025:** per-season race config (UCI name aliases, `seasons`, `eras`), jersey colours from each edition's infobox, the Women's WorldTour races of those years; race pages (`/road/races/`, `/road/races/<race>/`), a year picker on edition pages, a file per rider. *Done 5 Dec 2026.*
 8. **The 2027 season, as a calendar:** every race with its dates from the UCI calendar, and routes from Wikipedia as they're announced; the calendar feed `public/road/races.ics`; a daily workflow adding results as races finish. *Done 5 Dec 2026.* See "Upcoming seasons" below.
-9. **Later:** stage races' standings while they're under way, rider pages shared with /cx/, team classification from Wikipedia, videos, and seasons before 2020 (DataRide goes back to 2009).
+9. **Later:** rider pages shared with /cx/, team classification from Wikipedia, videos, and seasons before 2020 (DataRide goes back to 2009).
 
 ## Upcoming seasons
 
@@ -197,7 +197,7 @@ Race ids are stable across years and say the gender when two races share a name:
 - The season file marks those editions `upcoming` (no winner); `seasons.json` gives each season's `raced` count, and `/road/` opens on the newest season with any (`currentSeason` in `data.ts`), so it stays on 2026 until the first 2027 race has results.
 - The riders file leaves upcoming races out.
 - Pages: the season page lists the races with their countries, the next race and how far off it is; an edition page shows a "Starts in N days" note, the route table and the last five winners; the race and every-race pages list the edition to come with its dates. No stage pages until it's raced.
-- **Daily update:** `.github/workflows/road-update.yml` (06:23 and 21:53 UTC) runs `road/pipeline/update.py`, which runs `backfill.run(year, update=True)` for each season still under way. A race already built and finished more than `RECHECK_DAYS` (3) ago is left alone; one just finished is fetched fresh each run for those 3 days (results fill in), and its Wikipedia page asked again; one DataRide has but with no results yet stays planned. A race under way stays planned until its last day is over (no partial standings yet). CI has no raw cache, so this keeps each run to the races that changed. It commits `public/road` and `road/cache` and calls `deploy.yml`. A new season is started once by hand (`backfill.py 2028`).
+- **Daily update:** `.github/workflows/road-update.yml` (06:23 and 21:53 UTC) runs `road/pipeline/update.py`, which runs `backfill.run(year, update=True)` for each season still under way. A race already built and finished more than `RECHECK_DAYS` (3) ago is left alone; one just finished is fetched fresh each run for those 3 days (results fill in), and its Wikipedia page asked again; one DataRide has but with no results yet stays planned. A stage race under way is fetched fresh every run and built from the stages raced so far (`editions.finish_route`: the rest of the route as planned, from Wikipedia, whether or not DataRide lists those stages yet), marked `under_way`; its summary in the season file has no winner but `leader` and `raced`, and the riders' season leaves it out until it ends. Every 30 minutes a run also starts that goes ahead only when a stage (or a one-day race) may have just finished, from 14:00 in the race's time zone for 12 hours, without its result or highlights (`road/pipeline/due.py`); it passes `--quick`, so races to come keep their cached route. CI has no raw cache, so this keeps each run to the races that changed. It commits `public/road` and `road/cache` and calls `deploy.yml`. A new season is started once by hand (`backfill.py 2028`).
 
 **2027 (5 Dec 2026):** the UCI lists all of our races already: 61 WorldTour races (36 men's, 25 women's, the same as 2026 plus the Tour de Romandie Féminin back for 2027) and the Worlds (Haute-Savoie, 24 Aug – 5 Sept) and Europeans (Denmark, 28 Sept – 3 Oct), whose events' days aren't set. Only the Tour de France and Tour de France Femmes have their routes on Wikipedia so far.
 
@@ -221,8 +221,7 @@ One video per one-day race and per stage, linked, never embedded (the Tour and V
 
 ## Open questions
 
-- **A live 2027?** The calendar and a daily results update are built (see "Upcoming seasons"); results appear the day after a race ends. Still open for a fully live season: the men's Tour Down Under runs 19–24 January 2027 and the women's 22–24 January (UCI calendar), so a self-updating season needs the pipeline working by mid-January. It also needs:
-  - standings after each stage while a race is under way (the daily run waits for its last day);
+- **A live 2027?** The calendar, results stage by stage while a race is on, and half-hourly runs after a stage are built (see "Upcoming seasons"); the first real test is the men's Tour Down Under, 19–24 January 2027 (the women's 22–24 January). Still open:
   - expected finish times and UK broadcasters;
   - spoiler hiding, which matters more than for cyclocross because people watch the Tour in the evening.
 

@@ -20,7 +20,8 @@ def _one_day(ed: dict) -> bool:
 
 def build(year: int, eds: list[dict], notes: list[str]) -> dict:
     # races not yet run have no riders: left out until they're raced
-    eds = sorted((e for e in eds if not e.get("upcoming")), key=lambda e: (e["start"], e["gender"], e["name"]))
+    # a race under way counts once it's over: its standings so far aren't its places
+    eds = sorted((e for e in eds if not e.get("upcoming") and not e.get("under_way")), key=lambda e: (e["start"], e["gender"], e["name"]))
     races, teams, team_pos = [], [], {}
     riders: dict[str, dict] = {}
 

@@ -61,6 +61,8 @@ export interface Edition {
   sources: {uci: string; dataride: number | null; wikipedia: string | null};
   /** not yet run: dates from the UCI calendar, stages (no results) once Wikipedia has the route */
   upcoming?: boolean;
+  /** a stage race started and not finished: the stages raced have results, the rest are planned (no results) */
+  under_way?: boolean;
   /** a championship event whose day isn't set yet: start–end are the championships' */
   day_tbc?: boolean;
   venue?: string;
@@ -77,6 +79,10 @@ export interface EditionSummary {
   tier?: Tier;
   /** not yet run (no winner yet) */
   upcoming?: boolean;
+  /** a stage race under way: no winner yet, but who leads after the stages raced so far */
+  under_way?: boolean;
+  raced?: number;
+  leader?: Person | null;
   /** a championship event whose day isn't set: start–end are the championships' */
   day_tbc?: boolean;
   /** an upcoming race's place, as the UCI calendar gives it (often a street address; the feed's LOCATION) */

@@ -78,6 +78,7 @@ export function RacesPage() {
                     ? <a href={editionPath(r.race, y)} title={`${e.name} ${y}: ${isTeamRace(e) ? e.winner.team : `${e.winner.name} (${e.winner.team ?? e.winner.nation})`}`}>
                       {isTeamRace(e) ? e.winner.team : surname(e.winner.name)}</a>
                     : e?.upcoming ? <a href={editionPath(r.race, y)} className="muted" title={`${e.name} ${y}: still to come`}>{shortDate(e.start)}</a>
+                    : e?.under_way ? <a href={editionPath(r.race, y)} className="muted" title={`${e.name} ${y}: under way${e.leader ? `, ${e.leader.name} leads` : ""}`}>On now</a>
                     : e ? <a href={editionPath(r.race, y)} className="muted">–</a> : null}</td>;
                 })}
               </tr>];

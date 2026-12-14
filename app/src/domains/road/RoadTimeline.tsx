@@ -28,7 +28,7 @@ export function RaceMark({e}: {e: Classed}) {
 function tip(e: EditionSummary) {
   return `${e.name}${e.tier ? ` (${e.tier === "monument" ? "Monument" : "classic"})` : ""}\n${rangeLabel(e.start, e.end)}` +
     (e.day_tbc ? " (day to be set)" : "") + (isStage(e) && e.stages ? ` · ${e.stages} stages` : "") +
-    (e.winner ? `\nWon by ${e.stages === 1 && e.types[0] === "ttt" ? e.winner.team : e.winner.name}` : e.upcoming ? "\nTo come" : "");
+    (e.winner ? `\nWon by ${e.stages === 1 && e.types[0] === "ttt" ? e.winner.team : e.winner.name}` : e.under_way ? `\nUnder way${e.leader ? `: ${e.leader.name} leads` : ""}` : e.upcoming ? "\nTo come" : "");
 }
 
 /** The season on one time axis, drawn like /cx/'s: a row per gender (races that overlap get lanes), stage races

@@ -41,14 +41,14 @@ function RoadSnapshot() {
   const index = useRoadSeasons();
   const res = useRoadSeason(index ? currentSeason(index) ?? null : null);
   if (res.status !== "ready") return <p className="body-s muted">Loading the season…</p>;
-  const eds = BIG.map((id) => res.data.editions.find((e) => e.race === id)).filter((e) => e?.winner);
+  const eds = BIG.map((id) => res.data.editions.find((e) => e.race === id)).filter((e) => e?.winner || e?.leader);
   const first = index!.seasons[index!.seasons.length - 1]?.year;
   return <>
     <div className="overline muted">The {res.data.year} Grand Tours</div>
     <ul className="home-list">
       {eds.map((e) => <li key={e!.id}>
         <Link to={editionPath(e!.race, res.data.year)} className="label">{e!.name}</Link>
-        <div className="caption muted">{e!.winner!.name} · {e!.winner!.team}</div>
+        <div className="caption muted">{e!.winner ? `${e!.winner.name} · ${e!.winner.team}` : `${e!.leader!.name} leads after ${e!.raced} of ${e!.stages} stages`}</div>
       </li>)}
     </ul>
     {first && first !== res.data.year && <p className="body-s home-road-more">

@@ -11,9 +11,14 @@ export const isChamps = (e: Classed) => e.class === "CM" || e.class === "CC";
 export const isStage = (e: Classed) => e.class.startsWith("2.");
 export const isTeamRace = (e: EditionSummary) => e.stages === 1 && e.types[0] === "ttt";
 
+/** "Leads after 5 of 21 stages": a race under way */
+export const underWay = (e: EditionSummary) => `Leads after ${e.raced} of ${e.stages} stages`;
+
 /** The winner as a line: "Tadej Pogačar" with the team (a championship: the nation) under it. */
 export function Winner({e}: {e: EditionSummary}) {
   if (e.upcoming) return <span className="caption muted">To come</span>;
+  if (e.under_way) return e.leader ? <><a href={riderPath(e.leader.id)} className="label">{e.leader.name}</a>
+    <div className="caption muted">{underWay(e)}</div></> : <span className="caption muted">Under way</span>;
   if (!e.winner) return null;
   // a one-day team time trial (Vårgårda): the winners are a team
   if (isTeamRace(e)) return <><span className="label">{e.winner.team}</span><div className="caption muted">Team time trial</div></>;

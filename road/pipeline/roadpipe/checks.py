@@ -32,6 +32,8 @@ def run(ed: dict, wiki: dict, notes: list[str]) -> None:
             continue
         if not same_rider(riders[win]["name"], w["winner"]):
             notes.append(f"{where} stage {st['n']}: winner is {riders[win]['name']} here, {w['winner']} on Wikipedia")
+    if ed.get("under_way"):  # no final standings yet
+        return
     last = ed["stages"][-1]
     if len(ed["stages"]) == 1 and "standings" not in last:  # a one-day race: its winner against the infobox
         win = next((r[0] for r in last["result"] if r[1] == 1), None)

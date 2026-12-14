@@ -18,6 +18,17 @@ so with one or two runs a day, same-day winners and highlights missed the day.
 - A championship over two days fetches results once its first elite race is done, rather than waiting for the last day.
 - `gh workflow run cx-update.yml -f timer=true` starts a run that behaves like a 15-minute one, for testing.
 
+## Road (from 14 December 2026)
+
+- `road-update.yml` runs every 30 minutes, any hour (races in Australia finish in the early hours UTC). Its first step,
+  `python3 road/pipeline/due.py`, goes ahead only when a stage or one-day race may have finished (from 14:00 in the
+  race's time zone, for 12 hours) and its result or highlights aren't in yet. Road has no start times, so 14:00 is
+  the earliest a stage finishes; most finish between 15:00 and 17:30.
+- Such a run passes `--quick`: the race just run is fetched fresh, and races to come keep their cached route.
+- A stage race under way now has its stages raced so far (`road/SPEC.md`), so these runs show each stage the same day.
+- Every half hour, not 15 minutes: a road run asks DataRide for every stage of the race, more than a cx run does.
+- `gh workflow run road-update.yml -f timer=true` starts a run that behaves like a half-hourly one.
+
 ## If GitHub is still too late: Cloudflare Workers
 
 The first race weekend shows how late the 15-minute runs start (`gh run list --workflow cx-update.yml`, comparing
@@ -35,9 +46,6 @@ We decided against small cron services (such as cron-job.org): the token would s
 
 ## Not yet
 
-- **Road.** A race under way stays planned until it's over (`road/SPEC.md`), so more runs wouldn't show stage
-  results sooner. Doing that means a due check like `due.py` and fetching a stage race's finished stages while it's
-  still on.
 - **Shorts crowding the feed.** A channel's RSS feed lists its latest 15 uploads. On a World Cup day TNT posts more
   Shorts than that, so a highlights video can fall out of the feed between runs; runs every 15 minutes make that
   much less likely, and the daily gap search (the YouTube API's search, for a finished race with no race video we can

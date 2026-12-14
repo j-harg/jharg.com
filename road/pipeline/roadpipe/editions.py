@@ -174,7 +174,7 @@ def _standing(rows: list[dict], kind: str, riders: Riders) -> tuple[list, float 
 
 
 def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, notes: list[str],
-          wikidata: dict | None = None) -> dict:
+          wikidata: dict | None = None, under_way: bool = False) -> dict:
     where = f"{race_id}/{year}"
     riders = Riders(notes, wikidata, national=bool(cfg.get("dataride")))
     # the overall tables' race: "Final Classification" (2026), "Final Result" (2025 and before)
@@ -183,9 +183,10 @@ def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, 
                          key=lambda x: (dataride._ms_date(x["race"]["StartDate"]), _stage_no(x["race"])))
     if final and not stage_races:  # a one-day race: DataRide's only race is "Final Classification"
         stage_races, final = [final], None
-    one_day = len(stage_races) == 1 and final is None
+    one_day = len(stage_races) == 1 and final is None and not under_way  # (a stage race after its first stage)
     wst = wiki.get("stages") or []
-    if not one_day and wiki and len(wst) != len(stage_races):  # (no Wikipedia page: nothing to compare)
+    # (no Wikipedia page: nothing to compare; a race under way may not have its later stages in DataRide yet)
+    if not one_day and wiki and len(wst) != len(stage_races) and not (under_way and len(stage_races) < len(wst)):
         notes.append(f"{where}: Wikipedia has {len(wst)} stages, DataRide {len(stage_races)}")
 
     stages = []
@@ -212,7 +213,7 @@ def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, 
               "note": w.get("note"), "winner_time_s": win, "result": result}
         if team_ranks:
             st["team_ranks"] = team_ranks
-        if not one_day:
+        if not one_day and result:  # (a stage DataRide lists but hasn't raced has no tables yet)
             standings, lead = {}, {}
             for table, kind in STANDINGS.items():
                 if tables.get(table):
@@ -228,7 +229,8 @@ def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, 
             gc = {row[0] for row in standings.get("gc", [])}
             left = [[row[0], row[3]] for row in result if row[3]]
             listed = {a for a, _ in left}
-            left += [[i, None] for i in sorted(prev_gc - gc - listed)]
+            if gc:  # (standings not out yet: nobody has left for want of them)
+                left += [[i, None] for i in sorted(prev_gc - gc - listed)]
             st["abandons"] = left
             prev_gc = gc or prev_gc
         stages.append(st)
@@ -248,6 +250,22 @@ def build(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict, raw: dict, 
                     "wikipedia": wiki.get("title")},
     }
     return edition
+
+
+def finish_route(ed: dict, cfg: dict, year: int, uci: dict, wiki: dict) -> dict:
+    """A stage race under way: the stages raced so far as built, then the rest of the route as planned (from
+    Wikipedia; DataRide may list them already, with no results). Marked `under_way` while a stage is still to come;
+    once the last has results it's an ordinary finished edition. The overall standings are those after the last
+    stage raced, so nothing in it is final: the season's winners and riders' totals wait for the end."""
+    plan = planned(ed["race"], cfg, year, uci, wiki)["stages"]
+    stages = ed["stages"]
+    for st in stages:  # a stage DataRide lists but hasn't raced: Wikipedia's label for it
+        if not st["result"] and st["n"] <= len(plan):
+            st["label"] = st["label"] or plan[st["n"] - 1]["label"]
+    stages += plan[len(stages):]
+    if any(not st["result"] for st in stages):
+        ed["under_way"] = True
+    return ed
 
 
 def planned(race_id: str, cfg: dict, year: int, uci: dict, wiki: dict) -> dict:
