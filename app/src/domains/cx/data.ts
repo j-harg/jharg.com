@@ -1,3 +1,4 @@
+import type {Spoilers} from "../../lib/spoilers";
 import {useMemo} from "react";
 import {useJson, type Loadable} from "../../lib/useJson";
 import type {CxEvent, DerivedResults, RaceResults, Season, SeasonIndex} from "./types";
@@ -10,6 +11,15 @@ export const todayIso = () => new Date().toISOString().slice(0, 10);
 export interface EventView extends CxEvent {
   done: boolean;
   live: boolean;
+  /** spoiler hiding (lib/spoilers.tsx) is on and this race is recent: its winners are left out (hideRecent) */
+  hidden?: boolean;
+}
+
+/** Spoiler hiding: a race finished in the last few days, or on now, loses its winners until revealed */
+export const spoilerKey = (e: {id: string}) => `cx:${e.id}`;
+export function hideRecent(events: EventView[], sp: Spoilers): EventView[] {
+  return events.map((e) => sp.hidden(spoilerKey(e), e.live ? "now" : e.done ? e.end_date ?? e.date : null)
+    ? {...e, hidden: true, winners: undefined} : e);
 }
 
 export const SEASONS_URL = "/cx/data/seasons.json";

@@ -2,6 +2,7 @@ import {Fragment, useLayoutEffect, useRef} from "react";
 import {Icon, Tooltip} from "../../gridline";
 import {track} from "../../lib/analytics";
 import {openWatchUk, TntWays, WatchUk} from "../../lib/WatchUk";
+import {BLANK_THUMB, ShowResult, useSpoilers} from "../../lib/spoilers";
 import {editionPath, riderPath} from "./data";
 import {HighlightLink, PlayIcon, runtime, youtubeUrl} from "../../gridline/sport";
 import {rangeLabel, surname, TERRAIN_LABEL} from "./format";
@@ -16,8 +17,20 @@ export const isTeamRace = (e: EditionSummary) => e.stages === 1 && e.types[0] ==
 export const underWay = (e: EditionSummary) => `Leads after ${e.raced} of ${e.stages} stages`;
 
 /** The winner as a line: "Tadej Pogačar" with the team (a championship: the nation) under it. */
+/** Spoiler hiding (lib/spoilers.tsx): a race's key, and the day of its last result ("now" while it's on) */
+export const spoilerKey = (e: {id: string}) => `road:${e.id}`; // id: "tour-de-france/2027"
+export const lastResult = (e: EditionSummary) => (e.upcoming ? null : e.under_way ? "now" : e.end);
+
+/** Whether a race's result is hidden for now */
+export function useHiddenRace(): (e: EditionSummary) => boolean {
+  const sp = useSpoilers();
+  return (e) => sp.hidden(spoilerKey(e), lastResult(e));
+}
+
 export function Winner({e}: {e: EditionSummary}) {
+  const hidden = useHiddenRace();
   if (e.upcoming) return <span className="caption muted">To come</span>;
+  if (hidden(e)) return <ShowResult k={spoilerKey(e)} section="road" />;
   if (e.under_way) return e.leader ? <><a href={riderPath(e.leader.id)} className="label">{e.leader.name}</a>
     <div className="caption muted">{underWay(e)}</div></> : <span className="caption muted">Under way</span>;
   if (!e.winner) return null;
@@ -102,8 +115,9 @@ export function Dates({e}: {e: EditionSummary}) {
 export const JERSEY_KINDS: Exclude<Kind, "gc">[] = ["points", "mountains", "youth"];
 
 export function Jerseys({e}: {e: EditionSummary}) {
+  const hidden = useHiddenRace();
   const ks = JERSEY_KINDS.filter((k) => e.leaders[k]);
-  if (!ks.length) return null;
+  if (!ks.length || hidden(e)) return null;
   return <ul className="road-season-jerseys">
     {ks.map((k) => <li key={k} title={`${e.jerseys[k]?.name ?? k}: ${e.leaders[k]!.name}`}>
       <span className={`gs-jersey gs-j-${e.jerseys[k]?.colour ?? "none"}`} role="img" aria-label={e.jerseys[k]?.name ?? k} />
@@ -144,11 +158,12 @@ export const videoLabel = (v: RoadVideo, stage: string | null) =>
 const opened = (race: string, stage: number | null, v: RoadVideo, channel: string | undefined, from: string) =>
   track("video_opened", {race, stage: stage ?? undefined, channel, kind: v.kind, from});
 
-/** The video as a card with its thumbnail and length: a stage page's or one-day race's "watch this". */
-export function VideoCard({v, channels, race, stage, label}: {v: RoadVideo; channels: Record<string, string>; race: string;
-  stage: number | null; label: string | null}) {
+/** The video as a card with its thumbnail and length: a stage page's or one-day race's "watch this". blank: no
+ * thumbnail (YouTube's often shows the winner), for a result that's hidden */
+export function VideoCard({v, channels, race, stage, label, blank}: {v: RoadVideo; channels: Record<string, string>; race: string;
+  stage: number | null; label: string | null; blank?: boolean}) {
   const channel = v.channel ? channels[v.channel] : undefined;
-  return <HighlightLink id={v.id} seconds={v.s} overline="Watch" title={videoLabel(v, label)}
+  return <HighlightLink id={v.id} seconds={v.s} overline="Watch" title={videoLabel(v, label)} thumb={blank ? BLANK_THUMB : undefined}
     caption={`${channel ? `${channel} · ` : ""}YouTube ↗`} onOpen={() => opened(race, stage, v, channel, "card")} />;
 }
 

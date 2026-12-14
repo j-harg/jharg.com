@@ -5,11 +5,13 @@ import {ENERGY_PIECES} from "../domains/energy/pieces";
 import {todayIso, useSeason} from "../domains/cx/data";
 import {countdown, dayLabel, raceTime} from "../domains/cx/format";
 import {currentSeason, editionPath, useRoadSeason, useRoadSeasons} from "../domains/road/data";
+import {useSpoilers} from "../lib/spoilers";
 import {SECTIONS} from "../sections";
 import "./home.css";
 
 function CxSnapshot() {
   const {season, events} = useSeason();
+  const sp = useSpoilers();
   if (!season) return <p className="body-s muted">Loading the season…</p>;
   const today = todayIso();
   const next = events.find((e) => !e.done && e.confirmed);
@@ -26,9 +28,10 @@ function CxSnapshot() {
       <div className="overline muted">Latest results</div>
       <Link to={last.results!.page} className="label">{last.name}</Link>
       <div className="caption muted">
+        {sp.hidden(`cx:${last.id}`, last.date) ? "Result hidden" : <>
         {last.winners?.["Elite Women"] && `W: ${last.winners["Elite Women"]}`}
         {last.winners?.["Elite Women"] && last.winners?.["Elite Men"] && " · "}
-        {last.winners?.["Elite Men"] && `M: ${last.winners["Elite Men"]}`}
+        {last.winners?.["Elite Men"] && `M: ${last.winners["Elite Men"]}`}</>}
       </div>
     </div>}
   </div>;
@@ -40,6 +43,8 @@ const BIG = ["giro-d-italia", "tour-de-france", "vuelta-a-espana", "giro-d-itali
 function RoadSnapshot() {
   const index = useRoadSeasons();
   const res = useRoadSeason(index ? currentSeason(index) ?? null : null);
+  const sp = useSpoilers();
+  const hidden = (e: {id: string; end: string; under_way?: boolean}) => sp.hidden(`road:${e.id}`, e.under_way ? "now" : e.end);
   if (res.status !== "ready") return <p className="body-s muted">Loading the season…</p>;
   const eds = BIG.map((id) => res.data.editions.find((e) => e.race === id)).filter((e) => e?.winner || e?.leader);
   const first = index!.seasons[index!.seasons.length - 1]?.year;
@@ -48,7 +53,7 @@ function RoadSnapshot() {
     <ul className="home-list">
       {eds.map((e) => <li key={e!.id}>
         <Link to={editionPath(e!.race, res.data.year)} className="label">{e!.name}</Link>
-        <div className="caption muted">{e!.winner ? `${e!.winner.name} · ${e!.winner.team}` : `${e!.leader!.name} leads after ${e!.raced} of ${e!.stages} stages`}</div>
+        <div className="caption muted">{hidden(e!) ? "Result hidden" : e!.winner ? `${e!.winner.name} · ${e!.winner.team}` : `${e!.leader!.name} leads after ${e!.raced} of ${e!.stages} stages`}</div>
       </li>)}
     </ul>
     {first && first !== res.data.year && <p className="body-s home-road-more">

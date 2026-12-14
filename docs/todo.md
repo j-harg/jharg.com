@@ -4,8 +4,6 @@ What's next, roughly in order. Private notes are in `ideas/` (gitignored); this 
 off when it's done (the commit says what was done).
 
 ## Road, before the 2027 season (Tour Down Under, 19 January)
-- **Spoiler hiding**: results now go up the same day, so someone watching a stage in the evening sees the winner
-  first. A switch that hides winners and standings until tapped. Needs design decisions.
 - **Expected finish times**: road has no start times. Organisers publish timetables, each its own way.
 - **Where to watch, per race**: `road/config/broadcast.yaml` is TNT for most races from one general source; check
   each spring classic and the smaller women's races (now "not known yet") against TNT's schedule as the season

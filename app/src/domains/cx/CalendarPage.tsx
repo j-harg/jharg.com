@@ -8,7 +8,8 @@ import {YouTubeCredit} from "../../lib/YouTubeCredit";
 import {TntWays, WatchUk} from "../../lib/WatchUk";
 import {useTitle} from "../../shell/useTitle";
 import {AddToCalendar, EventCard, VideoGrid, type VideoWithEvent} from "./components";
-import {SEASON_KEY, seasonLabel, seasonPath, todayIso, useSeason, type EventView} from "./data";
+import {hideRecent, SEASON_KEY, seasonLabel, seasonPath, todayIso, useSeason, type EventView} from "./data";
+import {SpoilerSwitch, useSpoilers} from "../../lib/spoilers";
 import {international, SERIES_ORDER} from "./format";
 import {SeasonTable, type SeasonSort} from "./SeasonTable";
 import {SeasonTimeline} from "./SeasonTimeline";
@@ -83,7 +84,9 @@ export function CalendarPage() {
 }
 
 function SeasonPage({seasonKey}: {seasonKey?: string}) {
-  const {state, season, events, index, past} = useSeason(seasonKey);
+  const {state, season, events: all, index, past} = useSeason(seasonKey);
+  const sp = useSpoilers();
+  const events = hideRecent(all, sp);
   const navigate = useNavigate();
   const [picked, setPicked] = useState<SeriesKey[]>(SERIES_ORDER);
   const [show, setShow] = useState<Show>("all");
@@ -147,6 +150,7 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
           : <>The whole season on one page: World Cup, Superprestige, X²O Trofee, HG Cross, the championships and the
             British National Trophy. It refreshes itself every day. Times are UK time.</>}
       </p>
+      {(sp.on || all.some((e) => e.live || (e.done && sp.fresh(e.end_date ?? e.date)))) && <SpoilerSwitch section="cx" />}
       <p className="cx-more"><Link to="/cx/stats/" className="gl-link tap">Every season since 2018–19 in numbers →</Link></p>
     </div>
 

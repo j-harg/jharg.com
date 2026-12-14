@@ -1,4 +1,4 @@
-import {Fragment, useCallback, useMemo, useState} from "react";
+import {createContext, Fragment, useCallback, useContext, useMemo, useState} from "react";
 import {useNavigate, useParams, useSearchParams} from "react-router";
 import {Breadcrumbs, Callout, EmptyState, Icon, SegmentedControl, Select, Stat, TextField} from "../../gridline";
 import {Hint} from "../../lib/Hint";
@@ -6,10 +6,11 @@ import {PageLoading} from "../../lib/PageLoading";
 import {track} from "../../lib/analytics";
 import {StackCell, StackGroup, StackRow, StackTable, StackTh} from "../../gridline";
 import {YouTubeCredit} from "../../lib/YouTubeCredit";
+import {FRESH_DAYS, ShowResult, SpoilerSwitch, useSpoilers} from "../../lib/spoilers";
 import {useTitle} from "../../shell/useTitle";
 import {daysUntil, editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, useRoadVideos, riderPath} from "./data";
 import {clock, dayLabel, stageTip, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL, stageShort, raceKind} from "./format";
-import {RoadWatchUk, VideoCard, videoLabel, WatchLine, Winner} from "./parts";
+import {RoadWatchUk, spoilerKey, VideoCard, videoLabel, WatchLine, Winner} from "./parts";
 import {PlayIcon, Podium, runtime, StageRibbon, youtubeUrl} from "../../gridline/sport";
 import {StoryPlayer} from "./StoryPlayer";
 import type {Edition, EditionSummary, Kind, RoadVideo, RoadVideos, Stage, StandingRow} from "./types";
@@ -221,6 +222,15 @@ function Abandons({e, at}: {e: Edition; at: number}) {
 }
 
 /** A one-day race not yet run: when, and who won the last few (a stage race's is OverallTab's "before") */
+/** A one-day race whose result is hidden: the note, and its highlights without their thumbnail */
+function HiddenOneDay({e, h, videos}: {e: Edition; h: Hiding; videos: RoadVideos | null}) {
+  const v = videos?.races[e.race]?.["1"];
+  return <div className="road-stage-head">
+    <HiddenNote e={e} h={h} oneDay />
+    {v && videos && <div className="road-hidden-video"><VideoCard v={v} channels={videos.channels} race={e.race} stage={null} label={null} blank /></div>}
+  </div>;
+}
+
 function Upcoming({e, past}: {e: Edition; past: (EditionSummary & {year: number})[]}) {
   const days = daysUntil(e.start);
   return <>
@@ -353,8 +363,37 @@ function useAsOf(e: Edition | null): [Edition | null, number | null] {
   const v = sessionStorage.getItem(key);
   const n = v == null ? null : Math.min(Number(v), e.stages.length);
   if (n == null || n === e.stages.length) return [e, null];
-  return [{...e, stages: e.stages.map((s) => s.n <= n ? s
-    : {...s, result: [], team_ranks: undefined, standings: undefined, leader_time_s: undefined, winner_time_s: null, abandons: undefined})}, n];
+  return [asOf(e, n), n];
+}
+
+/** The race as it stood after its first n stages: the later ones without results */
+const asOf = (e: Edition, n: number): Edition => ({...e, stages: e.stages.map((s) => s.n <= n ? s
+  : {...s, result: [], team_ranks: undefined, standings: undefined, leader_time_s: undefined, winner_time_s: null, abandons: undefined})});
+
+/** Spoiler hiding (lib/spoilers.tsx): the stages raced in the last few days are cut from the page as if not yet raced
+ * (asOf), until revealed. shown: stages left on the page; upTo: stages raced. Read by the parts that say "to come". */
+interface Hiding { key: string; shown: number; upTo: number }
+const HidingCtx = createContext<Hiding | null>(null);
+const isHidden = (h: Hiding | null, n: number) => h != null && n > h.shown && n <= h.upTo;
+
+function useHiding(e: Edition | null): [Edition | null, Hiding | null] {
+  const sp = useSpoilers();
+  if (!e || e.upcoming) return [e, null];
+  const key = spoilerKey(e), upTo = racedCount(e);
+  const first = e.stages.findIndex((s) => s.result.length > 0 && sp.hidden(key, s.date));
+  if (first < 0) return [e, null];
+  return [asOf(e, first), {key, shown: first, upTo}];
+}
+
+/** Above a race with stages hidden: which, and a tap to show them */
+function HiddenNote({e, h, oneDay}: {e: Edition; h: Hiding; oneDay: boolean}) {
+  const n = h.upTo - h.shown;
+  const what = oneDay ? "This race was" : n === 1 ? `${stageName(e, e.stages[h.shown])} was`
+    : `${stageName(e, e.stages[h.shown])} to ${stageName(e, e.stages[h.upTo - 1]).toLowerCase()} were`;
+  return <Callout tone="info" title={oneDay ? "Result hidden" : `${n === 1 ? "A result" : `${n} results`} hidden`}>
+    {what} raced in the last {FRESH_DAYS} days, and you've chosen to hide recent results.{" "}
+    <ShowResult k={h.key} section="road" label={oneDay || n === 1 ? "Show it" : "Show them"} />
+  </Callout>;
 }
 
 function PreviewBar({e, asof}: {e: Edition; asof: number | null}) {
@@ -403,6 +442,7 @@ function RecentWinners({past}: {past: (EditionSummary & {year: number})[]}) {
  * leads (no medals: it isn't over). Before: when it starts, the route in a line, recent winners. Then the standings. */
 function OverallTab({e, raced, phase, videos, past}: {e: Edition; raced: number; phase: Phase; videos: RoadVideos | null;
   past: (EditionSummary & {year: number})[]}) {
+  const hiding = useContext(HidingCtx);
   if (phase === "before") {
     const days = daysUntil(e.start);
     const total = e.stages.reduce((t, x) => t + (x.km ?? 0), 0);
@@ -421,6 +461,7 @@ function OverallTab({e, raced, phase, videos, past}: {e: Edition; raced: number;
   const last = e.stages[raced - 1];
   if (phase === "during") {
     const next = e.stages[raced];
+    const nextHidden = isHidden(hiding, next.n); // raced, but its result is hidden
     const w = stageTop(e, last)[0];
     const v = videos?.races[e.race]?.[String(last.n)];
     const rest = (Date.parse(next.date) - Date.parse(last.date)) / 86400000 > 1;
@@ -434,7 +475,7 @@ function OverallTab({e, raced, phase, videos, past}: {e: Edition; raced: number;
           {v && videos && <span className="road-now-watch"><WatchPill e={e} s={last} v={v} videos={videos} from="overall_latest" /></span>}
         </div>
         <div className="road-now-card road-now-next">
-          <span className="overline muted">Next · {stageName(e, next).toLowerCase()} · {dayLabel(next.date)}{days > 0 ? `, in ${days} day${days === 1 ? "" : "s"}` : days === 0 ? ", today" : ""}{rest ? " · after a rest day" : ""}</span>
+          <span className="overline muted">{nextHidden ? "Result hidden" : "Next"} · {stageName(e, next).toLowerCase()} · {dayLabel(next.date)}{nextHidden ? "" : days > 0 ? `, in ${days} day${days === 1 ? "" : "s"}` : days === 0 ? ", today" : ""}{rest ? " · after a rest day" : ""}</span>
           <a className="heading-4 road-now-link" href={editionPath(e.race, e.year, next.n)}>{route(next)}</a>
           <span className="body-s">{next.type && <><span className={`gs-swatch gs-t-${next.type}`} /> {TERRAIN_LABEL[next.type]}</>}{next.km != null ? ` · ${km(next.km)} km` : ""}</span>
         </div>
@@ -455,8 +496,10 @@ function OverallTab({e, raced, phase, videos, past}: {e: Edition; raced: number;
 /** The stages, one row each. Raced: who won, who led after it (bold, with the jersey, when it changed hands), the
  * highlights. To come: the date, route, terrain and distance, the next one marked. Each opens its stage page. */
 function StageList({e, raced, videos}: {e: Edition; raced: number; videos: RoadVideos | null}) {
+  const hiding = useContext(HidingCtx);
   const got = videos?.races[e.race];
-  const toCome = e.stages.slice(raced);
+  const upTo = hiding?.upTo ?? raced; // stages hidden (raced, cut from the page) run from raced + 1 to upTo
+  const toCome = e.stages.slice(upTo);
   const linked = !e.upcoming; // a race not yet run has no stage pages
   const leader = e.jerseys.gc?.name ?? "Leader";
   return <><StageNav e={e} s={null} raced={raced} />
@@ -468,10 +511,21 @@ function StageList({e, raced, videos}: {e: Edition; raced: number; videos: RoadV
         const where = <>{linked ? <a href={editionPath(e.race, e.year, s.n)} className="road-quiet gl-stack-open">{route(s)}</a> : route(s)}</>;
         const head = <StackCell at="lead" className="road-nowrap"><span className={`gs-swatch gs-t-${s.type ?? "none"}`} title={s.type ? TERRAIN_LABEL[s.type] : undefined} /> {num}</StackCell>;
         const date = <StackCell at="sub" className="road-nowrap body-s">{dayLabel(s.date)}</StackCell>;
+        if (s.n > raced && s.n <= upTo) {
+          const v = got?.[String(s.n)];
+          return <Fragment key={s.n}>
+            {s.n === raced + 1 && <StackGroup cols={raced > 0 ? 6 : 5} className="road-tocome-head">Results hidden · the last {FRESH_DAYS} days</StackGroup>}
+            <StackRow className="road-tocome">
+              {head}{date}<StackCell at="main">{where}{s.km != null && <span className="caption muted"> · {km(s.km)} km</span>}</StackCell>
+              <StackCell at="sub2" colSpan={raced > 0 ? 2 : 1}><ShowResult k={hiding!.key} section="road" /></StackCell>
+              {raced > 0 ? <StackCell at="action">{v && videos && <WatchPill e={e} s={s} v={v} videos={videos} from="stage_list" />}</StackCell>
+                : <StackCell at="end2" className="gl-num">{v && videos && <WatchPill e={e} s={s} v={v} videos={videos} from="stage_list" />}</StackCell>}
+            </StackRow></Fragment>;
+        }
         if (s.n > raced) {
-          const divider = raced > 0 && s.n === raced + 1 && <StackGroup cols={6} className="road-tocome-head">
+          const divider = upTo > 0 && s.n === upTo + 1 && <StackGroup cols={6} className="road-tocome-head">
             To come · {toCome.length} stage{toCome.length === 1 ? "" : "s"}{toCome.some((x) => x.km) ? ` · ${km(toCome.reduce((t, x) => t + (x.km ?? 0), 0))} km` : ""}</StackGroup>;
-          const next = raced > 0 && s.n === raced + 1;
+          const next = upTo > 0 && s.n === upTo + 1;
           return <Fragment key={s.n}>{divider}
             <StackRow className={`road-tocome ${next ? "is-next" : ""}`}>
               {head}{date}<StackCell at="main">{where}</StackCell>
@@ -500,6 +554,7 @@ function StageList({e, raced, videos}: {e: Edition; raced: number; videos: RoadV
 /** A stage's page (in the Stages tab): a step to the stages either side, the route; raced: who won, what it changed,
  * the highlights, the result and the standings after it; to come: when. */
 function StageView({e, s, raced, videos}: {e: Edition; s: Stage; raced: number; videos: RoadVideos | null}) {
+  const hiding = useContext(HidingCtx);
   const prev = e.stages[s.n - 2], next = e.stages[s.n];
   const done = s.n <= raced;
   const kmh = done && s.km && s.winner_time_s ? s.km / (s.winner_time_s / 3600) : null;
@@ -519,7 +574,11 @@ function StageView({e, s, raced, videos}: {e: Edition; s: Stage; raced: number; 
         {v && videos && <VideoCard v={v} channels={videos.channels} race={e.race} stage={s.n} label={stageName(e, s)} />}
       </div>
       <Tables e={e} at={s.n} stage={s} caption={`Standings after ${stageName(e, s).toLowerCase()}`} />
-    </> : <Callout tone="info" title={`To come: ${dayLabel(s.date)}`}>The result appears here the same day it's raced.</Callout>}
+    </> : isHidden(hiding, s.n) ? <div className="road-day">
+      <div className="road-day-text"><Callout tone="info" title="Result hidden">Raced on {dayLabel(s.date)}, in the last {FRESH_DAYS} days.{" "}
+        <ShowResult k={hiding!.key} section="road" label="Show it" /></Callout></div>
+      {v && videos && <VideoCard v={v} channels={videos.channels} race={e.race} stage={s.n} label={stageName(e, s)} blank />}
+    </div> : <Callout tone="info" title={`To come: ${dayLabel(s.date)}`}>The result appears here the same day it's raced.</Callout>}
     {(prev || next) && <nav className="road-stage-pager" aria-label="Previous and next stage">
       {prev ? <StageCard e={e} s={prev} raced={raced} dir="prev" /> : <span />}
       {next ? <StageCard e={e} s={next} raced={raced} dir="next" /> : <span />}
@@ -542,11 +601,12 @@ function StageNav({e, s, raced}: {e: Edition; s: Stage | null; raced: number}) {
 
 /** The stage either side, as a card at the foot of a stage's page: where it goes, its terrain, who won it */
 function StageCard({e, s, raced, dir}: {e: Edition; s: Stage; raced: number; dir: "prev" | "next"}) {
+  const hidden = isHidden(useContext(HidingCtx), s.n);
   const w = s.n <= raced ? stageTop(e, s)[0] : null;
   return <a href={editionPath(e.race, e.year, s.n)} className={`road-stage-card is-${dir}`}>
     <span className="overline muted">{dir === "prev" ? "‹ " : ""}{stageName(e, s)}{s.type ? <> · <span className={`gs-swatch gs-t-${s.type}`} /> {TERRAIN_LABEL[s.type]}</> : ""}{dir === "next" ? " ›" : ""}</span>
     <span className="heading-4">{route(s)}</span>
-    <span className="caption muted">{w ? `Won by ${w.name}` : `To come · ${dayLabel(s.date)}`}{s.km != null ? ` · ${km(s.km)} km` : ""}</span>
+    <span className="caption muted">{w ? `Won by ${w.name}` : `${hidden ? "Result hidden" : "To come"} · ${dayLabel(s.date)}`}{s.km != null ? ` · ${km(s.km)} km` : ""}</span>
   </a>;
 }
 
@@ -567,7 +627,11 @@ function StoryTab({e, raced}: {e: Edition; raced: number}) {
 export function EditionPage() {
   const {race, year, stage} = useParams();
   const res = useEdition(race, year);
-  const [e, asof] = useAsOf(res.status === "ready" ? res.data : null);
+  const [full, asof] = useAsOf(res.status === "ready" ? res.data : null);
+  const [e, hiding] = useHiding(full);
+  const sp = useSpoilers();
+  // a race with a result from the last few days has the switch, whether or not it's on
+  const recent = (x: Edition) => !x.upcoming && x.stages.some((st) => st.result.length > 0 && sp.fresh(st.date));
   const all = useAllRoadSeasons();
   const videos = useRoadVideos(e && !e.upcoming ? e.year : null);
   const navigate = useNavigate();
@@ -602,7 +666,7 @@ export function EditionPage() {
     {label: e.name, ...(view !== "overall" ? {href: editionPath(e.race, e.year)} : {})},
     ...(s ? [{label: stageName(e, s)}] : viewLabel ? [{label: viewLabel}] : [])];
 
-  return <>
+  return <HidingCtx.Provider value={hiding}>
     <div className="page-head road-head">
       <Breadcrumbs items={crumbs} />
       <div className="road-title-row">
@@ -617,15 +681,17 @@ export function EditionPage() {
         {!oneDay && e.stages.length > 0 && <> · {e.stages.length} stages</>}{total > 0 && <> · {km(total)} km</>}
       </p>
       {e.uk && <WatchLine uk={e.uk} />}
+      {(hiding || (full && recent(full))) && <SpoilerSwitch section="road" />}
       <p className="road-more"><a href={racePath(e.race)} className="gl-link tap">{years.length > 1
         ? `Every ${e.name} since ${years[years.length - 1]}, with its winners →` : `Every ${e.name}, with its winners →`}</a></p>
     </div>
 
-    {oneDay ? (e.upcoming ? <Upcoming e={e} past={past} /> : <>
+    {oneDay ? (e.upcoming ? <Upcoming e={e} past={past} /> : hiding ? <HiddenOneDay e={e} h={hiding} videos={videos} /> : <>
       <StageHead e={e} s={e.stages[0]} videos={videos} />
       <Tables e={e} at={1} stage={e.stages[0]} />
     </>) : <>
       {import.meta.env.DEV && !e.upcoming && <PreviewBar e={e} asof={asof} />}
+      {hiding && <HiddenNote e={e} h={hiding} oneDay={false} />}
       <RaceTabs e={e} view={view!} phase={phase} />
       {view === "overall" && <OverallTab e={e} raced={raced} phase={phase} videos={videos} past={past} />}
       {view === "stages" && (e.stages.length ? <section className="road-section road-tab-body"><StageList e={e} raced={raced} videos={videos} /></section>
@@ -644,5 +710,5 @@ export function EditionPage() {
         target="_blank" rel="noopener">Wikipedia</a></>}.
       {videos && Object.keys(videos.races[e.race] ?? {}).length > 0 && <> <YouTubeCredit /></>}
     </p>
-  </>;
+  </HidingCtx.Provider>;
 }

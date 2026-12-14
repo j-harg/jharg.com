@@ -76,6 +76,8 @@ A piece leaves the ledger once it's merged in the gridline repo and synced here;
 | Mini stage strip and its key | to stage | `road/parts.tsx` Stages/StagesKey | the ribbon's small size |
 | Race story chart | to stage | `road/StoryPlayer.tsx` | its SVG chart anatomy is a core gain |
 | Leader cards, jersey runs | to stage | `road/EditionPage.tsx` Leaders/JerseyRuns | |
+| HighlightLink without a thumbnail | to add | `lib/spoilers.tsx` BLANK_THUMB | a hidden result's video passes a transparent `thumb`; sport could take `thumb={null}` (a plain tile with the play button) |
+| Spoiler switch and "Show result" | maybe | `lib/spoilers.tsx`, `lib/spoilers.css` | cx and road; sport if another sport section wants it |
 
 ### Energy → `gridline/energy`
 | Piece | Status | Where now | Notes |

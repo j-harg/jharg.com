@@ -5,7 +5,8 @@ import {track} from "../../lib/analytics";
 import {catShort, channelShort, dayLabel, groupBy, KIND_LABEL, monthLabel, raceTime, supportTimes, timesUrl} from "./format";
 import {StackCell, StackGroup, StackRow, StackTable, StackTh} from "../../gridline";
 import {seriesStyle} from "./components";
-import type {EventView} from "./data";
+import {spoilerKey, type EventView} from "./data";
+import {ShowResult} from "../../lib/spoilers";
 import type {Season} from "./types";
 
 function Times({e}: {e: EventView}) {
@@ -42,6 +43,7 @@ function Watch({e}: {e: EventView}) {
 }
 
 function Results({e, past}: {e: EventView; past: boolean}) {
+  if (e.hidden) return <ShowResult k={spoilerKey(e)} section="cx" />;
   const w = e.winners ?? {};
   const link = e.results && <div><Link to={e.results.page} className="body-s gl-stack-open">Full results →</Link> <span className="cx-sub">{Object.keys(e.results.podiums).length} categories</span></div>;
   if (!w["Elite Women"] && !w["Elite Men"]) return e.done ? (link || <span className="muted">{past ? "—" : "results soon"}</span>) : null;
@@ -61,7 +63,7 @@ function Videos({e, past}: {e: EventView; past: boolean}) {
   const alt = vs.map((v) => { const k = `${v.kind} ${v.category}`; const again = seen.has(k); seen.add(k); return again; });
   const alts = alt.filter(Boolean).length;
   return <>{vs.map((v, i) => <div key={v.video_id} className={`cx-nowrap${alt[i] && !more ? " cx-video-alt" : ""}`}>
-    <a href={v.url} target="_blank" rel="noopener" title={`${v.title} (${v.channel})`}>
+    <a href={v.url} target="_blank" rel="noopener" title={e.hidden ? v.channel : `${v.title} (${v.channel})`}>
       ▶ {KIND_LABEL[v.kind]}{catShort(v.category) && ` · ${catShort(v.category)}`}
     </a> <span className="cx-sub">{channelShort(v.channel)}</span>
   </div>)}

@@ -43,6 +43,8 @@ Personal website for jharg.com, published via GitHub Pages. It's one site with s
 
 **Static files (`public/`)** are served as-is at stable URLs: the two cx calendar feeds (`public/cx/races.ics`, `public/cx/start-times.ics`), the road feed (`public/road/races.ics`), the cx data at `public/cx/data/` (fetched at runtime), and `CNAME`.
 
+**Spoiler hiding** (`app/src/lib/spoilers.tsx`, /road/ and /cx/): a "Results: Show / Hide recent" switch, off by default and remembered in the browser (`jharg-spoilers`, on the privacy page). When on, a race finished in the last 3 days, or under way, hides its winners, standings, video titles and thumbnails until "Show result" (for that visit). Any new place that shows a result must check it: `useHiddenRace` (road), `hideRecent` (cx), `useSpoilers().hidden` elsewhere. `docs/spoilers.md` lists every place.
+
 **Analytics: PostHog, cookieless** (EU cloud), in `app/src/lib/analytics.ts`. Nothing is stored in the visitor's browser, so there's no consent banner; keep it that way (no `identify()`, no session replay).
 - Call `track("snake_case_event", {props})` or `useTrackFirstChange([...values], event, props)`; never import posthog-js elsewhere. Page views on route changes are automatic.
 - Runs only on jharg.com. To test locally, open any page with `?analytics=debug` in a production preview (`npm run build && npm run preview`). Local events are flagged as test users.

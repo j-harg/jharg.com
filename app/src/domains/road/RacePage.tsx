@@ -5,7 +5,7 @@ import {StackCell, StackRow, StackTable, StackTh} from "../../gridline";
 import {useTitle} from "../../shell/useTitle";
 import {editionPath, editionsOf, useAllRoadSeasons} from "./data";
 import {raceKind, rangeLabel} from "./format";
-import {Dates, isStage, Jerseys, Stages, Winner} from "./parts";
+import {Dates, isStage, Jerseys, Stages, useHiddenRace, Winner} from "./parts";
 import type {EditionSummary} from "./types";
 import "./road.css";
 
@@ -18,6 +18,7 @@ export function RacePage() {
   // the counts are of editions raced; one still to come is listed, and named in the lede
   const eds = listed.filter((e) => !e.upcoming);
   const next = listed.find((e) => e.upcoming);
+  const hidden = useHiddenRace();
   useTitle(latest?.name ?? "Race");
 
   if (all === "error" || (Array.isArray(all) && !latest)) {
@@ -35,14 +36,14 @@ export function RacePage() {
   }, []);
   const wins = new Map<string, {name: string; years: number[]}>();
   for (const e of eds) {
-    if (!e.winner) continue;
+    if (!e.winner || hidden(e)) continue;
     const w = wins.get(e.winner.id) ?? {name: e.winner.name, years: []};
     w.years.push(e.year);
     wins.set(e.winner.id, w);
   }
   const most = [...wins].filter(([, w]) => w.years.length > 1).sort((a, b) => b[1].years.length - a[1].years.length);
   const first = eds[eds.length - 1].year;
-  const lastWinner = eds.find((e) => e.winner)?.winner;
+  const lastWinner = eds.find((e) => e.winner && !hidden(e))?.winner;
 
   return <>
     <div className="page-head">

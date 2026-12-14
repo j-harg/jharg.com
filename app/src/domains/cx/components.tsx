@@ -7,6 +7,7 @@ import type {Season, SeriesKey, Video} from "./types";
 import {track} from "../../lib/analytics";
 import {AddToCalendarMenu, type Feed} from "../../lib/AddToCalendar";
 import {openWatchUk} from "../../lib/WatchUk";
+import {BLANK_THUMB} from "../../lib/spoilers";
 
 export const seriesStyle = (s: SeriesKey) => ({"--series": seriesVar(s)}) as CSSProperties;
 
@@ -55,16 +56,19 @@ export type VideoWithEvent = Video & {event: EventView};
 
 export function VideoGrid({videos, season}: {videos: VideoWithEvent[]; season: Season}) {
   return <div className="gs-video-grid">
-    {videos.map((v) => <HighlightLink key={v.video_id} layout="stack" id={v.video_id} url={v.url} tip={v.title}
+    {/* a race whose result is hidden: no video title (they often name the winner) and no thumbnail */}
+    {videos.map((v) => <HighlightLink key={v.video_id} layout="stack" id={v.video_id} url={v.url}
+      tip={v.event.hidden ? undefined : v.title} thumb={v.event.hidden ? BLANK_THUMB : undefined}
       onOpen={() => track("video_opened", {kind: v.kind, race: v.event.id, channel: v.channel, from: "calendar"})}
       accent={seriesVar(v.event.series)} overline={<>{KIND_LABEL[v.kind]}{catShort(v.category) && ` · ${catShort(v.category)}`}</>}
       title={v.event.name} caption={`${v.channel} · ${shortDate(v.published)} · ${season.series[v.event.series].short}`} />)}
   </div>;
 }
 
-export function VideoChips({videos, race}: {videos: Video[]; race?: string}) {
+export function VideoChips({videos, race, hidden}: {videos: Video[]; race?: string; hidden?: boolean}) {
   return <div className="gs-video-chips">
-    {videos.map((v) => <HighlightLink key={v.video_id} layout="chip" id={v.video_id} url={v.url} tip={v.title}
+    {videos.map((v) => <HighlightLink key={v.video_id} layout="chip" id={v.video_id} url={v.url}
+      tip={hidden ? undefined : v.title} thumb={hidden ? BLANK_THUMB : undefined}
       onOpen={() => track("video_opened", {kind: v.kind, race, channel: v.channel, from: "results"})}
       title={<>{KIND_LABEL[v.kind]}{catShort(v.category) && ` · ${catShort(v.category)}`}</>} caption={v.channel} />)}
   </div>;

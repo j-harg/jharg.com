@@ -5,7 +5,7 @@ import {track} from "../../lib/analytics";
 import {useTitle} from "../../shell/useTitle";
 import {editionPath, racePath, useAllRoadSeasons} from "./data";
 import {raceKind, shortDate, surname} from "./format";
-import {GENDERS, isTeamRace, RACE_FILTERS, type Sort, SORTS, useStickyToolbar} from "./parts";
+import {GENDERS, isTeamRace, RACE_FILTERS, type Sort, SORTS, useHiddenRace, useStickyToolbar} from "./parts";
 import {RaceMark} from "./RoadTimeline";
 import type {EditionSummary, Gender} from "./types";
 import "./road.css";
@@ -18,6 +18,7 @@ export function RacesPage() {
   const [gender, setGender] = useState<"all" | Gender>("all");
   const [sort, setSort] = useState<Sort>("all");
   const toolbar = useStickyToolbar(Array.isArray(all));
+  const hidden = useHiddenRace();
   useTitle("Every road race");
 
   if (all === "error") return <EmptyState title="Couldn't load the seasons">Try again later. <a href="/road/">The latest season</a>.</EmptyState>;
@@ -74,7 +75,9 @@ export function RacesPage() {
                   <div className="caption muted">{gender === "all" ? `${r.latest.gender === "men" ? "Men" : "Women"} · ` : ""}{raceKind(r.latest)}</div></th>
                 {years.map((y) => {
                   const e = r.by.get(y);
-                  return <td key={y}>{e?.winner
+                  return <td key={y}>{e && hidden(e)
+                    ? <a href={editionPath(r.race, y)} className="muted" title={`${e.name} ${y}: result hidden`}>Hidden</a>
+                    : e?.winner
                     ? <a href={editionPath(r.race, y)} title={`${e.name} ${y}: ${isTeamRace(e) ? e.winner.team : `${e.winner.name} (${e.winner.team ?? e.winner.nation})`}`}>
                       {isTeamRace(e) ? e.winner.team : surname(e.winner.name)}</a>
                     : e?.upcoming ? <a href={editionPath(r.race, y)} className="muted" title={`${e.name} ${y}: still to come`}>{shortDate(e.start)}</a>

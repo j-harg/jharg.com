@@ -4,7 +4,8 @@ import {Breadcrumbs, Callout, EmptyState, SegmentedControl, Stat, TextField} fro
 import {PageLoading} from "../../lib/PageLoading";
 import {useTitle} from "../../shell/useTitle";
 import {SeriesTag, VideoChips} from "./components";
-import {seasonLabel, seasonOf, seasonPath, useResults, useSeason} from "./data";
+import {seasonLabel, seasonOf, seasonPath, spoilerKey, useResults, useSeason} from "./data";
+import {FRESH_DAYS, ShowResult, SpoilerSwitch, useSpoilers} from "../../lib/spoilers";
 import {dayLabel} from "./format";
 import type {Category, RaceDetails, Rider} from "./types";
 import {Podium} from "../../gridline/sport";
@@ -65,6 +66,7 @@ export function ResultsPage() {
   const {state: seasonState, season, events, index, past} = useSeason(seasonOf(race ?? ""));
   const [picked, setPicked] = useState<Category | null>(null);
   const [query, setQuery] = useState("");
+  const sp = useSpoilers();
 
   useTitle(r ? `${r.name} results` : "Race results");
 
@@ -80,6 +82,7 @@ export function ResultsPage() {
   if (!r || !cat || seasonState.status === "loading") return <PageLoading />;
 
   const ev = events.find((e) => e.id === r.event_id);
+  const hide = sp.hidden(spoilerKey({id: r.event_id}), r.end_date ?? r.date);
   const videos = (ev?.videos ?? []).filter((v) => v.kind !== "interview");
   const hasTeams = cat.riders.some((x) => x.team);
   const podium = cat.riders.filter((x) => x.rank && x.rank <= 3);
@@ -100,8 +103,12 @@ export function ResultsPage() {
       </div>
     </div>
 
-    {videos.length > 0 && <VideoChips videos={videos} race={r.event_id} />}
+    {(hide || sp.fresh(r.end_date ?? r.date)) && <SpoilerSwitch section="cx" />}
 
+    {videos.length > 0 && <VideoChips videos={videos} race={r.event_id} hidden={hide} />}
+
+    {hide ? <Callout tone="info" title="Results hidden">This race was in the last {FRESH_DAYS} days, and you've chosen to hide
+      recent results. <ShowResult k={spoilerKey({id: r.event_id})} section="cx" label="Show them" /></Callout> : <>
     <div className="cx-controls">
       <SegmentedControl label="Category" value={cat.category} onChange={(v) => { setPicked(v as Category); track("results_category_switched", {race: r.event_id, category: v}); }}
         options={r.categories.map((c) => ({value: c.category, label: CAT_LABEL[c.category]}))} />
@@ -133,6 +140,7 @@ export function ResultsPage() {
           <StackCell at="end" className="gl-num">{x.gap ?? ""}</StackCell>
         </StackRow>)}
       </StackTable>}
+    </>}
 
     <p className="caption muted" style={{marginTop: "var(--space-6)"}}>
       Results from <a href={r.source.url} target="_blank" rel="noopener">UCI DataRide</a> ({r.source.competition}), last

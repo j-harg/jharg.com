@@ -23,8 +23,8 @@ export function PrivacyPage() {
     </p>
     <p>
       To stop this browser being counted, add <code>?analytics=off</code> to the address of any page here and open it
-      (<code>?analytics=on</code> undoes it). That choice, and Day or Night if you pick one, are the only things the site
-      keeps in your browser.
+      (<code>?analytics=on</code> undoes it). That choice, Day or Night if you pick one, and hiding recent results on
+      the cycling pages if you turn it on, are the only things the site keeps in your browser.
     </p>
     <p>
       The site is hosted by GitHub, which logs visitors' IP addresses for security:

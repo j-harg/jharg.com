@@ -11,6 +11,7 @@ import {currentSeason, daysUntil, editionPath, useRoadRiders, useRoadSeason, use
 import {Leaderboards} from "./Leaderboards";
 import {RoadTimeline} from "./RoadTimeline";
 import {dayLabel, raceKind} from "./format";
+import {SpoilerSwitch, useSpoilers} from "../../lib/spoilers";
 import {Dates, GENDERS, isStage, Jerseys, RACE_FILTERS, RoadWatchUk, type Sort, SORTS, Stages, StagesKey, useStickyToolbar, WatchCell, WatchLine, Winner} from "./parts";
 import type {Gender} from "./types";
 import {RaceMark} from "./RoadTimeline";
@@ -37,6 +38,7 @@ export function RoadHome() {
   const [order, setOrder] = useState<Order>("oldest");
   const navigate = useNavigate();
   const toolbar = useStickyToolbar(res.status === "ready");
+  const sp = useSpoilers();
   useTitle(y ? `Road ${y}` : "Road");
 
   if (res.status === "error" || (year && !/^\d{4}$/.test(year))) {
@@ -90,6 +92,7 @@ export function RoadHome() {
         <a href={editionPath(next.race, season.year)} className="label">{next.name}</a>
         <span className="muted"> · {dayLabel(next.start)} · {days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`}</span></p>}
       {next?.uk && days != null && <WatchLine uk={next.uk} />}
+      {(sp.on || season.editions.some((e) => e.under_way || (!e.upcoming && sp.fresh(e.end)))) && <SpoilerSwitch section="road" />}
       <p className="road-more"><a href="/road/races/" className="gl-link tap">Every race since {index?.seasons[index.seasons.length - 1]?.year ?? season.year}, with each year's winner →</a></p>
     </div>
 
@@ -139,7 +142,7 @@ export function RoadHome() {
     </div>
 
     {riders.status === "ready" && riders.data.races.length > 0 && <Leaderboards data={riders.data} genders={genders}
-      keep={(r) => (gender === "all" || r.gender === gender) && SORTS[sort](r)} />}
+      keep={(r) => (gender === "all" || r.gender === gender) && SORTS[sort](r) && !sp.hidden(`road:${r.race}/${season.year}`, r.end)} />}
     </section>
     {season.editions.some((e) => e.uk) && <RoadWatchUk />}
 

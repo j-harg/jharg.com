@@ -1,0 +1,10 @@
+/* spoilers.tsx */
+.spoiler-switch { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); }
+.spoiler-note { flex-basis: 100%; }
+.spoiler-show {
+  font: inherit; color: var(--ink-muted); background: none; cursor: pointer;
+  border: 1px dashed var(--line-strong); border-radius: var(--radius-sm);
+  display: inline-block; margin: var(--space-1) 0; padding: 0 var(--space-2); line-height: 1.6;
+}
+.spoiler-show:hover { color: var(--ink); border-color: var(--ink-muted); }
+.spoiler-show:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
