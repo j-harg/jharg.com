@@ -9,8 +9,10 @@ so with one or two runs a day, same-day winners and highlights missed the day.
   with one queued every 15 minutes, a late run holds up only itself rather than the whole day.
 - Such a run's first step, `python3 cx/pipeline/due.py`, takes about a second and needs no network. It goes ahead
   only when an elite race finished (its start time plus an hour) in the last 12 hours and its winner or highlights
-  aren't in yet. Otherwise the run stops there: nothing installed, fetched or committed. Runs on a public repo are
-  free.
+  aren't in yet; then, up to 30 hours after the race, once an hour (a run in the first quarter of the hour) while
+  its highlights still aren't in. The UCI posts World Cup highlights the next day: Glasgow's (13 December 2026) came
+  18 and 22 hours after the races. Otherwise the run stops there: nothing installed, fetched or committed. Runs on a
+  public repo are free.
 - A run that does go ahead is an ordinary update: results from DataRide while they're incomplete, the channels'
   videos, a commit, and a deploy if anything published changed. A source that fails doesn't fail a 15-minute run
   (that would be an email every 15 minutes); the daily runs still report it.

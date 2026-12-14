@@ -2,7 +2,10 @@
 
 GitHub starts the update every 15 minutes through the day; this decides, in a second and with no network, whether
 that run does anything. It's due when an elite race finished (its start plus RACE_MINUTES) in the last WINDOW_HOURS
-and its winner or highlights aren't in yet. Otherwise the run stops here, and GitHub's own daily runs carry on as before.
+and its winner or highlights aren't in yet; or, once a run an hour (the first quarter of the hour), in the
+LATE_HOURS after that when its highlights still aren't in (the UCI posts World Cup highlights the next morning or
+afternoon: Glasgow's came 18 and 22 hours after the races). Otherwise the run stops here, and GitHub's own daily runs
+carry on as before.
 
     python3 cx/pipeline/due.py        prints why, or "nothing due"; exits 0 when due, 1 when not
 
@@ -17,7 +20,8 @@ from pathlib import Path
 
 EVENTS = Path(__file__).resolve().parents[2] / "public" / "cx" / "data" / "events.json"
 RACE_MINUTES = 60    # an elite race is about an hour; DataRide has the result soon after
-WINDOW_HOURS = 12    # after that, the daily runs are soon enough
+WINDOW_HOURS = 12    # every 15 minutes for the winner and highlights
+LATE_HOURS = 18      # then hourly, for highlights only, to 30 hours after the race
 
 
 def due(events: list[dict], now: datetime) -> list[str]:
@@ -28,10 +32,12 @@ def due(events: list[dict], now: datetime) -> list[str]:
             if not cat.startswith("Elite") or not start:
                 continue
             done = datetime.fromisoformat(start.replace("Z", "+00:00")) + timedelta(minutes=RACE_MINUTES)
-            if not done <= now <= done + timedelta(hours=WINDOW_HOURS):
+            soon = done <= now <= done + timedelta(hours=WINDOW_HOURS)
+            late = done + timedelta(hours=WINDOW_HOURS) < now <= done + timedelta(hours=WINDOW_HOURS + LATE_HOURS)
+            if not (soon or (late and now.minute < 15)):
                 continue
             missing = [what for what, have in (
-                ("winner", (ev.get("winners") or {}).get(cat)),
+                ("winner", (ev.get("winners") or {}).get(cat) or late),  # late: highlights only
                 ("highlights", any(v["kind"] == "highlights" and v["category"] == cat for v in ev.get("videos") or [])),
             ) if not have]
             if missing:
