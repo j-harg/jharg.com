@@ -1,16 +1,44 @@
 // After `vite build`, write one HTML file per
 // app route, so GitHub Pages serves a real page at every URL (deep links, refreshes, link
 // previews), plus redirects from the pre-/energy/ article URLs.
+//
+// Each page gets its title and description, a canonical link (its address without a query string: `?region=`
+// and the like are the same page) and link-preview tags (Open Graph, with the section's picture from
+// public/social/, made by scripts/social-cards.mjs). Every page goes in sitemap.xml, named in robots.txt.
 import {copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync} from "node:fs";
 import {dirname, join} from "node:path";
 
 const DIST = "dist";
 const shell = readFileSync(join(DIST, "index.html"), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const SITE = "https://jharg.com";
+const DEFAULT_DESCRIPTION = shell.match(/<meta name="description" content="([^"]*)"/)[1];
+const sitemap = [];
 
-function page(file, title, description) {
-  let html = shell.replace(/<title>.*?<\/title>/, `<title>${esc(title)}</title>`);
-  if (description) html = html.replace(/(<meta name="description" content=")[^"]*/, `$1${esc(description)}`);
+// The address a file is served at: cx/index.html is /cx/, cx/results/x.html is /cx/results/x
+const pathOf = (file) => "/" + file.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+// Each section's link-preview picture (public/social/)
+const picture = (path) => `${SITE}/social/${["energy", "cx", "road"].find((s) => path.startsWith(`/${s}/`)) ?? "home"}.png`;
+
+/** canonical: the address this page is a copy of (/cx/2026-27/ is /cx/); null for a page not to be indexed. */
+function page(file, title, description, {canonical} = {}) {
+  const path = pathOf(file), index = canonical !== null && file !== "404.html";
+  const url = SITE + (canonical ?? path), desc = description ?? DEFAULT_DESCRIPTION;
+  let html = shell.replace(/<title>.*?<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(desc)}`);
+  const head = index ? [
+    `<link rel="canonical" href="${url}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="jharg">`,
+    `<meta property="og:title" content="${esc(title.replace(/ \| jharg$/, ""))}">`,
+    `<meta property="og:description" content="${esc(desc)}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:image" content="${picture(path)}">`,
+    `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+  ] : [`<meta name="robots" content="noindex">`];
+  html = html.replace("</head>", `  ${head.join("\n  ")}\n</head>`);
+  if (index && canonical === undefined) sitemap.push(url);
   const out = join(DIST, file);
   mkdirSync(dirname(out), {recursive: true});
   writeFileSync(out, html);
@@ -28,14 +56,17 @@ function redirect(file, to) {
 }
 
 // App routes
+page("index.html", "jharg: UK electricity prices, cyclocross and road racing",
+  "How the unit rate on a UK electricity bill is built up; every cyclocross race this season with UK start times, where to watch, results and videos; and every WorldTour road race since 2020.");
 const seasons = JSON.parse(readFileSync("public/cx/data/seasons.json", "utf8"));
 const label = (s) => s.replace("-", "–");
-page("cx/index.html", `Cyclocross ${label(seasons.current)} | jharg`,
-  "Every World Cup, Superprestige, X²O Trofee, HG Cross, championship and National Trophy race, with UK start times, where to watch, results and videos.");
+const CX_NOW = "Every World Cup, Superprestige, X²O Trofee, HG Cross, championship and National Trophy race, with UK start times, where to watch, results and videos.";
+page("cx/index.html", `Cyclocross ${label(seasons.current)} | jharg`, CX_NOW);
 // /cx/<season>/ for every season, the current one included (it shows the same page as /cx/)
 for (const {season} of seasons.seasons) {
-  page(`cx/${season}/index.html`, `Cyclocross ${label(season)} | jharg`,
-    season === seasons.current ? undefined : `The ${label(season)} cyclocross season: every race, its winners, full results and videos.`);
+  if (season === seasons.current) page(`cx/${season}/index.html`, `Cyclocross ${label(season)} | jharg`, CX_NOW, {canonical: "/cx/"});
+  else page(`cx/${season}/index.html`, `Cyclocross ${label(season)} | jharg`,
+    `The ${label(season)} cyclocross season: every race, its winners, full results and videos.`);
 }
 page("cx/stats/index.html", "Cyclocross in numbers | jharg",
   "Who wins, which nations fill the top 10, how close the racing is and head-to-heads, across every season since 2018–19.");
@@ -76,7 +107,8 @@ if (existsSync("public/road/data/seasons.json")) {
     `Every men's and women's WorldTour race and championship since ${first}, with each year's winner.`);
   const races = new Map(); // race -> its latest name (seasons are newest first)
   for (const {year} of road.seasons) {
-    page(`road/${year}/index.html`, `Road ${year} | jharg`, `The ${year} road season, men's and women's WorldTour.`);
+    page(`road/${year}/index.html`, `Road ${year} | jharg`, `The ${year} road season, men's and women's WorldTour.`,
+      year === current ? {canonical: "/road/"} : {});
     for (const e of JSON.parse(readFileSync(`public/road/data/seasons/${year}.json`, "utf8")).editions) {
       if (!races.has(e.race)) races.set(e.race, e.name);
       page(`road/races/${e.race}/${year}/index.html`, `${e.name} ${year} | jharg`,
@@ -127,4 +159,12 @@ for (const f of readdirSync(FONTS).filter((f) => f.startsWith("OFL"))) copyFileS
 // Article URLs from before the energy section existed
 for (const p of ["duos", "tnuos", "aahedc", "electricity-pricing"]) redirect(`${p}/index.html`, `/energy/${p}/`);
 
-console.log(`postbuild: ${n} results pages, ${seasons.seasons.length} season pages, ${roadPages} road pages, 9 app pages, 4 redirects`);
+// Every page, for search engines
+writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemap.map((u) => `<url><loc>${u}</loc></url>`).join("\n")}
+</urlset>
+`);
+writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+console.log(`postbuild: ${n} results pages, ${seasons.seasons.length} season pages, ${roadPages} road pages, 10 app pages, 4 redirects; ${sitemap.length} in the sitemap`);

@@ -2,6 +2,7 @@ import {useEffect} from "react";
 
 export function useTitle(title: string | null | undefined) {
   useEffect(() => {
-    if (title) document.title = title === "jharg" ? title : `${title} | jharg`;
+    // the home page's title starts with the site's name; every other page ends with it
+    if (title) document.title = title.startsWith("jharg") ? title : `${title} | jharg`;
   }, [title]);
 }

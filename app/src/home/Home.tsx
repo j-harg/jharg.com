@@ -57,7 +57,7 @@ function RoadSnapshot() {
 }
 
 export function Home() {
-  useTitle("jharg");
+  useTitle("jharg: UK electricity prices, cyclocross and road racing");
   const [energy, cx, road] = SECTIONS;
   return <>
     <header className="home-hero">

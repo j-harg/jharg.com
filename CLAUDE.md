@@ -19,6 +19,7 @@ Personal website for jharg.com, published via GitHub Pages. It's one site with s
 - `app/src/domains/<section>/`: one folder per section (`energy/`, `cx/`).
 - `app/src/sections.ts`: the list of sections shown in the nav and on the home page.
 - Every app route needs a static HTML copy so deep links work on GitHub Pages. `scripts/postbuild.mjs` writes them. Add new routes there too.
+- Search and link previews: `postbuild.mjs` gives each page a canonical link (its address without a query string; `/cx/<this season>/` and `/road/<this season>/` point to `/cx/` and `/road/`), Open Graph tags with its section's picture, and a line in `sitemap.xml` (named in `robots.txt`). The pictures are `public/social/*.png`, drawn by `node scripts/social-cards.mjs`: run it again if a section's name or line changes.
 
 **Energy (`app/src/domains/energy/`)**: the landing page plus one folder per article (`duos`, `tnuos`, `aahedc`, `pricing`), listed in `pieces.ts`.
 - To add an article: build it in its own folder, add its route in `main.tsx`, its entry in `pieces.ts` and a `page(...)` line in `scripts/postbuild.mjs`.
