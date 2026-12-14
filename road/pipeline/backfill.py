@@ -76,7 +76,8 @@ def summary(ed: dict) -> dict:
             "types": [s["type"] for s in ed["stages"]], "winner": person(winner), "leaders": leaders,
             "jerseys": ed["jerseys"], **({"tier": ed["tier"]} if ed.get("tier") else {}),
             **{k: True for k in ("upcoming", "under_way", "day_tbc") if ed.get(k)}, **(lead or {}),
-            **({"venue": ed["venue"]} if ed.get("upcoming") and ed.get("venue") else {})}
+            **({"venue": ed["venue"]} if ed.get("upcoming") and ed.get("venue") else {}),
+            **({"uk": ed["uk"]} if ed.get("uk") else {})}
 
 
 RECHECK_DAYS = 3  # --update: a finished race's results are fetched again for this many days after it ends
@@ -111,7 +112,7 @@ def run(year: int, races: list[str] | None = None, offline: bool = False, update
             wiki = {}
         if title and not args.offline and not quick:
             time.sleep(0.5)
-        ed = editions.planned(race_id, rc, year, uci, wiki)
+        ed = {**editions.planned(race_id, rc, year, uci, wiki), "uk": config.broadcast(race_id)}
         written += write(out_dir / f"{race_id}.json", {"generated_at": datetime.now(timezone.utc).strftime(
             "%Y-%m-%dT%H:%M:%SZ"), **ed})
         print(f"{race_id}: upcoming, {uci['start']}, {len(ed['stages'])} stages known")
@@ -171,6 +172,8 @@ def run(year: int, races: list[str] | None = None, offline: bool = False, update
         ed = editions.build(race_id, rc, year, uci, wiki, raw, notes, wikidata, under_way=going)
         if going:
             ed = editions.finish_route(ed, rc, year, uci, wiki)
+        if ed.get("under_way"):
+            ed["uk"] = config.broadcast(race_id)
         checks.run(ed, wiki, notes)
         ed = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **ed}
         written += write(out_dir / f"{race_id}.json", ed)

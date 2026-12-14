@@ -11,7 +11,7 @@ import {currentSeason, daysUntil, editionPath, useRoadRiders, useRoadSeason, use
 import {Leaderboards} from "./Leaderboards";
 import {RoadTimeline} from "./RoadTimeline";
 import {dayLabel, raceKind} from "./format";
-import {Dates, GENDERS, isStage, Jerseys, RACE_FILTERS, type Sort, SORTS, Stages, StagesKey, useStickyToolbar, WatchCell, Winner} from "./parts";
+import {Dates, GENDERS, isStage, Jerseys, RACE_FILTERS, RoadWatchUk, type Sort, SORTS, Stages, StagesKey, useStickyToolbar, WatchCell, WatchLine, Winner} from "./parts";
 import type {Gender} from "./types";
 import {RaceMark} from "./RoadTimeline";
 import "./road.css";
@@ -89,6 +89,7 @@ export function RoadHome() {
       {next && days != null && <p className="body-s road-next"><span className="overline muted">Next</span>{" "}
         <a href={editionPath(next.race, season.year)} className="label">{next.name}</a>
         <span className="muted"> · {dayLabel(next.start)} · {days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`}</span></p>}
+      {next?.uk && days != null && <WatchLine uk={next.uk} />}
       <p className="road-more"><a href="/road/races/" className="gl-link tap">Every race since {index?.seasons[index.seasons.length - 1]?.year ?? season.year}, with each year's winner →</a></p>
     </div>
 
@@ -140,6 +141,8 @@ export function RoadHome() {
     {riders.status === "ready" && riders.data.races.length > 0 && <Leaderboards data={riders.data} genders={genders}
       keep={(r) => (gender === "all" || r.gender === gender) && SORTS[sort](r)} />}
     </section>
+    {season.editions.some((e) => e.uk) && <RoadWatchUk />}
+
     <p className="caption muted road-sources">Results from UCI DataRide; dates and class from the UCI calendar; stage
       routes and terrain from Wikipedia. Each race's page links to its sources.
       {watch && <> <YouTubeCredit /></>}</p>

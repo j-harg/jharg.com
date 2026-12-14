@@ -1,0 +1,54 @@
+# Where to watch each race in the UK, as it is now (December 2026, for the 2027 season). Read by the pipeline
+# (roadpipe/config.py broadcast()) for races still to come or under way; finished races don't show it.
+#   where:      shown as it is ("TNT Sports & HBO Max")
+#   confidence: confirmed (a source says so for this race), likely (the general rule; "check listings"),
+#               unknown (no source found)
+#   source:     where it says so
+#   free:       free-to-air coverage too, shown after where ("highlights on Channel 5")
+# The /road/ page's "Watching in the UK" (app/src/lib/WatchUk.tsx and road/RoadHome.tsx) says how to get TNT.
+
+default:
+  # road.cc, March 2026: "In the UK, cycling is broadcast on TV on TNT Sports", streamed on HBO Max
+  where: "TNT Sports & HBO Max"
+  confidence: likely
+  source: "https://road.cc/feature/how-to-watch-cycling-on-tv-in-2026"
+
+races:
+  tour-de-france:
+    {where: "TNT Sports & HBO Max", confidence: confirmed, free: "daily highlights on Channel 5",
+     source: "https://www.cyclingnews.com/cycling-culture/streaming/no-free-to-air-tour-de-france-coverage-in-the-uk-until-at-least-2033-as-tnt-sports-and-european-broadcasting-union-quickly-extend-rights-package-with-aso/"}
+  vuelta-a-espana:
+    {where: "TNT Sports & HBO Max", confidence: confirmed, free: "highlights on Channel 5",
+     source: "https://www.sportcal.com/media/channel-5-brings-top-tier-road-cycling-highlights-back-to-uk-free-tv/"}
+  giro-d-italia:
+    {where: "TNT Sports & HBO Max", confidence: confirmed, free: "highlights on Channel 5",
+     source: "https://www.sportcal.com/media/channel-5-brings-top-tier-road-cycling-highlights-back-to-uk-free-tv/"}
+  tour-auvergne-rhone-alpes:
+    {where: "TNT Sports & HBO Max", confidence: confirmed, source: "https://road.cc/feature/how-to-watch-cycling-on-tv-in-2026"}
+  paris-nice:
+    {where: "TNT Sports & HBO Max", confidence: confirmed, source: "https://road.cc/feature/how-to-watch-cycling-on-tv-in-2026"}
+  tour-of-britain-women:
+    {where: "ITV4 & ITVX, free", confidence: confirmed, free: "also on the race's YouTube channel",
+     source: "https://www.itv.com/presscentre/node/60746"}
+  worlds-road-race-men: &worlds
+    {where: "TNT Sports & HBO Max", confidence: likely, free: "some races on BBC Three and iPlayer",
+     source: "https://road.cc/feature/how-to-watch-cycling-on-tv-in-2026"}
+  worlds-road-race-women: *worlds
+  worlds-itt-men: *worlds
+  worlds-itt-women: *worlds
+  # smaller women's races: no source says whether, or where, they're on UK TV
+  giro-d-italia-women: &unknown {where: "not known yet", confidence: unknown}
+  itzulia-women: *unknown
+  vuelta-a-burgos-feminas: *unknown
+  tour-de-suisse-women: *unknown
+  tour-de-romandie-feminin: *unknown
+  copenhagen-sprint-women: *unknown
+  classic-lorient-agglomeration: *unknown
+  tour-of-chongming-island: *unknown
+  ronde-van-drenthe-women: *unknown
+  tour-of-scandinavia: *unknown
+  simac-ladies-tour: *unknown
+  vargarda-westsweden-ttt: *unknown
+  vargarda-westsweden: *unknown
+  tour-of-guangxi-women: *unknown
+  ridelondon-classique: *unknown

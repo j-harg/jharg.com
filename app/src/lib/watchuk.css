@@ -1,0 +1,10 @@
+/* WatchUk.tsx: "Watching in the UK", closed until asked for */
+.watch-uk summary { display: flex; align-items: center; gap: var(--space-2); cursor: pointer; list-style: none; width: fit-content; }
+.watch-uk summary::-webkit-details-marker { display: none; }
+.watch-uk summary h2 { margin: 0; }
+.watch-uk summary .gl-icon, .watch-uk summary svg { transition: transform 0.15s; color: var(--ink-muted); }
+.watch-uk[open] summary svg { transform: rotate(180deg); }
+.watch-uk[open] summary { margin-bottom: var(--space-3); }
+.watch-uk p, .watch-uk ul { max-width: 68ch; }
+.watch-uk ul { padding-left: var(--space-5); margin: var(--space-3) 0; }
+.watch-uk li + li { margin-top: var(--space-2); }

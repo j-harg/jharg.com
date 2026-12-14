@@ -33,6 +33,17 @@ def load() -> dict[str, dict]:
     return yaml.safe_load((ROOT / "road" / "config" / "races.yaml").read_text())["races"]
 
 
+_broadcast: dict | None = None
+
+
+def broadcast(race_id: str) -> dict:
+    """Where to watch the race in the UK now (road/config/broadcast.yaml): {where, confidence, source?, free?}"""
+    global _broadcast
+    if _broadcast is None:
+        _broadcast = yaml.safe_load((ROOT / "road" / "config" / "broadcast.yaml").read_text())
+    return dict((_broadcast.get("races") or {}).get(race_id) or _broadcast["default"])
+
+
 def for_year(rc: dict, year: int) -> dict | None:
     """The race as it was in that season (None if it wasn't one of ours), with `uci` always a list."""
     spans = rc.get("seasons")

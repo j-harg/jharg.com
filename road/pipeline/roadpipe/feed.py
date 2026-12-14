@@ -38,6 +38,12 @@ def _day(iso: str) -> str:
     return f"{d:%a} {d.day} {d:%b}"
 
 
+def watch_line(uk: dict) -> str:
+    """"TNT Sports & HBO Max (check listings); highlights on Channel 5" """
+    return uk["where"] + (" (check listings)" if uk["confidence"] == "likely" else "") + \
+        (f"; {uk['free']}" if uk.get("free") else "")
+
+
 def render(data: Path) -> str:
     index = json.loads((data / "seasons.json").read_text())
     # No years in the name: calendar apps take it once, when someone subscribes
@@ -61,6 +67,8 @@ def render(data: Path) -> str:
             if e.get("day_tbc"):
                 title += " (day TBC)"
             desc = [" · ".join(x for x in (e.get("tier", "").capitalize(), CLASS.get(e["class"], e["class"])) if x)]
+            if uk := e.get("uk"):  # races to come: where to watch in the UK (road/config/broadcast.yaml)
+                desc.append(f"UK: {watch_line(uk)}")
             if stage_race:
                 ed = json.loads((data / "editions" / str(year) / f"{e['race']}.json").read_text())
                 for st in ed["stages"]:

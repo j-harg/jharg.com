@@ -9,7 +9,7 @@ import {YouTubeCredit} from "../../lib/YouTubeCredit";
 import {useTitle} from "../../shell/useTitle";
 import {daysUntil, editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, useRoadVideos, riderPath} from "./data";
 import {clock, dayLabel, stageTip, km, rangeLabel, stageGap, standGap, surname, TERRAIN_LABEL, stageShort, raceKind} from "./format";
-import {VideoCard, videoLabel, Winner} from "./parts";
+import {RoadWatchUk, VideoCard, videoLabel, WatchLine, Winner} from "./parts";
 import {PlayIcon, Podium, runtime, StageRibbon, youtubeUrl} from "../../gridline/sport";
 import {StoryPlayer} from "./StoryPlayer";
 import type {Edition, EditionSummary, Kind, RoadVideo, RoadVideos, Stage, StandingRow} from "./types";
@@ -413,7 +413,7 @@ function OverallTab({e, raced, phase, videos, past}: {e: Edition; raced: number;
           <p className="heading-4">{e.stages[0].label === "Prologue" ? "A prologue" : e.stages[0].type === "ttt" ? "A team time trial" : e.stages[0].type === "itt" ? "A time trial" : "Stage 1"} in {route(e.stages[0])} to open</p>
           <p className="body-s muted">{e.stages.length} stages{total ? ` · ${km(total)} km` : ""} · <TerrainCounts e={e} /></p>
         </> : <p className="body-s muted">The route hasn't been announced yet.</p>}
-        <p className="caption muted">Results appear here the day after each stage.</p>
+        <p className="caption muted">Results appear here the same day each stage is raced.</p>
       </div>
       <RecentWinners past={past} />
     </>;
@@ -519,7 +519,7 @@ function StageView({e, s, raced, videos}: {e: Edition; s: Stage; raced: number; 
         {v && videos && <VideoCard v={v} channels={videos.channels} race={e.race} stage={s.n} label={stageName(e, s)} />}
       </div>
       <Tables e={e} at={s.n} stage={s} caption={`Standings after ${stageName(e, s).toLowerCase()}`} />
-    </> : <Callout tone="info" title={`To come: ${dayLabel(s.date)}`}>The result appears here the day after it's raced.</Callout>}
+    </> : <Callout tone="info" title={`To come: ${dayLabel(s.date)}`}>The result appears here the same day it's raced.</Callout>}
     {(prev || next) && <nav className="road-stage-pager" aria-label="Previous and next stage">
       {prev ? <StageCard e={e} s={prev} raced={raced} dir="prev" /> : <span />}
       {next ? <StageCard e={e} s={next} raced={raced} dir="next" /> : <span />}
@@ -616,6 +616,7 @@ export function EditionPage() {
         {rangeLabel(e.start, e.end)}{e.day_tbc && " (day to be set)"} · {raceKind(e)}
         {!oneDay && e.stages.length > 0 && <> · {e.stages.length} stages</>}{total > 0 && <> · {km(total)} km</>}
       </p>
+      {e.uk && <WatchLine uk={e.uk} />}
       <p className="road-more"><a href={racePath(e.race)} className="gl-link tap">{years.length > 1
         ? `Every ${e.name} since ${years[years.length - 1]}, with its winners →` : `Every ${e.name}, with its winners →`}</a></p>
     </div>
@@ -632,6 +633,8 @@ export function EditionPage() {
       {view === "stage" && s && <StageView key={s.n} e={e} s={s} raced={raced} videos={videos} />}
       {view === "story" && <StoryTab key={`${e.id}-${raced}`} e={e} raced={raced} />}
     </>}
+
+    {e.uk && <RoadWatchUk />}
 
     <p className="caption muted road-sources">
       {e.sources.dataride != null && <>Results from <a href={`https://dataride.uci.ch/iframe/CompetitionResults/${e.sources.dataride}?disciplineId=10`}

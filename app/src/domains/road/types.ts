@@ -66,9 +66,14 @@ export interface Edition {
   /** a championship event whose day isn't set yet: start–end are the championships' */
   day_tbc?: boolean;
   venue?: string;
+  uk?: UkWatch;
 }
 
 export interface Person { id: string; name: string; nation: string; team: string | null }
+
+/** Where to watch in the UK (road/config/broadcast.yaml), for a race to come or under way. likely: the general
+ * rule, "check listings"; free: free-to-air coverage too */
+export interface UkWatch { where: string; confidence: "confirmed" | "likely" | "unknown"; source?: string; free?: string }
 
 export interface EditionSummary {
   id: string; race: string; name: string; gender: Gender; class: string; country: string;
@@ -87,6 +92,7 @@ export interface EditionSummary {
   day_tbc?: boolean;
   /** an upcoming race's place, as the UCI calendar gives it (often a street address; the feed's LOCATION) */
   venue?: string;
+  uk?: UkWatch;
 }
 
 export interface RoadSeason { generated_at: string; year: number; editions: EditionSummary[] }

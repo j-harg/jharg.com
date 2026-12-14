@@ -219,10 +219,21 @@ One video per one-day race and per stage, linked, never embedded (the Tour and V
 - **Runs:** `uv run road/pipeline/videos.py [years] [--offline]`. The daily update runs it for seasons with a race in the last 21 days; the workflow's `videos_all` input (manual run) does every season.
 - **Pages:** on a stage race, a play pill in each raced row of the Stages tab and on Overall's latest-stage card; on a stage page or one-day race, a card beside the result (thumbnail, length, "Stage 5 highlights", "TNT Sports · YouTube ↗"); the season table's Watch column (a one-day race's length, straight to the video; a stage race's "N stages" or "N of M", to its page). Clicks are `video_opened` events (`race`, `stage`, `channel`, `kind`, `from`).
 
+## Where to watch (December 2026)
+
+- `road/config/broadcast.yaml`: a `default` (TNT Sports & HBO Max, `likely`: shown with "check listings") and per-race
+  entries where a source says more (the Grand Tours' Channel 5 highlights, the Tour of Britain Women on ITV, the
+  BBC's Worlds) or nothing is known (smaller women's races: "not known yet").
+- `backfill.py` copies it as `uk` into editions to come or under way, and into their season summary; finished races
+  don't carry it (who showed a past race isn't kept). The feed adds a "UK: …" line to those races' descriptions.
+- Pages: a line under the race's dates ("In the UK: … · how to watch"), the season page's "Next" line, and a "Watching
+  in the UK" section (how to get TNT, what's free) at the bottom of both, closed until a "how to watch" link opens it;
+  the same component as /cx/'s (`app/src/lib/WatchUk.tsx`). Opening it is `watch_uk_opened` with `section`.
+
 ## Open questions
 
 - **A live 2027?** The calendar, results stage by stage while a race is on, and half-hourly runs after a stage are built (see "Upcoming seasons"); the first real test is the men's Tour Down Under, 19–24 January 2027 (the women's 22–24 January). Still open:
-  - expected finish times and UK broadcasters;
+  - expected finish times (UK broadcasters are built: `road/config/broadcast.yaml`, December 2026);
   - spoiler hiding, which matters more than for cyclocross because people watch the Tour in the evening.
 
   Decide after step 4.

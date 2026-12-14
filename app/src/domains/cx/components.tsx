@@ -6,6 +6,7 @@ import type {EventView} from "./data";
 import type {Season, SeriesKey, Video} from "./types";
 import {track} from "../../lib/analytics";
 import {AddToCalendarMenu, type Feed} from "../../lib/AddToCalendar";
+import {openWatchUk} from "../../lib/WatchUk";
 
 export const seriesStyle = (s: SeriesKey) => ({"--series": seriesVar(s)}) as CSSProperties;
 
@@ -26,11 +27,6 @@ export const CX_FEEDS: Feed[] = [
 /** "Add to calendar" for the cx feeds. Sits beside the season picker. */
 export const AddToCalendar = () => <AddToCalendarMenu feeds={CX_FEEDS} />;
 
-/** Opens the page's "Watching in the UK" (CalendarPage) before the browser scrolls to it. */
-function openWatchUk() {
-  const d = document.getElementById("watch-uk");
-  if (d instanceof HTMLDetailsElement) d.open = true;
-}
 
 export function EventCard({e, season, today}: {e: EventView; season: Season; today: string}) {
   const uk = e.broadcast_uk, support = supportTimes(e), url = timesUrl(e);

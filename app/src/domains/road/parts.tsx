@@ -1,10 +1,11 @@
 import {Fragment, useLayoutEffect, useRef} from "react";
 import {Icon, Tooltip} from "../../gridline";
 import {track} from "../../lib/analytics";
+import {openWatchUk, TntWays, WatchUk} from "../../lib/WatchUk";
 import {editionPath, riderPath} from "./data";
 import {HighlightLink, PlayIcon, runtime, youtubeUrl} from "../../gridline/sport";
 import {rangeLabel, surname, TERRAIN_LABEL} from "./format";
-import type {EditionSummary, Gender, Kind, RoadVideo, RoadVideos, Terrain, Tier} from "./types";
+import type {EditionSummary, Gender, Kind, RoadVideo, RoadVideos, Terrain, Tier, UkWatch} from "./types";
 
 type Classed = {class: string; tier?: Tier};
 export const isChamps = (e: Classed) => e.class === "CM" || e.class === "CC";
@@ -166,4 +167,23 @@ export function WatchCell({e, year, videos}: {e: EditionSummary; year: number; v
   const n = Object.keys(got).length;
   return <a className="road-pill" href={editionPath(e.race, year)} title="Highlights of each stage, on the race's page">
     <PlayIcon />{n === e.stages ? `${n} stages` : `${n} of ${e.stages}`}</a>;
+}
+
+/** "In the UK: TNT Sports & HBO Max (check listings) · how to watch", for a race to come or under way */
+export function WatchLine({uk}: {uk: UkWatch}) {
+  return <p className="body-s road-watch"><Icon name="info" size={16} />
+    <span>In the UK: {uk.where}{uk.confidence === "likely" && " (check listings)"}{uk.free && `; ${uk.free}`}
+      {uk.where.includes("TNT") && <> · <a className="tap" href="#watch-uk" onClick={openWatchUk}>how to watch</a></>}</span></p>;
+}
+
+/** The road pages' "Watching in the UK" */
+export function RoadWatchUk() {
+  return <WatchUk section="road">
+    <p>TNT Sports shows the Grand Tours and most of the men's and women's WorldTour live. There are two ways to get it:</p>
+    <TntWays />
+    <p>Some races are live only on HBO Max, with highlights on the TV channels later, so check TNT's schedule that
+      week. Free to watch: daily highlights of the Tour de France, and highlights of the Giro and the Vuelta, on
+      Channel 5; the Tour of Britain Women live on ITV4 and ITVX; some of the World Championships on the BBC. Some
+      smaller women's races may not be shown in the UK. Prices as of December 2026.</p>
+  </WatchUk>;
 }
