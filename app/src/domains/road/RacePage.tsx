@@ -1,7 +1,7 @@
 import {useParams} from "react-router";
 import {Breadcrumbs, EmptyState, Stat} from "../../gridline";
 import {PageLoading} from "../../lib/PageLoading";
-import {PhoneTable, Td, Th, Tr} from "../../lib/PhoneTable";
+import {StackCell, StackRow, StackTable, StackTh} from "../../gridline";
 import {useTitle} from "../../shell/useTitle";
 import {editionPath, editionsOf, useAllRoadSeasons} from "./data";
 import {raceKind, rangeLabel} from "./format";
@@ -67,17 +67,17 @@ export function RacePage() {
 
     <section className="road-section">
       <h2 className="heading-2">Every edition</h2>
-      <PhoneTable wrapClassName="road-season-wrap" className="road-table road-season-table road-by-year" head={<>
-          <Th>Year</Th><Th>Dates</Th>{stage && <Th>Stages</Th>}<Th>Winner</Th>{stage && <Th>Other jerseys</Th>}</>}>
-        {listed.map((e) => <Tr key={e.id}>
-          <Td at="lead"><a href={editionPath(e.race, e.year)} className="label pt-open">{e.year}</a>
-            {e.name !== latest.name && <div className="caption muted road-kind">{e.name}</div>}</Td>
-          <Td at="sub" className="road-nowrap"><Dates e={e} /></Td>
-          {stage && <Td at="sub2"><Stages e={e} /></Td>}
-          <Td at="main" className="road-winner"><Winner e={e} /></Td>
-          {stage && <Td at="more"><Jerseys e={e} /></Td>}
-        </Tr>)}
-      </PhoneTable>
+      <StackTable wrapClassName="road-season-wrap" className="road-table road-season-table road-by-year" head={<>
+          <StackTh>Year</StackTh><StackTh>Dates</StackTh>{stage && <StackTh>Stages</StackTh>}<StackTh>Winner</StackTh>{stage && <StackTh>Other jerseys</StackTh>}</>}>
+        {listed.map((e) => <StackRow key={e.id}>
+          <StackCell at="lead"><a href={editionPath(e.race, e.year)} className="label gl-stack-open">{e.year}</a>
+            {e.name !== latest.name && <div className="caption muted road-kind">{e.name}</div>}</StackCell>
+          <StackCell at="sub" className="road-nowrap"><Dates e={e} /></StackCell>
+          {stage && <StackCell at="sub2"><Stages e={e} /></StackCell>}
+          <StackCell at="main" className="road-winner"><Winner e={e} /></StackCell>
+          {stage && <StackCell at="more"><Jerseys e={e} /></StackCell>}
+        </StackRow>)}
+      </StackTable>
     </section>
     <p className="caption muted road-sources">Seasons from 2020, when the WorldTour race had UCI DataRide results; a year
       missing from the list wasn't held, or wasn't a WorldTour race that year.</p>

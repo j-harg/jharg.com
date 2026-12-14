@@ -12,7 +12,7 @@ body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; backgr
 .gl-overline { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
 .gl-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-5); }
 .gl-col { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5); }
-.gl-focus:focus-visible, .gl-btn:focus-visible, .gl-input:focus-visible, .gl-tab:focus-visible, .gl-seg-btn:focus-visible, .gl-nav-item:focus-visible, .gl-link:focus-visible, .gl-wordmark:focus-visible, .gl-crumbs a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.gl-focus:focus-visible, .gl-btn:focus-visible, .gl-input:focus-visible, .gl-tab:focus-visible, .gl-seg-btn:focus-visible, .gl-nav-item:focus-visible, .gl-link:focus-visible, .gl-wordmark:focus-visible, .gl-crumbs a:focus-visible, .gl-table.gl-stack a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* a row that can scroll would cut off a ring drawn outside its buttons */
 .gl-seg-btn:focus-visible { outline-offset: -2px; }
 
@@ -228,6 +228,70 @@ select.gl-input { appearance: none; padding-right: 36px; background-image: linea
   .gl-topbar-nav { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
   .gl-topbar-nav .gl-nav-item { flex: none; padding: 0 var(--space-2); }
   .gl-topbar-nav .gl-nav-item:focus-visible { outline-offset: -2px; }
+
+  /* StackTable (and a DataTable with phone slots): rows become stacked blocks, each cell placed by its slot */
+  /* nothing scrolls sideways any more; clip keeps the rounded corners */
+  .gl-stack-wrap { overflow: clip; }
+  .gl-table.gl-stack { display: block; min-width: 0; }
+  .gl-table.gl-stack tbody { display: block; }
+
+  .gl-table.gl-stack tbody tr { display: grid; grid-template-columns: var(--gl-stack-lead, 2.5em) auto minmax(0, 1fr) auto; column-gap: var(--space-2);
+    align-items: baseline; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); position: relative; isolation: isolate; }
+  .gl-table.gl-stack tbody tr:last-child { border-bottom: 0; }
+  .gl-table.gl-stack.gl-table-dense tbody tr { padding-top: var(--space-1); padding-bottom: var(--space-1); }
+  .gl-table.gl-stack tbody td { display: block; padding: 0; border: 0; width: auto; min-width: 0; background: none; }
+  .gl-table.gl-stack tbody td:empty { display: none; }
+
+  .gl-table.gl-stack .gl-at-lead { grid-area: 1 / 1 / span 6; }
+  .gl-table.gl-stack .gl-at-lead2 { grid-area: 2 / 1 / span 5; font-size: 11px; line-height: 16px; }
+  .gl-table.gl-stack tr:has(> .gl-at-lead2:not(:empty)) > .gl-at-lead { grid-row: 1; }
+  .gl-table.gl-stack .gl-at-main { grid-area: 1 / 2 / auto / span 2; font-size: 14px; }
+  .gl-table.gl-stack .gl-at-line { grid-area: 2 / 2 / auto / -1; }
+  .gl-table.gl-stack .gl-at-sub { grid-area: 2 / 2; }
+  .gl-table.gl-stack .gl-at-sub2 { grid-area: 2 / 3; }
+  .gl-table.gl-stack .gl-at-more { grid-area: 3 / 2 / auto / -1; }
+  .gl-table.gl-stack .gl-at-more2 { grid-area: 4 / 2 / auto / -1; }
+  .gl-table.gl-stack .gl-at-more3 { grid-area: 5 / 2 / auto / -1; }
+  .gl-table.gl-stack .gl-at-more4 { grid-area: 6 / 2 / auto / -1; }
+  /* no lead: its column closes up, with the gap after it */
+  .gl-table.gl-stack tbody tr:not(.gl-stack-group):not(:has(> .gl-at-lead)) { grid-template-columns: 0 auto minmax(0, 1fr) auto; padding-left: var(--space-1); }
+  .gl-table.gl-stack .gl-at-end { grid-area: 1 / 4; text-align: right; }
+  .gl-table.gl-stack .gl-at-end2 { grid-area: 2 / 4; text-align: right; }
+  /* a button on the right of the first line, let into the space around it so the row stays short */
+  .gl-table.gl-stack .gl-at-action { grid-area: 1 / 4; align-self: start; margin: calc(-1 * var(--space-1)) 0; }
+  .gl-table.gl-stack .gl-at-end, .gl-table.gl-stack .gl-at-end2 { white-space: nowrap; }
+  .gl-table.gl-stack .gl-at-sub, .gl-table.gl-stack .gl-at-sub2, .gl-table.gl-stack .gl-at-end2 { font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+  /* nothing above it (the winner has a time but no gap): the second figure takes the first line */
+  .gl-table.gl-stack tr:has(> .gl-at-end:empty) > .gl-at-end2 { grid-row: 1; font-size: 13px; line-height: 18px; color: var(--ink); }
+
+  /* a cell's heading, where it needs one; not read out, as the column heading is */
+  .gl-table.gl-stack td[data-label]:not(:empty)::before { content: attr(data-label) " "; content: attr(data-label) " " / ""; color: var(--ink-muted);
+    font-family: var(--font-sans); }
+
+  /* the whole row opens its main link; other links and buttons in it sit above that */
+  .gl-table.gl-stack .gl-stack-open::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  /* the row is the link: its focus ring goes round the row */
+  .gl-table.gl-stack .gl-stack-open:focus-visible { outline: 0; }
+  .gl-table.gl-stack .gl-stack-open:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .gl-table.gl-stack tbody a:not(.gl-stack-open), .gl-table.gl-stack tbody button { position: relative; z-index: 2; }
+
+  .gl-table.gl-stack tbody tr.gl-stack-group { display: block; background: var(--surface-sunken); }
+  .gl-table.gl-stack tbody tr.gl-stack-group td { padding: 0; }
+
+  /* headings: read out, not shown, unless one holds a key */
+  .gl-table.gl-stack thead { display: block; }
+  .gl-table.gl-stack thead tr { display: flex; justify-content: flex-end; position: relative; z-index: 3; }
+  .gl-table.gl-stack thead th { position: static; }
+  .gl-table.gl-stack thead th:not(.gl-stack-th), .gl-table.gl-stack .gl-at-hide { position: absolute; width: 1px; height: 1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .gl-table.gl-stack thead th.gl-stack-th { flex: 1; }
+
+  /* pointing at a row colours the row, not each cell */
+  .gl-table.gl-stack tbody tr:hover td { background: none; }
+}
+/* StackTable rows, not by touch: a finger leaves the last row it touched "hovered" */
+@media (max-width: 640px) and (hover: hover) {
+  .gl-table.gl-stack tbody tr:hover { background: var(--surface-sunken); }
 }
 
 /* Touch screens, at any width: controls 44px tall, and fields at 16px (iPhone Safari zooms the page in on a smaller one) */

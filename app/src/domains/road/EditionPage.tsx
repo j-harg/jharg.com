@@ -4,7 +4,7 @@ import {Breadcrumbs, Callout, EmptyState, Icon, SegmentedControl, Select, Stat, 
 import {Hint} from "../../lib/Hint";
 import {PageLoading} from "../../lib/PageLoading";
 import {track} from "../../lib/analytics";
-import {GroupRow, PhoneTable, Td, Th, Tr} from "../../lib/PhoneTable";
+import {StackCell, StackGroup, StackRow, StackTable, StackTh} from "../../gridline";
 import {YouTubeCredit} from "../../lib/YouTubeCredit";
 import {useTitle} from "../../shell/useTitle";
 import {daysUntil, editionPath, editionsOf, leaderAt, racePath, standingAt, useAllRoadSeasons, useEdition, useRoadVideos, riderPath} from "./data";
@@ -139,12 +139,12 @@ function StageTable({e, s, q, limit}: {e: Edition; s: Stage; q: string; limit?: 
     <Table cols={["Pos", "Rider", "Nat", "Team", ttt ? "Time" : "Gap"]} numeric={[4]} cut={!q}>
       {rows.map(([i, rank, gap, status]) => {
         const r = e.riders[i];
-        return <Tr key={i} className={`${r.nation === "GBR" ? "road-gb" : ""} ${rank == null ? "road-out" : ""}`}>
-          <Td at="lead" className="gl-n">{rank ?? status ?? ""}</Td>
-          <Td at="main"><a href={riderPath(r.id)} className="label pt-open">{r.name}</a></Td><Td at="sub">{r.nation}</Td>
-          <Td at="sub2" className="body-s">{r.team != null ? e.teams[r.team] : ""}</Td>
-          <Td at="end" className="gl-num">{ttt && gap != null && s.winner_time_s ? clock(s.winner_time_s + gap) : stageGap(gap, rank)}</Td>
-        </Tr>;
+        return <StackRow key={i} className={`${r.nation === "GBR" ? "road-gb" : ""} ${rank == null ? "road-out" : ""}`}>
+          <StackCell at="lead" className="gl-n">{rank ?? status ?? ""}</StackCell>
+          <StackCell at="main"><a href={riderPath(r.id)} className="label gl-stack-open">{r.name}</a></StackCell><StackCell at="sub">{r.nation}</StackCell>
+          <StackCell at="sub2" className="body-s">{r.team != null ? e.teams[r.team] : ""}</StackCell>
+          <StackCell at="end" className="gl-num">{ttt && gap != null && s.winner_time_s ? clock(s.winner_time_s + gap) : stageGap(gap, rank)}</StackCell>
+        </StackRow>;
       })}
     </Table>
   </>;
@@ -170,15 +170,15 @@ function StandingTable({e, kind, at, q}: {e: Edition; kind: Kind; at: number; q:
         const old = before.get(i);
         const move = prev && rank != null ? (old?.[1] != null ? old[1] - rank : null) : undefined;
         const gained = pts && prev ? (value ?? 0) - (old?.[2] ?? 0) : null;
-        return <Tr key={i} className={r.nation === "GBR" ? "road-gb" : ""}>
-          <Td at="lead" className="gl-n">{rank ?? ""}</Td>
-          <Td at={move || move === null ? "lead2" : "hide"} className={`gl-n road-move ${move ? (move > 0 ? "up" : "down") : ""}`}>
-            {move === undefined ? "" : move === null ? "new" : move === 0 ? "–" : `${move > 0 ? "▲" : "▼"}${Math.abs(move)}`}</Td>
-          <Td at="main"><a href={riderPath(r.id)} className="label pt-open">{r.name}</a></Td><Td at="sub">{r.nation}</Td>
-          <Td at="sub2" className="body-s">{r.team != null ? e.teams[r.team] : ""}</Td>
-          <Td at="end" className="gl-num">{pts ? value ?? "" : rank === 1 ? clock(now.stage.leader_time_s?.[kind as "gc" | "youth"] ?? 0) : standGap(value)}</Td>
-          {pts && prev && <Td at="end2" className="gl-num muted">{gained ? `${gained > 0 ? "+" : ""}${gained}` : ""}</Td>}
-        </Tr>;
+        return <StackRow key={i} className={r.nation === "GBR" ? "road-gb" : ""}>
+          <StackCell at="lead" className="gl-n">{rank ?? ""}</StackCell>
+          <StackCell at={move || move === null ? "lead2" : "hide"} className={`gl-n road-move ${move ? (move > 0 ? "up" : "down") : ""}`}>
+            {move === undefined ? "" : move === null ? "new" : move === 0 ? "–" : `${move > 0 ? "▲" : "▼"}${Math.abs(move)}`}</StackCell>
+          <StackCell at="main"><a href={riderPath(r.id)} className="label gl-stack-open">{r.name}</a></StackCell><StackCell at="sub">{r.nation}</StackCell>
+          <StackCell at="sub2" className="body-s">{r.team != null ? e.teams[r.team] : ""}</StackCell>
+          <StackCell at="end" className="gl-num">{pts ? value ?? "" : rank === 1 ? clock(now.stage.leader_time_s?.[kind as "gc" | "youth"] ?? 0) : standGap(value)}</StackCell>
+          {pts && prev && <StackCell at="end2" className="gl-num muted">{gained ? `${gained > 0 ? "+" : ""}${gained}` : ""}</StackCell>}
+        </StackRow>;
       })}
     </Table>
   </>;
@@ -195,8 +195,8 @@ function Table({cols, numeric, children, cut}: {cols: string[]; numeric: number[
   if (!children.length) return NO_MATCH;
   const short = cut && !all && children.length > PHONE_ROWS + 10;
   return <>
-    <PhoneTable className={`gl-table-dense road-table road-places${short ? " road-cut" : ""}`}
-      head={cols.map((c, i) => <Th key={c} className={numeric.includes(i) ? "gl-num" : ""}>{c}</Th>)}>{children}</PhoneTable>
+    <StackTable className={`gl-table-dense road-table road-places${short ? " road-cut" : ""}`}
+      head={cols.map((c, i) => <StackTh key={c} className={numeric.includes(i) ? "gl-num" : ""}>{c}</StackTh>)}>{children}</StackTable>
     {short && <button type="button" className="gl-btn road-show-all"
       onClick={() => { setAll(true); track("road_table_expanded", {rows: children.length}); }}>Show all {children.length} riders</button>}
   </>;
@@ -390,12 +390,12 @@ function RecentWinners({past}: {past: (EditionSummary & {year: number})[]}) {
   if (!past.length) return null;
   return <section className="road-section">
     <h2 className="heading-2">Recent winners</h2>
-    <PhoneTable wrapClassName="road-season-wrap" className="road-table road-season-table road-by-year" head={<><Th>Year</Th><Th>Winner</Th></>}>
-      {past.slice(0, 5).map((p) => <Tr key={p.year}>
-        <Td at="lead"><a href={editionPath(p.race, p.year)} className="label pt-open">{p.year}</a></Td>
-        <Td at="main" className="road-winner"><Winner e={p} /></Td>
-      </Tr>)}
-    </PhoneTable>
+    <StackTable wrapClassName="road-season-wrap" className="road-table road-season-table road-by-year" head={<><StackTh>Year</StackTh><StackTh>Winner</StackTh></>}>
+      {past.slice(0, 5).map((p) => <StackRow key={p.year}>
+        <StackCell at="lead"><a href={editionPath(p.race, p.year)} className="label gl-stack-open">{p.year}</a></StackCell>
+        <StackCell at="main" className="road-winner"><Winner e={p} /></StackCell>
+      </StackRow>)}
+    </StackTable>
   </section>;
 }
 
@@ -460,41 +460,41 @@ function StageList({e, raced, videos}: {e: Edition; raced: number; videos: RoadV
   const linked = !e.upcoming; // a race not yet run has no stage pages
   const leader = e.jerseys.gc?.name ?? "Leader";
   return <><StageNav e={e} s={null} raced={raced} />
-    <PhoneTable className="road-table road-stagelist" head={<><Th>Stage</Th><Th>Date</Th><Th>Route</Th>
-      {raced > 0 ? <><Th>Won by</Th><Th>{leader} after</Th><Th>Watch</Th></> : <><Th>Terrain</Th><Th className="gl-num">Distance</Th></>}</>}>
+    <StackTable className="road-table road-stagelist" head={<><StackTh>Stage</StackTh><StackTh>Date</StackTh><StackTh>Route</StackTh>
+      {raced > 0 ? <><StackTh>Won by</StackTh><StackTh>{leader} after</StackTh><StackTh>Watch</StackTh></> : <><StackTh>Terrain</StackTh><StackTh className="gl-num">Distance</StackTh></>}</>}>
       {e.stages.map((s) => {
         const label = stageShort(s.n, e.stages[0].label === "Prologue");
         const num = linked ? <a href={editionPath(e.race, e.year, s.n)} className="label">{label}</a> : <span className="label">{label}</span>;
-        const where = <>{linked ? <a href={editionPath(e.race, e.year, s.n)} className="road-quiet pt-open">{route(s)}</a> : route(s)}</>;
-        const head = <Td at="lead" className="road-nowrap"><span className={`gs-swatch gs-t-${s.type ?? "none"}`} title={s.type ? TERRAIN_LABEL[s.type] : undefined} /> {num}</Td>;
-        const date = <Td at="sub" className="road-nowrap body-s">{dayLabel(s.date)}</Td>;
+        const where = <>{linked ? <a href={editionPath(e.race, e.year, s.n)} className="road-quiet gl-stack-open">{route(s)}</a> : route(s)}</>;
+        const head = <StackCell at="lead" className="road-nowrap"><span className={`gs-swatch gs-t-${s.type ?? "none"}`} title={s.type ? TERRAIN_LABEL[s.type] : undefined} /> {num}</StackCell>;
+        const date = <StackCell at="sub" className="road-nowrap body-s">{dayLabel(s.date)}</StackCell>;
         if (s.n > raced) {
-          const divider = raced > 0 && s.n === raced + 1 && <GroupRow cols={6} className="road-tocome-head">
-            To come · {toCome.length} stage{toCome.length === 1 ? "" : "s"}{toCome.some((x) => x.km) ? ` · ${km(toCome.reduce((t, x) => t + (x.km ?? 0), 0))} km` : ""}</GroupRow>;
+          const divider = raced > 0 && s.n === raced + 1 && <StackGroup cols={6} className="road-tocome-head">
+            To come · {toCome.length} stage{toCome.length === 1 ? "" : "s"}{toCome.some((x) => x.km) ? ` · ${km(toCome.reduce((t, x) => t + (x.km ?? 0), 0))} km` : ""}</StackGroup>;
           const next = raced > 0 && s.n === raced + 1;
           return <Fragment key={s.n}>{divider}
-            <Tr className={`road-tocome ${next ? "is-next" : ""}`}>
-              {head}{date}<Td at="main">{where}</Td>
-              {raced > 0 ? <><Td at="sub2" className="body-s">{s.type ? TERRAIN_LABEL[s.type] : ""}{s.km != null ? ` · ${km(s.km)} km` : ""}</Td>
-                <Td at="end" colSpan={2}>{next && <span className="label">Next</span>}</Td></>
-                : <><Td at="sub2" className="body-s">{s.type ? TERRAIN_LABEL[s.type] : ""}</Td><Td at="end2" className="gl-num">{s.km != null ? `${km(s.km)} km` : ""}</Td></>}
-            </Tr></Fragment>;
+            <StackRow className={`road-tocome ${next ? "is-next" : ""}`}>
+              {head}{date}<StackCell at="main">{where}</StackCell>
+              {raced > 0 ? <><StackCell at="sub2" className="body-s">{s.type ? TERRAIN_LABEL[s.type] : ""}{s.km != null ? ` · ${km(s.km)} km` : ""}</StackCell>
+                <StackCell at="end" colSpan={2}>{next && <span className="label">Next</span>}</StackCell></>
+                : <><StackCell at="sub2" className="body-s">{s.type ? TERRAIN_LABEL[s.type] : ""}</StackCell><StackCell at="end2" className="gl-num">{s.km != null ? `${km(s.km)} km` : ""}</StackCell></>}
+            </StackRow></Fragment>;
         }
         const w = stageTop(e, s)[0];
         const lead = leaderAt(e.stages, "gc", s.n), before = s.n > 1 ? leaderAt(e.stages, "gc", s.n - 1) : null;
         const changed = lead != null && before !== lead;
         const v = got?.[String(s.n)];
-        return <Tr key={s.n}>
+        return <StackRow key={s.n}>
           {head}{date}
-          <Td at="main">{where}{s.km != null && <span className="caption muted"> · {km(s.km)} km</span>}</Td>
-          <Td at="sub2" className="road-won-by">{w ? (w.id ? <a href={riderPath(w.id)} className="road-quiet">{w.name}</a> : w.name) : ""}</Td>
-          <Td at="more" label={leader} className="road-led">{lead != null && (changed
+          <StackCell at="main">{where}{s.km != null && <span className="caption muted"> · {km(s.km)} km</span>}</StackCell>
+          <StackCell at="sub2" className="road-won-by">{w ? (w.id ? <a href={riderPath(w.id)} className="road-quiet">{w.name}</a> : w.name) : ""}</StackCell>
+          <StackCell at="more" label={leader} className="road-led">{lead != null && (changed
             ? <span className="road-lead-new"><span className={jerseyClass(e, "gc")} aria-hidden="true" /><b>{e.riders[lead].name}</b></span>
-            : <span className="muted">{e.riders[lead].name}</span>)}</Td>
-          <Td at="action">{v && videos && <WatchPill e={e} s={s} v={v} videos={videos} from="stage_list" />}</Td>
-        </Tr>;
+            : <span className="muted">{e.riders[lead].name}</span>)}</StackCell>
+          <StackCell at="action">{v && videos && <WatchPill e={e} s={s} v={v} videos={videos} from="stage_list" />}</StackCell>
+        </StackRow>;
       })}
-    </PhoneTable></>;
+    </StackTable></>;
 }
 
 /** A stage's page (in the Stages tab): a step to the stages either side, the route; raced: who won, what it changed,

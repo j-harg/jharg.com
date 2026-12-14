@@ -17,6 +17,11 @@ export declare const gridline: {
     Card: typeof C.Card;
     Stat: typeof C.Stat;
     DataTable: typeof C.DataTable;
+    StackTable: typeof C.StackTable;
+    StackTh: typeof C.StackTh;
+    StackRow: typeof C.StackRow;
+    StackCell: typeof C.StackCell;
+    StackGroup: typeof C.StackGroup;
     Tooltip: typeof C.Tooltip;
     Callout: typeof C.Callout;
     ProgressBar: typeof C.ProgressBar;

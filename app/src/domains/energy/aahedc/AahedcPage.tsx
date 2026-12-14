@@ -4,7 +4,7 @@ import * as Plot from "@observablehq/plot";
 import {Breadcrumbs, Card, Legend, Slider, Stat} from "../../../gridline";
 import {useTrackFirstChange} from "../../../lib/analytics";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
-import {PhoneTable, Td, Th, Tr} from "../../../lib/PhoneTable";
+import {StackCell, StackRow, StackTable, StackTh} from "../../../gridline";
 import {NesoCredit} from "../NesoCredit";
 import {useTitle} from "../../../shell/useTitle";
 import {annualCost, LLF, PART, STATUS_LABEL, TYPICAL_KWH, YEARS, type AahedcYear} from "./data";
@@ -96,15 +96,15 @@ export function AahedcPage() {
           });
         }} />
         <p className="caption muted">Labels show the annual cost at {kwh.toLocaleString("en-GB")} kWh a year.</p>
-        <PhoneTable className="gl-table-dense" label="AAHEDC by year" head={<>
-            <Th>Year</Th><Th>Tariffs</Th><Th className="gl-num">Main levy</Th><Th className="gl-num">Shetland</Th>
-            <Th className="gl-num">Total p/kWh</Th><Th className="gl-num">£/year</Th></>}>
-          {YEARS.slice().reverse().map((y) => <Tr key={y.fy}>
-            <Td at="main">{y.year}</Td><Td at="sub">{STATUS_LABEL[y.status]}</Td>
-            <Td at="more" label="Main levy" className="gl-num">{p4(y.main)}</Td><Td at="more2" label="Shetland" className="gl-num">{p4(y.shetland)}</Td>
-            <Td at="end2" className="gl-num en-pkwh">{p4(y.total)}</Td><Td at="end" className="gl-num">{gbp(annualCost(y.total, kwh), 2)}</Td>
-          </Tr>)}
-        </PhoneTable>
+        <StackTable className="gl-table-dense" label="AAHEDC by year" head={<>
+            <StackTh>Year</StackTh><StackTh>Tariffs</StackTh><StackTh className="gl-num">Main levy</StackTh><StackTh className="gl-num">Shetland</StackTh>
+            <StackTh className="gl-num">Total p/kWh</StackTh><StackTh className="gl-num">£/year</StackTh></>}>
+          {YEARS.slice().reverse().map((y) => <StackRow key={y.fy}>
+            <StackCell at="main">{y.year}</StackCell><StackCell at="sub">{STATUS_LABEL[y.status]}</StackCell>
+            <StackCell at="more" label="Main levy" className="gl-num">{p4(y.main)}</StackCell><StackCell at="more2" label="Shetland" className="gl-num">{p4(y.shetland)}</StackCell>
+            <StackCell at="end2" className="gl-num en-pkwh">{p4(y.total)}</StackCell><StackCell at="end" className="gl-num">{gbp(annualCost(y.total, kwh), 2)}</StackCell>
+          </StackRow>)}
+        </StackTable>
       </Card>
     </section>
 

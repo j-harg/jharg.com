@@ -1,7 +1,7 @@
 import {useParams} from "react-router";
 import {Breadcrumbs, EmptyState, Stat} from "../../gridline";
 import {PageLoading} from "../../lib/PageLoading";
-import {PhoneTable, Td, Th, Tr} from "../../lib/PhoneTable";
+import {StackCell, StackRow, StackTable, StackTh} from "../../gridline";
 import {useTitle} from "../../shell/useTitle";
 import {editionPath, useRoadRider} from "./data";
 import {rangeLabel, stageShort} from "./format";
@@ -49,23 +49,23 @@ export function RiderPage() {
     </div>
     {r.seasons.map((sr) => <section key={sr.year} className="road-section">
       <h2 className="heading-2"><a href={`/road/${sr.year}/`} className="road-quiet">{sr.year}</a></h2>
-      <PhoneTable wrapClassName="road-season-wrap" className="road-table road-season-table" label={`${r.name}, ${sr.year}`} head={<>
-          <Th>Dates</Th><Th>Race</Th><Th>Result</Th><Th>Stage wins</Th><Th>Classifications</Th></>}>
+      <StackTable wrapClassName="road-season-wrap" className="road-table road-season-table" label={`${r.name}, ${sr.year}`} head={<>
+          <StackTh>Dates</StackTh><StackTh>Race</StackTh><StackTh>Result</StackTh><StackTh>Stage wins</StackTh><StackTh>Classifications</StackTh></>}>
         {sr.results.map((x) => {
           const race = x.race;
-          return <Tr key={race.race}>
-            <Td at="lead" className="road-nowrap road-when">{rangeLabel(race.start, race.end)}</Td>
-            <Td at="main"><span className="road-race-name"><RaceMark e={race} /><a href={editionPath(race.race, sr.year)} className="label pt-open">{race.name}</a></span>
-              {x.team != null && <div className="caption muted">{x.team}</div>}</Td>
-            <Td at="end" className="gl-n">{result(x, !!race.prologue)}</Td>
-            <Td at="more" label={x.stage_wins?.length === 1 ? "Stage win" : "Stage wins"} className="road-stage-wins">{x.stage_wins?.map((n, i) => <span key={n}>{i ? <span className="road-comma">, </span> : ""}<a href={editionPath(race.race, sr.year, n)}>{stageShort(n, !!race.prologue)}</a></span>)}</Td>
-            <Td at="more2" className="caption">{[
+          return <StackRow key={race.race}>
+            <StackCell at="lead" className="road-nowrap road-when">{rangeLabel(race.start, race.end)}</StackCell>
+            <StackCell at="main"><span className="road-race-name"><RaceMark e={race} /><a href={editionPath(race.race, sr.year)} className="label gl-stack-open">{race.name}</a></span>
+              {x.team != null && <div className="caption muted">{x.team}</div>}</StackCell>
+            <StackCell at="end" className="gl-n">{result(x, !!race.prologue)}</StackCell>
+            <StackCell at="more" label={x.stage_wins?.length === 1 ? "Stage win" : "Stage wins"} className="road-stage-wins">{x.stage_wins?.map((n, i) => <span key={n}>{i ? <span className="road-comma">, </span> : ""}<a href={editionPath(race.race, sr.year, n)}>{stageShort(n, !!race.prologue)}</a></span>)}</StackCell>
+            <StackCell at="more2" className="caption">{[
               ...(x.jerseys ?? []).filter((k) => k !== "gc").map((k) => `Won ${KIND[k].toLowerCase()}`),
               ...Object.entries(x.led ?? {}).map(([k, n]) => `${KIND[k as Kind]}: led ${n} day${n > 1 ? "s" : ""}`),
-            ].join(" · ") || null}</Td>
-          </Tr>;
+            ].join(" · ") || null}</StackCell>
+          </StackRow>;
         })}
-      </PhoneTable>
+      </StackTable>
     </section>)}
     <p className="caption muted road-sources">Results from UCI DataRide. "Led" counts the stages after which the rider led
       that classification.</p>

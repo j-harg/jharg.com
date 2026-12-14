@@ -1,16 +1,17 @@
 # Making the site work on phones
 
-Audited 6 December 2026. Steps 1 to 4 are done; **step 5 is next**.
+Audited 6 December 2026. All five steps are done (14 December 2026).
 
 The approach: one site that adapts, fixing the shared piece rather than each page, and rearranging content on a phone
 rather than removing it (Google indexes the phone version).
 
-1. Done: a table layout for phones, `app/src/lib/PhoneTable.tsx`, on the road season and cx results.
+1. Done: a table layout for phones (now Gridline's `StackTable`), on the road season and cx results.
 2. Done: every other table, except `/road/races/` (a real grid: it scrolls sideways with its first column fixed) and the
    short one in the pricing article.
 3. Done: small shared fixes (below), with Gridline 3.1.0.
 4. Done: page order and length (below).
-5. **Next:** move the table layout to Gridline, with tests at phone width.
+5. Done: the table layout moved to Gridline 3.2.0 as `StackTable` (and `DataTable` columns take `at`), with tests on a
+   320px phone in the gridline repo.
 
 ## Checking
 

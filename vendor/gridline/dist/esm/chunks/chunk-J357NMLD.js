@@ -326,21 +326,27 @@ function Stat(p) {
   );
 }
 function DataTable(p) {
+  var stack = p.columns.some(function(c) {
+    return c.at;
+  });
+  var role = function(r) {
+    return stack ? r : void 0;
+  };
   return h(
     "div",
-    { className: "gl-table-wrap", style: p.maxHeight ? { maxHeight: p.maxHeight } : void 0 },
+    { className: cx("gl-table-wrap", stack && "gl-stack-wrap"), style: p.maxHeight ? { maxHeight: p.maxHeight } : void 0 },
     h(
       "table",
-      { className: cx("gl-table", p.dense && "gl-table-dense") },
+      { role: role("table"), className: cx("gl-table", stack && "gl-stack", p.dense && "gl-table-dense") },
       p.caption && h("caption", { className: "gl-help", style: { textAlign: "left", padding: "8px 12px", captionSide: "bottom" } }, p.caption),
-      h("thead", null, h("tr", null, p.columns.map(function(c) {
-        return h("th", { key: c.key, className: c.numeric ? "gl-num" : void 0, scope: "col" }, c.label);
+      h("thead", { role: role("rowgroup") }, h("tr", { role: role("row") }, p.columns.map(function(c) {
+        return h("th", { key: c.key, role: role("columnheader"), className: c.numeric ? "gl-num" : void 0, scope: "col" }, c.label);
       }))),
-      h("tbody", null, p.rows.map(function(r, i) {
+      h("tbody", { role: role("rowgroup") }, p.rows.map(function(r, i) {
         var k = r[p.rowKey || "id"] != null ? r[p.rowKey || "id"] : i;
-        return h("tr", { key: k, "aria-selected": p.selected === k ? "true" : void 0 }, p.columns.map(function(c) {
+        return h("tr", { key: k, role: role("row"), "aria-selected": p.selected === k ? "true" : void 0 }, p.columns.map(function(c) {
           var v = r[c.key];
-          return h("td", { key: c.key, className: c.numeric ? "gl-num" : void 0 }, c.render ? c.render(v, r) : c.format ? c.format(v, r) : v);
+          return h("td", { key: c.key, role: role("cell"), className: cx(c.numeric && "gl-num", stack && "gl-at-" + (c.at || "hide")) || void 0 }, c.render ? c.render(v, r) : c.format ? c.format(v, r) : v);
         }));
       }))
     )

@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { type ColorToken, type Tone } from './util';
+import type { StackSlot } from './stacktable';
 export interface DeltaProps {
     value: number;
     unit?: string;
@@ -46,10 +47,12 @@ export interface StatProps {
     trendColor?: ColorToken;
     size?: 'sm';
 }
+/** `at`: the cell's place on a phone (see StackTable). Give every column one and the rows stack there instead of scrolling. */
 export interface DataTableColumn<R = any> {
     key: string;
     label: string;
     numeric?: boolean;
+    at?: StackSlot;
     format?: (v: any, row: R) => React.ReactNode;
     render?: (v: any, row: R) => React.ReactNode;
 }

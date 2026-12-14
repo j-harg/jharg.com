@@ -69,6 +69,11 @@
     Slider: () => Slider,
     Sparkline: () => Sparkline,
     Spinner: () => Spinner,
+    StackCell: () => StackCell,
+    StackGroup: () => StackGroup,
+    StackRow: () => StackRow,
+    StackTable: () => StackTable,
+    StackTh: () => StackTh,
     Stat: () => Stat,
     Switch: () => Switch,
     TONE_ICON: () => TONE_ICON,
@@ -529,21 +534,27 @@
     );
   }
   function DataTable(p) {
+    var stack = p.columns.some(function(c) {
+      return c.at;
+    });
+    var role = function(r) {
+      return stack ? r : void 0;
+    };
     return h(
       "div",
-      { className: "gl-table-wrap", style: p.maxHeight ? { maxHeight: p.maxHeight } : void 0 },
+      { className: cx("gl-table-wrap", stack && "gl-stack-wrap"), style: p.maxHeight ? { maxHeight: p.maxHeight } : void 0 },
       h(
         "table",
-        { className: cx("gl-table", p.dense && "gl-table-dense") },
+        { role: role("table"), className: cx("gl-table", stack && "gl-stack", p.dense && "gl-table-dense") },
         p.caption && h("caption", { className: "gl-help", style: { textAlign: "left", padding: "8px 12px", captionSide: "bottom" } }, p.caption),
-        h("thead", null, h("tr", null, p.columns.map(function(c) {
-          return h("th", { key: c.key, className: c.numeric ? "gl-num" : void 0, scope: "col" }, c.label);
+        h("thead", { role: role("rowgroup") }, h("tr", { role: role("row") }, p.columns.map(function(c) {
+          return h("th", { key: c.key, role: role("columnheader"), className: c.numeric ? "gl-num" : void 0, scope: "col" }, c.label);
         }))),
-        h("tbody", null, p.rows.map(function(r, i) {
+        h("tbody", { role: role("rowgroup") }, p.rows.map(function(r, i) {
           var k = r[p.rowKey || "id"] != null ? r[p.rowKey || "id"] : i;
-          return h("tr", { key: k, "aria-selected": p.selected === k ? "true" : void 0 }, p.columns.map(function(c) {
+          return h("tr", { key: k, role: role("row"), "aria-selected": p.selected === k ? "true" : void 0 }, p.columns.map(function(c) {
             var v = r[c.key];
-            return h("td", { key: c.key, className: c.numeric ? "gl-num" : void 0 }, c.render ? c.render(v, r) : c.format ? c.format(v, r) : v);
+            return h("td", { key: c.key, role: role("cell"), className: cx(c.numeric && "gl-num", stack && "gl-at-" + (c.at || "hide")) || void 0 }, c.render ? c.render(v, r) : c.format ? c.format(v, r) : v);
           }));
         }))
       )
@@ -614,6 +625,35 @@
         p.onChange && p.onChange(t2.value);
       } }, t2.icon && h(Icon, { name: t2.icon, size: 16 }), t2.label, t2.count != null && h("span", { className: "gl-tab-count" }, t2.count));
     }));
+  }
+
+  // src/core/stacktable.ts
+  var React3 = __toESM(require_react());
+  function StackTable(p) {
+    return h(
+      "div",
+      { className: cx("gl-table-wrap gl-stack-wrap", p.wrapClassName) },
+      h(
+        "table",
+        { role: "table", "aria-label": p.label, className: cx("gl-table gl-stack", p.dense && "gl-table-dense", p.className) },
+        h("thead", { role: "rowgroup" }, h("tr", { role: "row" }, p.head)),
+        h("tbody", { role: "rowgroup" }, p.children)
+      )
+    );
+  }
+  function StackTh(p) {
+    const { onPhone, className, ...rest } = p;
+    return h("th", { scope: "col", role: "columnheader", className: cx(onPhone && "gl-stack-th", className) || void 0, ...rest });
+  }
+  function StackRow(p) {
+    return h("tr", { role: "row", ...p });
+  }
+  function StackCell(p) {
+    const { at, label, className, ...rest } = p;
+    return h("td", { role: "cell", "data-label": label, className: cx("gl-at-" + at, className), ...rest });
+  }
+  function StackGroup(p) {
+    return h("tr", { role: "row", className: cx("gl-stack-group", p.className) }, h("td", { role: "cell", colSpan: p.cols, className: "gl-overline" }, p.children));
   }
 
   // src/core/navigation.ts
@@ -1143,13 +1183,13 @@
   }
 
   // src/sport/StageRibbon.tsx
-  var React3 = __toESM(require_react());
+  var React4 = __toESM(require_react());
   function StageRibbon({ stages, label, current, raced, after, href, onPick, pickToCome = true, title }) {
     var _a;
     const prologue = ((_a = stages[0]) == null ? void 0 : _a.label) === "Prologue";
-    const track = React3.useRef(null);
-    const first = React3.useRef(true);
-    React3.useEffect(() => {
+    const track = React4.useRef(null);
+    const first = React4.useRef(true);
+    React4.useEffect(() => {
       const ol = track.current, li = current ? ol == null ? void 0 : ol.children[current - 1] : void 0;
       if (!ol || !li || ol.scrollWidth <= ol.clientWidth) return;
       const left = li.offsetLeft - ol.offsetLeft, right = left + li.offsetWidth;
@@ -1163,10 +1203,10 @@
       var _a2;
       return `${(_a2 = s.label) != null ? _a2 : `Stage ${stageShort(s.n, prologue)}`}${s.from ? ` \xB7 ${s.from}${s.to && s.to !== s.from ? ` \u2013 ${s.to}` : ""}` : ""}${s.type ? ` \xB7 ${TERRAIN_LABEL[s.type]}` : ""}${s.n > raced ? " \xB7 to come" : ""}`;
     });
-    return /* @__PURE__ */ React3.createElement("div", { className: "gs-ribbon" }, /* @__PURE__ */ React3.createElement("ol", { ref: track, className: "gs-ribbon-track", "aria-label": label, style: { gridTemplateColumns: `repeat(${stages.length}, minmax(28px, 1fr))` } }, stages.map((s) => {
+    return /* @__PURE__ */ React4.createElement("div", { className: "gs-ribbon" }, /* @__PURE__ */ React4.createElement("ol", { ref: track, className: "gs-ribbon-track", "aria-label": label, style: { gridTemplateColumns: `repeat(${stages.length}, minmax(28px, 1fr))` } }, stages.map((s) => {
       const cls = cx("gs-ribbon-cell", `gs-t-${s.type || "none"}`, s.n === current && "is-current", after != null && s.n > after && s.n <= raced && "is-after", raced > 0 && s.n > raced && "is-tocome");
       const text = stageShort(s.n, prologue);
-      return /* @__PURE__ */ React3.createElement("li", { key: s.n }, href ? /* @__PURE__ */ React3.createElement("a", { href: href(s.n), className: cls, "aria-current": s.n === current ? "page" : void 0, title: tip(s) }, text) : !onPick ? /* @__PURE__ */ React3.createElement("span", { className: cls, title: tip(s) }, text) : /* @__PURE__ */ React3.createElement(
+      return /* @__PURE__ */ React4.createElement("li", { key: s.n }, href ? /* @__PURE__ */ React4.createElement("a", { href: href(s.n), className: cls, "aria-current": s.n === current ? "page" : void 0, title: tip(s) }, text) : !onPick ? /* @__PURE__ */ React4.createElement("span", { className: cls, title: tip(s) }, text) : /* @__PURE__ */ React4.createElement(
         "button",
         {
           type: "button",
@@ -1182,15 +1222,15 @@
   }
 
   // src/sport/Podium.tsx
-  var React4 = __toESM(require_react());
+  var React5 = __toESM(require_react());
   var ORDINAL = ["", "1st", "2nd", "3rd"];
   function Podium({ places, label, className }) {
     if (!places.length) return null;
-    return /* @__PURE__ */ React4.createElement("ol", { className: cx("gs-podium", className), "aria-label": label || "Podium" }, places.map((p, i) => /* @__PURE__ */ React4.createElement("li", { key: i }, /* @__PURE__ */ React4.createElement(Card, { dense: true, className: `gs-podium-step gs-medal-${p.rank}` }, /* @__PURE__ */ React4.createElement("div", { className: "overline gs-podium-rank" }, ORDINAL[p.rank] || `${p.rank}th`), /* @__PURE__ */ React4.createElement("div", { className: "heading-4" }, p.name), /* @__PURE__ */ React4.createElement("div", { className: "gl-help" }, p.detail)))));
+    return /* @__PURE__ */ React5.createElement("ol", { className: cx("gs-podium", className), "aria-label": label || "Podium" }, places.map((p, i) => /* @__PURE__ */ React5.createElement("li", { key: i }, /* @__PURE__ */ React5.createElement(Card, { dense: true, className: `gs-podium-step gs-medal-${p.rank}` }, /* @__PURE__ */ React5.createElement("div", { className: "overline gs-podium-rank" }, ORDINAL[p.rank] || `${p.rank}th`), /* @__PURE__ */ React5.createElement("div", { className: "heading-4" }, p.name), /* @__PURE__ */ React5.createElement("div", { className: "gl-help" }, p.detail)))));
   }
 
   // src/sport/SeasonTimeline.tsx
-  var React5 = __toESM(require_react());
+  var React6 = __toESM(require_react());
   var DAY = 864e5;
   var ROW = 30;
   var LANE = 22;
@@ -1278,19 +1318,19 @@
   }
   function SeasonTimeline(p) {
     const { items, rows, lanes, today, todayColour = "var(--current)", pillMin, labelWidth, onPick, label, className, children } = p;
-    const box = React5.useRef(null);
-    const [width, setWidth] = React5.useState(0);
-    const [over, setOver] = React5.useState(null);
-    const press = React5.useRef({ touch: false, was: null });
+    const box = React6.useRef(null);
+    const [width, setWidth] = React6.useState(0);
+    const [over, setOver] = React6.useState(null);
+    const press = React6.useRef({ touch: false, was: null });
     const some = items.length > 0;
-    React5.useEffect(() => {
+    React6.useEffect(() => {
       if (!box.current) return;
       const ro = new ResizeObserver(([e]) => setWidth(Math.floor(e.contentRect.width)));
       ro.observe(box.current);
       return () => ro.disconnect();
     }, [some]);
     const [wide, slim] = labelWidth || [];
-    const L = React5.useMemo(() => width && some ? layout(p, width) : null, [width, items, rows, lanes, today, pillMin, wide, slim]);
+    const L = React6.useMemo(() => width && some ? layout(p, width) : null, [width, items, rows, lanes, today, pillMin, wide, slim]);
     if (!some) return null;
     const at = (e) => {
       const r = box.current.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
@@ -1306,7 +1346,7 @@
     };
     const tip = L && over && L.placed.find((q) => q.m === over);
     const tapToOpen = !!onPick && press.current.touch;
-    return /* @__PURE__ */ React5.createElement("figure", { className: cx("gs-timeline", className) }, /* @__PURE__ */ React5.createElement("div", { ref: box, className: "gs-timeline-plot" }, L && /* @__PURE__ */ React5.createElement(
+    return /* @__PURE__ */ React6.createElement("figure", { className: cx("gs-timeline", className) }, /* @__PURE__ */ React6.createElement("div", { ref: box, className: "gs-timeline-plot" }, L && /* @__PURE__ */ React6.createElement(
       "svg",
       {
         width,
@@ -1331,12 +1371,12 @@
           if (m && (!press.current.touch || press.current.was === m)) onPick(m.data);
         }
       },
-      /* @__PURE__ */ React5.createElement("rect", { width, height: L.height, fill: "none", pointerEvents: "all" }),
-      L.ticks.map((k) => /* @__PURE__ */ React5.createElement("g", { key: k.ms }, /* @__PURE__ */ React5.createElement("line", { className: "gs-timeline-grid", x1: k.x, x2: k.x, y1: L.top, y2: L.bottom }), /* @__PURE__ */ React5.createElement("line", { className: "gs-timeline-tick", x1: k.x, x2: k.x, y1: L.bottom, y2: L.bottom + 6 }), /* @__PURE__ */ React5.createElement("text", { className: "gs-timeline-axis", x: k.x, y: L.bottom + 18, textAnchor: "middle" }, k.text, k.sub && /* @__PURE__ */ React5.createElement("tspan", { x: k.x, dy: "1em" }, k.sub)))),
-      L.now != null && /* @__PURE__ */ React5.createElement("g", null, /* @__PURE__ */ React5.createElement("line", { x1: L.now, x2: L.now, y1: L.top, y2: L.bottom, style: { stroke: todayColour }, strokeDasharray: "4,3" }), /* @__PURE__ */ React5.createElement("text", { x: L.now, y: L.top - 6, textAnchor: "middle", fontWeight: 600, style: { fill: todayColour } }, "Today")),
-      L.bands.map((b, i) => /* @__PURE__ */ React5.createElement("g", { key: b.row.key }, i > 0 && lanes && /* @__PURE__ */ React5.createElement("line", { className: "gs-timeline-divider", x1: 0, x2: L.right, y1: b.y - L.gap / 2, y2: b.y - L.gap / 2 }), /* @__PURE__ */ React5.createElement("text", { x: L.left - 12, y: b.y + L.lane / 2, dy: "0.35em", textAnchor: "end" }, b.row.label))),
-      L.placed.map((q, i) => /* @__PURE__ */ React5.createElement(Mark, { key: i, q, R: L.R, RING: L.RING, small: L.small }))
-    ), tip && /* @__PURE__ */ React5.createElement(
+      /* @__PURE__ */ React6.createElement("rect", { width, height: L.height, fill: "none", pointerEvents: "all" }),
+      L.ticks.map((k) => /* @__PURE__ */ React6.createElement("g", { key: k.ms }, /* @__PURE__ */ React6.createElement("line", { className: "gs-timeline-grid", x1: k.x, x2: k.x, y1: L.top, y2: L.bottom }), /* @__PURE__ */ React6.createElement("line", { className: "gs-timeline-tick", x1: k.x, x2: k.x, y1: L.bottom, y2: L.bottom + 6 }), /* @__PURE__ */ React6.createElement("text", { className: "gs-timeline-axis", x: k.x, y: L.bottom + 18, textAnchor: "middle" }, k.text, k.sub && /* @__PURE__ */ React6.createElement("tspan", { x: k.x, dy: "1em" }, k.sub)))),
+      L.now != null && /* @__PURE__ */ React6.createElement("g", null, /* @__PURE__ */ React6.createElement("line", { x1: L.now, x2: L.now, y1: L.top, y2: L.bottom, style: { stroke: todayColour }, strokeDasharray: "4,3" }), /* @__PURE__ */ React6.createElement("text", { x: L.now, y: L.top - 6, textAnchor: "middle", fontWeight: 600, style: { fill: todayColour } }, "Today")),
+      L.bands.map((b, i) => /* @__PURE__ */ React6.createElement("g", { key: b.row.key }, i > 0 && lanes && /* @__PURE__ */ React6.createElement("line", { className: "gs-timeline-divider", x1: 0, x2: L.right, y1: b.y - L.gap / 2, y2: b.y - L.gap / 2 }), /* @__PURE__ */ React6.createElement("text", { x: L.left - 12, y: b.y + L.lane / 2, dy: "0.35em", textAnchor: "end" }, b.row.label))),
+      L.placed.map((q, i) => /* @__PURE__ */ React6.createElement(Mark, { key: i, q, R: L.R, RING: L.RING, small: L.small }))
+    ), tip && /* @__PURE__ */ React6.createElement(
       "div",
       {
         className: cx("gs-timeline-tip", tapToOpen && "gs-timeline-tip-open"),
@@ -1355,20 +1395,20 @@
         }
       },
       tip.m.tip,
-      tapToOpen && /* @__PURE__ */ React5.createElement("span", { className: "gs-timeline-tip-go" }, "Tap to open")
-    )), children && /* @__PURE__ */ React5.createElement("figcaption", { className: "gl-help gs-timeline-key" }, children));
+      tapToOpen && /* @__PURE__ */ React6.createElement("span", { className: "gs-timeline-tip-go" }, "Tap to open")
+    )), children && /* @__PURE__ */ React6.createElement("figcaption", { className: "gl-help gs-timeline-key" }, children));
   }
   function Mark({ q: { m, x0, x1, y }, R, RING, small }) {
     if (m.shape === "dot") {
-      return /* @__PURE__ */ React5.createElement("g", null, /* @__PURE__ */ React5.createElement("circle", { cx: x0, cy: y, r: R + RING, style: { fill: BG } }), /* @__PURE__ */ React5.createElement("circle", { cx: x0, cy: y, r: m.big ? R + 1 : R, style: { fill: m.hollow ? BG : m.colour, stroke: m.colour }, strokeWidth: 2 }));
+      return /* @__PURE__ */ React6.createElement("g", null, /* @__PURE__ */ React6.createElement("circle", { cx: x0, cy: y, r: R + RING, style: { fill: BG } }), /* @__PURE__ */ React6.createElement("circle", { cx: x0, cy: y, r: m.big ? R + 1 : R, style: { fill: m.hollow ? BG : m.colour, stroke: m.colour }, strokeWidth: 2 }));
     }
     const line = { x1: x0 + R, x2: x1 - R, y1: y, y2: y, strokeLinecap: "round" };
     const size = small ? 8 : 9, room = x1 - x0 - 2 * R, text = m.labels && m.labels.find((s) => room >= s.length * size * 0.62 + 4);
-    return /* @__PURE__ */ React5.createElement("g", null, /* @__PURE__ */ React5.createElement("line", { ...line, style: { stroke: BG }, strokeWidth: 2 * (R + RING) }), /* @__PURE__ */ React5.createElement("line", { ...line, style: { stroke: m.colour }, strokeWidth: 2 * R + 2 }), m.hollow && /* @__PURE__ */ React5.createElement("line", { ...line, style: { stroke: BG }, strokeWidth: 2 * R - 2 }), text && /* @__PURE__ */ React5.createElement("text", { x: (x0 + x1) / 2, y, dy: "0.35em", textAnchor: "middle", style: { fontSize: size, fontWeight: 700, fill: m.hollow ? m.colour : BG } }, text));
+    return /* @__PURE__ */ React6.createElement("g", null, /* @__PURE__ */ React6.createElement("line", { ...line, style: { stroke: BG }, strokeWidth: 2 * (R + RING) }), /* @__PURE__ */ React6.createElement("line", { ...line, style: { stroke: m.colour }, strokeWidth: 2 * R + 2 }), m.hollow && /* @__PURE__ */ React6.createElement("line", { ...line, style: { stroke: BG }, strokeWidth: 2 * R - 2 }), text && /* @__PURE__ */ React6.createElement("text", { x: (x0 + x1) / 2, y, dy: "0.35em", textAnchor: "middle", style: { fontSize: size, fontWeight: 700, fill: m.hollow ? m.colour : BG } }, text));
   }
 
   // src/sport/Highlight.tsx
-  var React6 = __toESM(require_react());
+  var React7 = __toESM(require_react());
   function youtubeUrl(id) {
     return `https://www.youtube.com/watch?v=${id}`;
   }
@@ -1379,11 +1419,11 @@
     return s == null ? "" : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   }
   function PlayIcon() {
-    return /* @__PURE__ */ React6.createElement("svg", { className: "gs-play", viewBox: "0 0 10 10", "aria-hidden": "true" }, /* @__PURE__ */ React6.createElement("path", { d: "M2 1l7 4-7 4z" }));
+    return /* @__PURE__ */ React7.createElement("svg", { className: "gs-play", viewBox: "0 0 10 10", "aria-hidden": "true" }, /* @__PURE__ */ React7.createElement("path", { d: "M2 1l7 4-7 4z" }));
   }
   function HighlightLink({ id, url, thumb, layout: layout2 = "row", overline, title, caption, seconds, accent, tip, onOpen }) {
     const chip = layout2 === "chip";
-    return /* @__PURE__ */ React6.createElement("a", { className: `gs-video gs-video-${layout2}`, href: url || youtubeUrl(id), target: "_blank", rel: "noopener", title: tip, onClick: onOpen }, /* @__PURE__ */ React6.createElement("span", { className: "gs-video-thumb" }, /* @__PURE__ */ React6.createElement("img", { src: thumb || youtubeThumb(id), alt: "", loading: "lazy" }), !chip && /* @__PURE__ */ React6.createElement("span", { className: "gs-video-play" }, /* @__PURE__ */ React6.createElement(PlayIcon, null)), !chip && seconds != null && /* @__PURE__ */ React6.createElement("span", { className: "gs-video-len" }, runtime(seconds))), /* @__PURE__ */ React6.createElement("span", { className: cx("gs-video-body", chip && "body-s") }, overline && /* @__PURE__ */ React6.createElement("span", { className: "overline gs-video-overline", style: accent ? { color: accent } : void 0 }, overline), /* @__PURE__ */ React6.createElement("span", { className: layout2 === "row" ? "heading-4" : "label" }, title), caption && /* @__PURE__ */ React6.createElement("span", { className: "gl-help" }, caption)));
+    return /* @__PURE__ */ React7.createElement("a", { className: `gs-video gs-video-${layout2}`, href: url || youtubeUrl(id), target: "_blank", rel: "noopener", title: tip, onClick: onOpen }, /* @__PURE__ */ React7.createElement("span", { className: "gs-video-thumb" }, /* @__PURE__ */ React7.createElement("img", { src: thumb || youtubeThumb(id), alt: "", loading: "lazy" }), !chip && /* @__PURE__ */ React7.createElement("span", { className: "gs-video-play" }, /* @__PURE__ */ React7.createElement(PlayIcon, null)), !chip && seconds != null && /* @__PURE__ */ React7.createElement("span", { className: "gs-video-len" }, runtime(seconds))), /* @__PURE__ */ React7.createElement("span", { className: cx("gs-video-body", chip && "body-s") }, overline && /* @__PURE__ */ React7.createElement("span", { className: "overline gs-video-overline", style: accent ? { color: accent } : void 0 }, overline), /* @__PURE__ */ React7.createElement("span", { className: layout2 === "row" ? "heading-4" : "label" }, title), caption && /* @__PURE__ */ React7.createElement("span", { className: "gl-help" }, caption)));
   }
 
   // src/window.ts
@@ -1404,6 +1444,11 @@
     Card: G.Card,
     Stat: G.Stat,
     DataTable: G.DataTable,
+    StackTable: G.StackTable,
+    StackTh: G.StackTh,
+    StackRow: G.StackRow,
+    StackCell: G.StackCell,
+    StackGroup: G.StackGroup,
     Tooltip: G.Tooltip,
     Callout: G.Callout,
     ProgressBar: G.ProgressBar,

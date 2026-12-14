@@ -61,6 +61,9 @@ copy, and update this ledger.
 6. Core gains (below) land; the section overrides go.
 7. Core docs describe Gridline without the grid; each domain says what its colours mean.
 
+Promoted: the table that stacks on a phone, jharg.com's `lib/PhoneTable`, is core's `StackTable` in Gridline 3.2.0 (j-harg/gridline#6)
+(14 Dec 2026), with `DataTable` columns taking `at`. Its classes are `gl-stack*` and `gl-at-<slot>`.
+
 ## Ledger
 
 Status: **staged** (built here, ready to move), **to stage** (still inside a section), **to move** (in vendored
@@ -86,7 +89,6 @@ A piece leaves the ledger once it's merged in the gridline repo and synced here;
 | Rich tooltip (picture, edge nudge) | to stage | `road/parts.tsx` RichTip | |
 | Tabs as links (`aria-current`) | to stage | `road.css .road-tabs` | restyles `gl-tab` |
 | Sticky table header above positioned cells | to fix | `road.css .road-season-wrap thead th` | restyles a `gl-table` |
-| Table that stacks on a phone | staged | `lib/PhoneTable.tsx`, `lib/phonetable.css` | every table but `/road/races/` (a real grid: it scrolls) and the short one in the pricing article. Lays out `gl-table` itself at 640px and under |
 | Observable Plot styling | to stage | `lib/GlPlot.tsx`, `lib/glplot.css` | with `onChartPick` (a first tap shows the tooltip, a second picks) |
 | Link with a larger tap area (`.tap`), hover or tap wording | to stage | `shell/shell.css`, `lib/Hint.tsx` | |
 | SVG chart anatomy (axes, grid, end labels) | to stage | `road.css .road-anim-*` | |

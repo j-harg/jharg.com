@@ -5,6 +5,7 @@ export { Icon, IC, addIcons, iconEls, type IconEl, type IconProps } from './icon
 export * from './actions';
 export * from './inputs';
 export * from './display';
+export * from './stacktable';
 export * from './navigation';
 export * from './feedback';
 export * from './charts';

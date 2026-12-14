@@ -35,7 +35,7 @@ import {
   useOverflow,
   useRef,
   useState
-} from "./chunks/chunk-WK5YZV7D.js";
+} from "./chunks/chunk-J357NMLD.js";
 
 // src/core/actions.ts
 function Button(p) {
@@ -140,6 +140,35 @@ function Slider(p) {
       return h("span", { key: i }, t);
     }))
   );
+}
+
+// src/core/stacktable.ts
+import "react";
+function StackTable(p) {
+  return h(
+    "div",
+    { className: cx("gl-table-wrap gl-stack-wrap", p.wrapClassName) },
+    h(
+      "table",
+      { role: "table", "aria-label": p.label, className: cx("gl-table gl-stack", p.dense && "gl-table-dense", p.className) },
+      h("thead", { role: "rowgroup" }, h("tr", { role: "row" }, p.head)),
+      h("tbody", { role: "rowgroup" }, p.children)
+    )
+  );
+}
+function StackTh(p) {
+  const { onPhone, className, ...rest } = p;
+  return h("th", { scope: "col", role: "columnheader", className: cx(onPhone && "gl-stack-th", className) || void 0, ...rest });
+}
+function StackRow(p) {
+  return h("tr", { role: "row", ...p });
+}
+function StackCell(p) {
+  const { at, label, className, ...rest } = p;
+  return h("td", { role: "cell", "data-label": label, className: cx("gl-at-" + at, className), ...rest });
+}
+function StackGroup(p) {
+  return h("tr", { role: "row", className: cx("gl-stack-group", p.className) }, h("td", { role: "cell", colSpan: p.cols, className: "gl-overline" }, p.children));
 }
 
 // src/core/navigation.ts
@@ -291,6 +320,11 @@ export {
   Slider,
   Sparkline,
   Spinner,
+  StackCell,
+  StackGroup,
+  StackRow,
+  StackTable,
+  StackTh,
   Stat,
   Switch,
   TONE_ICON,

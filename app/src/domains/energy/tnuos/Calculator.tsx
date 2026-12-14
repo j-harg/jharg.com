@@ -3,7 +3,7 @@ import * as Plot from "@observablehq/plot";
 import {Card, Legend, Select, Slider, Stat} from "../../../gridline";
 import {useTrackFirstChange} from "../../../lib/analytics";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
-import {PhoneTable, Td, Th, Tr} from "../../../lib/PhoneTable";
+import {StackCell, StackRow, StackTable, StackTh} from "../../../gridline";
 import {annualCost, LLF, PART, PEAK_WINDOW, record, STATUS_LABEL, TYPICAL, YEARS, yearStatus, ZONE_BY_ID, yearLabel} from "./data";
 import {cssVar} from "../shared";
 
@@ -57,15 +57,15 @@ export function Calculator({zone, defaultYear}: {zone: string; defaultYear: numb
             ],
           })} />
         <Legend items={parts.map((p) => ({label: p.label, color: p.token, value: gbp(p.cost, 2)}))} />
-        <PhoneTable className="gl-table-dense" label="TNUoS a year, by part" head={<>
-            <Th>Part</Th><Th className="gl-num">Charged on</Th><Th className="gl-num">Rate</Th><Th className="gl-num">£/year</Th></>}>
-          {parts.map((p) => <Tr key={p.key}>
-            <Td at="main">{p.label}</Td><Td at="sub" className="gl-num">{p.basis}</Td><Td at="end2" className="gl-num">{p.rate}</Td>
-            <Td at="end" className="gl-num">{gbp(p.cost, 2)}</Td>
-          </Tr>)}
-          <Tr className="en-total"><Td at="main">Total TNUoS</Td><Td at="hide" className="gl-num">—</Td><Td at="hide" className="gl-num">—</Td>
-            <Td at="end" className="gl-num">{gbp(c.total, 2)}</Td></Tr>
-        </PhoneTable>
+        <StackTable className="gl-table-dense" label="TNUoS a year, by part" head={<>
+            <StackTh>Part</StackTh><StackTh className="gl-num">Charged on</StackTh><StackTh className="gl-num">Rate</StackTh><StackTh className="gl-num">£/year</StackTh></>}>
+          {parts.map((p) => <StackRow key={p.key}>
+            <StackCell at="main">{p.label}</StackCell><StackCell at="sub" className="gl-num">{p.basis}</StackCell><StackCell at="end2" className="gl-num">{p.rate}</StackCell>
+            <StackCell at="end" className="gl-num">{gbp(p.cost, 2)}</StackCell>
+          </StackRow>)}
+          <StackRow className="en-total"><StackCell at="main">Total TNUoS</StackCell><StackCell at="hide" className="gl-num">—</StackCell><StackCell at="hide" className="gl-num">—</StackCell>
+            <StackCell at="end" className="gl-num">{gbp(c.total, 2)}</StackCell></StackRow>
+        </StackTable>
         {rec.tdrGbpDay === 0 && <p className="caption muted">There was no standing charge before April 2023: all of TNUoS was charged on peak use.</p>}
         {rec.status !== "final" && <p className="caption muted">{rec.year} uses NESO's {STATUS_LABEL[rec.status].toLowerCase()} tariffs, which may change.</p>}
       </div>

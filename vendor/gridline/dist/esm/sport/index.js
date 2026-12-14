@@ -1,7 +1,7 @@
 import {
   Card,
   cx
-} from "../chunks/chunk-WK5YZV7D.js";
+} from "../chunks/chunk-J357NMLD.js";
 
 // src/sport/terrain.ts
 var TERRAIN_LABEL = { flat: "Flat", hilly: "Hilly", "medium-mountain": "Medium mountain", mountain: "Mountain", itt: "Time trial", ttt: "Team time trial" };

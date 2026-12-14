@@ -3,7 +3,7 @@ import * as Plot from "@observablehq/plot";
 import {Button, Card, Legend, Select, Slider, Stat} from "../../../gridline";
 import {useTrackFirstChange} from "../../../lib/analytics";
 import {gbp, GlPlot, PLOT_BASE} from "../../../lib/GlPlot";
-import {PhoneTable, Td, Th, Tr} from "../../../lib/PhoneTable";
+import {StackCell, StackRow, StackTable, StackTh} from "../../../gridline";
 import {annualCost, BAND_LABEL, BAND_TOKEN, BANDS, DNO_BY_ID, rate, record, STANDARD_SPLIT, STANDING_TOKEN, yearsFor, type Band, type Split} from "./data";
 import {cssVar} from "../shared";
 
@@ -73,19 +73,19 @@ export function Calculator({dno, defaultYear}: {dno: string; defaultYear: string
             ],
           })} />
         <Legend items={parts.map((p) => ({label: p.label, color: p.token, value: gbp(p.cost, 2)}))} />
-        <PhoneTable className="gl-table-dense" label="DUoS a year, by part" head={<>
-            <Th>Part</Th><Th className="gl-num">Share</Th><Th className="gl-num">kWh</Th><Th className="gl-num">Rate</Th><Th className="gl-num">£/year</Th></>}>
-          {parts.map((p) => <Tr key={p.key}>
-            <Td at="main">{p.label}</Td>
-            <Td at={p.share == null ? "hide" : "sub"} className="gl-num">{p.share == null ? "—" : `${(p.share * 100).toFixed(1)}%`}</Td>
-            <Td at={p.kwh == null ? "hide" : "sub2"} className="gl-num en-kwh">{p.kwh == null ? "—" : Math.round(p.kwh).toLocaleString("en-GB")}</Td>
-            <Td at="end2" className="gl-num">{p.rate}</Td>
-            <Td at="end" className="gl-num">{gbp(p.cost, 2)}</Td>
-          </Tr>)}
-          <Tr className="en-total"><Td at="main">Total DUoS</Td><Td at="hide" className="gl-num">100%</Td>
-            <Td at="sub" className="gl-num en-kwh">{kwh.toLocaleString("en-GB")}</Td><Td at="hide" className="gl-num">—</Td>
-            <Td at="end" className="gl-num">{gbp(c.total, 2)}</Td></Tr>
-        </PhoneTable>
+        <StackTable className="gl-table-dense" label="DUoS a year, by part" head={<>
+            <StackTh>Part</StackTh><StackTh className="gl-num">Share</StackTh><StackTh className="gl-num">kWh</StackTh><StackTh className="gl-num">Rate</StackTh><StackTh className="gl-num">£/year</StackTh></>}>
+          {parts.map((p) => <StackRow key={p.key}>
+            <StackCell at="main">{p.label}</StackCell>
+            <StackCell at={p.share == null ? "hide" : "sub"} className="gl-num">{p.share == null ? "—" : `${(p.share * 100).toFixed(1)}%`}</StackCell>
+            <StackCell at={p.kwh == null ? "hide" : "sub2"} className="gl-num en-kwh">{p.kwh == null ? "—" : Math.round(p.kwh).toLocaleString("en-GB")}</StackCell>
+            <StackCell at="end2" className="gl-num">{p.rate}</StackCell>
+            <StackCell at="end" className="gl-num">{gbp(p.cost, 2)}</StackCell>
+          </StackRow>)}
+          <StackRow className="en-total"><StackCell at="main">Total DUoS</StackCell><StackCell at="hide" className="gl-num">100%</StackCell>
+            <StackCell at="sub" className="gl-num en-kwh">{kwh.toLocaleString("en-GB")}</StackCell><StackCell at="hide" className="gl-num">—</StackCell>
+            <StackCell at="end" className="gl-num">{gbp(c.total, 2)}</StackCell></StackRow>
+        </StackTable>
       </div>
     </div>
   </Card>;
