@@ -46,10 +46,13 @@ def due_reason(ev: dict, doc: dict | None, last: date | None, today: date, *,
                force: bool = False, backfill: bool = False) -> str | None:
     """Why this race's results should be fetched this run, or None to leave it."""
     end = date.fromisoformat(ev["end_date"])
+    # A championship over two days has Saturday's elite race in before Sunday's: fetch once one has finished
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+    started = any(r["start_utc"] and r["start_utc"][:16] <= now for r in ev["races"] if r["category"].startswith("Elite"))
     # The National Trophy isn't UCI-classed this season; for past seasons (backfill) it may be
-    if not ev["confirmed"] or (ev["series"] == "nt" and not backfill) or end > today:
+    if not ev["confirmed"] or (ev["series"] == "nt" and not backfill) or (end > today and not started):
         return None
-    age = (today - end).days
+    age = max((today - end).days, 0)
     if not _complete(ev, doc):
         if age > GIVE_UP_DAYS and not backfill:
             return None

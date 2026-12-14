@@ -49,8 +49,10 @@ def _add(state: dict, v: dict, now: str) -> bool:
 
 
 def has_video(state: dict, event_id: str) -> bool:
+    """A race video we link: one blocked in the UK (the UCI's elite live streams) doesn't count, so the gap search
+    still looks for the race's highlights."""
     return any(v.get("match", {}).get("event_id") == event_id
-               and v["match"]["kind"] in ("highlights", "full_race", "live_stream")
+               and v["match"]["kind"] in ("highlights", "full_race", "live_stream") and v.get("uk") is not False
                for v in state["videos"].values())
 
 

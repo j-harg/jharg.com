@@ -13,6 +13,12 @@ on:
         description: "Ignore the schedules and check everything now"
         type: boolean
         default: false
+      timer:
+        # The outside timer (docs/faster-updates.md) starts a run every 15 minutes; it goes ahead only when a race has
+        # just finished and its winner or highlights aren't in yet (cx/pipeline/due.py).
+        description: "Started by the outside timer: run only if a race has just finished"
+        type: boolean
+        default: false
 
 concurrency:
   group: cx-update
@@ -29,10 +35,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Anything due? (timer runs only)
+        id: due
+        if: inputs.timer
+        run: python3 cx/pipeline/due.py && echo "go=true" >> "$GITHUB_OUTPUT" || echo "go=false" >> "$GITHUB_OUTPUT"
+
       - uses: astral-sh/setup-uv@v6
+        if: steps.due.outputs.go != 'false'
 
       - name: Run pipeline
         id: run
+        if: steps.due.outputs.go != 'false'
         # A failing source falls back to its cached copy; we still commit what we have,
         # then fail the job at the end so GitHub emails about it.
         run: uv run cx/pipeline/update.py ${{ inputs.force && '--force' || '' }} || echo "source_warning=true" >> "$GITHUB_OUTPUT"
@@ -44,6 +57,7 @@ jobs:
 
       - name: Commit if changed
         id: commit
+        if: steps.due.outputs.go != 'false'
         run: |
           git add public/cx cx/cache cx/state
           if git diff --cached --quiet; then
@@ -60,8 +74,10 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # Not for timer runs: a source down for an hour on a race day would send an email every 15 minutes, and the
+      # daily runs still report it
       - name: Fail on source warnings
-        if: steps.run.outputs.source_warning == 'true'
+        if: steps.run.outputs.source_warning == 'true' && !inputs.timer
         run: |
           echo "::error::One or more cyclocross sources failed; cached data was used. See 'Run pipeline' log."
           exit 1
