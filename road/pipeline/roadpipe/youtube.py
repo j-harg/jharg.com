@@ -7,7 +7,9 @@ videos.list, 50 a call, for the uploads that look like race videos only.
 Kept in road/cache/youtube/<channel id>.json so matching can be rerun offline. That folder is gitignored and a file
 is thrown away KEEP_DAYS after it was first read: YouTube's API policies don't allow its data to be passed on, or
 kept past 30 days without a refresh. What we publish is the video each race was matched to (videos.py).
-    {"fetched": "2026-12-06", "since": "2026-11-15" or null, "videos": [[id, published (UTC), title, seconds or null], ...]}
+    {"fetched": "2026-12-06", "since": "2026-11-15" or null,
+     "videos": [[id, published (UTC), title, seconds or null, watchable in the UK: true, false or null], ...]}
+The UK one comes with the length: some channels block a video in the UK, where the site's readers are.
 """
 from __future__ import annotations
 
@@ -67,18 +69,32 @@ def update(cid: str, since: str | None = None) -> int:
             if since and not known and published[:10] < since:
                 continue  # the playlist isn't strictly by date: stop after a whole page of older ones
             in_range = True
-            new.append([vid, published, title, None])
+            new.append([vid, published, title, None, None])
         token = res.get("nextPageToken")
         if stop or not token or not in_range:
             break
-    # lengths, for the ones that could be race videos
+    # lengths, and whether they can be watched in the UK, for the ones that could be race videos
     want = [v for v in new if RACE_VIDEO.search(v[2])]
     lengths = ytapi.lookup([v[0] for v in want])
     for v in want:
-        v[3] = lengths.get(v[0], {}).get("s")
+        v[3], v[4] = lengths.get(v[0], {}).get("s"), lengths.get(v[0], {}).get("uk")
     doc["videos"] = sorted(new + doc["videos"], key=lambda v: v[1], reverse=True)
+    _save(cid, doc)
+    return len(new)
+
+
+def _save(cid: str, doc: dict) -> None:
     DIR.mkdir(parents=True, exist_ok=True)
     (DIR / f"{cid}.json").write_text(
         f'{{"fetched": {json.dumps(doc["fetched"])}, "since": {json.dumps(doc["since"])}, "videos": [\n'
         + ",\n".join(json.dumps(v, ensure_ascii=False) for v in doc["videos"]) + "\n]}\n")
-    return len(new)
+
+
+def mark_blocked(cid: str, ids: set[str]) -> None:
+    """Note in the kept uploads that these can't be watched in the UK, so matching passes them over."""
+    if not ids or not (doc := load(cid)):
+        return
+    for v in doc["videos"]:
+        if v[0] in ids:
+            v[3:] = [v[3], False]
+    _save(cid, doc)

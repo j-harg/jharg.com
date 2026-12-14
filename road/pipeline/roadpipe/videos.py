@@ -9,7 +9,8 @@ keyed by stage number as the edition counts them (a one-day race is "1"). A vide
   - its title names the race (its name, UCI calendar names or a `names` entry in videos.yaml), the right
     stage ("Stage 5", "Étape 5", "Prologue"...; none at all for a one-day race) and the right riders (a women's
     word for a women's race, none for a men's; a women's race no men's race shares a name with can do without);
-  - it's highlights or the final kilometres, 2 to 30 minutes long, and not a preview, interview and so on.
+  - it's highlights or the final kilometres, 2 to 30 minutes long, and not a preview, interview and so on;
+  - it can be watched in the UK (some channels block their videos there).
 Of several, the first channel in videos.yaml wins, then highlights over final kilometres, then English over a
 channel's other languages, then the earliest.
 `overrides` in videos.yaml fix the rest.
@@ -101,10 +102,10 @@ def candidates(cfg: dict) -> list[dict]:
     """Every upload we have that could be race highlights, with its channel's rank."""
     out = []
     for rank, ch in enumerate(cfg["channels"]):
-        for vid, published, title, secs in (youtube.load(ch["id"]) or {"videos": []})["videos"]:
+        for vid, published, title, secs, *uk in (youtube.load(ch["id"]) or {"videos": []})["videos"]:
             kind = _kind(title)
-            if not kind or (secs is not None and not MIN_S <= secs <= MAX_S):
-                continue
+            if not kind or (secs is not None and not MIN_S <= secs <= MAX_S) or uk[:1] == [False]:
+                continue  # uk False: blocked in the UK, so the next best video is matched instead
             words = set(fold(title).split())
             out.append({"id": vid, "channel": ch["id"], "rank": rank, "kind": kind, "s": secs, "title": title,
                         "day": datetime.fromisoformat(published.replace("Z", "+00:00")).astimezone(timezone.utc).date(),
@@ -231,8 +232,8 @@ def update_channels(notes: list[str], since: str | None = None) -> None:
 
 
 def refresh(notes: list[str], write) -> int:
-    """When it's due, look up every published video again: new lengths, and drop the ones that are gone.
-    Returns files written."""
+    """When it's due, look up every published video again: new lengths, and drop the ones that are gone or can't
+    be watched in the UK any more. Returns files written."""
     if not ytapi.due(CHECKED):
         return 0
     docs = {p: json.loads(p.read_text()) for p in sorted((DATA / "videos").glob("*.json"))}
@@ -242,6 +243,7 @@ def refresh(notes: list[str], write) -> int:
             raise RuntimeError("set YOUTUBE_API_KEY")
         found = ytapi.lookup(ids)
         lost = ytapi.gone(ids, found)
+        blocked = {v for v in ids if v in found and not found[v]["uk"]}
     except Exception as e:  # noqa: BLE001 - the links we have still work: try again next run
         notes.append(f"published videos not re-checked: {e}")
         if late := ytapi.overdue(CHECKED):
@@ -249,7 +251,8 @@ def refresh(notes: list[str], write) -> int:
         return 0
     written = 0
     for path, doc in docs.items():
-        races = {rid: {n: {**v, "s": found[v["id"]]["s"] or v["s"]} for n, v in r.items() if v["id"] not in lost}
+        races = {rid: {n: {**v, "s": found[v["id"]]["s"] or v["s"]} for n, v in r.items()
+                       if v["id"] not in lost | blocked}
                  for rid, r in doc["races"].items()}
         races = {rid: r for rid, r in races.items() if r}
         used = {v["channel"] for r in races.values() for v in r.values()}
@@ -258,4 +261,8 @@ def refresh(notes: list[str], write) -> int:
     print(f"videos: {len(set(ids))} checked, {len(lost)} gone from YouTube")
     if lost:
         notes.append(f"videos gone from YouTube, dropped: {', '.join(sorted(lost)[:10])}")
+    for cid in {v["channel"] for d in docs.values() for r in d["races"].values() for v in r.values() if v["id"] in blocked}:
+        youtube.mark_blocked(cid, blocked)  # so tomorrow's matching doesn't pick them again
+    if blocked:
+        notes.append(f"videos now blocked in the UK, dropped: {', '.join(sorted(blocked)[:10])}")
     return written
