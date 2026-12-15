@@ -104,9 +104,8 @@ export function ResultsPage() {
         {season && <SeriesTag season={season} series={r.series} round={r.round} />}
         <span>{dayLabel(r, true)} · {r.place}, {r.country}</span>
       </div>
+      {(hide || sp.fresh(r.end_date ?? r.date)) && <SpoilerSwitch section="cx" />}
     </div>
-
-    {(hide || sp.fresh(r.end_date ?? r.date)) && <SpoilerSwitch section="cx" />}
 
     {videos.length > 0 && <VideoChips videos={videos} race={r.event_id} hidden={hide} />}
 
