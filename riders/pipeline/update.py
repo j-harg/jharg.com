@@ -2,8 +2,8 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml>=6", "pypdf>=5"]
 # ///
-"""The headline riders' pages: every result, road, cyclocross and mountain bike, in one list each; and the list of
-everyone in our results, for /riders/.
+"""The pages at /riders/: the list of everyone in our results, and a page for each cyclocross rider with their road and
+cyclocross results in one list. The headline riders' also have the rest of their results, from the UCI's rankings.
 
 Run:  uv run riders/pipeline/update.py            (riders/config/riders.yaml)
       uv run riders/pipeline/update.py --offline  (only what's stored; asks DataRide nothing)
@@ -47,19 +47,30 @@ def main() -> int:
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     notes: list[str] = []
-    index = []
-    for rid, conf in yaml.safe_load((ROOT / "riders" / "config" / "riders.yaml").read_text()).items():
-        who = json.loads((ROOT / "public" / "road" / "data" / "rider" / f"{rid}.json").read_text())
-        stored = rankings.CACHE / f"{rid}.json"
-        cache = (json.loads(stored.read_text()) if args.offline and stored.exists() else
-                 rankings.update(rid, who["name"], who["born"], who["gender"], notes, date.today(), force=args.force))
-        doc, tally = build.rider(rid, who, (conf or {}).get("cx", who["name"]), cache, notes)
-        changed = _write(OUT / "rider" / f"{rid}.json", doc)
-        index.append({k: doc[k] for k in ("id", "name", "nation", "gender")})
-        print(f"{who['name']}: {len(doc['results'])} races; {tally['both']} places in both, {tally['differ']} differ; "
-              f"{tally['added']} races added from the rankings{'' if changed else '; unchanged'}")
-    _write(OUT / "riders.json", {"riders": index})
-    _write(OUT / "everyone.json", everyone.build({r["id"] for r in index}, notes))
+    headline = yaml.safe_load((ROOT / "riders" / "config" / "riders.yaml").read_text())
+    ps = everyone.people(notes, date.today())
+    changed = 0
+    for p in ps:
+        if p["page"] != "riders" and p["id"] not in headline:
+            continue
+        cache = None
+        if p["id"] in headline:
+            p["page"] = "riders"
+            stored = rankings.CACHE / f"{p['id']}.json"
+            cache = (json.loads(stored.read_text()) if args.offline and stored.exists() else
+                     rankings.update(p["id"], p["name"], p["date_born"], "women" if p["women"] else "men", notes, date.today(), force=args.force))
+        doc, tally = build.rider(p, cache, notes)
+        changed += _write(OUT / "rider" / f"{p['id']}.json", doc)
+        if cache:
+            print(f"{p['name']}: {len(doc['results'])} races; {tally['both']} places in both, {tally['differ']} differ; "
+                  f"{tally['added']} races added from the rankings")
+    # a page whose rider is in neither the results nor the kept ids (one only renamed keeps theirs, with a NOTE)
+    keep = {p["id"] for p in ps if p["page"] == "riders"} | set(json.loads(everyone.IDS.read_text()).values())
+    for f in (OUT / "rider").glob("*.json"):
+        if f.stem not in keep:
+            f.unlink()
+    _write(OUT / "everyone.json", everyone.listing(ps))
+    print(f"{changed} pages changed")
     for n in notes:
         print(f"NOTE: {n}")
     return 0

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import defaultdict
 from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
@@ -79,14 +80,20 @@ def _cx() -> dict:
     return _load(CX / "derived" / "results.json")
 
 
-def cx_rows(name: str, nation: str) -> list[dict]:
-    doc, out = _cx(), []
-    me = {i for i, r in enumerate(doc["riders"]) if r["name"] == name and r["nation"] == nation}
+@lru_cache
+def _cx_finishes() -> dict[str, list[tuple]]:
+    """Each rider's finishes, by their id in the cx results."""
+    doc, out = _cx(), defaultdict(list)
     rows = doc["rows"]
-    for race, rider, rank, gap, status in zip(rows["race"], rows["rider"], rows["rank"], rows["gap_s"], rows["status"]):
-        if rider not in me:
-            continue
-        r = doc["races"][race]
+    for race, rider, *rest in zip(rows["race"], rows["rider"], rows["rank"], rows["gap_s"], rows["status"]):
+        out[doc["riders"][rider]["id"]].append((race, *rest))
+    return out
+
+
+def cx_rows(cx_id: str | None) -> list[dict]:
+    out = []
+    for race, rank, gap, status in _cx_finishes().get(cx_id, []):
+        r = _cx()["races"][race]
         out.append({"d": "cx", "season": int(r["season"][:4]) + 1, "date": r["date"], "name": r["name"], "place": r["place"],
                     "country": r["country"], "series": r["series"], "class": _cx_class(r), "kind": "day",
                     "level": championships.level(r["category"]), "rank": rank, "gap_s": gap, "status": status,
@@ -311,6 +318,10 @@ def honour(row: dict, nation: str) -> list | None:
         return [7, f"{row['name']}, overall" if row["kind"] == "stages" else row["name"]]
     if c == "CN":
         return [8, f"{ADJECTIVE.get(nation, 'National')} champion, {what}"]
+    if d == "cx":  # the two old Belgian series, under whichever sponsor's name
+        return next(([9, label] for start, label in (("Superprestige", "Superprestige rounds"), ("X²O Trofee", "X²O Trofee rounds"),
+                                                     ("DVV Trofee", "X²O Trofee rounds")) if row["name"].startswith(start) or
+                     row.get("series") == {"S": "sp", "X": "x2o", "D": "x2o"}[start[0]]), None)
     return None
 
 
@@ -321,9 +332,14 @@ def stage_honour(row: dict) -> list | None:
     return [4 if row.get("race") in GRAND_TOURS else 7, f"{row['name']} stages", n] if row["class"].endswith("WT") else None
 
 
+@lru_cache
+def _events() -> dict:
+    return _load(CX / "events.json")
+
+
 def plan(rid: str) -> dict | None:
     """The calendar the rider has announced for this cyclocross season (riders/config/plans.yaml, through /cx/'s events)."""
-    doc = _load(CX / "events.json")
+    doc = _events()
     races = [(e, x) for e in doc["events"] for x in e.get("expected") or [] if x["id"] == rid]
     if not races:
         return None
@@ -332,20 +348,24 @@ def plan(rid: str) -> dict | None:
                        "unsure": x["unsure"]} for e, x in races]}
 
 
-def rider(rid: str, who: dict, cx_name: str, cache: dict, notes: list[str]) -> tuple[dict, dict]:
-    ours = road_rows(rid) + cx_rows(cx_name, who["nation"])
-    ranked = ranking_results(cache)
-    uci = uci_road_rows([r for r in ranked if r["d"] == "road"], who["nation"], who["gender"])
-    uci += [_uci_day(r, who["nation"]) for r in ranked if r["d"] != "road" and r["event"] == "General Classification"]
-    rows, tally = join(rid, ours, uci, notes)
-    rows += older_rows(championships.older_for(who["born"], who["name"].split()[-1]), who["nation"])
+def rider(p: dict, cache: dict | None, notes: list[str]) -> tuple[dict, dict]:
+    """One person's page (`p` from everyone.people). `cache`: their rankings, for the headline riders only."""
+    nation, gender = p["nation"], "women" if p["women"] else "men"
+    rows, tally = (road_rows(p["road"]) if p["road"] else []) + cx_rows(p["cx"]), {}
+    if cache:
+        ranked = ranking_results(cache)
+        uci = uci_road_rows([r for r in ranked if r["d"] == "road"], nation, gender)
+        uci += [_uci_day(r, nation) for r in ranked if r["d"] != "road" and r["event"] == "General Classification"]
+        rows, tally = join(p["id"], rows, uci, notes)
+        rows += older_rows(championships.older_for(p["date_born"], p["name"].split()[-1]), nation)
     for r in rows:
         if r["level"] == "elite":
-            r["honour"], r["stage_honour"] = honour(r, who["nation"]), stage_honour(r)
+            r["honour"], r["stage_honour"] = honour(r, nation), stage_honour(r)
         elif r["class"] in ("CM", "CC", "JO"):
-            r["honour"] = honour(r, who["nation"])
+            r["honour"] = honour(r, nation)
     rows.sort(key=lambda r: (r.get("end") or r["date"], r["d"]), reverse=True)
     rows = [{k: v for k, v in r.items() if v not in (None, [], {}) or k == "rank"} for r in rows]
     first = min((r["date"] for r in rows if r["src"] != "sheet"), default=None)
-    return {"id": rid, "name": who["name"], "nation": who["nation"], "born": who["born"], "gender": who["gender"],
-            "uci_id": cache.get("uci_id"), "since": first, "plan": plan(rid), "results": rows}, tally
+    return {"id": p["id"], "name": p["name"], "nation": nation, "born": p["date_born"] or (str(p["born"]) if p["born"] else None),
+            "gender": gender, "uci_id": cache.get("uci_id") if cache else None, "since": first, "plan": plan(p["road"] or p["id"]),
+            "results": rows}, tally

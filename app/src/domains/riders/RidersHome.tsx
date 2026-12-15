@@ -16,11 +16,11 @@ const fold = (s: string) => s.toLowerCase().replace(/ø/g, "o").replace(/ł/g, "
   .normalize("NFKD").replace(/[̀-ͯ]/g, "");
 
 interface Person { id: string; name: string; nation: string; born: number | null; women: boolean; road: [races: number, wins: number];
-  cx: [races: number, wins: number]; first: number; last: number; href: string | null; find: string }
+  cx: [races: number, wins: number]; first: number; last: number; href: string; find: string }
 
 const person = ([id, name, nation, born, women, rr, rw, cr, cw, first, last, page]: EveryoneRow): Person => ({
   id, name, nation, born, women: !!women, road: [rr, rw], cx: [cr, cw], first, last,
-  href: page === "riders" ? `/riders/${id}/` : page === "road" ? `/road/riders/${id}/` : null, find: `${fold(name)} ${nation.toLowerCase()}`,
+  href: page === "riders" ? `/riders/${id}/` : `/road/riders/${id}/`, find: `${fold(name)} ${nation.toLowerCase()}`,
 });
 
 const SPORTS = {all: "Anything", road: "Road", cx: "Cyclocross", both: "Both"} as const;
@@ -86,7 +86,7 @@ export function RidersHome() {
       <p className="caption muted" role="status">{found.length === people.length ? `${nf.format(people.length)} riders` : `${nf.format(found.length)} of ${nf.format(people.length)} riders`}</p>
       <StackTable className="rd-all" label="Riders" head={<><StackTh>Rider</StackTh><StackTh>Road</StackTh><StackTh>Cyclocross</StackTh><StackTh>Seasons</StackTh></>}>
         {rows.map((p) => <StackRow key={p.id}>
-          <StackCell at="main">{p.href ? <Link to={p.href} className="label gl-stack-open">{p.name}</Link> : <span className="label">{p.name}</span>}
+          <StackCell at="main"><Link to={p.href} className="label gl-stack-open">{p.name}</Link>
             <div className="caption muted">{p.nation}{p.born && ` · born ${p.born}`}</div></StackCell>
           <StackCell at="more" label="Road">{count(p.road)}</StackCell>
           <StackCell at="more2" label="Cyclocross">{count(p.cx)}</StackCell>
@@ -99,8 +99,8 @@ export function RidersHome() {
 
     <p className="caption muted">
       Wins are elite races this site follows, with road stages and overall wins counted separately and team time trials left
-      out, so they aren't career totals. Cyclocross seasons are named by the year they end in. Riders with only junior results
-      aren't listed, and those who've only raced cyclocross don't have a page yet. Results: UCI DataRide.
+      out, so they aren't career totals. Cyclocross seasons are named by the year they end in. Riders with only junior results,
+      or who may be under 18, aren't listed. Results: UCI DataRide.
     </p>
   </>;
 }

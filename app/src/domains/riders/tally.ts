@@ -50,3 +50,15 @@ export function honours(rows: RiderRow[], elite: boolean): Honour[] {
     return {label, level, n: years.length, years: all.length > 8 ? `${all[0]}–${all[all.length - 1]}` : all.join(", ")};
   }).sort((a, b) => a.level - b.level || b.n - a.n || a.label.localeCompare(b.label));
 }
+
+/** Their best elite place, and the latest race they did it in; a stage counts. */
+export function best(rows: RiderRow[]): {rank: number; name: string; year: number; times: number} | null {
+  const all = rows.filter((r) => r.level === "elite" && !TEAM.has(r.event ?? "")).flatMap((r) => {
+    const year = Number((r.end ?? r.date).slice(0, 4));
+    return [...(r.rank != null ? [{rank: r.rank, name: r.name, year}] : []),
+      ...(r.stages ?? []).filter((s) => s.rank != null && !s.team).map((s) => ({rank: s.rank!, name: `${r.name}, ${s.label.toLowerCase()}`, year}))];
+  });
+  if (!all.length) return null;
+  const rank = Math.min(...all.map((x) => x.rank)), at = all.filter((x) => x.rank === rank);
+  return {...at[0], times: at.length};
+}

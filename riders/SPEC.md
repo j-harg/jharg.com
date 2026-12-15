@@ -135,12 +135,27 @@ Paris–Nice), and all 548 agree.
 
 ### Everyone, at `/riders/`
 `riderpipe/everyone.py` writes `public/riders/data/everyone.json`: one row per person in our road and cyclocross
-results (about 6,400), with races and wins in each. `RidersHome.tsx` searches and filters it; the choices are in the
+results (about 6,200), with races and wins in each. `RidersHome.tsx` searches and filters it; the choices are in the
 address. No rankings are used, so it needs nothing from DataRide and its totals are lower than a headline rider's page.
 - A cx rider and a road rider are joined on name (accents aside), nation, and birth year where both have one.
   `riders/config/matches.yaml` joins those under two names (Sam/Samuel Gaze); likely ones it can't settle are a NOTE.
-- Left out: riders with only junior results, and cx entries who never started.
-- A name links to their page here, else in `/road/`. About 2,800 have only raced cyclocross and have no page until step 3.
+- Left out: riders with only junior results, and entries who never started.
+- **Left out of the list and the pages: anyone who is or may be under 18** (the owner's decision, 15 December 2026;
+  `maybe_under_18` in `everyone.py`). By birth date; with only a birth year, until the year they turn 18 is over; with neither, until the
+  year after their last junior season is over. They appear by themselves after that. When names are linked across the
+  site, theirs stay plain text. Someone with no birth date and no junior entry can't be told, and is listed.
+- A name links to their page here, else in `/road/`.
+
+### Cyclocross riders' pages (built 15 December 2026)
+Everyone with an elite or under-23 cyclocross start has a page at `/riders/<id>/` (about 2,900), in the same layout, from our
+own results: cyclocross since 2018–19, and the road since 2020 for the 276 who do both. Only the headline riders' have the
+rankings' races too. Riders with only junior results have none; a page does show its rider's earlier junior results, labelled.
+- The address is kept in `riders/state/ids.json` the first time it's given: a birth year found later, or a first road
+  race, never changes it. A cx rider renamed there is a NOTE: move their line to the new cx id.
+- A page with no elite win leads with the best places instead. Superprestige and X²O (once DVV) rounds are the last rung
+  of the ladder, below national titles.
+- Each page's races and wins were checked against the list's: all agree.
+- Those who do both still have their `/road/riders/` page as well, until road's pages move here.
 
 ### Linking names (decided 15 December 2026)
 Once everyone has a page (step 3), a rider's name links to it wherever it's shown: results, podiums, winners, expected
@@ -162,7 +177,8 @@ during the trial: links for three riders and not the others would look broken.
 2. **Built as a trial, 15 December 2026. Three riders end to end** (Pidcock, Van der Poel, Pieterse): the joined
    results list, at `/riders/<id>/`. Not in the menu, the sitemap or the static pages, and not run by a workflow, until
    the owner is happy with it.
-3. **The headline list**, then everyone else: cx rider pages from the stored results, road's rider pages moved in
+3. **Cx rider pages: built 15 December 2026**, unlinked like the trial. Still to do: the headline list, a workflow,
+   static pages and the menu, names linked across the site, road's rider pages moved in
    (redirects), the plan on the page; road plans from January.
 
 ## Open
