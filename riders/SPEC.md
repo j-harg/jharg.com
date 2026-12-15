@@ -1,6 +1,7 @@
 # Riders
 
-Designed December 2026. Built so far: step 1, announced cyclocross calendars on /cx/ (15 December 2026). A rider's cyclocross and road careers on one page, and the calendars the
+Designed December 2026. Built so far: step 1, announced cyclocross calendars on /cx/, and
+step 2, a trial of three joined pages (both 15 December 2026). A rider's cyclocross and road careers on one page, and the calendars the
 headline riders announce, shown on the races they've said they'll ride.
 
 ## Decisions (14 December 2026)
@@ -95,8 +96,7 @@ are the Liège and Catalunya above. The rankings add 9 road races for Pidcock an
 "career" or "starts" for those; it says what is covered. Older seasons list fewer results. Mountain bike dates look
 like the meeting's first day (Nové Město's two races share one), so show the month or the meeting.
 
-**Not checked yet:** under-23 and junior categories (women's elite works); how far back it's reliable (seasons are listed from
-about 2009); gravel (not found as a discipline of its own) and track (9).
+**Not checked yet:** gravel (not found as a discipline of its own) and track (9).
 
 ### One-day and stage races
 - **One row is one race.** One-day (road, time trial, cx, mountain bike): the place. Stage race: the overall place, with
@@ -119,6 +119,25 @@ date order, with All / Road / Cyclocross / Mountain bike.
 The headline list, from the rankings as well as our data. Everyone else's page has only what we already store. Past
 seasons are fetched once and kept; the season under way again as results come in.
 
+### How it's built (trial)
+`riders/config/riders.yaml` (who) → `uv run riders/pipeline/update.py` (`--offline` asks DataRide nothing) →
+`public/riders/data/rider/<id>.json`, shown by `app/src/domains/riders/`. Run it after the road and cx pipelines.
+- `riderpipe/rankings.py`: every points-scoring result per rider; finished seasons kept in `riders/cache/rankings/`.
+- `riderpipe/championships.py`: the Worlds, Europeans and Olympics of 2012 to 2016 from the results sheets (the rankings
+  list results only from 2016-17, and Van der Poel's 2015 world title would be missing), and the place and day of
+  each mountain bike meeting (the rankings give neither).
+- `riderpipe/build.py`: joins them. Our stored finishes don't have `ResultId`, so for now a race is matched on
+  discipline and date (a rider is in one race a day), not on the id.
+
+First run: 548 places in both, 547 agreed. The odd one was ours: the 2020 BinckBank Tour had its overall winner down
+as DNF, because a cancelled stage counted as everyone abandoning. 2020 was rebuilt (that race, the UAE Tour and
+Paris–Nice), and all 548 agree.
+
+### Linking names (decided 15 December 2026)
+Once everyone has a page (step 3), a rider's name links to it wherever it's shown: results, podiums, winners, expected
+riders. Beside a race, the race's name or "Full results" goes to the race and the rider's name to the rider. Not
+during the trial: links for three riders and not the others would look broken.
+
 ## Upkeep, and what the pipeline checks
 - Plans: edited on request, with sources. Riders change plans (illness, a race added): the source and its date are
   shown, so an old plan reads as one.
@@ -131,8 +150,9 @@ seasons are fetched once and kept; the season under way again as results come in
 ## Build order
 1. **Done, 15 December 2026. Plans for cx only**: `plans.yaml`, and "Expected" on /cx/ (cards, season table; the
    results page names anyone announced who isn't in the results). Needs no rider pages: names link to the road page where there is one.
-2. **Three riders end to end** (Pidcock, Van der Poel, Pieterse): the joined results list, to settle the page and check
-   the women's rankings before doing more.
+2. **Built as a trial, 15 December 2026. Three riders end to end** (Pidcock, Van der Poel, Pieterse): the joined
+   results list, at `/riders/<id>/`. Not in the menu, the sitemap or the static pages, and not run by a workflow, until
+   the owner is happy with it.
 3. **The headline list**, then everyone else: cx rider pages from the stored results, road's rider pages moved in
    (redirects), the plan on the page; road plans from January.
 

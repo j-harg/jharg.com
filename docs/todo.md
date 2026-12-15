@@ -13,9 +13,9 @@ off when it's done (the commit says what was done).
   (`roadpipe/season.py` leaves out `under_way` editions), so it lags during a Grand Tour.
 
 ## Riders (`riders/SPEC.md`)
-- **Step 2**: three riders end to end (Pidcock, Van der Poel, Pieterse) with one results list across road, cx and
-  mountain bike, from our data plus DataRide's rankings. **Step 3**: the headline list, then cx and road rider pages
-  all under `/riders/`; road plans from January.
+- **Step 2, a trial**: Pidcock, Van der Poel and Pieterse at `/riders/<id>/`, built 15 December 2026 and not linked
+  from anywhere: settle the layout. **Step 3**: the headline list, a workflow, static pages and the menu, then cx and
+  road rider pages all under `/riders/`, with riders' names linked everywhere; road plans from January.
 - **Update rider calendars**: cx in November and December; road at the January team camps.
 
 ## Checks on dates

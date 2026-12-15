@@ -1,0 +1,55 @@
+/* /riders/. Disciplines are Gridline categories, named for what they mean here. */
+:root, [data-theme] { --rd-road: var(--category-1); --rd-cx: var(--category-2); --rd-mtb: var(--category-3); }
+
+.rd-next, .rd-honours, .rd-stages, .rd-list { list-style: none; margin: 0; padding: 0; }
+.rd-next { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--space-4); margin: var(--space-3) 0; }
+.rd-next li { display: flex; flex-direction: column; border-left: 2px solid var(--rd-cx); padding-left: var(--space-3); }
+
+.rd-honours { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4) var(--space-6); margin: var(--space-4) 0; }
+.rd-honours li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); align-items: baseline; gap: var(--space-2); }
+.rd-honours li > span:last-child { display: flex; flex-direction: column; }
+.rd-young { margin-top: var(--space-4); max-width: 80ch; }
+
+.rd-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-5); margin-top: var(--space-3); }
+.rd-filter { margin: var(--space-3) 0 var(--space-4); }
+
+.rd-season { margin-bottom: var(--space-4); }
+.rd-season h3 { margin: 0; }
+.rd-season-head { display: flex; align-items: baseline; gap: var(--space-3); width: 100%; padding: var(--space-3) 0; border: 0; border-top: 1px solid var(--line);
+  background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.rd-season-head svg { margin-left: auto; align-self: center; flex: none; }
+.rd-season-head[aria-expanded="true"] svg, .rd-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.rd-season-head:focus-visible, .rd-more:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.rd-more { display: inline-flex; align-items: center; gap: 2px; padding: 0; border: 0; background: none; color: var(--ink-muted); cursor: pointer;
+  text-decoration: underline dotted; text-underline-offset: 3px; }
+@media (pointer: coarse) { .rd-more { padding: var(--space-2) 0; } }
+
+.rd-covers { margin-top: var(--space-3); }
+
+.rd-table { table-layout: fixed; }
+.rd-table td { vertical-align: top; }
+.rd-table th:nth-child(1) { width: 8.5em; }
+.rd-table th:nth-child(3) { width: 9em; }
+.rd-table th:nth-child(4) { width: 34%; }
+.rd-when { white-space: nowrap; }
+.rd-race { display: inline-flex; align-items: baseline; gap: var(--space-2); }
+.rd-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.rd-road .rd-dot { background: var(--rd-road); }
+.rd-cx .rd-dot { background: var(--rd-cx); }
+.rd-mtb .rd-dot { background: var(--rd-mtb); }
+.rd-place { font-weight: 600; }
+.rd-place::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; }
+.rd-place-1::before { background: var(--medal-gold); }
+.rd-place-2::before { background: var(--medal-silver); }
+.rd-place-3::before { background: var(--medal-bronze); }
+.rd-stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 2px var(--space-4); margin-top: var(--space-2); }
+.rd-stages li { display: flex; justify-content: space-between; gap: var(--space-2); }
+.rd-list { margin-top: var(--space-4); }
+.rd-list li { padding: var(--space-2) 0; }
+@media (max-width: 640px) {
+  .rd-table { --gl-stack-lead: 48px; }
+  .rd-table .gl-at-lead { font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: normal; }
+  .rd-season-head { flex-wrap: wrap; row-gap: 0; position: relative; padding-right: var(--space-6); }
+  .rd-season-head svg { position: absolute; right: 0; top: var(--space-4); }
+}

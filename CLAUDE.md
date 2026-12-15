@@ -109,6 +109,9 @@ road/config/races.yaml + UCI calendar + Wikipedia + UCI DataRide  →  uv run ro
 - App: `app/src/domains/road/` (types in `types.ts`, in step with `road/pipeline/roadpipe/editions.py`). Pages: `/road/` and `/road/<year>/` (season picker, timeline, races and winners, the season's best by rider and team), `/road/races/` (every race, a column per season), `/road/races/<race>/` (every edition), `/road/riders/<id>/`, `/road/races/<race>/<year>/` (with a year picker; a stage race has three tabs, each its own address: Overall there, `.../stages/` (Route before the start) with `.../stage-<n>` under it, and `.../story/`; in `npm run dev`, `?asof=<n>` shows a finished race as if only n stages were raced, `all` to undo); `scripts/postbuild.mjs` writes them from the season and riders files. In `sections.ts`, with a home page card (the latest Grand Tours' winners).
 - Terrain and medal colours are Gridline sport tokens (`--terrain-*`, `--medal-*`); jersey colours come from each edition's Wikipedia infobox, else `races.yaml` (`roadpipe/config.py` maps Wikipedia's colour words to sport's `gs-j-*` jersey classes). Monuments and other major classics are `tier: monument` / `tier: classic` in `races.yaml`, shown in `--tier-classic` (filled for a Monument, a ring for a classic) on the timeline and beside race names.
 
+### Riders (`/riders/`, a trial)
+Not in the menu, sitemap or static pages yet; design and state in `riders/SPEC.md`. One page per headline rider (`riders/config/riders.yaml`) with every result we have, road, cyclocross and mountain bike: `uv run riders/pipeline/update.py` (by hand, after the other two pipelines) joins our own races with UCI DataRide's rankings into `public/riders/data/`, and prints a NOTE when a place differs. Page: `app/src/domains/riders/`.
+
 ## Ideas
 
 `docs/todo.md` is the list of what's next: keep it current (take an item off when it's done, add one when it comes up).
