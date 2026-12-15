@@ -1,6 +1,7 @@
-import {type CSSProperties} from "react";
+import {Fragment, type CSSProperties} from "react";
 import {Badge, Card, Icon} from "../../gridline";
-import {catShort, countdown, dayLabel, KIND_LABEL, raceTime, seriesVar, shortDate, supportTimes, timesUrl} from "./format";
+import {Link} from "react-router";
+import {cancelled, catShort, countdown, dayLabel, KIND_LABEL, raceTime, seriesVar, shortDate, supportTimes, timesUrl} from "./format";
 import {HighlightLink} from "../../gridline/sport";
 import type {EventView} from "./data";
 import type {Season, SeriesKey, Video} from "./types";
@@ -29,6 +30,19 @@ export const CX_FEEDS: Feed[] = [
 export const AddToCalendar = () => <AddToCalendarMenu feeds={CX_FEEDS} />;
 
 
+/** "Expected: Van der Poel, Van Aert": the headline riders who've announced they'll ride a race still to come.
+ * Nothing when nobody has. The page's sources line links where each calendar was announced. */
+export function ExpectedRiders({e}: {e: EventView}) {
+  if (e.done || cancelled(e) || !e.expected?.length) return null;
+  return <div className="cx-expected">
+    <span className="muted">Expected:</span> {e.expected.map((x, i) => <Fragment key={x.id}>
+      {i > 0 && ", "}
+      <span className="cx-nowrap">{x.road ? <Link className="tap" to={`/road/riders/${x.id}/`} title={`${x.name}: announced ${shortDate(x.announced)}`}>{x.short}</Link> : x.short}
+      {x.unsure && <span className="muted"> (TBC)</span>}</span>
+    </Fragment>)}
+  </div>;
+}
+
 export function EventCard({e, season, today}: {e: EventView; season: Season; today: string}) {
   const uk = e.broadcast_uk, support = supportTimes(e), url = timesUrl(e);
   return <Card className="cx-card" style={seriesStyle(e.series)}
@@ -41,9 +55,10 @@ export function EventCard({e, season, today}: {e: EventView; season: Season; tod
         <span className="data-l">{raceTime(e, c) ?? "TBC"}</span>
       </div>)}
     </div>
-    {(support || url) && <div className="caption muted">
+    {(support || url) && <div className="cx-card-support caption muted">
       {support}{support && url && " · "}{url && <a className="tap" href={url} target="_blank" rel="noopener">Organiser's page</a>}
     </div>}
+    <ExpectedRiders e={e} />
     <div className="cx-card-watch body-s">
       <Icon name="info" size={16} />
       <span>{uk?.where ?? "TBC"}{uk?.confidence === "likely" && <> · <a className="tap" href="#watch-uk" onClick={openWatchUk}>how to watch</a></>}</span>

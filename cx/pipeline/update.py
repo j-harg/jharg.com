@@ -35,7 +35,7 @@ from pathlib import Path
 
 import yaml
 
-from cxpipe import build, derived, names, net, programmes, results, seasons, starttimes, ucical, videos, wiki
+from cxpipe import build, derived, names, net, plans, programmes, results, seasons, starttimes, ucical, videos, wiki
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "cx" / "config" / "season.yaml"
@@ -137,6 +137,8 @@ def main() -> int:
     programmes.apply(events)  # start times from the organisers' sites
     starttimes.apply(events)  # times seen once stay
     programmes.missing(cfg, events, warnings)
+
+    plans.apply(events, cfg["season"], notes, today)  # who has said they'll ride (riders/config/plans.yaml)
 
     vstate = videos.load()
     new_videos = 0 if args.offline else videos.gather(

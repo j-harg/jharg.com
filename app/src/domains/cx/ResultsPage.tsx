@@ -89,6 +89,9 @@ export function ResultsPage() {
   const classified = cat.riders.filter((x) => x.rank).length;
   const out = cat.riders.length - classified;
   const markU23 = cat.category.startsWith("Elite") && cat.riders.some((x) => x.u23);
+  // riders who'd announced this race but aren't in its results (which can leave out someone who abandoned)
+  const missing = (ev?.expected ?? []).filter((x) => x.category === cat.category
+    && !cat.riders.some((y) => y.name === x.name && y.status !== "DNS"));
   const details = r.categories.some((c) => c.race);
 
   return <>
@@ -123,6 +126,7 @@ export function ResultsPage() {
     <p className="caption muted">
       {cat.category}: {classified} classified{out ? `, ${out} DNF/DNS` : ""}
       {cat.date !== r.date ? ` · raced ${dayLabel({date: cat.date, end_date: cat.date})}` : ""} · British riders highlighted{markU23 ? " · U23 riders marked" : ""}
+      {missing.length > 0 && <> · Had announced this race but not in the results: {missing.map((x) => x.name).join(", ")}</>}
     </p>
 
     {rows.length === 0

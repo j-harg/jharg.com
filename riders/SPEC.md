@@ -1,6 +1,6 @@
 # Riders
 
-Designed December 2026; not built yet. A rider's cyclocross and road careers on one page, and the calendars the
+Designed December 2026. Built so far: step 1, announced cyclocross calendars on /cx/ (15 December 2026). A rider's cyclocross and road careers on one page, and the calendars the
 headline riders announce, shown on the races they've said they'll ride.
 
 ## Decisions (14 December 2026)
@@ -39,22 +39,26 @@ The address stays as above (readable); the UCI id is kept in the rider's record 
 
 ### plans.yaml
 ```yaml
-# Riders' announced calendars. Facts only (which races, when it was said, where); nothing copied from the articles.
-# races: /cx/ event ids for a cx season ("2026-27"), road race ids for a road year ("2027").
-mathieu-van-der-poel-ned-1995:
-  "2026-27":
+mathieu-van-der-poel-ned-1995:     # the road id
+  name: Mathieu van der Poel       # as in the cx results (Belgians keep the capital: "Wout Van Aert")
+  nation: NED
+  category: Elite Men
+  "2026-27":                       # a cx season; a road year will be "2027", with road race ids
     announced: 2026-12-12
-    source: https://procyclinguk.com/mathieu-van-der-poel-2026-27-cyclocross-calendar/
-    races: [2026-12-19-wc-antwerp, 2026-12-20-wc-koksijde, 2026-12-26-wc-gavere,
-            2027-01-03-wc-zonhoven, 2027-01-23-wc-hamme, 2027-01-24-wc-hoogerheide, 2027-01-29-champs-ostend]
-    note: "One race provisional"
+    source: https://escapecollective.com/van-der-poel-will-race-cx-this-winter-after-all-starting-next-weekend/
+    races: [2026-12-19-wc-antwerp, 2027-01-23-wc-hamme]   # event ids
+    unsure: [2027-01-23-wc-hamme]  # provisional, or waiting on selection: shown as "(TBC)"
 ```
+Facts only (which races, when it was said, where); nothing copied from the articles.
+`cx/pipeline/cxpipe/plans.py` puts them on the events as `expected`. To add or change one: edit the file, then
+`uv run cx/pipeline/update.py --offline` and read its NOTEs.
 Being on the headline list is having an entry here. A rider with no plan for a season shows nothing ("not
 announced"), never "not racing".
 
 ## Where it shows
 - **A race to come:** "Expected: Van der Poel, Van Aert" on /cx/'s Next-up cards and in its season table; on a road
-  race's page before the start. Each name links to the rider; a hover says where it was announced.
+  race's page before the start. Each name links to the rider; a hover says when it
+  was announced, and /cx/'s sources line links where.
 - **After the race:** the plan is checked against the results. A rider page lists the season's plan with each race
   raced (place) or "didn't start". No guessing why.
 - **`/riders/<id>/`:** both careers (cx seasons and wins; road seasons, races, jerseys, from the existing road rider
@@ -125,8 +129,8 @@ seasons are fetched once and kept; the season under way again as results come in
   `riders.yaml`.
 
 ## Build order
-1. **Plans for cx only** (before Antwerp, 19 December 2026): `plans.yaml`, and "Expected" on /cx/ (cards, season
-   table, results page after the race). Needs no rider pages: names link to the road page where there is one.
+1. **Done, 15 December 2026. Plans for cx only**: `plans.yaml`, and "Expected" on /cx/ (cards, season table; the
+   results page names anyone announced who isn't in the results). Needs no rider pages: names link to the road page where there is one.
 2. **Three riders end to end** (Pidcock, Van der Poel, Pieterse): the joined results list, to settle the page and check
    the women's rankings before doing more.
 3. **The headline list**, then everyone else: cx rider pages from the stored results, road's rider pages moved in

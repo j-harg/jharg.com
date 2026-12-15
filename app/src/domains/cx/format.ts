@@ -38,6 +38,8 @@ export function supportTimes(e: CxEvent) {
 export const timesUrl = (e: CxEvent) =>
   e.races.find((r) => r.category.startsWith("Elite") && r.time_source?.startsWith("https://"))?.time_source ?? null;
 
+export const cancelled = (e: CxEvent) => /^cancell?ed\b/i.test(e.note ?? "");
+
 export function countdown(e: CxEvent, today: string) {
   if (e.date <= today && e.end_date >= today) return "today";
   const days = Math.round((noon(e.date).getTime() - noon(today).getTime()) / 864e5);

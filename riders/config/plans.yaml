@@ -1,0 +1,43 @@
+# Riders' announced calendars, for "Expected" on /cx/ (road later: riders/SPEC.md).
+# Facts only: which races, when it was said, where. Nothing copied from the articles. Every entry has a source.
+#
+# The key is the rider's id, as on /road/riders/<id>/.
+# name, nation: as in the cx results (cx/config/names.yaml). category: the race they ride.
+# races: event ids from public/cx/data/events.json, under their cx season.
+# unsure: those of the races that aren't certain (marked "TBC"): provisional, or waiting on selection.
+# A rider with no entry for a season shows nothing: we don't know, which isn't "not racing".
+
+mathieu-van-der-poel-ned-1995:
+  name: Mathieu van der Poel
+  nation: NED
+  category: Elite Men
+  "2026-27":
+    announced: 2026-12-12
+    source: https://escapecollective.com/van-der-poel-will-race-cx-this-winter-after-all-starting-next-weekend/
+    races: [2026-12-19-wc-antwerp, 2026-12-20-wc-koksijde, 2026-12-26-wc-gavere, 2027-01-03-wc-zonhoven,
+            2027-01-23-wc-hamme, 2027-01-24-wc-hoogerheide, 2027-01-29-champs-ostend]
+    unsure: [2027-01-23-wc-hamme]
+
+wout-van-aert-bel-1994:
+  name: Wout Van Aert
+  nation: BEL
+  category: Elite Men
+  "2026-27":
+    announced: 2026-11-30
+    source: https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-reveals-nine-race-cyclo-cross-calendar-leading-up-to-bid-for-fourth-world-championships-title/
+    races: [2026-12-19-wc-antwerp, 2026-12-20-wc-koksijde, 2026-12-26-wc-gavere, 2026-12-30-sp-diegem,
+            2027-01-01-x2o-baal, 2027-01-03-wc-zonhoven, 2027-01-09-champs-bilzen, 2027-01-23-wc-hamme,
+            2027-01-29-champs-ostend]
+    unsure: [2027-01-29-champs-ostend]  # "if selected"
+
+tibor-del-grosso-ned-2003:
+  name: Tibor del Grosso
+  nation: NED
+  category: Elite Men
+  "2026-27":
+    announced: 2026-11-23
+    source: https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/
+    races: [2026-11-27-wc-ostrava, 2026-11-29-wc-tabor, 2026-12-13-wc-glasgow, 2026-12-19-wc-antwerp,
+            2026-12-20-wc-koksijde, 2026-12-26-wc-gavere, 2026-12-27-wc-namur, 2026-12-29-wc-besancon,
+            2027-01-03-wc-zonhoven, 2027-01-17-wc-benidorm, 2027-01-23-wc-hamme, 2027-01-24-wc-hoogerheide,
+            2027-01-29-champs-ostend]

@@ -11,6 +11,17 @@ export interface Video {
   kind: VideoKind; category: Category | "mixed" | "none";
 }
 
+/** A rider whose announced calendar includes the race (riders/config/plans.yaml, cx/pipeline/cxpipe/plans.py).
+ * Seasons before 2026-27 have none. */
+export interface Expected {
+  id: string; name: string; short: string; category: Category;
+  /** has a page at /road/riders/<id>/ */
+  road: boolean;
+  /** provisional, or waiting on selection */
+  unsure: boolean;
+  announced: string; source: string;
+}
+
 export interface CxEvent {
   id: string;
   date: string; end_date: string;
@@ -24,6 +35,7 @@ export interface CxEvent {
   note: string | null;
   results?: {page: string; podiums: Partial<Record<Category, string[]>>; finishers: Partial<Record<Category, number>>} | null;
   videos?: Video[];
+  expected?: Expected[];
 }
 
 export interface Season {

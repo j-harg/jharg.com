@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T22:00:05Z",
+ "generated_at": "2026-12-15T17:28:05Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -104,6 +104,7 @@
      "Junior Men": 46
     }
    },
+   "expected": [],
    "videos": [
     {
      "video_id": "d2UmS5WNABU",
@@ -195,6 +196,7 @@
      "Junior Men": 52
     }
    },
+   "expected": [],
    "videos": []
   },
   {
@@ -245,6 +247,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -311,6 +314,7 @@
      "Junior Men": 62
     }
    },
+   "expected": [],
    "videos": [
     {
      "video_id": "bA0r-1LS12s",
@@ -397,6 +401,7 @@
      "Junior Men": 41
     }
    },
+   "expected": [],
    "videos": [
     {
      "video_id": "8Tm4Z0yL-Xg",
@@ -522,6 +527,7 @@
      "Junior Men": 73
     }
    },
+   "expected": [],
    "videos": [
     {
      "video_id": "MV4vqr_J360",
@@ -635,6 +641,7 @@
      "Junior Men": 54
     }
    },
+   "expected": [],
    "videos": [
     {
      "video_id": "dUWk3tHLIHo",
@@ -753,6 +760,7 @@
      "Junior Men": 70
     }
    },
+   "expected": [],
    "videos": [
     {
      "video_id": "R3AjTChrWjw",
@@ -822,6 +830,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -889,6 +898,7 @@
      "Junior Men": 61
     }
    },
+   "expected": [],
    "videos": [
     {
      "video_id": "hyrQpPXyp9k",
@@ -993,6 +1003,7 @@
      "Junior Men": 52
     }
    },
+   "expected": [],
    "videos": [
     {
      "video_id": "nIjmiPyfMBk",
@@ -1118,6 +1129,7 @@
      "Junior Men": 45
     }
    },
+   "expected": [],
    "videos": [
     {
      "video_id": "dP2mLUDBpyg",
@@ -1236,6 +1248,7 @@
      "Junior Men": 41
     }
    },
+   "expected": [],
    "videos": [
     {
      "video_id": "IirJE_MtKW8",
@@ -1334,6 +1347,7 @@
      "Junior Men": 46
     }
    },
+   "expected": [],
    "videos": [
     {
      "video_id": "XRjluhl3dzU",
@@ -1444,6 +1458,18 @@
      "Elite Men": 74
     }
    },
+   "expected": [
+    {
+     "id": "tibor-del-grosso-ned-2003",
+     "name": "Tibor del Grosso",
+     "short": "Del Grosso",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-23",
+     "source": "https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/",
+     "unsure": false
+    }
+   ],
    "videos": [
     {
      "video_id": "O-gWqX9jOxs",
@@ -1531,6 +1557,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -1619,6 +1646,18 @@
      "Junior Men": 60
     }
    },
+   "expected": [
+    {
+     "id": "tibor-del-grosso-ned-2003",
+     "name": "Tibor del Grosso",
+     "short": "Del Grosso",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-23",
+     "source": "https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/",
+     "unsure": false
+    }
+   ],
    "videos": [
     {
      "video_id": "ceRr5lM7tmc",
@@ -1732,6 +1771,7 @@
      "Junior Men": 48
     }
    },
+   "expected": [],
    "videos": [
     {
      "video_id": "KKBwM-goaqM",
@@ -1824,6 +1864,18 @@
      "Elite Men": 29
     }
    },
+   "expected": [
+    {
+     "id": "tibor-del-grosso-ned-2003",
+     "name": "Tibor del Grosso",
+     "short": "Del Grosso",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-23",
+     "source": "https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/",
+     "unsure": false
+    }
+   ],
    "videos": [
     {
      "video_id": "VggWeWnZTYM",
@@ -1895,6 +1947,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -1943,6 +1996,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -1977,6 +2031,38 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [
+    {
+     "id": "mathieu-van-der-poel-ned-1995",
+     "name": "Mathieu van der Poel",
+     "short": "Van der Poel",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-12-12",
+     "source": "https://escapecollective.com/van-der-poel-will-race-cx-this-winter-after-all-starting-next-weekend/",
+     "unsure": false
+    },
+    {
+     "id": "wout-van-aert-bel-1994",
+     "name": "Wout Van Aert",
+     "short": "Van Aert",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-30",
+     "source": "https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-reveals-nine-race-cyclo-cross-calendar-leading-up-to-bid-for-fourth-world-championships-title/",
+     "unsure": false
+    },
+    {
+     "id": "tibor-del-grosso-ned-2003",
+     "name": "Tibor del Grosso",
+     "short": "Del Grosso",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-23",
+     "source": "https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/",
+     "unsure": false
+    }
+   ],
    "videos": []
   },
   {
@@ -2026,6 +2112,38 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [
+    {
+     "id": "mathieu-van-der-poel-ned-1995",
+     "name": "Mathieu van der Poel",
+     "short": "Van der Poel",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-12-12",
+     "source": "https://escapecollective.com/van-der-poel-will-race-cx-this-winter-after-all-starting-next-weekend/",
+     "unsure": false
+    },
+    {
+     "id": "wout-van-aert-bel-1994",
+     "name": "Wout Van Aert",
+     "short": "Van Aert",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-30",
+     "source": "https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-reveals-nine-race-cyclo-cross-calendar-leading-up-to-bid-for-fourth-world-championships-title/",
+     "unsure": false
+    },
+    {
+     "id": "tibor-del-grosso-ned-2003",
+     "name": "Tibor del Grosso",
+     "short": "Del Grosso",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-23",
+     "source": "https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/",
+     "unsure": false
+    }
+   ],
    "videos": []
   },
   {
@@ -2075,6 +2193,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -2119,6 +2238,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -2163,6 +2283,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -2197,6 +2318,38 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [
+    {
+     "id": "mathieu-van-der-poel-ned-1995",
+     "name": "Mathieu van der Poel",
+     "short": "Van der Poel",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-12-12",
+     "source": "https://escapecollective.com/van-der-poel-will-race-cx-this-winter-after-all-starting-next-weekend/",
+     "unsure": false
+    },
+    {
+     "id": "wout-van-aert-bel-1994",
+     "name": "Wout Van Aert",
+     "short": "Van Aert",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-30",
+     "source": "https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-reveals-nine-race-cyclo-cross-calendar-leading-up-to-bid-for-fourth-world-championships-title/",
+     "unsure": false
+    },
+    {
+     "id": "tibor-del-grosso-ned-2003",
+     "name": "Tibor del Grosso",
+     "short": "Del Grosso",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-23",
+     "source": "https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/",
+     "unsure": false
+    }
+   ],
    "videos": []
   },
   {
@@ -2231,6 +2384,18 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [
+    {
+     "id": "tibor-del-grosso-ned-2003",
+     "name": "Tibor del Grosso",
+     "short": "Del Grosso",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-23",
+     "source": "https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/",
+     "unsure": false
+    }
+   ],
    "videos": []
   },
   {
@@ -2280,6 +2445,18 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [
+    {
+     "id": "tibor-del-grosso-ned-2003",
+     "name": "Tibor del Grosso",
+     "short": "Del Grosso",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-23",
+     "source": "https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/",
+     "unsure": false
+    }
+   ],
    "videos": []
   },
   {
@@ -2319,6 +2496,18 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [
+    {
+     "id": "wout-van-aert-bel-1994",
+     "name": "Wout Van Aert",
+     "short": "Van Aert",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-30",
+     "source": "https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-reveals-nine-race-cyclo-cross-calendar-leading-up-to-bid-for-fourth-world-championships-title/",
+     "unsure": false
+    }
+   ],
    "videos": []
   },
   {
@@ -2368,6 +2557,18 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [
+    {
+     "id": "wout-van-aert-bel-1994",
+     "name": "Wout Van Aert",
+     "short": "Van Aert",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-30",
+     "source": "https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-reveals-nine-race-cyclo-cross-calendar-leading-up-to-bid-for-fourth-world-championships-title/",
+     "unsure": false
+    }
+   ],
    "videos": []
   },
   {
@@ -2412,6 +2613,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -2446,6 +2648,38 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [
+    {
+     "id": "mathieu-van-der-poel-ned-1995",
+     "name": "Mathieu van der Poel",
+     "short": "Van der Poel",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-12-12",
+     "source": "https://escapecollective.com/van-der-poel-will-race-cx-this-winter-after-all-starting-next-weekend/",
+     "unsure": false
+    },
+    {
+     "id": "wout-van-aert-bel-1994",
+     "name": "Wout Van Aert",
+     "short": "Van Aert",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-30",
+     "source": "https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-reveals-nine-race-cyclo-cross-calendar-leading-up-to-bid-for-fourth-world-championships-title/",
+     "unsure": false
+    },
+    {
+     "id": "tibor-del-grosso-ned-2003",
+     "name": "Tibor del Grosso",
+     "short": "Del Grosso",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-23",
+     "source": "https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/",
+     "unsure": false
+    }
+   ],
    "videos": []
   },
   {
@@ -2499,6 +2733,18 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [
+    {
+     "id": "wout-van-aert-bel-1994",
+     "name": "Wout Van Aert",
+     "short": "Van Aert",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-30",
+     "source": "https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-reveals-nine-race-cyclo-cross-calendar-leading-up-to-bid-for-fourth-world-championships-title/",
+     "unsure": false
+    }
+   ],
    "videos": []
   },
   {
@@ -2553,6 +2799,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -2606,6 +2853,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -2655,6 +2903,18 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [
+    {
+     "id": "tibor-del-grosso-ned-2003",
+     "name": "Tibor del Grosso",
+     "short": "Del Grosso",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-23",
+     "source": "https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/",
+     "unsure": false
+    }
+   ],
    "videos": []
   },
   {
@@ -2703,6 +2963,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -2737,6 +2998,38 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [
+    {
+     "id": "mathieu-van-der-poel-ned-1995",
+     "name": "Mathieu van der Poel",
+     "short": "Van der Poel",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-12-12",
+     "source": "https://escapecollective.com/van-der-poel-will-race-cx-this-winter-after-all-starting-next-weekend/",
+     "unsure": true
+    },
+    {
+     "id": "wout-van-aert-bel-1994",
+     "name": "Wout Van Aert",
+     "short": "Van Aert",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-30",
+     "source": "https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-reveals-nine-race-cyclo-cross-calendar-leading-up-to-bid-for-fourth-world-championships-title/",
+     "unsure": false
+    },
+    {
+     "id": "tibor-del-grosso-ned-2003",
+     "name": "Tibor del Grosso",
+     "short": "Del Grosso",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-23",
+     "source": "https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/",
+     "unsure": false
+    }
+   ],
    "videos": []
   },
   {
@@ -2785,6 +3078,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -2834,6 +3128,28 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [
+    {
+     "id": "mathieu-van-der-poel-ned-1995",
+     "name": "Mathieu van der Poel",
+     "short": "Van der Poel",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-12-12",
+     "source": "https://escapecollective.com/van-der-poel-will-race-cx-this-winter-after-all-starting-next-weekend/",
+     "unsure": false
+    },
+    {
+     "id": "tibor-del-grosso-ned-2003",
+     "name": "Tibor del Grosso",
+     "short": "Del Grosso",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-23",
+     "source": "https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/",
+     "unsure": false
+    }
+   ],
    "videos": []
   },
   {
@@ -2888,6 +3204,38 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [
+    {
+     "id": "mathieu-van-der-poel-ned-1995",
+     "name": "Mathieu van der Poel",
+     "short": "Van der Poel",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-12-12",
+     "source": "https://escapecollective.com/van-der-poel-will-race-cx-this-winter-after-all-starting-next-weekend/",
+     "unsure": false
+    },
+    {
+     "id": "wout-van-aert-bel-1994",
+     "name": "Wout Van Aert",
+     "short": "Van Aert",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-30",
+     "source": "https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-reveals-nine-race-cyclo-cross-calendar-leading-up-to-bid-for-fourth-world-championships-title/",
+     "unsure": true
+    },
+    {
+     "id": "tibor-del-grosso-ned-2003",
+     "name": "Tibor del Grosso",
+     "short": "Del Grosso",
+     "category": "Elite Men",
+     "road": true,
+     "announced": "2026-11-23",
+     "source": "https://www.domestiquecycling.com/en/news/tibor-del-grosso-confirms-2026-27-cyclo-cross-schedule-with-full-world-cup-campaign/",
+     "unsure": false
+    }
+   ],
    "videos": []
   },
   {
@@ -2922,6 +3270,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -2971,6 +3320,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -3010,6 +3360,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   },
   {
@@ -3044,6 +3395,7 @@
    "confirmed": true,
    "note": null,
    "results": null,
+   "expected": [],
    "videos": []
   }
  ],

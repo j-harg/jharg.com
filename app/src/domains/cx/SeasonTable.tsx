@@ -4,7 +4,7 @@ import {Badge, Icon} from "../../gridline";
 import {track} from "../../lib/analytics";
 import {catShort, channelShort, dayLabel, groupBy, KIND_LABEL, monthLabel, raceTime, supportTimes, timesUrl} from "./format";
 import {StackCell, StackGroup, StackRow, StackTable, StackTh} from "../../gridline";
-import {seriesStyle} from "./components";
+import {ExpectedRiders, seriesStyle} from "./components";
 import {spoilerKey, type EventView} from "./data";
 import {ShowResult} from "../../lib/spoilers";
 import type {Season} from "./types";
@@ -101,6 +101,7 @@ export function SeasonTable({events, season, sort, past = false}: {events: Event
             {e.live && <Badge tone="live">Today</Badge>}
           </div>
           <div className="cx-sub">{season.series[e.series].short}{e.round ? ` R${e.round}` : ""} · {e.place}, {e.country}</div>
+          {!past && <ExpectedRiders e={e} />}
           {e.note && <div className="cx-note caption">{e.note}</div>}
         </StackCell>
         {/* on a phone, a race that's been run drops when it started and where it was on */}

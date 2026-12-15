@@ -19,15 +19,19 @@
 .cx-card-times { display: flex; gap: var(--space-5); margin: var(--space-2) 0 var(--space-3); }
 .cx-card-times .data-l { display: block; }
 .cx-card-watch { display: flex; align-items: center; gap: var(--space-2); }
+/* Riders who've announced they'll ride (ExpectedRiders) */
+.cx-expected { font-size: 14px; line-height: 20px; }
+.cx-card .cx-expected { margin: var(--space-2) 0; }
+.cx-table .cx-expected { font-size: 12px; line-height: 16px; margin-top: 2px; }
 .cx-note { font-style: italic; color: var(--ink-muted); margin-top: var(--space-2); }
 
-/* The "Next up" cards share one grid (subgrid), six rows each: series + countdown, name, date and place,
-   times, where to watch, note. Each row is as tall as the tallest card's, so the lines sit level across
+/* The "Next up" cards share one grid (subgrid), eight rows each: series + countdown, name, date and place,
+   times, support races, who's expected, where to watch, note (a row no card uses takes no height). Each row is as tall as the tallest card's, so the lines sit level across
    the cards. To keep one long name from stretching them all, the series line and the name stop at two
    lines and the date line at one (with an ellipsis). Gridline's Card markup: head > (div: eyebrow, title, sub) +
    (div: actions); body. */
 @supports (grid-template-rows: subgrid) {
-  .cx-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+  .cx-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 8; grid-template-rows: subgrid; row-gap: 0; }
   .cx-card > .gl-card-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-row: span 3;
     grid-template-rows: subgrid; row-gap: 0; column-gap: var(--space-3); }
   .cx-card > .gl-card-head > div:first-child { display: contents; }
@@ -36,7 +40,12 @@
   .cx-card > .gl-card-head .gl-overline { grid-column: 1; grid-row: 1; align-self: start; margin-top: 3px; }
   .cx-card > .gl-card-head .gl-card-title { grid-column: 1 / -1; grid-row: 2; margin-top: var(--space-1); }
   .cx-card > .gl-card-head .gl-card-sub { grid-column: 1 / -1; grid-row: 3; }
-  .cx-card > .gl-card-body { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  .cx-card > .gl-card-body { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .cx-card-times { grid-row: 1; }
+  .cx-card-support { grid-row: 2; }
+  .cx-card .cx-expected { grid-row: 3; }
+  .cx-card-watch { grid-row: 4; }
+  .cx-card .cx-note { grid-row: 5; }
   .cx-card .cx-card-times { margin-top: 0; }
 }
 .cx-card .gl-card-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -57,7 +66,7 @@
    the table fits: a wrapper that scrolls sideways traps a sticky header inside it, so narrower screens keep
    the sideways scroll instead. `clip` keeps the rounded corners without making the wrapper a scroll container. */
 @media (min-width: 1024px) {
-  .cx-toolbar { position: sticky; top: var(--shell-top-height); z-index: 2; }
+  .cx-toolbar { position: sticky; top: var(--shell-top-height); z-index: 3; } /* over .cx-support, which is 2 */
   .cx-season-wrap { overflow: clip; }
   .cx-season-wrap .gl-table th { top: calc(var(--shell-top-height) + var(--cx-toolbar-height, 0px)); z-index: 1; }
 }

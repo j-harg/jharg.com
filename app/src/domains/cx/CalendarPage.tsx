@@ -1,4 +1,4 @@
-import {useLayoutEffect, useMemo, useRef, useState} from "react";
+import {Fragment, useLayoutEffect, useMemo, useRef, useState} from "react";
 import {Link, useNavigate, useParams} from "react-router";
 import {Breadcrumbs, Callout, Checkbox, EmptyState, SegmentedControl, Select, Stat} from "../../gridline";
 import {PageLoading} from "../../lib/PageLoading";
@@ -10,7 +10,7 @@ import {useTitle} from "../../shell/useTitle";
 import {AddToCalendar, EventCard, VideoGrid, type VideoWithEvent} from "./components";
 import {hideRecent, SEASON_KEY, seasonLabel, seasonPath, todayIso, useSeason, type EventView} from "./data";
 import {SpoilerSwitch, useSpoilers} from "../../lib/spoilers";
-import {international, SERIES_ORDER} from "./format";
+import {cancelled, international, SERIES_ORDER, shortDate} from "./format";
 import {SeasonTable, type SeasonSort} from "./SeasonTable";
 import {SeasonTimeline} from "./SeasonTimeline";
 import type {SeriesKey} from "./types";
@@ -41,8 +41,6 @@ function useStickyToolbar(ready: boolean) {
 
 /** One key per rider whatever the source's spelling ("Mathieu Van Der Poel", "Marion Norbert-Riberolle"). */
 const riderKey = (name: string) => name.normalize("NFKD").replace(/[^A-Za-z]/g, "").toLowerCase();
-const cancelled = (e: EventView) => /^cancell?ed\b/i.test(e.note ?? "");
-
 
 /** Most elite wins in the season's international races. Ties share the line. */
 function mostWins(events: EventView[], cat: "Elite Women" | "Elite Men") {
@@ -97,6 +95,8 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
   const label = seasonLabel(season?.season ?? seasonKey ?? "");
   // races whose times still come from Sporza's calendar, which isn't read any more
   const fromSporza = season?.events.filter((e) => e.races.some((r) => r.time_source?.startsWith("Sporza"))).length ?? 0;
+  // every rider with an announced calendar, once each, for the sources line
+  const announced = [...new Map(events.flatMap((e) => e.expected ?? []).map((x) => [x.id, x])).values()];
   useTitle(label ? `Cyclocross ${label}` : "Cyclocross");
   const nextEvents = useMemo(() => {
     const upcoming = events.filter((e) => !e.done && e.confirmed);
@@ -244,6 +244,9 @@ function SeasonPage({seasonKey}: {seasonKey?: string}) {
           for {fromSporza} {fromSporza === 1 ? "race" : "races"} from Sporza's calendar as it stood on 6 December 2026</>}. Winners and
           full results come from UCI DataRide. Videos are linked only from official channels. <YouTubeCredit /> UK broadcasters are set once per
           season and can change round to round, so check listings.
+          {announced.length > 0 && <> "Expected" riders are the big names who've announced which races they'll
+            ride: {announced.map((x, i) => <Fragment key={x.id}>{i > 0 && ", "}<a className="tap" href={x.source} target="_blank" rel="noopener">{x.name}</a> ({shortDate(x.announced)})</Fragment>)}.
+            Plans change, and riders who aren't named may well race too. </>}
           A "?" after the support categories means they haven't been confirmed for that event.
         </p>}
         <p>Data last changed {new Date(season.generated_at).toLocaleString("en-GB", {timeZone: "Europe/London", dateStyle: "medium", timeStyle: "short"})}.</p>
