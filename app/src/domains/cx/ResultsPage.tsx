@@ -1,4 +1,4 @@
-import {useMemo, useState} from "react";
+import {Fragment, useMemo, useState} from "react";
 import {useParams} from "react-router";
 import {Breadcrumbs, Callout, EmptyState, SegmentedControl, Stat, TextField} from "../../gridline";
 import {PageLoading} from "../../lib/PageLoading";
@@ -12,6 +12,7 @@ import {Podium} from "../../gridline/sport";
 import "./cx.css";
 import {track} from "../../lib/analytics";
 import {StackCell, StackRow, StackTable, StackTh} from "../../gridline";
+import {CxRider} from "../../lib/RiderLink";
 import {YouTubeCredit} from "../../lib/YouTubeCredit";
 
 const CAT_LABEL: Record<Category, string> = {
@@ -117,7 +118,7 @@ export function ResultsPage() {
       <TextField label="Find a rider" placeholder="Name, nation or team" value={query} onChange={(e) => setQuery(e.target.value)} />
     </div>
 
-    <Podium className="cx-podium" label={`${CAT_LABEL[cat.category]} podium`} places={podium.map((x) => ({rank: x.rank!, name: x.name,
+    <Podium className="cx-podium" label={`${CAT_LABEL[cat.category]} podium`} places={podium.map((x) => ({rank: x.rank!, name: <CxRider name={x.name} nation={x.nation} className="tap" />,
       detail: `${x.nation}${x.gap ? ` · ${x.gap}` : x.time ? ` · ${x.time}` : ""}`}))} />
 
     <RaceFacts d={cat.race} riders={cat.riders} />
@@ -125,7 +126,7 @@ export function ResultsPage() {
     <p className="caption muted">
       {cat.category}: {classified} classified{out ? `, ${out} DNF/DNS` : ""}
       {cat.date !== r.date ? ` · raced ${dayLabel({date: cat.date, end_date: cat.date})}` : ""} · British riders highlighted{markU23 ? " · U23 riders marked" : ""}
-      {missing.length > 0 && <> · Had announced this race but not in the results: {missing.map((x) => x.name).join(", ")}</>}
+      {missing.length > 0 && <> · Had announced this race but not in the results: {missing.map((x, i) => <Fragment key={x.id}>{i > 0 && ", "}<CxRider name={x.name} /></Fragment>)}</>}
     </p>
 
     {rows.length === 0
@@ -136,7 +137,7 @@ export function ResultsPage() {
         {rows.map((x, i) => <StackRow key={`${x.rank ?? "x"}-${x.name}-${i}`}
           className={`${x.nation === "GBR" ? "cx-gb" : ""} ${x.rank ? "" : "cx-out"}`}>
           <StackCell at="lead" className="gl-n">{x.rank ?? x.status ?? ""}</StackCell>
-          <StackCell at="main" className="label">{x.name}{markU23 && x.u23 && <span className="cx-u23 caption" title="Under 23">U23</span>}</StackCell>
+          <StackCell at="main" className="label"><CxRider name={x.name} nation={x.nation} className="gl-stack-open" />{markU23 && x.u23 && <span className="cx-u23 caption" title="Under 23">U23</span>}</StackCell>
           <StackCell at="sub">{x.nation}</StackCell>
           {hasTeams && <StackCell at="sub2" className="body-s">{x.team ?? ""}</StackCell>}
           <StackCell at="end2" className="gl-num">{x.time ?? ""}</StackCell>

@@ -35,7 +35,7 @@ jobs:
       contents: write
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
-      publish: ${{ steps.commit.outputs.publish }}
+      publish: ${{ steps.commit.outputs.publish || steps.riders.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
 
@@ -78,10 +78,22 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # /riders/ is built from the results just pushed. Its own step and commit, so a problem there can't hold them up
+      - name: Rider pages
+        id: riders
+        if: steps.due.outputs.go != 'false'
+        run: riders/pipeline/publish.sh || echo "failed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Fail if the rider pages did
+        if: steps.riders.outputs.failed == 'true' && !inputs.timer && github.event.schedule != '7,22,37,52 9-23 * * *'
+        run: |
+          echo "::error::The rider pages weren't updated. See 'Rider pages' log. The results themselves are published."
+          exit 1
+
       # Not for the 15-minute runs: a source down for an hour on a race day would send an email every 15 minutes,
       # and the daily runs still report it
       - name: Fail on source warnings
-        if: steps.run.outputs.source_warning == 'true' && !inputs.timer && github.event.schedule != '7,22,37,52 9-23 * * *'
+        if: always() && steps.run.outputs.source_warning == 'true' && !inputs.timer && github.event.schedule != '7,22,37,52 9-23 * * *'
         run: |
           echo "::error::One or more cyclocross sources failed; cached data was used. See 'Run pipeline' log."
           exit 1

@@ -6,6 +6,7 @@ import {catShort, channelShort, dayLabel, groupBy, KIND_LABEL, monthLabel, raceT
 import {StackCell, StackGroup, StackRow, StackTable, StackTh} from "../../gridline";
 import {ExpectedRiders, seriesStyle} from "./components";
 import {spoilerKey, type EventView} from "./data";
+import {CxRider} from "../../lib/RiderLink";
 import {ShowResult} from "../../lib/spoilers";
 import type {Season} from "./types";
 
@@ -48,8 +49,8 @@ function Results({e, past}: {e: EventView; past: boolean}) {
   const link = e.results && <div><Link to={e.results.page} className="body-s gl-stack-open">Full results →</Link> <span className="cx-sub">{Object.keys(e.results.podiums).length} categories</span></div>;
   if (!w["Elite Women"] && !w["Elite Men"]) return e.done ? (link || <span className="muted">{past ? "—" : "results soon"}</span>) : null;
   return <>
-    {w["Elite Women"] && <div>W: {w["Elite Women"]}</div>}
-    {w["Elite Men"] && <div>M: {w["Elite Men"]}</div>}
+    {w["Elite Women"] && <div>W: <CxRider name={w["Elite Women"]} className="tap" /></div>}
+    {w["Elite Men"] && <div>M: <CxRider name={w["Elite Men"]} className="tap" /></div>}
     {link}
   </>;
 }

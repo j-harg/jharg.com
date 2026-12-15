@@ -1,6 +1,5 @@
 import {Fragment, type CSSProperties} from "react";
 import {Badge, Card, Icon} from "../../gridline";
-import {Link} from "react-router";
 import {cancelled, catShort, countdown, dayLabel, KIND_LABEL, raceTime, seriesVar, shortDate, supportTimes, timesUrl} from "./format";
 import {HighlightLink} from "../../gridline/sport";
 import type {EventView} from "./data";
@@ -8,6 +7,7 @@ import type {Season, SeriesKey, Video} from "./types";
 import {track} from "../../lib/analytics";
 import {AddToCalendarMenu, type Feed} from "../../lib/AddToCalendar";
 import {openWatchUk} from "../../lib/WatchUk";
+import {CxRider} from "../../lib/RiderLink";
 import {BLANK_THUMB} from "../../lib/spoilers";
 
 export const seriesStyle = (s: SeriesKey) => ({"--series": seriesVar(s)}) as CSSProperties;
@@ -37,7 +37,7 @@ export function ExpectedRiders({e}: {e: EventView}) {
   return <div className="cx-expected">
     <span className="muted">Expected:</span> {e.expected.map((x, i) => <Fragment key={x.id}>
       {i > 0 && ", "}
-      <span className="cx-nowrap">{x.road ? <Link className="tap" to={`/road/riders/${x.id}/`} title={`${x.name}: announced ${shortDate(x.announced)}`}>{x.short}</Link> : x.short}
+      <span className="cx-nowrap"><span title={`${x.name}: announced ${shortDate(x.announced)}`}><CxRider name={x.name} className="tap">{x.short}</CxRider></span>
       {x.unsure && <span className="muted"> (TBC)</span>}</span>
     </Fragment>)}
   </div>;

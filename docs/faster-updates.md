@@ -20,6 +20,8 @@ so with one or two runs a day, same-day winners and highlights missed the day.
 - A championship over two days fetches results once its first elite race is done, rather than waiting for the last day.
 - `gh workflow run cx-update.yml -f timer=true` starts a run that behaves like a 15-minute one, for testing.
 
+- Every run that goes ahead also rebuilds the rider pages (`riders/pipeline/publish.sh`), after its own results are pushed.
+
 ## Road (from 14 December 2026)
 
 - `road-update.yml` runs every 30 minutes, any hour (races in Australia finish in the early hours UTC). Its first step,

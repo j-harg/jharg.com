@@ -32,7 +32,7 @@ jobs:
     permissions:
       contents: write
     outputs:
-      publish: ${{ steps.commit.outputs.publish }}
+      publish: ${{ steps.commit.outputs.publish || steps.riders.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
 
@@ -70,9 +70,23 @@ jobs:
             git push
           fi
 
+      # /riders/ is built from the results just pushed. Its own step and commit, so a problem there can't hold them up.
+      # The morning run (and one started by hand) also reads the headline riders' rankings
+      - name: Rider pages
+        id: riders
+        if: steps.due.outputs.go != 'false'
+        run: riders/pipeline/publish.sh ${{ steps.due.outputs.go != 'true' && github.event.schedule != '53 21 * * *' && '--rankings' || '' }} || echo "failed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Fail if the rider pages did
+        if: steps.riders.outputs.failed == 'true' && steps.due.outputs.go != 'true'
+        run: |
+          echo "::error::The rider pages weren't updated. See 'Rider pages' log. The results themselves are published."
+          exit 1
+
   deploy:
     needs: update
-    if: needs.update.outputs.publish == 'true'
+    # Deploy even if the rider pages failed, as long as new published data was committed
+    if: always() && needs.update.outputs.publish == 'true'
     permissions:
       contents: read
       pages: write

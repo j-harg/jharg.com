@@ -90,9 +90,9 @@ def _cx_finishes() -> dict[str, list[tuple]]:
     return out
 
 
-def cx_rows(cx_id: str | None) -> list[dict]:
+def cx_rows(cx_ids: list[str]) -> list[dict]:
     out = []
-    for race, rank, gap, status in _cx_finishes().get(cx_id, []):
+    for race, rank, gap, status in (f for c in cx_ids for f in _cx_finishes().get(c, [])):
         r = _cx()["races"][race]
         out.append({"d": "cx", "season": int(r["season"][:4]) + 1, "date": r["date"], "name": r["name"], "place": r["place"],
                     "country": r["country"], "series": r["series"], "class": _cx_class(r), "kind": "day",

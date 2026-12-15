@@ -25,7 +25,7 @@ On a page with a recent result (or anywhere once it's on): `/road/<year>/`, a ro
   without the thumbnail (`VideoCard blank`). A one-day race shows only the note and the highlights card.
 - Home page: the Grand Tours card says "Result hidden".
 
-**Riders** (`/riders/<id>/`, a trial): a recent race's place and stages become "Show result", and it's left out of the wins
+**Riders** (`/riders/<id>/`): a recent race's place and stages become "Show result", and it's left out of the wins
 and titles. Keys are the race's own, or `rider:<discipline>:<date>:<race>` for one we have no page for.
 `/riders/` shows only race and win totals, with no race named, so it has no switch; a total does include a fresh win.
 

@@ -19,4 +19,6 @@ export const SECTIONS: Section[] = [
     blurb: "The whole 2026–27 season in one place: calendar, UK start times, where to watch, results and videos. It updates itself daily."},
   {name: "Road", path: "/road/",
     blurb: "Every men's and women's WorldTour season since 2020: every stage, the standings after each one, and who wore which jersey."},
+  {name: "Riders", path: "/riders/",
+    blurb: "Every result we have for a rider on one page: cyclocross since 2018–19 and the road since 2020."},
 ];

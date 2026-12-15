@@ -70,6 +70,7 @@ def main() -> int:
         if f.stem not in keep:
             f.unlink()
     _write(OUT / "everyone.json", everyone.listing(ps))
+    _write(OUT / "links.json", everyone.links(ps))
     print(f"{changed} pages changed")
     for n in notes:
         print(f"NOTE: {n}")

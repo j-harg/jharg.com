@@ -5,6 +5,7 @@ import {Breadcrumbs, Callout, SegmentedControl, Select} from "../../gridline";
 import {PageLoading} from "../../lib/PageLoading";
 import {GlPlot, PLOT_BASE} from "../../lib/GlPlot";
 import {track} from "../../lib/analytics";
+import {CxRider} from "../../lib/RiderLink";
 import {useTitle} from "../../shell/useTitle";
 import {seasonLabel, useAllResults, type Finish} from "./data";
 import {international, shortDate} from "./format";
@@ -192,6 +193,10 @@ function HeadToHead({rows, cat}: {rows: Finish[]; cat: Cat}) {
       }
     return out;
   }, [points, summary.a, summary.b]);
+  const who = (id?: string) => {
+    const m = riders.find((r) => r.id === id)?.label.match(/^(.*) \((\w+)\)$/);
+    return m && <CxRider name={m[1]} nation={m[2]} className="tap" />;
+  };
   const OPACITY = {"Wins": 1, "2nd–3rd": 0.6, "4th–10th": 0.28};
 
   return <>
@@ -201,8 +206,8 @@ function HeadToHead({rows, cat}: {rows: Finish[]; cat: Cat}) {
       <Select label="Rider" value={b ?? ""} onChange={(e) => pick("b", e.target.value)} options={options} />
     </div>
     <p className="cx-h2h-sum">
-      <span className="cx-swatch" style={{background: A}} /><strong>{summary.a}</strong>: {summary.sa.wins} wins, {summary.sa.podiums} podiums in {summary.sa.starts} finishes
-      <br /><span className="cx-swatch" style={{background: B}} /><strong>{summary.b}</strong>: {summary.sb.wins} wins, {summary.sb.podiums} podiums in {summary.sb.starts} finishes
+      <span className="cx-swatch" style={{background: A}} /><strong>{who(a)}</strong>: {summary.sa.wins} wins, {summary.sa.podiums} podiums in {summary.sa.starts} finishes
+      <br /><span className="cx-swatch" style={{background: B}} /><strong>{who(b)}</strong>: {summary.sb.wins} wins, {summary.sb.podiums} podiums in {summary.sb.starts} finishes
       <br />{summary.shared
         ? <>Both finished {summary.shared} of the same races: {surname(summary.a)} was ahead in {summary.aAhead}, {surname(summary.b)} in {summary.shared - summary.aAhead}.</>
         : <>They never finished the same race.</>}

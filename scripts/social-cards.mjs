@@ -24,6 +24,8 @@ const CARDS = {
     line: "Every race with UK start times, where to watch, full results and videos. Updated daily.", accent: "var(--category-2)"},
   road: {over: "jharg.com · Road", title: "Every WorldTour race since 2020",
     line: "Men's and women's, stage by stage: results, standings and who wore which jersey.", accent: "var(--category-3)"},
+  riders: {over: "jharg.com · Riders", title: "Every result, rider by rider",
+    line: "Road since 2020 and cyclocross since 2018–19, on one page each.", accent: "var(--category-4)"},
 };
 
 const html = ({over, title, line, accent}) => `<!doctype html><html data-theme="day"><head>

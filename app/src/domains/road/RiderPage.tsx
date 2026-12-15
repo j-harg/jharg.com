@@ -1,7 +1,8 @@
-import {useParams} from "react-router";
+import {Navigate, useParams} from "react-router";
 import {Breadcrumbs, EmptyState, Stat} from "../../gridline";
 import {PageLoading} from "../../lib/PageLoading";
 import {StackCell, StackRow, StackTable, StackTh} from "../../gridline";
+import {useMovedRider} from "../../lib/RiderLink";
 import {useTitle} from "../../shell/useTitle";
 import {editionPath, useRoadRider} from "./data";
 import {rangeLabel, stageShort} from "./format";
@@ -18,13 +19,16 @@ function result(x: RiderFileResult, prologue: boolean) {
   return "–";
 }
 
-/** /road/riders/<id>/: a rider's seasons, race by race. */
+/** /road/riders/<id>/: a road rider's seasons, race by race. One who also races cyclocross has it all at /riders/. */
 export function RiderPage() {
   const {rider} = useParams();
+  const moved = useMovedRider(rider);
   const res = useRoadRider(rider);
   const r = res.status === "ready" ? res.data : null;
   useTitle(r?.name ?? "Rider");
 
+  if (moved) return <Navigate to={moved} replace />;
+  if (moved === undefined) return <PageLoading />;
   if (res.status === "error") {
     return <EmptyState title="No such rider">There's no rider at this address. <a href="/road/">Back to the road season</a>.</EmptyState>;
   }
@@ -36,7 +40,7 @@ export function RiderPage() {
 
   return <>
     <div className="page-head">
-      <Breadcrumbs items={[{label: "Home", href: "/"}, {label: "Road", href: "/road/"}, {label: r.name}]} />
+      <Breadcrumbs items={[{label: "Home", href: "/"}, {label: "Riders", href: "/riders/"}, {label: r.name}]} />
       <h1 className="display-l">{r.name}</h1>
       <p className="body-l lede">{r.nation}{r.born ? ` · born ${r.born.slice(0, 4)}` : ""} · {res_.length} WorldTour
         {res_.length > 1 ? " races" : " race"}{years.length > 1 ? ` in ${years.length} seasons, ${span}` : ` in ${span}`}</p>

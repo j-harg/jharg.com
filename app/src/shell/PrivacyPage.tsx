@@ -52,6 +52,9 @@ export function PrivacyPage() {
         with the UCI or any race.</li>
       <li>Race routes and some calendars: Wikipedia,
         under <Ext href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</Ext>; some riders' names: Wikidata.</li>
+      <li>Riders: names, nations, birth dates or years and results, all from those sources. Anyone who is or may be under 18
+        is left off the <a href="/riders/">riders pages</a>, as far as the published birth dates and categories
+        show. To have a page corrected or taken down, see below.</li>
       <li>Fonts: Instrument Sans (<a href="/licences/OFL-InstrumentSans.txt">licence</a>) and Martian Mono
         (<a href="/licences/OFL-MartianMono.txt">licence</a>), both under the SIL Open Font License.</li>
     </ul>
@@ -61,6 +64,6 @@ export function PrivacyPage() {
       If something here is wrong, or is yours and shouldn't be
       here, <Ext href="https://github.com/j-harg/jharg.com/issues">open an issue on GitHub</Ext>.
     </p>
-    <p className="caption muted">Last changed 6 December 2026.</p>
+    <p className="caption muted">Last changed 15 December 2026.</p>
   </article>;
 }

@@ -1,7 +1,7 @@
 # Riders
 
-Designed December 2026. Built so far: step 1, announced cyclocross calendars on /cx/, and
-step 2, a trial of three joined pages (both 15 December 2026). A rider's cyclocross and road careers on one page, and the calendars the
+Designed December 2026. Built so far (15 December 2026): announced cyclocross calendars on /cx/, and
+/riders/ itself, for everyone who has raced cyclocross. A rider's cyclocross and road careers on one page, and the calendars the
 headline riders announce, shown on the races they've said they'll ride.
 
 ## Decisions (14 December 2026)
@@ -119,7 +119,7 @@ date order, with All / Road / Cyclocross / Mountain bike.
 The headline list, from the rankings as well as our data. Everyone else's page has only what we already store. Past
 seasons are fetched once and kept; the season under way again as results come in.
 
-### How it's built (trial)
+### How it's built
 `riders/config/riders.yaml` (who) → `uv run riders/pipeline/update.py` (`--offline` asks DataRide nothing) →
 `public/riders/data/rider/<id>.json`, shown by `app/src/domains/riders/`. Run it after the road and cx pipelines.
 - `riderpipe/rankings.py`: every points-scoring result per rider; finished seasons kept in `riders/cache/rankings/`.
@@ -155,12 +155,27 @@ rankings' races too. Riders with only junior results have none; a page does show
 - A page with no elite win leads with the best places instead. Superprestige and X²O (once DVV) rounds are the last rung
   of the ladder, below national titles.
 - Each page's races and wins were checked against the list's: all agree.
-- Those who do both still have their `/road/riders/` page as well, until road's pages move here.
 
-### Linking names (decided 15 December 2026)
-Once everyone has a page (step 3), a rider's name links to it wherever it's shown: results, podiums, winners, expected
-riders. Beside a race, the race's name or "Full results" goes to the race and the rider's name to the rider. Not
-during the trial: links for three riders and not the others would look broken.
+### Linking names (built 15 December 2026)
+A rider's name links to their page wherever it's shown: results, podiums, winners, expected riders, the head-to-head, the
+home page. Beside a race, the race's name or "Full results" goes to the race and the rider's name to the rider; in
+`/road/races/`'s grid a cell is the race, so it stays with the race. Not in charts or stat tiles.
+- Cx: `app/src/lib/RiderLink.tsx` (`<CxRider>`) finds the page from name and nation through
+  `public/riders/data/links.json`. It holds only people with a page, so anyone left out for age is plain text: never link
+  a cx name any other way. A race's winner has no nation beside the name, so it isn't linked if two people share it.
+- Road: `riderPath` as before. For the 276 who also race cyclocross, `/road/riders/<id>/` redirects to `/riders/<id>/`.
+- Someone who changed nation is twice in the cx results: joined by hand in `matches.yaml`, old cx id to new (seven so far).
+
+### Keeping it up to date (built 15 December 2026)
+The last step of both `cx-update.yml` and `road-update.yml` is `riders/pipeline/publish.sh`: it pulls, rebuilds
+`/riders/` from the results as they now are, commits as `riders-bot` and pushes. It comes after the sport's own results
+are pushed, so a problem with rider pages never holds those up (the daily runs go red for it). If both workflows
+finish together, the second drops its commit and builds again. The road workflow's morning run also reads the
+headline riders' rankings (`--rankings`, about 80 seconds).
+
+### Search engines
+Every page has its own title and description. One whose birth year isn't known (about 1,750) is `noindex`
+and not in the sitemap, as they could be under 18.
 
 ## Upkeep, and what the pipeline checks
 - Plans: edited on request, with sources. Riders change plans (illness, a race added): the source and its date are
@@ -175,11 +190,9 @@ during the trial: links for three riders and not the others would look broken.
 1. **Done, 15 December 2026. Plans for cx only**: `plans.yaml`, and "Expected" on /cx/ (cards, season table; the
    results page names anyone announced who isn't in the results). Needs no rider pages: names link to the road page where there is one.
 2. **Built as a trial, 15 December 2026. Three riders end to end** (Pidcock, Van der Poel, Pieterse): the joined
-   results list, at `/riders/<id>/`. Not in the menu, the sitemap or the static pages, and not run by a workflow, until
-   the owner is happy with it.
-3. **Cx rider pages: built 15 December 2026**, unlinked like the trial. Still to do: the headline list, a workflow,
-   static pages and the menu, names linked across the site, road's rider pages moved in
-   (redirects), the plan on the page; road plans from January.
+   results list, at `/riders/<id>/`. In the menu since the same day.
+3. **Built 15 December 2026**: cx rider pages, the workflows, the menu and static pages, names linked. Still to do: a longer
+   headline list, road-only riders' pages moved in (redirects), road plans from January.
 
 ## Open
 - **Start lists:** if DataRide (or the organisers) publish start lists before a race, "Expected" could become "On the

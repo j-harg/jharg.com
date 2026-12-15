@@ -18,7 +18,7 @@ const sitemap = [];
 // The address a file is served at: cx/index.html is /cx/, cx/results/x.html is /cx/results/x
 const pathOf = (file) => "/" + file.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
 // Each section's link-preview picture (public/social/)
-const picture = (path) => `${SITE}/social/${["energy", "cx", "road"].find((s) => path.startsWith(`/${s}/`)) ?? "home"}.png`;
+const picture = (path) => `${SITE}/social/${["energy", "cx", "road", "riders"].find((s) => path.startsWith(`/${s}/`)) ?? "home"}.png`;
 
 /** canonical: the address this page is a copy of (/cx/2026-27/ is /cx/); null for a page not to be indexed. */
 function page(file, title, description, {canonical} = {}) {
@@ -93,6 +93,20 @@ for (const f of readdirSync(resultsDir).filter((f) => f.endsWith(".json"))) {
   n++;
 }
 
+// Riders: the list, and a page for each who has raced cyclocross (with their road results, so their /road/ page moves here).
+// One whose birth year isn't known isn't offered to search engines: they could be under 18 (riders/SPEC.md).
+const everyone = JSON.parse(readFileSync("public/riders/data/everyone.json", "utf8"));
+const moved = JSON.parse(readFileSync("public/riders/data/links.json", "utf8")).road; // road id -> page id
+page("riders/index.html", "Riders | jharg", "Every rider in the road results since 2020 and the cyclocross results since 2018–19: find one, and see every result.");
+let riderPages = 1;
+for (const row of everyone.riders) {
+  const r = Object.fromEntries(everyone.fields.map((f, i) => [f, row[i]]));
+  if (r.page !== "riders") continue;
+  page(`riders/${r.id}/index.html`, `${r.name} | jharg`,
+    `${r.name}'s ${r.road_races && r.cx_races ? "cyclocross and road" : r.cx_races ? "cyclocross" : "road"} results, season by season.`, r.born ? {} : {canonical: null});
+  riderPages++;
+}
+
 // Road: /road/, a page per season, and per edition its page, a stage race's tab pages and one per stage
 // (/road/races/<race>/<year>/stage-<n> is served from stage-<n>.html, like the cx results pages)
 let roadPages = 0;
@@ -146,6 +160,7 @@ if (existsSync("public/road/data/seasons.json")) {
     if (existsSync(f)) for (const r of JSON.parse(readFileSync(f, "utf8")).riders) if (!riders.has(r.id)) riders.set(r.id, r.name);
   }
   for (const [id, name] of riders) {
+    if (moved[id]) { redirect(`road/riders/${id}/index.html`, `/riders/${moved[id]}/`); continue; }
     page(`road/riders/${id}/index.html`, `${name} | jharg`, `${name}'s road races: results, stage wins and days in the lead.`);
     roadPages++;
   }
@@ -167,4 +182,4 @@ ${sitemap.map((u) => `<url><loc>${u}</loc></url>`).join("\n")}
 `);
 writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
-console.log(`postbuild: ${n} results pages, ${seasons.seasons.length} season pages, ${roadPages} road pages, 10 app pages, 4 redirects; ${sitemap.length} in the sitemap`);
+console.log(`postbuild: ${n} results pages, ${seasons.seasons.length} season pages, ${roadPages} road pages, ${riderPages} rider pages (and ${Object.keys(moved).length} moved from /road/), 10 app pages, 4 redirects; ${sitemap.length} in the sitemap`);

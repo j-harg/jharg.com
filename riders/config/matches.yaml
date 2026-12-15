@@ -2,3 +2,13 @@
 # riders/pipeline/update.py prints a NOTE for likely ones it can't settle.
 samuel-gaze-nzl: sam-gaze-nzl-1995
 catrin-ferguson-gbr: cat-ferguson-gbr-2006
+
+# Who changed nation, so the cx results have them twice: the old cx id -> the new cx id. In each, one nation's results
+# stop before the other's start, under a name nobody else has.
+marion-norbert-riberolle-fra: marion-norbert-riberolle-bel
+bailey-groenendaal-ned: bailey-groenendaal-den
+senne-knaven-ned: senne-knaven-bel
+freya-whiteside-gbr: freya-whiteside-irl
+hannah-mcclorey-gbr: hannah-mcclorey-irl
+esther-wong-gbr: esther-wong-irl
+pablo-escajadillo-bel: pablo-escajadillo-per

@@ -19,7 +19,7 @@ const RiderPage = lazy(() => import("./domains/road/RiderPage").then((m) => ({de
 const RacesPage = lazy(() => import("./domains/road/RacesPage").then((m) => ({default: m.RacesPage})));
 const RacePage = lazy(() => import("./domains/road/RacePage").then((m) => ({default: m.RacePage})));
 const EditionPage = lazy(() => import("./domains/road/EditionPage").then((m) => ({default: m.EditionPage})));
-// A trial: three riders, reached only by address (no menu entry, no static pages) until it's ready. See riders/SPEC.md.
+// /riders/<id>/ has everyone who has raced cyclocross, with their road results; /road/riders/<id>/ the rest (riders/SPEC.md)
 const JoinedRiderPage = lazy(() => import("./domains/riders/RiderPage").then((m) => ({default: m.RiderPage})));
 const RidersHome = lazy(() => import("./domains/riders/RidersHome").then((m) => ({default: m.RidersHome})));
 const DuosPage = lazy(() => import("./domains/energy/duos/DuosPage").then((m) => ({default: m.DuosPage})));

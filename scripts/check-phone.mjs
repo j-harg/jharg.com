@@ -14,7 +14,8 @@ const tour = "/road/races/tour-de-france/";
 const PAGES = {
   home: "/", cx: "/cx/", cxpast: "/cx/2024-25/", cxresult: "/cx/results/2026-12-06-sp-ruddervoorde", cxstats: "/cx/stats/",
   road: "/road/", races: "/road/races/", race: tour, overall: `${tour}2026/`, stages: `${tour}2026/stages/`, stage: `${tour}2026/stage-9`,
-  story: `${tour}2026/story/`, oneday: "/road/races/paris-roubaix/2026/", rider: "/road/riders/tadej-pogacar-slo-1998/",
+  story: `${tour}2026/story/`, oneday: "/road/races/paris-roubaix/2026/", roadrider: "/road/riders/tadej-pogacar-slo-1998/",
+  riders: "/riders/", rider: "/riders/lucinda-brand-ned-1989/",
   energy: "/energy/", duos: "/energy/duos/", tnuos: "/energy/tnuos/", aahedc: "/energy/aahedc/", pricing: "/energy/electricity-pricing/",
 };
 const args = process.argv.slice(2);
