@@ -70,13 +70,28 @@ announced"), never "not racing".
    Tried: Pidcock road 2026 (36 results, 1.1 to WorldTour) and 2022 (11), mountain bike 2026 (3, the Worlds and Nové
    Město) and 2021 (5, the Olympics); Van der Poel cx 2025-26 (13). All men's elite.
 
-A race in both is one row: ours, with the points added. Matched on discipline, race and date.
+**Ours first, the rankings fill in, and every overlap is checked.** A race in both is one row: ours, with the points
+added. Why not take everything from the rankings: they leave out finishes without points (Pidcock's 101st at Liège) and
+abandons (his Catalunya), and have no gaps or jersey days; and a rider's page could then disagree with the race's page.
+
+- Both come from UCI DataRide (results sheets and rankings), so the check catches our mistakes (a wrong rider, a missed
+  correction, a race not refetched), not the UCI's.
+- **Matched on `ResultId`**, the same number in the sheets and the rankings (4 of 4 tried, road). The pipelines read it but don't
+  keep it: keep it with each finish. Race and date only where it's missing.
+- A different place for the same result: the page keeps ours, and the run prints a NOTE so the race is refetched.
+- A race we track with a ranked result we don't have: a NOTE (we missed someone).
+- Only `General Classification` and `Stage Classification` rows are results. Others are jerseys: the rankings have
+  Pieterse 1st at the 2026 Tour de France Femmes, which is the mountains classification (she was 23rd).
+
+Checked 15 December 2026, our races against the rankings: Pidcock road 2026, 10 of 12 in both; Pieterse road 2026,
+11 of 11; Van der Poel and Pieterse cx 2025-26, 13 of 13 and 12 of 12. All 46 places agree; the two not in the rankings
+are the Liège and Catalunya above. The rankings add 9 road races for Pidcock and one for Pieterse, none for cx.
 
 **What it can't show:** a race we don't track where the rider scored nothing or didn't finish. So the page never says
 "career" or "starts" for those; it says what is covered. Older seasons list fewer results. Mountain bike dates look
 like the meeting's first day (Nové Město's two races share one), so show the month or the meeting.
 
-**Not checked yet:** women's, under-23 and junior categories; how far back it's reliable (seasons are listed from
+**Not checked yet:** under-23 and junior categories (women's elite works); how far back it's reliable (seasons are listed from
 about 2009); gravel (not found as a discipline of its own) and track (9).
 
 ### One-day and stage races
