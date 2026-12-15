@@ -92,6 +92,8 @@ def build(year: int, eds: list[dict], notes: list[str]) -> dict:
 
         for i, e in res.items():
             r = ed["riders"][i]
+            if r["name"].lower() in ("stage cancelled", "race cancelled"):  # DataRide's row for a stage not raced
+                continue
             rd = riders.setdefault(r["id"], {"id": r["id"], "name": r["name"], "nation": r["nation"],
                                              "born": r["born"], "gender": ed["gender"], "results": []})
             if rd["name"] != r["name"]:
