@@ -7,7 +7,7 @@ import {track} from "../../lib/analytics";
 import {useJson} from "../../lib/useJson";
 import {useTitle} from "../../shell/useTitle";
 import {honours, wins, winsLine, winsSplit} from "./tally";
-import type {Discipline, RiderDoc, RiderIndex, RiderRow} from "./types";
+import type {Discipline, RiderDoc, RiderRow} from "./types";
 import "./riders.css";
 
 const DISC: Record<Discipline, string> = {road: "Road", cx: "Cyclocross", mtb: "Mountain bike"};
@@ -166,16 +166,4 @@ export function RiderPage() {
       trials, jerseys, and under-23 and junior races.
     </p>
   </>;
-}
-
-/** /riders/: the headline riders. */
-export function RidersHome() {
-  const res = useJson<RiderIndex>("/riders/data/riders.json");
-  useTitle("Riders");
-  if (res.status !== "ready") return <PageLoading />;
-  return <div className="page-head">
-    <Breadcrumbs items={[{label: "Home", href: "/"}, {label: "Riders"}]} />
-    <h1 className="display-l">Riders</h1>
-    <ul className="rd-list">{res.data.riders.map((x) => <li key={x.id}><Link to={`/riders/${x.id}/`} className="label">{x.name}</Link> <span className="caption muted">{x.nation}</span></li>)}</ul>
-  </div>;
 }

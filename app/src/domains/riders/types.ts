@@ -38,4 +38,9 @@ export interface RiderDoc {
   results: RiderRow[];
 }
 
-export interface RiderIndex { riders: {id: string; name: string; nation: string; gender: "men" | "women"}[] }
+/** public/riders/data/everyone.json (riderpipe/everyone.py): a row per rider, most wins first. */
+export interface Everyone { fields: string[]; riders: EveryoneRow[] }
+export type EveryoneRow = [id: string, name: string, nation: string, born: number | null, women: 0 | 1,
+  roadRaces: number, roadWins: number, cxRaces: number, cxWins: number, first: number, last: number,
+  /** where their page is: here, in /road/, or nowhere yet */
+  page: "riders" | "road" | null];

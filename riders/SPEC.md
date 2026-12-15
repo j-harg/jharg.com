@@ -133,6 +133,15 @@ First run: 548 places in both, 547 agreed. The odd one was ours: the 2020 BinckB
 as DNF, because a cancelled stage counted as everyone abandoning. 2020 was rebuilt (that race, the UAE Tour and
 Paris–Nice), and all 548 agree.
 
+### Everyone, at `/riders/`
+`riderpipe/everyone.py` writes `public/riders/data/everyone.json`: one row per person in our road and cyclocross
+results (about 6,400), with races and wins in each. `RidersHome.tsx` searches and filters it; the choices are in the
+address. No rankings are used, so it needs nothing from DataRide and its totals are lower than a headline rider's page.
+- A cx rider and a road rider are joined on name (accents aside), nation, and birth year where both have one.
+  `riders/config/matches.yaml` joins those under two names (Sam/Samuel Gaze); likely ones it can't settle are a NOTE.
+- Left out: riders with only junior results, and cx entries who never started.
+- A name links to their page here, else in `/road/`. About 2,800 have only raced cyclocross and have no page until step 3.
+
 ### Linking names (decided 15 December 2026)
 Once everyone has a page (step 3), a rider's name links to it wherever it's shown: results, podiums, winners, expected
 riders. Beside a race, the race's name or "Full results" goes to the race and the rider's name to the rider. Not

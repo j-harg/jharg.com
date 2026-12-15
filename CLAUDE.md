@@ -110,7 +110,7 @@ road/config/races.yaml + UCI calendar + Wikipedia + UCI DataRide  →  uv run ro
 - Terrain and medal colours are Gridline sport tokens (`--terrain-*`, `--medal-*`); jersey colours come from each edition's Wikipedia infobox, else `races.yaml` (`roadpipe/config.py` maps Wikipedia's colour words to sport's `gs-j-*` jersey classes). Monuments and other major classics are `tier: monument` / `tier: classic` in `races.yaml`, shown in `--tier-classic` (filled for a Monument, a ring for a classic) on the timeline and beside race names.
 
 ### Riders (`/riders/`, a trial)
-Not in the menu, sitemap or static pages yet; design and state in `riders/SPEC.md`. One page per headline rider (`riders/config/riders.yaml`) with every result we have, road, cyclocross and mountain bike: `uv run riders/pipeline/update.py` (by hand, after the other two pipelines) joins our own races with UCI DataRide's rankings into `public/riders/data/`, and prints a NOTE when a place differs. Page: `app/src/domains/riders/`.
+Not in the menu, sitemap or static pages yet; design and state in `riders/SPEC.md`. One page per headline rider (`riders/config/riders.yaml`) with every result we have, road, cyclocross and mountain bike: `uv run riders/pipeline/update.py` (by hand, after the other two pipelines) joins our own races with UCI DataRide's rankings into `public/riders/data/`, and prints a NOTE when a place differs. `/riders/` lists everyone in our road and cyclocross results (`everyone.json`; people under two names are joined in `riders/config/matches.yaml`). Pages: `app/src/domains/riders/`.
 
 ## Ideas
 

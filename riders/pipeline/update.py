@@ -2,7 +2,8 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml>=6", "pypdf>=5"]
 # ///
-"""The headline riders' pages: every result, road, cyclocross and mountain bike, in one list each.
+"""The headline riders' pages: every result, road, cyclocross and mountain bike, in one list each; and the list of
+everyone in our results, for /riders/.
 
 Run:  uv run riders/pipeline/update.py            (riders/config/riders.yaml)
       uv run riders/pipeline/update.py --offline  (only what's stored; asks DataRide nothing)
@@ -24,7 +25,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "cx" / "pipeline"))  # cxpipe: the DataRide client
 
-from riderpipe import build, rankings  # noqa: E402
+from riderpipe import build, everyone, rankings  # noqa: E402
 
 OUT = ROOT / "public" / "riders" / "data"
 
@@ -58,6 +59,7 @@ def main() -> int:
         print(f"{who['name']}: {len(doc['results'])} races; {tally['both']} places in both, {tally['differ']} differ; "
               f"{tally['added']} races added from the rankings{'' if changed else '; unchanged'}")
     _write(OUT / "riders.json", {"riders": index})
+    _write(OUT / "everyone.json", everyone.build({r["id"] for r in index}, notes))
     for n in notes:
         print(f"NOTE: {n}")
     return 0

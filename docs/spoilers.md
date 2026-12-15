@@ -27,6 +27,7 @@ On a page with a recent result (or anywhere once it's on): `/road/<year>/`, a ro
 
 **Riders** (`/riders/<id>/`, a trial): a recent race's place and stages become "Show result", and it's left out of the wins
 and titles. Keys are the race's own, or `rider:<discipline>:<date>:<race>` for one we have no page for.
+`/riders/` shows only race and win totals, with no race named, so it has no switch; a total does include a fresh win.
 
 **Cx** (`hideRecent` in `cx/data.ts` takes the winners off hidden races, so the table, timeline and win counts drop them):
 - Season table: "Show result"; video links lose their titles (the tooltip).
