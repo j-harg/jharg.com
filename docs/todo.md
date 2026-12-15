@@ -15,7 +15,9 @@ off when it's done (the commit says what was done).
 ## Riders (`riders/SPEC.md`)
 - **Step 1, before Antwerp (19 December 2026)**: `riders/config/plans.yaml` with the announced cx calendars (Van der
   Poel, Van Aert, Del Grosso so far; notes in `ideas/rider-calendars.md`), "Expected" on /cx/.
-- **Step 2**: cx rider pages under `/riders/`. **Step 3**: road's rider pages join them; road plans from January.
+- **Step 2**: three riders end to end (Pidcock, Van der Poel, Pieterse) with one results list across road, cx and
+  mountain bike, from our data plus DataRide's rankings. **Step 3**: the headline list, then cx and road rider pages
+  all under `/riders/`; road plans from January.
 - **Update rider calendars**: cx in November and December; road at the January team camps.
 
 ## Checks on dates

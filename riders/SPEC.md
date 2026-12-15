@@ -19,7 +19,9 @@ headline riders announce, shown on the races they've said they'll ride.
   5,323 riders): ids are `name-nation`, a birth year for only 1,536 of them. No rider pages.
 - Only 180 riders have the same id in both. Of the 62 riders with five or more cx wins, 34 never rode our road races
   (Iserbyt, Vanthourenhout, Sweeck, Mason…), so the section can't be built on road's pages alone.
-- Neither source gives a UCI rider id. People are matched by name, nation and birth year, with hand fixes, as
+- The results sheets we read carry no UCI rider id, but **DataRide's rankings do** (checked 15 December 2026): a
+  `UciId` and an `ObjectId` per rider, with birth date, the same in road, cx and mountain bike. A ranked rider is
+  joined on that. Only riders with no ranking need matching by name, nation and birth year, with hand fixes, as
   `cx/config/names.yaml` already does for spellings (DataRide's "Zoe Backstedt" on /cx/ is "Zoe Bäckstedt" on /road/).
 
 ## Three kinds of data, kept apart
@@ -32,6 +34,8 @@ headline riders announce, shown on the races they've said they'll ride.
 ### Ids
 The road form, `name-nation-born year`, for everyone with a birth year; `name-nation` for a cx rider without one
 (and it stays that way once published: a URL is never changed; `riders.yaml` can give the old id as an alias).
+
+The address stays as above (readable); the UCI id is kept in the rider's record and does the joining.
 
 ### plans.yaml
 ```yaml
@@ -57,6 +61,45 @@ announced"), never "not racing".
   page), this season's plan, recent races. `/riders/` itself: the headline riders, then a search.
 - Spoiler hiding applies: a recent race's place on a rider page is hidden like any other result.
 
+## One results list (designed 15 December 2026)
+### Where results come from
+1. **Our own data** where we track the race: every finish, abandons, gaps, jerseys, days leading.
+2. **DataRide's rankings** for the rest: `RankingsDiscipline` (a season's rankings) → `ObjectRankings` (find the
+   rider) → `IndividualEventRankings` (every result that scored UCI points: date, race, class, final or stage
+   classification, place, points). Disciplines: 10 road, 3 cx, 7 mountain bike.
+   Tried: Pidcock road 2026 (36 results, 1.1 to WorldTour) and 2022 (11), mountain bike 2026 (3, the Worlds and Nové
+   Město) and 2021 (5, the Olympics); Van der Poel cx 2025-26 (13). All men's elite.
+
+A race in both is one row: ours, with the points added. Matched on discipline, race and date.
+
+**What it can't show:** a race we don't track where the rider scored nothing or didn't finish. So the page never says
+"career" or "starts" for those; it says what is covered. Older seasons list fewer results. Mountain bike dates look
+like the meeting's first day (Nové Město's two races share one), so show the month or the meeting.
+
+**Not checked yet:** women's, under-23 and junior categories; how far back it's reliable (seasons are listed from
+about 2009); gravel (not found as a discipline of its own) and track (9).
+
+### One-day and stage races
+- **One row is one race.** One-day (road, time trial, cx, mountain bike): the place. Stage race: the overall place, with
+  stage wins, jerseys and days leading under it; it opens to the stages. Left early: "left after stage 5", keeping
+  any stage win.
+- **Wins are counted in three parts and shown split:** one-day, stages, overall ("7 wins: 5 one-day, 2 stages"). Team
+  time trials and points, mountains and youth jerseys are listed but aren't wins.
+- **Under-23 and junior results** are labelled and not in the totals.
+
+### What comes first
+A fixed ladder, not a score of our own: Olympics and Worlds; Grand Tour overall; Monuments; Grand Tour stages;
+WorldTour and World Cup wins; continental and national titles; the rest. UCI points only order results within one
+discipline: each has its own scale.
+
+### Years
+By season as the UCI names them, by the year they end: "2026" is cx 2025-26, then road and mountain bike 2026. Rows in
+date order, with All / Road / Cyclocross / Mountain bike.
+
+### Who gets it
+The headline list, from the rankings as well as our data. Everyone else's page has only what we already store. Past
+seasons are fetched once and kept; the season under way again as results come in.
+
 ## Upkeep, and what the pipeline checks
 - Plans: edited on request, with sources. Riders change plans (illness, a race added): the source and its date are
   shown, so an old plan reads as one.
@@ -69,9 +112,10 @@ announced"), never "not racing".
 ## Build order
 1. **Plans for cx only** (before Antwerp, 19 December 2026): `plans.yaml`, and "Expected" on /cx/ (cards, season
    table, results page after the race). Needs no rider pages: names link to the road page where there is one.
-2. **Cx rider pages**, from the stored results: under `/riders/` from the start.
-3. **`/riders/` joined:** road's rider pages move in (redirects), cx and road on one page, the plan on it; road
-   plans from January.
+2. **Three riders end to end** (Pidcock, Van der Poel, Pieterse): the joined results list, to settle the page and check
+   the women's rankings before doing more.
+3. **The headline list**, then everyone else: cx rider pages from the stored results, road's rider pages moved in
+   (redirects), the plan on the page; road plans from January.
 
 ## Open
 - **Start lists:** if DataRide (or the organisers) publish start lists before a race, "Expected" could become "On the
