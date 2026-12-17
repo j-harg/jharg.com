@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T17:28:05Z",
+ "generated_at": "2026-12-17T20:04:52Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -1938,7 +1938,10 @@
      "time_source": "https://hgcross.be/mol/"
     }
    ],
-   "winners": {},
+   "winners": {
+    "Elite Women": "Inge van der Heijden",
+    "Elite Men": "Laurens Sweeck"
+   },
    "broadcast_uk": {
     "where": "TNT Sports & HBO Max",
     "confidence": "likely",
@@ -1946,7 +1949,25 @@
    },
    "confirmed": true,
    "note": null,
-   "results": null,
+   "results": {
+    "page": "/cx/results/2026-12-17-hg-mol",
+    "podiums": {
+     "Elite Women": [
+      "Inge van der Heijden",
+      "Julie Brouwers",
+      "Viktória Chladoňová"
+     ],
+     "Elite Men": [
+      "Laurens Sweeck",
+      "Joran Wyseure",
+      "Giel Lejeune"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 37,
+     "Elite Men": 53
+    }
+   },
    "expected": [],
    "videos": []
   },
