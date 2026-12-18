@@ -15,7 +15,7 @@ off when it's done (the commit says what was done).
 ## Riders (`riders/SPEC.md`)
 - **Headline list**: who else gets mountain bike, smaller races and earlier years from the rankings, as Pidcock, Van der
   Poel and Pieterse do (`riders/config/riders.yaml`); ask the owner.
-- **Road-only riders' pages** move to `/riders/` (redirects); road plans from January.
+- **Road plans** for the riders' "What's next", from January.
 - **Leftover files**: two old British championships results (`2025-01-10-…`, `2026-01-09-…` in `public/cx/data/results/`) duplicate the
   real ones a day later, and have pages in the sitemap. Redirect them rather than delete.
 - **Mathys Le Berre** is down as born in 2015 (the UCI's mistake; rode the 2023 Tour Down Under), so is left off `/riders/`.

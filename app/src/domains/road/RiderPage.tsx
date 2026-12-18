@@ -23,7 +23,7 @@ const classifications = (x: RiderFileResult) => [
   ...Object.entries(x.led ?? {}).map(([k, n]) => `${KIND[k as Kind]}: led ${n} day${n > 1 ? "s" : ""}`),
 ].join(" · ");
 
-/** /road/riders/<id>/: a road rider's seasons, race by race. One who also races cyclocross has it all at /riders/. */
+/** /road/riders/<id>/: redirects to /riders/<id>/. Only riders left out of /riders/ (may be under 18) are shown here. */
 export function RiderPage() {
   const {rider} = useParams();
   const moved = useMovedRider(rider);

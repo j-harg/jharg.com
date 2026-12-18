@@ -7,8 +7,10 @@ import {useJson} from "./useJson";
 interface Links {
   /** cx id -> its page's id, or what to add to the cx id to get it ("-1997", or nothing) */
   cx: Record<string, string>;
-  /** road id -> page id, for those whose road page is now here */
+  /** road id -> page id, for those whose road page is now here under another id */
   road: Record<string, string>;
+  /** road ids whose page is now here under the same id: everyone in the road results but those who may be under 18 */
+  road_same: string[];
   /** names two people in the cx results have */
   shared: string[];
 }
@@ -48,10 +50,11 @@ export function CxRider({name, nation, className, children}: {name: string; nati
   return to ? <Link to={to} className={className}>{children ?? name}</Link> : <>{children ?? name}</>;
 }
 
-/** Where a road rider's page has moved to, for those who also race cyclocross: undefined until that's known, null if it hasn't */
+/** Where a road rider's page has moved to (/riders/): undefined until that's known, null if it hasn't */
 export function useMovedRider(roadId: string | undefined): string | null | undefined {
   const res = useJson<Links>("/riders/data/links.json");
   if (res.status === "loading") return undefined;
-  const page = res.status === "ready" && roadId ? res.data.road[roadId] : undefined;
+  if (res.status !== "ready" || !roadId) return null;
+  const page = res.data.road[roadId] ?? (res.data.road_same.includes(roadId) ? roadId : undefined);
   return page ? `/riders/${page}/` : null;
 }

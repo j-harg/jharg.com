@@ -61,7 +61,7 @@ def people(notes: list[str], today: date) -> list[dict]:
         p = {"id": r["id"], "road": r["id"], "cx": [], "name": r["name"], "nation": r["nation"], "date_born": r["born"],
              "born": int(r["born"][:4]) if r["born"] else None, "women": int(r["gender"] == "women"), "road_races": len(rows),
              "road_wins": sum((x["rank"] == 1 and not _team_race(y, x["race"])) + len(x.get("stage_wins", [])) for y, x in rows),
-             "cx_races": 0, "cx_wins": 0, "first": min(y for y, _ in rows), "last": max(y for y, _ in rows), "page": "road"}
+             "cx_races": 0, "cx_wins": 0, "first": min(y for y, _ in rows), "last": max(y for y, _ in rows), "page": "riders"}
         out.append(p)
         by_road[r["id"]] = p
         by_name[(fold(p["name"]), p["nation"])].append(p)
@@ -149,5 +149,7 @@ def links(ps: list[dict]) -> dict:
     names = defaultdict(set)
     for r in json.loads((CX / "derived" / "riders.json").read_text())["riders"]:
         names[r["id"].rsplit("-", 1)[0]].add(who.get(r["id"], r["id"]))
-    return {"cx": dict(sorted(cx.items())), "road": {p["road"]: p["id"] for p in sorted(ps, key=lambda p: p["id"]) if p["road"] and p["page"] == "riders"},
+    road = {p["road"]: p["id"] for p in sorted(ps, key=lambda p: p["id"]) if p["road"] and p["page"] == "riders"}
+    # road: a road id -> page id where they differ; road_same: those whose page has their road id (nearly all)
+    return {"cx": dict(sorted(cx.items())), "road": {k: v for k, v in road.items() if k != v}, "road_same": [k for k, v in road.items() if k == v],
             "shared": sorted(n for n, w in names.items() if len(w) > 1)}

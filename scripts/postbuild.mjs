@@ -96,7 +96,8 @@ for (const f of readdirSync(resultsDir).filter((f) => f.endsWith(".json"))) {
 // Riders: the list, and a page for each who has raced cyclocross (with their road results, so their /road/ page moves here).
 // One whose birth year isn't known isn't offered to search engines: they could be under 18 (riders/SPEC.md).
 const everyone = JSON.parse(readFileSync("public/riders/data/everyone.json", "utf8"));
-const moved = JSON.parse(readFileSync("public/riders/data/links.json", "utf8")).road; // road id -> page id
+const links = JSON.parse(readFileSync("public/riders/data/links.json", "utf8"));
+const moved = {...Object.fromEntries(links.road_same.map((id) => [id, id])), ...links.road}; // road id -> page id
 page("riders/index.html", "Riders | jharg", "Every rider in the road results since 2020 and the cyclocross results since 2018–19: find one, and see every result.");
 let riderPages = 1;
 for (const row of everyone.riders) {

@@ -163,7 +163,9 @@ home page. Beside a race, the race's name or "Full results" goes to the race and
 - Cx: `app/src/lib/RiderLink.tsx` (`<CxRider>`) finds the page from name and nation through
   `public/riders/data/links.json`. It holds only people with a page, so anyone left out for age is plain text: never link
   a cx name any other way. A race's winner has no nation beside the name, so it isn't linked if two people share it.
-- Road: `riderPath` as before. For the 276 who also race cyclocross, `/road/riders/<id>/` redirects to `/riders/<id>/`.
+- Road: `riderPath` as before. Everyone in `everyone.json` has a page here (road-only riders since 18 December 2026), so
+  `/road/riders/<id>/` redirects to `/riders/<id>/` (`links.json`: `road` where the ids differ, `road_same` where they don't).
+  Only riders left out of `/riders/` (may be under 18, or never started) keep a `/road/riders/` page.
 - Someone who changed nation is twice in the cx results: joined by hand in `matches.yaml`, old cx id to new (seven so far).
 
 ### Keeping it up to date (built 15 December 2026)
@@ -192,7 +194,8 @@ and not in the sitemap, as they could be under 18.
 2. **Built as a trial, 15 December 2026. Three riders end to end** (Pidcock, Van der Poel, Pieterse): the joined
    results list, at `/riders/<id>/`. In the menu since the same day.
 3. **Built 15 December 2026**: cx rider pages, the workflows, the menu and static pages, names linked. Still to do: a longer
-   headline list, road-only riders' pages moved in (redirects), road plans from January.
+   headline list, road plans from January.
+4. **Done, 18 December 2026**: road-only riders' pages moved in (3,329 of them; the old addresses redirect).
 
 ## Open
 - **Start lists:** if DataRide (or the organisers) publish start lists before a race, "Expected" could become "On the
