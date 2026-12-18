@@ -130,6 +130,10 @@ select.gl-input { appearance: none; padding-right: 36px; background-image: linea
 .gl-table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
 .gl-table tr:last-child td { border-bottom: 0; }
 .gl-table .gl-num { text-align: right; font-family: var(--font-mono); }
+/* a column given a width (StackTh width): the table keeps the widths it's given, whatever its contents */
+.gl-table:has(> thead .gl-col-set) { table-layout: fixed; }
+/* a number column's heading lines up with its numbers but is written like every other heading */
+.gl-table th.gl-num { font-family: inherit; font-stretch: normal; font-variant-numeric: normal; }
 .gl-table tbody tr:hover td { background: var(--surface-sunken); }
 .gl-table tr[aria-selected="true"] td { background: var(--current-soft); }
 .gl-table-dense td, .gl-table-dense th { padding-top: 4px; padding-bottom: 4px; }
@@ -229,6 +233,7 @@ select.gl-input { appearance: none; padding-right: 36px; background-image: linea
   .gl-topbar-nav .gl-nav-item { flex: none; padding: 0 var(--space-2); }
   .gl-topbar-nav .gl-nav-item:focus-visible { outline-offset: -2px; }
 
+  /* stack:start (copied by scripts/build-js.mjs for StackTable stackAt="tablet": keep every rule here a stacked table's) */
   /* StackTable (and a DataTable with phone slots): rows become stacked blocks, each cell placed by its slot */
   /* nothing scrolls sideways any more; clip keeps the rounded corners */
   .gl-stack-wrap { overflow: clip; }
@@ -288,6 +293,7 @@ select.gl-input { appearance: none; padding-right: 36px; background-image: linea
 
   /* pointing at a row colours the row, not each cell */
   .gl-table.gl-stack tbody tr:hover td { background: none; }
+  /* stack:end */
 }
 /* StackTable rows, not by touch: a finger leaves the last row it touched "hovered" */
 @media (max-width: 640px) and (hover: hover) {
@@ -309,6 +315,72 @@ select.gl-input { appearance: none; padding-right: 36px; background-image: linea
   /* a taller link in the same place; the row gap keeps a wrapped line's links apart */
   .gl-crumbs { row-gap: var(--space-5); }
   .gl-crumbs a { padding: 10px 0; margin: -10px 0; }
+}
+
+/* Tablets too, 1000px and under, for a StackTable with stackAt="tablet" (written by scripts/build-js.mjs) */
+@media (max-width: 1000px) {
+  /* StackTable (and a DataTable with phone slots): rows become stacked blocks, each cell placed by its slot */
+  /* nothing scrolls sideways any more; clip keeps the rounded corners */
+  .gl-stack-wrap.gl-stack-tablet { overflow: clip; }
+  .gl-table.gl-stack.gl-stack-tablet { display: block; min-width: 0; }
+  .gl-table.gl-stack.gl-stack-tablet tbody { display: block; }
+
+  .gl-table.gl-stack.gl-stack-tablet tbody tr { display: grid; grid-template-columns: var(--gl-stack-lead, 2.5em) auto minmax(0, 1fr) auto; column-gap: var(--space-2);
+    align-items: baseline; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); position: relative; isolation: isolate; }
+  .gl-table.gl-stack.gl-stack-tablet tbody tr:last-child { border-bottom: 0; }
+  .gl-table.gl-stack.gl-stack-tablet.gl-table-dense tbody tr { padding-top: var(--space-1); padding-bottom: var(--space-1); }
+  .gl-table.gl-stack.gl-stack-tablet tbody td { display: block; padding: 0; border: 0; width: auto; min-width: 0; background: none; }
+  .gl-table.gl-stack.gl-stack-tablet tbody td:empty { display: none; }
+
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-lead { grid-area: 1 / 1 / span 6; }
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-lead2 { grid-area: 2 / 1 / span 5; font-size: 11px; line-height: 16px; }
+  .gl-table.gl-stack.gl-stack-tablet tr:has(> .gl-at-lead2:not(:empty)) > .gl-at-lead { grid-row: 1; }
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-main { grid-area: 1 / 2 / auto / span 2; font-size: 14px; }
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-line { grid-area: 2 / 2 / auto / -1; }
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-sub { grid-area: 2 / 2; }
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-sub2 { grid-area: 2 / 3; }
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-more { grid-area: 3 / 2 / auto / -1; }
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-more2 { grid-area: 4 / 2 / auto / -1; }
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-more3 { grid-area: 5 / 2 / auto / -1; }
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-more4 { grid-area: 6 / 2 / auto / -1; }
+  /* no lead: its column closes up, with the gap after it */
+  .gl-table.gl-stack.gl-stack-tablet tbody tr:not(.gl-stack-group):not(:has(> .gl-at-lead)) { grid-template-columns: 0 auto minmax(0, 1fr) auto; padding-left: var(--space-1); }
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-end { grid-area: 1 / 4; text-align: right; }
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-end2 { grid-area: 2 / 4; text-align: right; }
+  /* a button on the right of the first line, let into the space around it so the row stays short */
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-action { grid-area: 1 / 4; align-self: start; margin: calc(-1 * var(--space-1)) 0; }
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-end, .gl-table.gl-stack.gl-stack-tablet .gl-at-end2 { white-space: nowrap; }
+  .gl-table.gl-stack.gl-stack-tablet .gl-at-sub, .gl-table.gl-stack.gl-stack-tablet .gl-at-sub2, .gl-table.gl-stack.gl-stack-tablet .gl-at-end2 { font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+  /* nothing above it (the winner has a time but no gap): the second figure takes the first line */
+  .gl-table.gl-stack.gl-stack-tablet tr:has(> .gl-at-end:empty) > .gl-at-end2 { grid-row: 1; font-size: 13px; line-height: 18px; color: var(--ink); }
+
+  /* a cell's heading, where it needs one; not read out, as the column heading is */
+  .gl-table.gl-stack.gl-stack-tablet td[data-label]:not(:empty)::before { content: attr(data-label) " "; content: attr(data-label) " " / ""; color: var(--ink-muted);
+    font-family: var(--font-sans); }
+
+  /* the whole row opens its main link; other links and buttons in it sit above that */
+  .gl-table.gl-stack.gl-stack-tablet .gl-stack-open::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  /* the row is the link: its focus ring goes round the row */
+  .gl-table.gl-stack.gl-stack-tablet .gl-stack-open:focus-visible { outline: 0; }
+  .gl-table.gl-stack.gl-stack-tablet .gl-stack-open:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .gl-table.gl-stack.gl-stack-tablet tbody a:not(.gl-stack-open), .gl-table.gl-stack.gl-stack-tablet tbody button { position: relative; z-index: 2; }
+
+  .gl-table.gl-stack.gl-stack-tablet tbody tr.gl-stack-group { display: block; background: var(--surface-sunken); }
+  .gl-table.gl-stack.gl-stack-tablet tbody tr.gl-stack-group td { padding: 0; }
+
+  /* headings: read out, not shown, unless one holds a key */
+  .gl-table.gl-stack.gl-stack-tablet thead { display: block; }
+  .gl-table.gl-stack.gl-stack-tablet thead tr { display: flex; justify-content: flex-end; position: relative; z-index: 3; }
+  .gl-table.gl-stack.gl-stack-tablet thead th { position: static; }
+  .gl-table.gl-stack.gl-stack-tablet thead th:not(.gl-stack-th), .gl-table.gl-stack.gl-stack-tablet .gl-at-hide { position: absolute; width: 1px; height: 1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .gl-table.gl-stack.gl-stack-tablet thead th.gl-stack-th { flex: 1; }
+
+  /* pointing at a row colours the row, not each cell */
+  .gl-table.gl-stack.gl-stack-tablet tbody tr:hover td { background: none; }
+}
+@media (max-width: 1000px) and (hover: hover) {
+  .gl-table.gl-stack.gl-stack-tablet tbody tr:hover { background: var(--surface-sunken); }
 }
 
 /* Gridline energy: the hex map, generation mix, yields, pathway and frequency gauge. Classes are ge-*. */

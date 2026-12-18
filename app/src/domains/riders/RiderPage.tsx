@@ -31,7 +31,7 @@ function Result({r}: {r: RiderRow}) {
   if (r.rank != null) return <span className={r.rank <= 3 ? `rd-place rd-place-${r.rank}` : undefined}>{ord(r.rank)}</span>;
   if (!r.status) return <span className="muted" title={r.src === "uci" ? "Outside the places that score points overall" : undefined}>–</span>;
   const left = r.stages?.find((s) => s.n === r.out)?.label;
-  return <span className="muted">{r.status}{r.out ? `, ${(left ?? `stage ${r.out}`).toLowerCase()}` : ""}</span>;
+  return <span className="muted">{r.status}{r.out ? <span className="rd-out">, {(left ?? `stage ${r.out}`).toLowerCase()}</span> : ""}</span>;
 }
 
 const gap = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`

@@ -22,6 +22,9 @@ the computer's address with `:4174` in the phone's browser. At 641px and wider n
 
 ## Step 3, done: what to keep doing
 - **Touch and width are separate.** Sizes for a finger go in `@media (pointer: coarse)`, layout in `@media (max-width: 640px)`.
+- **A table too wide for a tablet** stacks there too: `StackTable stackAt="tablet"` (1000px and under), and its page's stacked-row rules use
+  `@media (max-width: 1000px)` (the cx and road season calendars). Check 641–1000px with `node scripts/check-phone.mjs`'s sideways-scroll line.
+- **Tables one under another** (a season each) give their columns the same `StackTh width`, so they line up whatever's in them.
   Gridline 3.1.0 does both for its own controls: 44px tall and 16px text in fields (iPhone Safari zooms in on less), a top bar
   that fits 320px, and segmented controls that scroll and fade out on the side with more.
 - **A link on its own** (not in a sentence) gets the class `tap` (`shell.css`): 16px taller to a finger, no different to look at.

@@ -84,6 +84,8 @@
 /* Season table */
 .road-season-table tr.road-month td { background: var(--surface-sunken); padding-top: var(--space-3); }
 .road-nowrap { white-space: nowrap; }
+/* "DNF, stage 8": the status in the numbers' font, where it went out in the text's */
+.road-out { font-family: var(--font-sans); font-stretch: normal; color: var(--ink-muted); }
 .road-season-jerseys { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .road-season-jerseys li { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
 .road-season-jerseys .gs-jersey { width: 12px; height: 12px; margin: 0; }
@@ -121,12 +123,27 @@
   .road-table tbody tr.road-tocome.is-next { background: var(--surface-sunken); }
 }
 
+/* The season's races stack on a tablet too (StackTable stackAt="tablet"): the phone's rules above, for it, up to 1000px */
+@media (max-width: 1000px) {
+  .road-calendar { --gl-stack-lead: 48px; }
+  .road-calendar .gl-at-lead.road-when { font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: normal; }
+  .road-calendar .road-kind { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .road-calendar td.road-winner:not(.gl-at-hide) { display: flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
+  .road-calendar .road-winner .label { padding: 4px 0; }
+  .road-calendar .gl-at-line.road-winner .label { font-weight: 400; }
+  .road-calendar .road-winner .caption { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .road-calendar .road-season-jerseys { flex-flow: row wrap; gap: 0 var(--space-3); }
+  .road-calendar .road-season-jerseys li { gap: 5px; }
+  .road-calendar .road-season-jerseys a { padding: 4px 0; }
+  .road-calendar .road-pill { padding: 5px 10px; }
+  .road-calendar .road-info { padding: 11px; margin: -11px -9px; }
+}
+
 /* Most wins */
 .road-wins { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-6); }
 .road-wins-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-3); }
 .road-wins-list li { display: grid; grid-template-columns: 2em 1fr; gap: var(--space-2); align-items: baseline; }
 .road-wins-n { font-size: 20px; font-weight: 600; }
-.road-season-table { min-width: 680px; }
 
 /* Rider names link to rider pages without looking like a page full of links */
 .road-leader .heading-4 a, .road-table td a, .road-abandons dd a, .road-wins-list a, .road-grid th a, a.road-quiet { color: inherit; text-decoration: none; }

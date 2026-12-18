@@ -39,6 +39,8 @@
 .rd-cx .rd-dot { background: var(--rd-cx); }
 .rd-mtb .rd-dot { background: var(--rd-mtb); }
 .rd-place { font-weight: 600; }
+/* "DNS, stage 4": the status in the numbers' font, where it went out in the text's */
+.rd-out { font-family: var(--font-sans); font-stretch: normal; }
 .rd-place::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; }
 .rd-place-1::before { background: var(--medal-gold); }
 .rd-place-2::before { background: var(--medal-silver); }

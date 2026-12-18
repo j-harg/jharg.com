@@ -86,7 +86,7 @@ function arrange(events: EventView[], sort: SeasonSort): [string | null, EventVi
 export function SeasonTable({events, season, sort, past = false}: {events: EventView[]; season: Season; sort: SeasonSort; past?: boolean}) {
   const groups = arrange(events, sort);
   const cols = past ? 4 : 6;
-  return <StackTable wrapClassName="cx-season-wrap" className="cx-table" head={<>
+  return <StackTable stackAt="tablet" wrapClassName="cx-season-wrap" className="cx-table" head={<>
       <StackTh>Date</StackTh><StackTh>Race</StackTh>
       {!past && <><StackTh>Start (UK)</StackTh><StackTh>Watch (UK)</StackTh></>}
       <StackTh>Results</StackTh><StackTh>Video</StackTh></>}>

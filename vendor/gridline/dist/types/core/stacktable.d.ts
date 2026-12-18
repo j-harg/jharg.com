@@ -16,9 +16,14 @@ export interface StackTableProps {
     dense?: boolean;
     className?: string;
     wrapClassName?: string;
+    /** Stack on a phone (640px and under; the default) or on a tablet too (1000px and under), for a table too wide to fit one. */
+    stackAt?: 'phone' | 'tablet';
 }
 export type StackThProps = React.ThHTMLAttributes<HTMLTableCellElement> & {
     onPhone?: boolean;
+    /** The column's width when it's a table, such as '9em' or '30%'. Setting any makes the table's layout fixed, so tables
+     * with the same widths line up one under another. */
+    width?: string;
 };
 export type StackCellProps = React.TdHTMLAttributes<HTMLTableCellElement> & {
     at: StackSlot;
@@ -33,7 +38,8 @@ export interface StackGroupProps {
  * has anyway, written out because some browsers drop them once a table isn't laid out as one. A row's link to the thing
  * it lists can take the class `gl-stack-open`: on a phone the whole row opens it, and its other links still work. */
 export declare function StackTable(p: StackTableProps): React.ReactElement;
-/** A column heading: read out on a phone, not shown, unless `onPhone` (for a heading that holds a key). */
+/** A column heading: read out on a phone, not shown, unless `onPhone` (for a heading that holds a key). `width` sets the
+ * column's width. */
 export declare function StackTh(p: StackThProps): React.ReactElement;
 export declare function StackRow(p: React.HTMLAttributes<HTMLTableRowElement>): React.ReactElement;
 /** A cell, and its place on a phone. `label`: words put before it there, where its column heading isn't on show. */

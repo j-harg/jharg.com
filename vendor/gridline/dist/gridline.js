@@ -630,20 +630,27 @@
   // src/core/stacktable.ts
   var React3 = __toESM(require_react());
   function StackTable(p) {
+    const tablet = p.stackAt === "tablet" && "gl-stack-tablet";
     return h(
       "div",
-      { className: cx("gl-table-wrap gl-stack-wrap", p.wrapClassName) },
+      { className: cx("gl-table-wrap gl-stack-wrap", tablet, p.wrapClassName) },
       h(
         "table",
-        { role: "table", "aria-label": p.label, className: cx("gl-table gl-stack", p.dense && "gl-table-dense", p.className) },
+        { role: "table", "aria-label": p.label, className: cx("gl-table gl-stack", tablet, p.dense && "gl-table-dense", p.className) },
         h("thead", { role: "rowgroup" }, h("tr", { role: "row" }, p.head)),
         h("tbody", { role: "rowgroup" }, p.children)
       )
     );
   }
   function StackTh(p) {
-    const { onPhone, className, ...rest } = p;
-    return h("th", { scope: "col", role: "columnheader", className: cx(onPhone && "gl-stack-th", className) || void 0, ...rest });
+    const { onPhone, width, className, style, ...rest } = p;
+    return h("th", {
+      scope: "col",
+      role: "columnheader",
+      className: cx(onPhone && "gl-stack-th", width && "gl-col-set", className) || void 0,
+      style: width ? { ...style, width } : style,
+      ...rest
+    });
   }
   function StackRow(p) {
     return h("tr", { role: "row", ...p });

@@ -15,9 +15,13 @@ const KIND: Record<Kind, string> = {gc: "Overall", points: "Points", mountains: 
 
 function result(x: RiderFileResult, prologue: boolean) {
   if (x.rank != null) return `${x.rank}${ord(x.rank)}`;
-  if (x.status) return x.out ? `${x.status}, ${stageShort(x.out, prologue) === "P" ? "prologue" : `stage ${stageShort(x.out, prologue)}`}` : x.status;
+  if (x.status) return x.out ? <>{x.status}<span className="road-out">, {stageShort(x.out, prologue) === "P" ? "prologue" : `stage ${stageShort(x.out, prologue)}`}</span></> : x.status;
   return "–";
 }
+const classifications = (x: RiderFileResult) => [
+  ...(x.jerseys ?? []).filter((k) => k !== "gc").map((k) => `Won ${KIND[k].toLowerCase()}`),
+  ...Object.entries(x.led ?? {}).map(([k, n]) => `${KIND[k as Kind]}: led ${n} day${n > 1 ? "s" : ""}`),
+].join(" · ");
 
 /** /road/riders/<id>/: a road rider's seasons, race by race. One who also races cyclocross has it all at /riders/. */
 export function RiderPage() {
@@ -37,6 +41,8 @@ export function RiderPage() {
   const sum = (f: (x: RiderFileResult) => number) => res_.reduce((n, x) => n + f(x), 0);
   const years = r.seasons.map((s) => s.year);
   const span = years.length > 1 ? `${years[years.length - 1]}–${years[0]}` : String(years[0]);
+  // a column empty in every season is left out, so every season's table keeps the same columns and they line up
+  const wins = res_.some((x) => x.stage_wins?.length), classes = res_.some((x) => classifications(x));
 
   return <>
     <div className="page-head">
@@ -54,7 +60,8 @@ export function RiderPage() {
     {r.seasons.map((sr) => <section key={sr.year} className="road-section">
       <h2 className="heading-2"><a href={`/road/${sr.year}/`} className="road-quiet">{sr.year}</a></h2>
       <StackTable wrapClassName="road-season-wrap" className="road-table road-season-table" label={`${r.name}, ${sr.year}`} head={<>
-          <StackTh>Dates</StackTh><StackTh>Race</StackTh><StackTh>Result</StackTh><StackTh>Stage wins</StackTh><StackTh>Classifications</StackTh></>}>
+          <StackTh width="8.5em">Dates</StackTh><StackTh>Race</StackTh><StackTh width="9em">Result</StackTh>
+          {wins && <StackTh width="8em">Stage wins</StackTh>}{classes && <StackTh width="36%">Classifications</StackTh>}</>}>
         {sr.results.map((x) => {
           const race = x.race;
           return <StackRow key={race.race}>
@@ -62,11 +69,8 @@ export function RiderPage() {
             <StackCell at="main"><span className="road-race-name"><RaceMark e={race} /><a href={editionPath(race.race, sr.year)} className="label gl-stack-open">{race.name}</a></span>
               {x.team != null && <div className="caption muted">{x.team}</div>}</StackCell>
             <StackCell at="end" className="gl-n">{result(x, !!race.prologue)}</StackCell>
-            <StackCell at="more" label={x.stage_wins?.length === 1 ? "Stage win" : "Stage wins"} className="road-stage-wins">{x.stage_wins?.map((n, i) => <span key={n}>{i ? <span className="road-comma">, </span> : ""}<a href={editionPath(race.race, sr.year, n)}>{stageShort(n, !!race.prologue)}</a></span>)}</StackCell>
-            <StackCell at="more2" className="caption">{[
-              ...(x.jerseys ?? []).filter((k) => k !== "gc").map((k) => `Won ${KIND[k].toLowerCase()}`),
-              ...Object.entries(x.led ?? {}).map(([k, n]) => `${KIND[k as Kind]}: led ${n} day${n > 1 ? "s" : ""}`),
-            ].join(" · ") || null}</StackCell>
+            {wins && <StackCell at="more" label={x.stage_wins?.length === 1 ? "Stage win" : "Stage wins"} className="road-stage-wins">{x.stage_wins?.map((n, i) => <span key={n}>{i ? <span className="road-comma">, </span> : ""}<a href={editionPath(race.race, sr.year, n)}>{stageShort(n, !!race.prologue)}</a></span>)}</StackCell>}
+            {classes && <StackCell at="more2" className="caption">{classifications(x) || null}</StackCell>}
           </StackRow>;
         })}
       </StackTable>

@@ -120,9 +120,9 @@
 @media (pointer: coarse) { .cx-support { padding: var(--space-2) 0; margin: calc(-1 * var(--space-2)) 0; } }
 /* "+ n more" in the season table's videos: phones only */
 .cx-video-more { display: none; }
-/* The season on a phone (Gridline's StackTable): date | race, then (to come) start times and where to watch, or (raced) the
-   winners and a button per video. The whole row opens the results. */
-@media (max-width: 640px) {
+/* The season on a phone or tablet (Gridline's StackTable, stackAt="tablet": it's too wide for a tablet as a table): date | race,
+   then (to come) start times and where to watch, or (raced) the winners and a button per video. The whole row opens the results. */
+@media (max-width: 1000px) {
   .cx-table { --gl-stack-lead: 40px; }
   .cx-table .gl-at-lead { font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: normal; }
   .cx-table tbody tr.cx-live { background: var(--current-soft); }
@@ -142,6 +142,8 @@
   .cx-videos > .cx-video-alt { display: none; }
   .cx-video-more { display: inline-block; position: relative; z-index: 2; padding: 5px var(--space-2); border: 1px dashed var(--line-strong);
     border-radius: 999px; background: none; color: var(--ink-muted); font: inherit; font-size: 12px; line-height: 16px; cursor: pointer; }
+}
+@media (max-width: 640px) {
   /* Latest videos: a row to swipe, the next card showing at the edge */
   .cx-latest .gs-video-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto;
     scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin: 0 calc(-1 * var(--space-4)); padding: 0 var(--space-4) var(--space-2);

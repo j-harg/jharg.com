@@ -120,8 +120,8 @@ export function RoadHome() {
     {/* on a phone the season's best (Leaderboards) comes before this: it's short, and this is screens long (road.css) */}
     <div className="road-section road-races">
       <h2 className="heading-2">{raced ? "Races and winners" : "The races"}</h2>
-      {eds.length === 0 ? <p className="body muted">No races match these filters.</p> : <StackTable
-        wrapClassName="road-season-wrap" className="road-table road-season-table" head={<>
+      {eds.length === 0 ? <p className="body muted">No races match these filters.</p> : <StackTable stackAt="tablet"
+        wrapClassName="road-season-wrap" className="road-table road-season-table road-calendar" head={<>
           <StackTh>Dates</StackTh><StackTh>Race</StackTh><StackTh onPhone aria-label="Stages"><span className="road-th-key">Stages<StagesKey example={example} /></span></StackTh>
           {raced ? <><StackTh>Winner</StackTh><StackTh>Other jerseys</StackTh>{watch && <StackTh>Watch</StackTh>}</> : <StackTh>Country</StackTh>}</>}>
         {sorted.flatMap((e) => {
