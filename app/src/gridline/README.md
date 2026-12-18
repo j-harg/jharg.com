@@ -63,7 +63,7 @@ copy, and update this ledger.
 
 Promoted: the table that stacks on a phone, jharg.com's `lib/PhoneTable`, is core's `StackTable` in Gridline 3.2.0 (j-harg/gridline#6)
 (14 Dec 2026), with `DataTable` columns taking `at`. Its classes are `gl-stack*` and `gl-at-<slot>`.
-Gridline 3.3.0 (18 Dec 2026, from the table audit; branch `tables-tablet-widths` in the gridline repo): `StackTable stackAt="tablet"`
+Gridline 3.3.0 (18 Dec 2026, from the table audit; j-harg/gridline#7): `StackTable stackAt="tablet"`
 (stacks at 1000px and under: the cx and road season calendars), `StackTh width` (fixed widths, so tables one under another
 line up: road rider pages), and number column headings in the headings' font, not the numbers'.
 
