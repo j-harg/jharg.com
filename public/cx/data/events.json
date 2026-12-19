@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T14:58:07Z",
+ "generated_at": "2026-12-19T19:05:41Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -2063,7 +2063,8 @@
     }
    ],
    "winners": {
-    "Elite Women": "Sara Casasola"
+    "Elite Women": "Sara Casasola",
+    "Elite Men": "Mathieu van der Poel"
    },
    "broadcast_uk": {
     "where": "TNT Sports & HBO Max",
@@ -2080,6 +2081,11 @@
       "Lucinda Brand",
       "Shirin van Anrooij"
      ],
+     "Elite Men": [
+      "Mathieu van der Poel",
+      "Tibor del Grosso",
+      "Wout Van Aert"
+     ],
      "Junior Women": [
       "Alexa Haviland",
       "Britt Beumer",
@@ -2093,6 +2099,7 @@
     },
     "finishers": {
      "Elite Women": 80,
+     "Elite Men": 80,
      "Junior Women": 22,
      "Junior Men": 80
     }
@@ -2129,7 +2136,44 @@
      "unsure": false
     }
    ],
-   "videos": []
+   "videos": [
+    {
+     "video_id": "a_B3-_qWUK8",
+     "url": "https://www.youtube.com/watch?v=a_B3-_qWUK8",
+     "title": "DRAMATIC FINISH! 🔥 | Women's UCI Cyclo-Cross World Cup Antwerp Highlights | TNT Sports Cycling",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-19T15:24:10+00:00",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "xD1Ft2eQNyg",
+     "url": "https://www.youtube.com/watch?v=xD1Ft2eQNyg",
+     "title": "VAN AERT VS VAN DER POEL 🍿 | Men's UCI Cyclo-Cross World Cup Antwerp Highlights | TNT Sports Cycling",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-19T16:56:29+00:00",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "2EHYmetZtrI",
+     "url": "https://www.youtube.com/shorts/2EHYmetZtrI",
+     "title": "“The king is back!” 👑",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-19T15:21:50+00:00",
+     "kind": "interview",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "tbh92xX8Alo",
+     "url": "https://www.youtube.com/shorts/tbh92xX8Alo",
+     "title": "“Good to be back!” 💪",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-19T16:16:12+00:00",
+     "kind": "interview",
+     "category": "Elite Men"
+    }
+   ]
   },
   {
    "id": "2026-12-20-wc-koksijde",
