@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T19:05:41Z",
+ "generated_at": "2026-12-20T10:48:38Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -1882,7 +1882,7 @@
      "url": "https://www.youtube.com/watch?v=VggWeWnZTYM",
      "title": "Glasgow - Women Elite Highlights | 2026-2027 UCI Cyclo-cross World Cup",
      "channel": "UCI",
-     "published": "2026-12-14T09:20:47+00:00",
+     "published": "2026-12-14T09:20:47Z",
      "kind": "highlights",
      "category": "Elite Women"
     },
@@ -1891,7 +1891,7 @@
      "url": "https://www.youtube.com/watch?v=jQBxILu0HKQ",
      "title": "Glasgow - Men Elite Highlights | 2026-2027 UCI Cyclo-cross World Cup",
      "channel": "UCI",
-     "published": "2026-12-14T13:30:16+00:00",
+     "published": "2026-12-14T13:30:16Z",
      "kind": "highlights",
      "category": "Elite Men"
     },
@@ -1900,7 +1900,7 @@
      "url": "https://www.youtube.com/shorts/a7tQgXWTfKk",
      "title": "A double UK CX weekend, please! 🙏🏻",
      "channel": "TNT Sports Cycling",
-     "published": "2026-12-13T14:08:56+00:00",
+     "published": "2026-12-13T14:08:56Z",
      "kind": "interview",
      "category": "Elite Women"
     },
@@ -1909,7 +1909,7 @@
      "url": "https://www.youtube.com/shorts/dnPQo6jEV2I",
      "title": "\"I'm speechless\" 😮‍💨",
      "channel": "TNT Sports Cycling",
-     "published": "2026-12-13T14:03:47+00:00",
+     "published": "2026-12-13T14:03:47Z",
      "kind": "interview",
      "category": "Elite Women"
     }
@@ -1975,7 +1975,7 @@
      "url": "https://www.youtube.com/watch?v=L_D44TNVLZg",
      "title": "TITLE DEFENDED! 🔥 | 2026 Women's HG Cross Mol Highlights | TNT Sports Cycling",
      "channel": "TNT Sports Cycling",
-     "published": "2026-12-17T21:40:51+00:00",
+     "published": "2026-12-17T21:40:51Z",
      "kind": "highlights",
      "category": "Elite Women"
     },
@@ -1984,7 +1984,7 @@
      "url": "https://www.youtube.com/watch?v=ivOCiESDGZs",
      "title": "BACK ON TOP! 🔥 | 2026 Men's HG Cross Mol Highlights | TNT Sports Cycling",
      "channel": "TNT Sports Cycling",
-     "published": "2026-12-17T21:33:14+00:00",
+     "published": "2026-12-17T21:33:14Z",
      "kind": "highlights",
      "category": "Elite Men"
     }
@@ -2142,7 +2142,16 @@
      "url": "https://www.youtube.com/watch?v=a_B3-_qWUK8",
      "title": "DRAMATIC FINISH! 🔥 | Women's UCI Cyclo-Cross World Cup Antwerp Highlights | TNT Sports Cycling",
      "channel": "TNT Sports Cycling",
-     "published": "2026-12-19T15:24:10+00:00",
+     "published": "2026-12-19T15:24:10Z",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "a5PUr-bg7DI",
+     "url": "https://www.youtube.com/watch?v=a5PUr-bg7DI",
+     "title": "Antwerp - Women Elite Highlights | 2026-2027 UCI Cyclo-cross World Cup",
+     "channel": "UCI",
+     "published": "2026-12-20T08:46:55Z",
      "kind": "highlights",
      "category": "Elite Women"
     },
@@ -2151,7 +2160,16 @@
      "url": "https://www.youtube.com/watch?v=xD1Ft2eQNyg",
      "title": "VAN AERT VS VAN DER POEL 🍿 | Men's UCI Cyclo-Cross World Cup Antwerp Highlights | TNT Sports Cycling",
      "channel": "TNT Sports Cycling",
-     "published": "2026-12-19T16:56:29+00:00",
+     "published": "2026-12-19T16:56:29Z",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "wHE6M5xEljA",
+     "url": "https://www.youtube.com/watch?v=wHE6M5xEljA",
+     "title": "Antwerp - Men Elite Highlights | 2026-2027 UCI Cyclo-cross World Cup",
+     "channel": "UCI",
+     "published": "2026-12-20T09:04:54Z",
      "kind": "highlights",
      "category": "Elite Men"
     },
@@ -2160,7 +2178,7 @@
      "url": "https://www.youtube.com/shorts/2EHYmetZtrI",
      "title": "“The king is back!” 👑",
      "channel": "TNT Sports Cycling",
-     "published": "2026-12-19T15:21:50+00:00",
+     "published": "2026-12-19T15:21:50Z",
      "kind": "interview",
      "category": "Elite Men"
     },
@@ -2169,7 +2187,7 @@
      "url": "https://www.youtube.com/shorts/tbh92xX8Alo",
      "title": "“Good to be back!” 💪",
      "channel": "TNT Sports Cycling",
-     "published": "2026-12-19T16:16:12+00:00",
+     "published": "2026-12-19T16:16:12Z",
      "kind": "interview",
      "category": "Elite Men"
     }
@@ -2221,7 +2239,25 @@
    },
    "confirmed": true,
    "note": null,
-   "results": null,
+   "results": {
+    "page": "/cx/results/2026-12-20-wc-koksijde",
+    "podiums": {
+     "Junior Women": [
+      "Lentel Huys",
+      "Lotte Bouman",
+      "Noémie Jurado Roumieux"
+     ],
+     "Junior Men": [
+      "Lars Peers",
+      "Delano Heeren",
+      "Ondřej Bukovský"
+     ]
+    },
+    "finishers": {
+     "Junior Women": 52,
+     "Junior Men": 75
+    }
+   },
    "expected": [
     {
      "id": "mathieu-van-der-poel-ned-1995",
