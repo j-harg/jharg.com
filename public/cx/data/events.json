@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T15:13:54Z",
+ "generated_at": "2026-12-20T19:26:06Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -2232,7 +2232,8 @@
     }
    ],
    "winners": {
-    "Elite Women": "Sara Casasola"
+    "Elite Women": "Sara Casasola",
+    "Elite Men": "Mathieu van der Poel"
    },
    "broadcast_uk": {
     "where": "TNT Sports & HBO Max",
@@ -2248,6 +2249,11 @@
       "Sara Casasola",
       "Ceylin del Carmen Alvarado",
       "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Mathieu van der Poel",
+      "Wout Van Aert",
+      "Joran Wyseure"
      ],
      "U23 Men": [
       "Keije Solen",
@@ -2267,6 +2273,7 @@
     },
     "finishers": {
      "Elite Women": 82,
+     "Elite Men": 56,
      "U23 Men": 56,
      "Junior Women": 52,
      "Junior Men": 75
@@ -2313,6 +2320,15 @@
      "published": "2026-12-20T14:18:41+00:00",
      "kind": "highlights",
      "category": "Elite Women"
+    },
+    {
+     "video_id": "RHYkXqjCoyw",
+     "url": "https://www.youtube.com/watch?v=RHYkXqjCoyw",
+     "title": "SIMPLY THE BEST 😮‍💨 | Men's UCI Cyclo-Cross World Cup Koksijde Highlights | TNT Sports Cycling",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-20T16:16:29+00:00",
+     "kind": "highlights",
+     "category": "Elite Men"
     }
    ]
   },
