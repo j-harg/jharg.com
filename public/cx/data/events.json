@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T10:48:38Z",
+ "generated_at": "2026-12-20T15:13:54Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -2231,7 +2231,9 @@
      "time_source": "https://www.ucicyclocrossworldcup.com/en/calendar/2026-2027/koksijde-3"
     }
    ],
-   "winners": {},
+   "winners": {
+    "Elite Women": "Sara Casasola"
+   },
    "broadcast_uk": {
     "where": "TNT Sports & HBO Max",
     "confidence": "likely",
@@ -2242,6 +2244,16 @@
    "results": {
     "page": "/cx/results/2026-12-20-wc-koksijde",
     "podiums": {
+     "Elite Women": [
+      "Sara Casasola",
+      "Ceylin del Carmen Alvarado",
+      "Lucinda Brand"
+     ],
+     "U23 Men": [
+      "Keije Solen",
+      "Aubin Sparfel",
+      "Giel Lejeune"
+     ],
      "Junior Women": [
       "Lentel Huys",
       "Lotte Bouman",
@@ -2254,6 +2266,8 @@
      ]
     },
     "finishers": {
+     "Elite Women": 82,
+     "U23 Men": 56,
      "Junior Women": 52,
      "Junior Men": 75
     }
@@ -2290,7 +2304,17 @@
      "unsure": false
     }
    ],
-   "videos": []
+   "videos": [
+    {
+     "video_id": "yhjIFZx3gaA",
+     "url": "https://www.youtube.com/watch?v=yhjIFZx3gaA",
+     "title": "DIFFERENT CLASS 🤩 | Women's UCI Cyclo-Cross World Cup Koksijde Highlights | TNT Sports Cycling",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-20T14:18:41+00:00",
+     "kind": "highlights",
+     "category": "Elite Women"
+    }
+   ]
   },
   {
    "id": "2026-12-22-x2o-hofstade",
