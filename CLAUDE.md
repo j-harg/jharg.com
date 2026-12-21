@@ -51,6 +51,7 @@ Personal website for jharg.com, published via GitHub Pages. It's one site with s
 - Runs only on jharg.com. To test locally, open any page with `?analytics=debug` in a production preview (`npm run build && npm run preview`). Local events are flagged as test users.
 - `?analytics=off` stops a browser being counted from then on (the owner's own visits; it also sets GoatCounter's `skipgc`). It's the only thing stored, and only in a browser that asked. `?analytics=on` undoes it.
 - GoatCounter (`app/index.html`) still runs alongside while the two are compared.
+- The weekly look: `uv run analytics/weekly.py` pulls Search Console and PostHog for last week, checks the live site, and writes a report for Claude to write up (`analytics/README.md`: keys, and what the write-up says). Its data, reports and `history.csv` stay on the owner's machine, never in git.
 
 **Deploy:** GitHub Actions → GitHub Pages. Trigger: push to `main`. `npm run build` = `vite build` → `scripts/postbuild.mjs`.
 

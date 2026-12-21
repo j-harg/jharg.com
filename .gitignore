@@ -14,3 +14,8 @@ __pycache__/
 
 # Written by uk-pricing-model with the rest of src/data, but unused here (and it would need NESO's credit)
 /src/data/dno_boundaries.geojson
+
+# The weekly analytics: the owner's own figures, kept on this machine (analytics/README.md)
+/analytics/data/
+/analytics/reports/
+/analytics/history.csv
