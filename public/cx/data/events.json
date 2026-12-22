@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T12:40:13Z",
+ "generated_at": "2026-12-22T16:41:21Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -2388,7 +2388,10 @@
      "time_source": "https://plagecross.be/programma/"
     }
    ],
-   "winners": {},
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Gerben Kuypers"
+   },
    "broadcast_uk": {
     "where": "TNT Sports & HBO Max",
     "confidence": "likely",
@@ -2399,6 +2402,21 @@
    "results": {
     "page": "/cx/results/2026-12-22-x2o-hofstade",
     "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Ceylin del Carmen Alvarado",
+      "Manon Bakker"
+     ],
+     "Elite Men": [
+      "Gerben Kuypers",
+      "Joris Nieuwenhuis",
+      "Michael Vanthourenhout"
+     ],
+     "U23 Men": [
+      "Aubin Sparfel",
+      "Giel Lejeune",
+      "Sil De Brauwere"
+     ],
      "Junior Women": [
       "Lentel Huys",
       "Noémie Jurado Roumieux",
@@ -2411,12 +2429,52 @@
      ]
     },
     "finishers": {
+     "Elite Women": 67,
+     "Elite Men": 39,
+     "U23 Men": 89,
      "Junior Women": 46,
      "Junior Men": 86
     }
    },
    "expected": [],
-   "videos": []
+   "videos": [
+    {
+     "video_id": "R8GPaTNwhUE",
+     "url": "https://www.youtube.com/watch?v=R8GPaTNwhUE",
+     "title": "Plage cross Hofstade - X²O Badkamers Trofee - Race highlights women elite",
+     "channel": "Golazo Group",
+     "published": "2026-12-22T14:04:48+00:00",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "tN6N7pRyDGE",
+     "url": "https://www.youtube.com/watch?v=tN6N7pRyDGE",
+     "title": "Plage Cross Hofstade - Impressive victory for Gerben Kuypers - (Men elite race highlights)",
+     "channel": "Golazo Group",
+     "published": "2026-12-22T15:26:37+00:00",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "5vyt_1mLAXk",
+     "url": "https://www.youtube.com/watch?v=5vyt_1mLAXk",
+     "title": "Lucinda Brand, Ceylin Alvarado and Manon Bakker after spectacular Hofstade Plage race",
+     "channel": "Golazo Group",
+     "published": "2026-12-22T14:35:54+00:00",
+     "kind": "interview",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "O63gGazGyXo",
+     "url": "https://www.youtube.com/watch?v=O63gGazGyXo",
+     "title": "Gerben Kuypers over the moon with Plage Cross victory - Post-race interviews",
+     "channel": "Golazo Group",
+     "published": "2026-12-22T15:59:14+00:00",
+     "kind": "interview",
+     "category": "Elite Men"
+    }
+   ]
   },
   {
    "id": "2026-12-23-x2o-loenhout",
