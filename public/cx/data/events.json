@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T12:17:19Z",
+ "generated_at": "2026-12-23T16:32:11Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -2527,7 +2527,10 @@
      "time_source": "https://azencross.be/programma/"
     }
    ],
-   "winners": {},
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Joris Nieuwenhuis"
+   },
    "broadcast_uk": {
     "where": "TNT Sports & HBO Max",
     "confidence": "likely",
@@ -2538,6 +2541,21 @@
    "results": {
     "page": "/cx/results/2026-12-23-x2o-loenhout",
     "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Sara Casasola",
+      "Marie Schreiber"
+     ],
+     "Elite Men": [
+      "Joris Nieuwenhuis",
+      "Jente Michels",
+      "Gerben Kuypers"
+     ],
+     "U23 Men": [
+      "Giel Lejeune",
+      "Guus van den Eijnden",
+      "Arthur Van Den Boer"
+     ],
      "Junior Men": [
       "Delano Heeren",
       "Josh Tietjen",
@@ -2545,11 +2563,60 @@
      ]
     },
     "finishers": {
+     "Elite Women": 86,
+     "Elite Men": 52,
+     "U23 Men": 89,
      "Junior Men": 91
     }
    },
    "expected": [],
-   "videos": []
+   "videos": [
+    {
+     "video_id": "8oTnu9Hj2bw",
+     "url": "https://www.youtube.com/watch?v=8oTnu9Hj2bw",
+     "title": "Lucinda Brand outsprints Sara Casasola after thrilling Azencross race (Race highlights)",
+     "channel": "Golazo Group",
+     "published": "2026-12-23T14:05:50+00:00",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "PhuD27Hd_RQ",
+     "url": "https://www.youtube.com/watch?v=PhuD27Hd_RQ",
+     "title": "Impressive! Joris Nieuwenhuis dominates Azencross in Loenhout (Race Highlights)",
+     "channel": "Golazo Group",
+     "published": "2026-12-23T15:34:12+00:00",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "os0P3YwdcCs",
+     "url": "https://www.youtube.com/watch?v=os0P3YwdcCs",
+     "title": "\"I try to avoid sprint finishes with Casasola!\" Brand delighted with Azencross sprint victory.",
+     "channel": "Golazo Group",
+     "published": "2026-12-23T14:24:56+00:00",
+     "kind": "interview",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "YE2ieDKGPE0",
+     "url": "https://www.youtube.com/shorts/YE2ieDKGPE0",
+     "title": "Brand takes it! 🔥",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-23T13:46:21+00:00",
+     "kind": "interview",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "CtnAm-j55Lo",
+     "url": "https://www.youtube.com/watch?v=CtnAm-j55Lo",
+     "title": "\"I doubted myself\" - Interview with Azencross winner Nieuwenhuis + Michels, Kuypers and Nys",
+     "channel": "Golazo Group",
+     "published": "2026-12-23T16:02:27+00:00",
+     "kind": "interview",
+     "category": "mixed"
+    }
+   ]
   },
   {
    "id": "2026-12-25-sp-heusden-zolder",
