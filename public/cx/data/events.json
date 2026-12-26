@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T16:30:59Z",
+ "generated_at": "2026-12-26T15:40:24Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -2739,7 +2739,10 @@
      "time_source": "https://www.ucicyclocrossworldcup.com/en/calendar/2026-2027/gavere-4"
     }
    ],
-   "winners": {},
+   "winners": {
+    "Elite Women": "Sara Casasola",
+    "Elite Men": "Mathieu van der Poel"
+   },
    "broadcast_uk": {
     "where": "TNT Sports & HBO Max",
     "confidence": "likely",
@@ -2747,7 +2750,25 @@
    },
    "confirmed": true,
    "note": null,
-   "results": null,
+   "results": {
+    "page": "/cx/results/2026-12-26-wc-gavere",
+    "podiums": {
+     "Elite Women": [
+      "Sara Casasola",
+      "Zoe Backstedt",
+      "Lucinda Brand"
+     ],
+     "Elite Men": [
+      "Mathieu van der Poel",
+      "Thibau Nys",
+      "Tibor del Grosso"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 59,
+     "Elite Men": 68
+    }
+   },
    "expected": [
     {
      "id": "mathieu-van-der-poel-ned-1995",
