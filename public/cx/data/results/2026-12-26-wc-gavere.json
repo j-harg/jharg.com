@@ -551,12 +551,10 @@
      "rank": 52,
      "name": "Luna Carrio Hernandez",
      "nation": "ESP",
-     "team": "Unicaja - Gijon",
+     "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null,
-     "yob": 2007,
-     "u23": true
+     "status": null
     },
     {
      "rank": 53,
@@ -697,73 +695,81 @@
      "rank": 1,
      "name": "Mathieu van der Poel",
      "nation": "NED",
-     "team": null,
+     "team": "Alpecin-Premier Tech",
      "time": "1:04:06",
      "gap": null,
-     "status": null
+     "status": null,
+     "yob": 1995
     },
     {
      "rank": 2,
      "name": "Thibau Nys",
      "nation": "BEL",
-     "team": null,
+     "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
      "time": "1:04:17",
      "gap": "+0:11",
-     "status": null
+     "status": null,
+     "yob": 2002
     },
     {
      "rank": 3,
      "name": "Tibor del Grosso",
      "nation": "NED",
-     "team": null,
+     "team": "Alpecin-Premier Tech",
      "time": "1:04:24",
      "gap": "+0:18",
-     "status": null
+     "status": null,
+     "yob": 2003
     },
     {
      "rank": 4,
      "name": "Emiel Verstrynge",
      "nation": "BEL",
-     "team": null,
+     "team": "Crelan-Corendon",
      "time": "1:04:28",
      "gap": "+0:22",
-     "status": null
+     "status": null,
+     "yob": 2002
     },
     {
      "rank": 5,
      "name": "Wout Van Aert",
      "nation": "BEL",
-     "team": null,
+     "team": "Team Visma | Lease A Bike",
      "time": "1:04:40",
      "gap": "+0:34",
-     "status": null
+     "status": null,
+     "yob": 1994
     },
     {
      "rank": 6,
      "name": "Michael Vanthourenhout",
      "nation": "BEL",
-     "team": null,
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
      "time": "1:04:56",
      "gap": "+0:50",
-     "status": null
+     "status": null,
+     "yob": 1993
     },
     {
      "rank": 7,
      "name": "Joran Wyseure",
      "nation": "BEL",
-     "team": null,
+     "team": "Crelan-Corendon",
      "time": "1:05:18",
      "gap": "+1:12",
-     "status": null
+     "status": null,
+     "yob": 2001
     },
     {
      "rank": 8,
      "name": "Witse Meeussen",
      "nation": "BEL",
-     "team": null,
+     "team": "Crelan-Corendon",
      "time": "1:05:50",
      "gap": "+1:44",
-     "status": null
+     "status": null,
+     "yob": 2001
     },
     {
      "rank": 9,
@@ -772,115 +778,128 @@
      "team": null,
      "time": "1:05:55",
      "gap": "+1:49",
-     "status": null
+     "status": null,
+     "yob": 2000
     },
     {
      "rank": 10,
      "name": "Jente Michels",
      "nation": "BEL",
-     "team": null,
+     "team": "Alpecin-Premier Tech Development Team",
      "time": "1:06:12",
      "gap": "+2:06",
-     "status": null
+     "status": null,
+     "yob": 2003
     },
     {
      "rank": 11,
      "name": "Kevin Kuhn",
      "nation": "SUI",
-     "team": null,
+     "team": "Heizomat - Cube",
      "time": "1:06:18",
      "gap": "+2:12",
-     "status": null
+     "status": null,
+     "yob": 1998
     },
     {
      "rank": 12,
      "name": "Michael Boroš",
      "nation": "CZE",
-     "team": null,
+     "team": "Kasper Crypto4Me",
      "time": "1:06:22",
      "gap": "+2:16",
-     "status": null
+     "status": null,
+     "yob": 1992
     },
     {
      "rank": 13,
      "name": "Joris Nieuwenhuis",
      "nation": "NED",
-     "team": null,
+     "team": "Heizomat - Cube",
      "time": "1:06:37",
      "gap": "+2:31",
-     "status": null
+     "status": null,
+     "yob": 1996
     },
     {
      "rank": 14,
      "name": "Danny van Lierop",
      "nation": "NED",
-     "team": null,
+     "team": "Heizomat - Cube",
      "time": "1:07:00",
      "gap": "+2:54",
-     "status": null
+     "status": null,
+     "yob": 2003
     },
     {
      "rank": 15,
      "name": "Gioele Bertolini",
      "nation": "ITA",
-     "team": null,
+     "team": "Ale CX Team",
      "time": "1:07:03",
      "gap": "+2:57",
-     "status": null
+     "status": null,
+     "yob": 1995
     },
     {
      "rank": 16,
      "name": "David Haverdings",
      "nation": "NED",
-     "team": null,
+     "team": "Alpecin-Premier Tech Development Team",
      "time": "1:07:08",
      "gap": "+3:02",
-     "status": null
+     "status": null,
+     "yob": 2004
     },
     {
      "rank": 17,
      "name": "Joris Delbove",
      "nation": "FRA",
-     "team": null,
+     "team": "Totalenergies",
      "time": "1:07:14",
      "gap": "+3:08",
-     "status": null
+     "status": null,
+     "yob": 2000
     },
     {
      "rank": 18,
      "name": "Romain Debord",
      "nation": "FRA",
-     "team": null,
+     "team": "As Bike Racing / France Literie",
      "time": "1:07:16",
      "gap": "+3:10",
-     "status": null
+     "status": null,
+     "yob": 2004
     },
     {
      "rank": 19,
      "name": "Kay De Bruyckere",
      "nation": "BEL",
-     "team": null,
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
      "time": "1:07:17",
      "gap": "+3:11",
-     "status": null
+     "status": null,
+     "yob": 2004
     },
     {
      "rank": 20,
      "name": "Jarno Bellens",
      "nation": "BEL",
-     "team": null,
+     "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
      "time": "1:07:24",
      "gap": "+3:18",
-     "status": null
+     "status": null,
+     "yob": 2000
     },
     {
      "rank": 21,
      "name": "Cameron Mason",
      "nation": "GBR",
-     "team": null,
+     "team": "777TV CX Team",
      "time": "1:07:33",
      "gap": "+3:27",
-     "status": null
+     "status": null,
+     "yob": 2000
     },
     {
      "rank": 22,
@@ -889,79 +908,88 @@
      "team": null,
      "time": "1:07:38",
      "gap": "+3:32",
-     "status": null
+     "status": null,
+     "yob": 2003
     },
     {
      "rank": 23,
      "name": "Mees Hendrikx",
      "nation": "NED",
-     "team": null,
+     "team": "Team Bomba Join",
      "time": "1:07:47",
      "gap": "+3:41",
-     "status": null
+     "status": null,
+     "yob": 2000
     },
     {
      "rank": 24,
      "name": "Thomas Mein",
      "nation": "GBR",
-     "team": null,
+     "team": "Hope Factory Racing",
      "time": "1:08:11",
      "gap": "+4:05",
-     "status": null
+     "status": null,
+     "yob": 1999
     },
     {
      "rank": 25,
      "name": "Viktor Vandenberghe",
      "nation": "BEL",
-     "team": null,
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
      "time": "1:08:16",
      "gap": "+4:10",
-     "status": null
+     "status": null,
+     "yob": 2005
     },
     {
      "rank": 26,
      "name": "Sil De Brauwere",
      "nation": "BEL",
-     "team": null,
+     "team": "Pauwels Sauzen - Altez Industriebouw Cycling Team",
      "time": "1:08:20",
      "gap": "+4:14",
-     "status": null
+     "status": null,
+     "yob": 2005
     },
     {
      "rank": 27,
      "name": "Rémi Lelandais",
      "nation": "FRA",
-     "team": null,
+     "team": "As Bike Racing / France Literie",
      "time": "1:08:44",
      "gap": "+4:38",
-     "status": null
+     "status": null,
+     "yob": 2002
     },
     {
      "rank": 28,
      "name": "Martin Groslambert",
      "nation": "FRA",
-     "team": null,
+     "team": "Sebmotobikes CX Team",
      "time": "1:08:53",
      "gap": "+4:47",
-     "status": null
+     "status": null,
+     "yob": 2002
     },
     {
      "rank": 29,
      "name": "Ugo Ananie",
      "nation": "FRA",
-     "team": null,
+     "team": "Team CX TPM",
      "time": "1:09:18",
      "gap": "+5:12",
-     "status": null
+     "status": null,
+     "yob": 2002
     },
     {
      "rank": 30,
      "name": "Timothé Gabriel",
      "nation": "FRA",
-     "team": null,
+     "team": "Team CX TPM",
      "time": "1:09:40",
      "gap": "+5:34",
-     "status": null
+     "status": null,
+     "yob": 2002
     },
     {
      "rank": 31,
@@ -970,7 +998,8 @@
      "team": null,
      "time": "1:09:52",
      "gap": "+5:46",
-     "status": null
+     "status": null,
+     "yob": 2002
     },
     {
      "rank": 32,
@@ -979,16 +1008,18 @@
      "team": null,
      "time": "1:09:56",
      "gap": "+5:50",
-     "status": null
+     "status": null,
+     "yob": 2003
     },
     {
      "rank": 33,
      "name": "Ettore Fabbro",
      "nation": "ITA",
-     "team": null,
+     "team": "Ale CX Team",
      "time": "1:09:56",
      "gap": "+5:50",
-     "status": null
+     "status": null,
+     "yob": 2007
     },
     {
      "rank": 34,
@@ -997,16 +1028,18 @@
      "team": null,
      "time": "1:10:11",
      "gap": "+6:05",
-     "status": null
+     "status": null,
+     "yob": 2007
     },
     {
      "rank": 35,
      "name": "Mario Junquera San Millan",
      "nation": "ESP",
-     "team": null,
+     "team": "Unicaja - Gijon",
      "time": "1:10:19",
      "gap": "+6:13",
-     "status": null
+     "status": null,
+     "yob": 1997
     },
     {
      "rank": 36,
@@ -1015,25 +1048,28 @@
      "team": null,
      "time": "1:10:27",
      "gap": "+6:21",
-     "status": null
+     "status": null,
+     "yob": 2004
     },
     {
      "rank": 37,
      "name": "Alexis David",
      "nation": "FRA",
-     "team": null,
+     "team": "As Bike Racing / France Literie",
      "time": "1:10:33",
      "gap": "+6:27",
-     "status": null
+     "status": null,
+     "yob": 2005
     },
     {
      "rank": 38,
      "name": "Vilmer Ekman",
      "nation": "SWE",
-     "team": null,
+     "team": "Lucky Sport Cycling Team",
      "time": "1:10:41",
      "gap": "+6:35",
-     "status": null
+     "status": null,
+     "yob": 2007
     },
     {
      "rank": 39,
@@ -1042,7 +1078,8 @@
      "team": null,
      "time": "1:10:45",
      "gap": "+6:39",
-     "status": null
+     "status": null,
+     "yob": 2005
     },
     {
      "rank": 40,
@@ -1051,34 +1088,38 @@
      "team": null,
      "time": "1:10:57",
      "gap": "+6:51",
-     "status": null
+     "status": null,
+     "yob": 2003
     },
     {
      "rank": 41,
      "name": "Dylan Zakrajsek",
      "nation": "USA",
-     "team": null,
+     "team": "Competitive Edge Racing",
      "time": "1:11:15",
      "gap": "+7:09",
-     "status": null
+     "status": null,
+     "yob": 2003
     },
     {
      "rank": 42,
      "name": "Martin Fernandez Garcia",
      "nation": "ESP",
-     "team": null,
+     "team": "Nesta - MMR Cycling Team",
      "time": "1:11:30",
      "gap": "+7:24",
-     "status": null
+     "status": null,
+     "yob": 2008
     },
     {
      "rank": 43,
      "name": "Hannes Degenkolb",
      "nation": "GER",
-     "team": null,
+     "team": "Heizomat - Cube",
      "time": "1:11:55",
      "gap": "+7:49",
-     "status": null
+     "status": null,
+     "yob": 2004
     },
     {
      "rank": 44,
@@ -1087,7 +1128,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2006
     },
     {
      "rank": 45,
@@ -1096,16 +1138,18 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2003
     },
     {
      "rank": 46,
      "name": "Raul Mira Bonastre",
      "nation": "ESP",
-     "team": null,
+     "team": "Nesta - MMR Cycling Team",
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2004
     },
     {
      "rank": 47,
@@ -1114,7 +1158,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2006
     },
     {
      "rank": 48,
@@ -1123,7 +1168,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2001
     },
     {
      "rank": 49,
@@ -1132,7 +1178,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 1999
     },
     {
      "rank": 50,
@@ -1141,7 +1188,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2006
     },
     {
      "rank": 51,
@@ -1150,16 +1198,18 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2008
     },
     {
      "rank": 52,
      "name": "Tommaso Ferri",
      "nation": "ITA",
-     "team": null,
+     "team": "Fas Airport Services - Guerciotti",
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2004
     },
     {
      "rank": 53,
@@ -1168,7 +1218,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2006
     },
     {
      "rank": 54,
@@ -1177,7 +1228,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 1999
     },
     {
      "rank": 55,
@@ -1186,7 +1238,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2000
     },
     {
      "rank": 56,
@@ -1195,7 +1248,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 1999
     },
     {
      "rank": 57,
@@ -1204,7 +1258,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2007
     },
     {
      "rank": 58,
@@ -1213,7 +1268,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2005
     },
     {
      "rank": 59,
@@ -1222,7 +1278,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2002
     },
     {
      "rank": 60,
@@ -1231,7 +1288,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 1996
     },
     {
      "rank": 61,
@@ -1240,7 +1298,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 1996
     },
     {
      "rank": 62,
@@ -1249,16 +1308,18 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2004
     },
     {
      "rank": 63,
      "name": "Adrian Pelaez Fernandez",
      "nation": "ESP",
-     "team": null,
+     "team": "Unicaja - Gijon",
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2008
     },
     {
      "rank": 64,
@@ -1267,7 +1328,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2008
     },
     {
      "rank": 65,
@@ -1276,7 +1338,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2007
     },
     {
      "rank": 66,
@@ -1285,7 +1348,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2005
     },
     {
      "rank": 67,
@@ -1294,7 +1358,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2001
     },
     {
      "rank": 68,
@@ -1303,7 +1368,8 @@
      "team": null,
      "time": null,
      "gap": "lapped",
-     "status": null
+     "status": null,
+     "yob": 2002
     },
     {
      "rank": null,
@@ -1350,8 +1416,35 @@
      "gap": null,
      "status": "DNF"
     }
-   ]
+   ],
+   "race": {
+    "start_local": "15:10",
+    "entries": 73,
+    "u23_entries": null,
+    "nations": 15,
+    "fastest_lap": {
+     "name": "Mathieu van der Poel",
+     "nation": "NED",
+     "time": "6:50",
+     "kmh": 25.0
+    },
+    "config": "90m+9x2.85km",
+    "distance_km": 25.74,
+    "laps": 9,
+    "lap_km": 2.85,
+    "start_loop_m": 90,
+    "finished": 43,
+    "lapped": 25,
+    "dnf": 5,
+    "dsq": 0,
+    "dns": 0,
+    "weather": "Cloudy",
+    "temp_c": 11.0,
+    "avg_kmh": 24.09,
+    "timing": "ChronoRace",
+    "source": "https://www.ucicyclocrossworldcup.com/storage/rankings/file_results/514/514.pdf"
+   }
   }
  ],
- "fetched_at": "2026-12-26T15:40:15Z"
+ "fetched_at": "2026-12-27T11:46:17Z"
 }
