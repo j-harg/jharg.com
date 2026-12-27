@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T11:46:51Z",
+ "generated_at": "2026-12-27T16:04:32Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -2863,7 +2863,10 @@
      "time_source": "https://www.ucicyclocrossworldcup.com/en/calendar/2026-2027/namur-7"
     }
    ],
-   "winners": {},
+   "winners": {
+    "Elite Women": "Lucinda Brand",
+    "Elite Men": "Wout Van Aert"
+   },
    "broadcast_uk": {
     "where": "TNT Sports & HBO Max",
     "confidence": "likely",
@@ -2871,7 +2874,31 @@
    },
    "confirmed": true,
    "note": null,
-   "results": null,
+   "results": {
+    "page": "/cx/results/2026-12-27-wc-namur",
+    "podiums": {
+     "Elite Women": [
+      "Lucinda Brand",
+      "Sara Casasola",
+      "Puck Pieterse"
+     ],
+     "Elite Men": [
+      "Wout Van Aert",
+      "Tibor del Grosso",
+      "Emiel Verstrynge"
+     ],
+     "Junior Women": [
+      "Mathilde Leegaard",
+      "Alexa Haviland",
+      "Elsa Widell"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 71,
+     "Elite Men": 76,
+     "Junior Women": 9
+    }
+   },
    "expected": [
     {
      "id": "tibor-del-grosso-ned-2003",
@@ -2884,7 +2911,17 @@
      "unsure": false
     }
    ],
-   "videos": []
+   "videos": [
+    {
+     "video_id": "MtZ2pWqMdy0",
+     "url": "https://www.youtube.com/shorts/MtZ2pWqMdy0",
+     "title": "“The young guys were super strong!” 💪",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-27T15:35:07+00:00",
+     "kind": "interview",
+     "category": "Elite Men"
+    }
+   ]
   },
   {
    "id": "2026-12-29-wc-besancon",
