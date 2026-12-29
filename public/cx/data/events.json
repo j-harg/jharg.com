@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T14:12:33Z",
+ "generated_at": "2026-12-29T13:30:08Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -3030,7 +3030,31 @@
    },
    "confirmed": true,
    "note": null,
-   "results": null,
+   "results": {
+    "page": "/cx/results/2026-12-29-wc-besancon",
+    "podiums": {
+     "U23 Men": [
+      "Stefano Viezzi",
+      "Giel Lejeune",
+      "Aubin Sparfel"
+     ],
+     "Junior Women": [
+      "Noémie Jurado Roumieux",
+      "Isis Versluis",
+      "Lentel Huys"
+     ],
+     "Junior Men": [
+      "Delano Heeren",
+      "Lars Peers",
+      "Victor Devos"
+     ]
+    },
+    "finishers": {
+     "U23 Men": 51,
+     "Junior Women": 43,
+     "Junior Men": 73
+    }
+   },
    "expected": [
     {
      "id": "tibor-del-grosso-ned-2003",
