@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T13:30:08Z",
+ "generated_at": "2026-12-29T17:11:43Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -3022,7 +3022,10 @@
      "time_source": "https://www.ucicyclocrossworldcup.com/en/calendar/2026-2027/besancon-2"
     }
    ],
-   "winners": {},
+   "winners": {
+    "Elite Women": "Zoe Backstedt",
+    "Elite Men": "Tibor del Grosso"
+   },
    "broadcast_uk": {
     "where": "TNT Sports & HBO Max",
     "confidence": "likely",
@@ -3033,6 +3036,16 @@
    "results": {
     "page": "/cx/results/2026-12-29-wc-besancon",
     "podiums": {
+     "Elite Women": [
+      "Zoe Backstedt",
+      "Lucinda Brand",
+      "Lison Desprez"
+     ],
+     "Elite Men": [
+      "Tibor del Grosso",
+      "Michael Vanthourenhout",
+      "Joran Wyseure"
+     ],
      "U23 Men": [
       "Stefano Viezzi",
       "Giel Lejeune",
@@ -3050,6 +3063,8 @@
      ]
     },
     "finishers": {
+     "Elite Women": 59,
+     "Elite Men": 38,
      "U23 Men": 51,
      "Junior Women": 43,
      "Junior Men": 73
@@ -3067,7 +3082,44 @@
      "unsure": false
     }
    ],
-   "videos": []
+   "videos": [
+    {
+     "video_id": "R-35ZH7kGVw",
+     "url": "https://www.youtube.com/watch?v=R-35ZH7kGVw",
+     "title": "A WIN TO REMEMBER! 🤩 | Women's UCI Cyclo-Cross World Cup Besancon Highlights | TNT Sports Cycling",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-29T14:46:23+00:00",
+     "kind": "highlights",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "nZSrIJCGwFU",
+     "url": "https://www.youtube.com/watch?v=nZSrIJCGwFU",
+     "title": "TOP PERFORMANCE! 🔥 | Men's UCI Cyclo-Cross World Cup Besancon Highlights | TNT Sports Cycling",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-29T16:10:21+00:00",
+     "kind": "highlights",
+     "category": "Elite Men"
+    },
+    {
+     "video_id": "9uBWUmBJFSw",
+     "url": "https://www.youtube.com/shorts/9uBWUmBJFSw",
+     "title": "Winning and having fun! 🤩 Zoe Backstedt reacts to her first Elite World Cup victory! 🔥",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-29T14:00:07+00:00",
+     "kind": "interview",
+     "category": "Elite Women"
+    },
+    {
+     "video_id": "BfTcTbuWVto",
+     "url": "https://www.youtube.com/shorts/BfTcTbuWVto",
+     "title": "Scenes! 😮 Zoe Backstedt is loving the mud and the incredible atmosphere in Besançon! 🔥",
+     "channel": "TNT Sports Cycling",
+     "published": "2026-12-29T13:27:02+00:00",
+     "kind": "interview",
+     "category": "Elite Women"
+    }
+   ]
   },
   {
    "id": "2026-12-30-sp-diegem",
