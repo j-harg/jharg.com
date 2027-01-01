@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T13:03:16Z",
+ "generated_at": "2027-01-01T13:38:47Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -3309,7 +3309,31 @@
    },
    "confirmed": true,
    "note": null,
-   "results": null,
+   "results": {
+    "page": "/cx/results/2027-01-01-x2o-baal",
+    "podiums": {
+     "U23 Men": [
+      "Ryan Laenen",
+      "Sil De Brauwere",
+      "Stefano Viezzi"
+     ],
+     "Junior Women": [
+      "Isis Versluis",
+      "Mathilde Leegaard",
+      "Alexa Haviland"
+     ],
+     "Junior Men": [
+      "Ondřej Bukovský",
+      "Andreas Aerts",
+      "Jacob Hines"
+     ]
+    },
+    "finishers": {
+     "U23 Men": 47,
+     "Junior Women": 22,
+     "Junior Men": 77
+    }
+   },
    "expected": [
     {
      "id": "wout-van-aert-bel-1994",
