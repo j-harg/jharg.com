@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T17:19:21Z",
+ "generated_at": "2027-01-02T16:12:35Z",
  "season": "2026-27",
  "display_tz": "Europe/London",
  "series": {
@@ -3396,7 +3396,10 @@
      "time_source": "https://www.superprestigecyclocross.be/en/calendar/2026-2027/Gullegem"
     }
    ],
-   "winners": {},
+   "winners": {
+    "Elite Women": "Puck Pieterse",
+    "Elite Men": "Joran Wyseure"
+   },
    "broadcast_uk": {
     "where": "TNT Sports & HBO Max",
     "confidence": "likely",
@@ -3404,7 +3407,37 @@
    },
    "confirmed": true,
    "note": null,
-   "results": null,
+   "results": {
+    "page": "/cx/results/2027-01-02-sp-gullegem",
+    "podiums": {
+     "Elite Women": [
+      "Puck Pieterse",
+      "Aniek van Alphen",
+      "Kristýna Zemanová"
+     ],
+     "Elite Men": [
+      "Joran Wyseure",
+      "Stefano Viezzi",
+      "Filippo Fontana"
+     ],
+     "Junior Women": [
+      "Karolína Rothbauerová",
+      "Lonneke Heesemans",
+      "Edda Bieberle"
+     ],
+     "Junior Men": [
+      "Luke Trafford",
+      "Shogo Mikami",
+      "Emiel Osaer"
+     ]
+    },
+    "finishers": {
+     "Elite Women": 45,
+     "Elite Men": 53,
+     "Junior Women": 15,
+     "Junior Men": 58
+    }
+   },
    "expected": [],
    "videos": []
   },
